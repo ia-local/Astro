@@ -1,0 +1,83 @@
+{
+  "updatedAt": "2026-12-20",
+  "title": "Influence & Mécanique du Système Solaire",
+  "planets": [
+    {
+      "id": "sun",
+      "name": "Soleil",
+      "glyph": "☉",
+      "type": "Étoile",
+      "element": "Feu",
+      "physical": "Gravité centrale (99,86 % de la masse du système solaire), rayonnement électromagnétique, vent solaire et rythme des saisons via l'inclinaison de la Terre.",
+      "symbolic": "Identité, vitalité, volonté consciente et direction de vie.",
+      "cycle": "365,25 jours (cycle apparent)",
+      "keywords": ["Énergie", "Rayonnement", "Saisons"]
+    },
+    {
+      "id": "moon",
+      "name": "Lune",
+      "glyph": "☽",
+      "type": "Satellite naturel",
+      "element": "Eau",
+      "physical": "Forces de marée (océans et légère déformation de la croûte terrestre), cycle synodique de 29,5 jours et stabilisation de l'axe d'inclinaison terrestre.",
+      "symbolic": "Émotions, instincts, mémoire, rythmes biologiques et cycles intérieurs.",
+      "cycle": "29,5 jours (synodique)",
+      "keywords": ["Marées", "Cycles", "Intuition"]
+    },
+    {
+      "id": "mercury",
+      "name": "Mercure",
+      "glyph": "☿",
+      "type": "Planète tellurique",
+      "element": "Air / Terre",
+      "physical": "Orbite la plus rapide du système solaire (88 jours), proximité solaire extrême et forte excentricité orbitale.",
+      "symbolic": "Intellect, communication, synthèse et passerelle entre L'Ancre et La Voile.",
+      "cycle": "88 jours",
+      "keywords": ["Célérité", "Dialogue", "Logique"]
+    },
+    {
+      "id": "venus",
+      "name": "Vénus",
+      "glyph": "♀",
+      "type": "Planète tellurique",
+      "element": "Air / Terre",
+      "physical": "Éclat maximal depuis la Terre (étoile du berger), rotation rétrograde et effet de serre extrême.",
+      "symbolic": "Affectivité, harmonie, esthétique, valeurs et sensualité.",
+      "cycle": "225 jours",
+      "keywords": ["Harmonie", "Éclat", "Lien"]
+    },
+    {
+      "id": "mars",
+      "name": "Mars",
+      "glyph": "♂",
+      "type": "Planète tellurique",
+      "element": "Feu",
+      "physical": "Surface ocre riche en oxyde de fer, cycle orbital de près de 2 ans et légères perturbations gravitationnelles sur la ceinture d'astéroïdes.",
+      "symbolic": "Élan vital, action, combativité et prise d'initiative.",
+      "cycle": "687 jours (~2 ans)",
+      "keywords": ["Élan", "Action", "Courage"]
+    },
+    {
+      "id": "jupiter",
+      "name": "Jupiter",
+      "glyph": "♃",
+      "type": "Géante gazeuse",
+      "element": "Feu",
+      "physical": "Plus de 2 fois la masse de toutes les autres planètes réunies ; agit comme un bouclier gravitationnel déviant de nombreuses comètes.",
+      "symbolic": "Expansion, chance, synthèse et vision d'ensemble.",
+      "cycle": "11,86 ans",
+      "keywords": ["Expansion", "Bouclier", "Vision"]
+    },
+    {
+      "id": "saturn",
+      "name": "Saturne",
+      "glyph": "♄",
+      "type": "Géante gazeuse",
+      "element": "Terre",
+      "physical": "Système d'anneaux glacés spectaculaires, résonances orbitales majeures et révolution lente d'environ 29,5 ans.",
+      "symbolic": "Structure, temps, rigueur, discipline et ancrage durable.",
+      "cycle": "29,46 ans",
+      "keywords": ["Structure", "Temps", "Ancrage"]
+    }
+  ]
+}

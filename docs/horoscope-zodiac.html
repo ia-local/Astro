@@ -7,12 +7,45 @@
     <link rel="icon" type="image/png" href="images/logo.png">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="css/themes.css">
+    <style>
+        .ephemeris-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 14px 0 20px;
+        }
+        .ephemeris-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 11px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            background: var(--glass-bg, rgba(20, 27, 45, 0.78));
+            border: 1px solid var(--glass-border, rgba(244, 246, 249, 0.12));
+            color: var(--text-light);
+        }
+        .ephemeris-pill strong {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .nav-links-group {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+    </style>
 </head>
 <body data-theme="duo">
 
     <main class="app-container">
         <nav class="top-nav" aria-label="Navigation secondaire">
-            <a href="index.html" class="back-link">← Hub AstroHub</a>
+            <div class="nav-links-group">
+                <a href="index.html" class="back-link">← Hub</a>
+                <a href="kb.html" class="back-link">Savoirs</a>
+                <a href="stats.html" class="back-link">Stats</a>
+            </div>
             <input type="date" id="zodiac-date-picker" class="calendar-day-link" aria-label="Choisir une date">
         </nav>
 
@@ -20,6 +53,12 @@
             <h1>Zodiaque Universel</h1>
             <p id="current-date-display">Chargement des éphémérides...</p>
         </header>
+
+        <!-- Bandeau Éphémérides du jour -->
+        <section id="ephemeris-bar" class="ephemeris-bar" aria-label="Éphémérides planétaires du jour" hidden></section>
+
+        <!-- Illustration du jour -->
+        <img id="zodiac-image" class="responsive-img" alt="Illustration céleste du jour" hidden>
 
         <!-- Filtres par Élément -->
         <div class="element-filters" role="group" aria-label="Filtrer par élément">
@@ -87,6 +126,14 @@
             { id: "poissons",   name: "Poissons",   glyph: "♓", element: "Eau" }
         ];
 
+        const EPHEMERIS_META = [
+            { key: "sun",     glyph: "☉", label: "Soleil" },
+            { key: "moon",    glyph: "☽", label: "Lune" },
+            { key: "mercury", glyph: "☿", label: "Mercure" },
+            { key: "venus",   glyph: "♀", label: "Vénus" },
+            { key: "mars",    glyph: "♂", label: "Mars" }
+        ];
+
         let currentData = null;
         let selectedSignId = "belier";
 
@@ -95,6 +142,42 @@
         const detailEl = document.getElementById("horoscope-detail");
         const emptyEl = document.getElementById("empty-state");
         const dateDisplay = document.getElementById("current-date-display");
+        const ephemerisEl = document.getElementById("ephemeris-bar");
+        const zodiacImgEl = document.getElementById("zodiac-image");
+
+        function renderEphemeris(eph) {
+            if (!eph) {
+                ephemerisEl.hidden = true;
+                ephemerisEl.innerHTML = "";
+                return;
+            }
+            const pills = EPHEMERIS_META
+                .filter(item => eph[item.key])
+                .map(item => `<span class="ephemeris-pill">${item.glyph} <strong>${item.label}</strong> ${eph[item.key]}</span>`)
+                .join("");
+
+            ephemerisEl.innerHTML = pills;
+            ephemerisEl.hidden = pills.length === 0;
+        }
+
+        function renderImage(imageUrl, formattedDate) {
+            if (!imageUrl) {
+                zodiacImgEl.hidden = true;
+                zodiacImgEl.style.display = "none";
+                zodiacImgEl.removeAttribute("src");
+                return;
+            }
+            zodiacImgEl.onerror = () => {
+                zodiacImgEl.hidden = true;
+                zodiacImgEl.style.display = "none";
+            };
+            zodiacImgEl.onload = () => {
+                zodiacImgEl.hidden = false;
+                zodiacImgEl.style.display = "block";
+            };
+            zodiacImgEl.alt = `Illustration céleste du ${formattedDate || "jour"}`;
+            zodiacImgEl.src = imageUrl;
+        }
 
         function renderGrid(filter = "all") {
             gridEl.innerHTML = "";
@@ -139,10 +222,14 @@
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 currentData = await res.json();
                 dateDisplay.textContent = currentData.formattedDate || dateStr;
+                renderEphemeris(currentData.ephemeris);
+                renderImage(currentData.imageUrl, currentData.formattedDate || dateStr);
                 renderSignDetail(selectedSignId);
             } catch {
                 currentData = null;
                 dateDisplay.textContent = `Archive ${dateStr} indisponible`;
+                renderEphemeris(null);
+                renderImage(null);
                 detailEl.hidden = true;
                 emptyEl.hidden = false;
             }

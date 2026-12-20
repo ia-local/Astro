@@ -1,0 +1,30 @@
+{
+  "updatedAt": "2026-12-20",
+  "title": "Lexique Astronomique & Astrologique",
+  "terms": [
+    {
+      "id": "geo-helio",
+      "term": "Géocentrique vs Héliocentrique",
+      "category": "Repères",
+      "definition": "Le repère géocentrique place la Terre au centre (point de vue de l'observateur et de l'astrologie classique). Le repère héliocentrique place le Soleil au centre pour décrire la mécanique orbitale réelle des planètes."
+    },
+    {
+      "id": "retrograde",
+      "term": "Rétrogradation apparente",
+      "category": "Mouvements",
+      "definition": "Effet d'optique et de perspective orbitale donnant l'impression depuis la Terre qu'une planète recule sur le fond des étoiles lorsque la Terre la dépasse sur son orbite."
+    },
+    {
+      "id": "aspects",
+      "term": "Aspects majeurs (0°, 90°, 120°, 180°)",
+      "category": "Géométrie",
+      "definition": "Angles formés entre deux planètes : Conjonction (0°, fusion d'énergies), Carré (90°, tension/défi), Trigone (120°, fluidité/harmonie) et Opposition (180°, polarité à équilibrer)."
+    },
+    {
+      "id": "precession",
+      "term": "Précession des équinoxes (Tropical vs Sidéral)",
+      "category": "Cycles",
+      "definition": "Lent balancement de l'axe de rotation de la Terre sur environ 25 772 ans. Il crée un décalage progressif entre le zodiaque tropical (basé sur les saisons) et le zodiaque sidéral (basé sur les constellations réelles)."
+    }
+  ]
+}

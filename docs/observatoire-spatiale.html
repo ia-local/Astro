@@ -2,80 +2,88 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <!-- Favicon & PWA conformes à la charte AstroHub -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Observatoire Spatial — AstroHub</title>
     <link rel="icon" type="image/png" href="images/logo.png">
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="images/logo.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="AstroHub">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Observatoire Spatial — Bio-Astronomie & Les 5 Échelles | AstroHub</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/themes.css">
     <style>
-        /* Variables de secours identiques à style.css (autonomie totale si ouvert hors serveur) */
-        :root {
-            --bg-dark: #0a0e17;
-            --bg-card: #141b2d;
-            --text-light: #f4f6f9;
-            --text-muted: #4ea8de;
-            --love-color: #ff4d6d;
-            --project-color: #52b788;
-            --activity-color: #ee9b00;
-            --intimacy-color: #9b2226;
-            --galactic-color: #c77dff;
-            --border-radius: 12px;
-            --transition: all 0.3s ease;
-        }
-
-        /* Extension de largeur pour l'Observatoire tout en conservant l'ADN visuel AstroHub */
         .app-container.observatory-layout {
-            max-width: 1180px;
+            max-width: 1080px;
             width: 100%;
-            padding: 20px;
+            padding: 16px;
             box-sizing: border-box;
         }
 
-        .top-bar-nav {
+        /* Barre de navigation inter-pages */
+        .obs-nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 8px;
             flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 15px;
+            margin-bottom: 14px;
+        }
+
+        .nav-links-group {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
         }
 
         .badge-pill {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 6px 12px;
+            padding: 5px 11px;
             border-radius: 999px;
-            font-size: 0.82rem;
+            font-size: 0.78rem;
             font-weight: 600;
             background: rgba(78, 168, 222, 0.12);
             color: var(--text-muted);
-            border: 1px solid rgba(78, 168, 222, 0.3);
+            border: 1px solid rgba(78, 168, 222, 0.28);
         }
 
-        .subtitle-header {
-            text-align: center;
-            color: rgba(244, 246, 249, 0.72);
-            font-size: 0.96rem;
-            margin-top: -8px;
-            margin-bottom: 18px;
-        }
-
-        /* MODULE 1 : Bandeau Spatio-Temporel */
-        .control-panel {
-            background: var(--bg-card);
+        /* Panneau de contrôles repliable (mobile-first) */
+        .obs-controls-details {
+            background: var(--glass-bg, rgba(20, 27, 45, 0.78));
+            border: 1px solid var(--glass-border, rgba(244, 246, 249, 0.12));
             border-radius: var(--border-radius);
-            padding: 18px;
-            margin-bottom: 24px;
-            border: 1px solid rgba(78, 168, 222, 0.18);
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .obs-controls-summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .obs-controls-summary::-webkit-details-marker { display: none; }
+
+        .control-panel {
+            padding: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 18px;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        @media (min-width: 768px) {
+            .control-panel {
+                grid-template-columns: repeat(3, 1fr);
+            }
         }
 
         .control-group {
@@ -85,16 +93,16 @@
         }
 
         .control-label {
-            font-size: 0.82rem;
+            font-size: 0.76rem;
             text-transform: uppercase;
-            letter-spacing: 0.8px;
+            letter-spacing: 0.06em;
             color: var(--text-muted);
             font-weight: 700;
         }
 
         .input-row {
             display: flex;
-            gap: 8px;
+            gap: 6px;
             flex-wrap: wrap;
             align-items: center;
         }
@@ -104,44 +112,35 @@
             color: var(--text-light);
             border: 1px solid rgba(78, 168, 222, 0.3);
             border-radius: 8px;
-            padding: 8px 10px;
-            font-size: 0.9rem;
+            padding: 7px 10px;
+            font-size: 0.88rem;
             font-family: inherit;
             outline: none;
-            transition: var(--transition);
         }
 
-        .obs-input:focus {
-            border-color: var(--text-muted);
-            box-shadow: 0 0 8px rgba(78, 168, 222, 0.35);
-        }
-
-        .obs-input.coord {
-            width: 96px;
-        }
+        .obs-input.coord { width: 82px; }
 
         .btn-obs {
-            padding: 8px 12px;
-            background-color: rgba(255, 255, 255, 0.06);
+            padding: 7px 10px;
+            background: rgba(255, 255, 255, 0.06);
             color: var(--text-light);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 8px;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 600;
             cursor: pointer;
             transition: var(--transition);
         }
 
         .btn-obs:hover {
-            background-color: rgba(78, 168, 222, 0.18);
+            background: rgba(78, 168, 222, 0.18);
             border-color: var(--text-muted);
         }
 
         .btn-obs.active {
-            background-color: var(--text-muted);
+            background: var(--text-muted);
             color: var(--bg-dark);
             border-color: var(--text-muted);
-            box-shadow: 0 0 10px rgba(78, 168, 222, 0.4);
         }
 
         .btn-obs.accent-green {
@@ -149,82 +148,152 @@
             color: #80ed99;
         }
 
-        /* MODULE 2 & 3 : Grille Centrale Observatoire */
-        .observatory-main-grid {
+        /* Grille KPI rapide (façon stats.html) */
+        .obs-kpi-grid {
             display: grid;
-            grid-template-columns: 1.05fr 0.95fr;
-            gap: 20px;
-            margin-bottom: 24px;
-            align-items: start;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
         }
 
-        @media (max-width: 960px) {
-            .observatory-main-grid {
-                grid-template-columns: 1fr;
+        @media (min-width: 640px) {
+            .obs-kpi-grid {
+                grid-template-columns: repeat(4, 1fr);
             }
         }
 
-        .wheel-card {
-            background: var(--bg-card);
+        .kpi-box {
+            background: var(--glass-bg, rgba(20, 27, 45, 0.78));
+            border: 1px solid var(--glass-border, rgba(244, 246, 249, 0.12));
             border-radius: var(--border-radius);
-            padding: 18px;
-            border: 1px solid rgba(78, 168, 222, 0.16);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            padding: 12px 10px;
+            text-align: center;
         }
 
-        .wheel-header {
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-            flex-wrap: wrap;
+        .kpi-box span {
+            display: block;
+            font-size: 0.74rem;
+            color: rgba(244, 246, 249, 0.65);
+            margin-bottom: 3px;
+        }
+
+        .kpi-box strong {
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+
+        /* Onglets principaux */
+        .obs-tabs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
             gap: 8px;
+            margin-bottom: 16px;
         }
 
-        .wheel-header h3 {
-            margin: 0;
-            font-size: 1.1rem;
-            color: var(--text-muted);
+        @media (min-width: 640px) {
+            .obs-tabs {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .obs-tab-btn {
+            padding: 10px 8px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border, rgba(244, 246, 249, 0.12));
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-light);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .obs-tab-btn.active {
+            background: var(--text-muted);
+            color: var(--bg-dark);
+            border-color: transparent;
+        }
+
+        /* Vue 1 : Roue & Échelles */
+        .wheel-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 860px) {
+            .wheel-layout {
+                grid-template-columns: 1.05fr 0.95fr;
+                align-items: start;
+            }
         }
 
         #cosmic-wheel-svg {
             width: 100%;
-            max-width: 560px;
+            max-width: 520px;
             height: auto;
             display: block;
-            margin: 4px auto 12px auto;
+            margin: 6px auto 12px;
         }
 
         .wheel-legend-bar {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 10px;
-            font-size: 0.78rem;
-            color: rgba(244, 246, 249, 0.8);
+            gap: 8px;
+            font-size: 0.76rem;
+            color: rgba(244, 246, 249, 0.78);
             padding-top: 8px;
-            border-top: 1px solid rgba(255, 255, 255, 0.07);
-            width: 100%;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .legend-dot {
             display: inline-block;
-            width: 9px;
-            height: 9px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
             margin-right: 4px;
         }
 
-        /* Colonne Droite : 5 Échelles & Télémétrie Gravitationnelle */
-        .telemetry-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
+        /* Jauge Gravité & Marées */
+        .tide-gauge-wrapper {
+            background: linear-gradient(135deg, #141b2d, #1b263e);
+            border-radius: var(--border-radius);
+            padding: 16px;
+            border-left: 4px solid var(--activity-color);
+            margin-bottom: 14px;
         }
 
+        .tide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+        }
+
+        .tide-score {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--activity-color);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: rgba(10, 14, 23, 0.85);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 50%;
+            background: linear-gradient(90deg, #4ea8de, #52b788, #ee9b00, #ff4d6d);
+            transition: width 0.4s ease;
+        }
+
+        /* Les 5 Échelles */
         .scales-list {
             display: flex;
             flex-direction: column;
@@ -232,11 +301,11 @@
         }
 
         .scale-item {
-            background: rgba(10, 14, 23, 0.65);
-            border-left: 4px solid var(--text-muted);
-            padding: 9px 12px;
+            background: rgba(10, 14, 23, 0.6);
+            border-left: 3px solid var(--text-muted);
+            padding: 8px 10px;
             border-radius: 8px;
-            font-size: 0.86rem;
+            font-size: 0.84rem;
         }
 
         .scale-item[data-scale="5"] { border-left-color: #4ea8de; }
@@ -248,425 +317,340 @@
         .scale-item-top {
             display: flex;
             justify-content: space-between;
+            gap: 6px;
             font-weight: 700;
-            color: var(--text-light);
-            margin-bottom: 2px;
-            gap: 8px;
             flex-wrap: wrap;
         }
 
         .scale-speed {
-            font-size: 0.76rem;
+            font-size: 0.74rem;
             color: var(--text-muted);
-            font-weight: 500;
         }
 
         .scale-desc {
-            color: rgba(244, 246, 249, 0.75);
-            font-size: 0.82rem;
-            line-height: 1.35;
+            font-size: 0.8rem;
+            color: rgba(244, 246, 249, 0.72);
+            margin-top: 2px;
         }
 
-        /* Jauge Gravité & Marées */
-        .tide-gauge-wrapper {
-            background: linear-gradient(135deg, #141b2d, #1b263e);
-            border-radius: var(--border-radius);
-            padding: 18px;
-            border-left: 5px solid var(--activity-color);
-        }
-
-        .tide-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 10px;
-        }
-
-        .tide-score {
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: var(--activity-color);
-        }
-
-        .progress-track {
-            width: 100%;
-            height: 12px;
-            background: rgba(10, 14, 23, 0.85);
-            border-radius: 999px;
-            overflow: hidden;
-            margin-bottom: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .progress-fill {
-            height: 100%;
-            width: 50%;
-            background: linear-gradient(90deg, #4ea8de, #52b788, #ee9b00, #ff4d6d);
-            border-radius: 999px;
-            transition: width 0.4s ease;
-        }
-
-        .metrics-mini-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            font-size: 0.84rem;
-        }
-
-        .metric-box {
-            background: rgba(10, 14, 23, 0.55);
-            padding: 9px 11px;
-            border-radius: 8px;
-        }
-
-        .metric-box span {
-            display: block;
-            font-size: 0.75rem;
-            color: rgba(244, 246, 249, 0.6);
-            margin-bottom: 2px;
-        }
-
-        .metric-box strong {
-            color: var(--text-light);
-            font-size: 0.9rem;
-        }
-
-        /* Tableau des 10 Astres */
-        .table-card {
-            background: var(--bg-card);
-            border-radius: var(--border-radius);
-            padding: 18px;
-            margin-bottom: 24px;
+        /* Vue 2 : Tableau 10 Astres + Liaison KB */
+        .table-wrap {
             overflow-x: auto;
-            border: 1px solid rgba(78, 168, 222, 0.14);
-        }
-
-        .table-card h3 {
-            margin-top: 0;
-            color: var(--text-muted);
-            font-size: 1.15rem;
         }
 
         .ephemeris-table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 0.86rem;
-            min-width: 720px;
+            font-size: 0.84rem;
+            min-width: 680px;
         }
 
         .ephemeris-table th {
             text-align: left;
-            padding: 10px 8px;
+            padding: 9px 7px;
             color: var(--text-muted);
             border-bottom: 1px solid rgba(78, 168, 222, 0.25);
-            font-size: 0.78rem;
+            font-size: 0.74rem;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
         }
 
         .ephemeris-table td {
-            padding: 9px 8px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            color: var(--text-light);
-        }
-
-        .ephemeris-table tr:hover td {
-            background: rgba(78, 168, 222, 0.06);
+            padding: 8px 7px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
         }
 
         .motion-badge {
             display: inline-block;
-            padding: 2px 8px;
+            padding: 2px 7px;
             border-radius: 6px;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 700;
         }
 
-        .motion-direct {
-            background: rgba(82, 183, 136, 0.18);
-            color: #80ed99;
+        .motion-direct { background: rgba(82, 183, 136, 0.18); color: #80ed99; }
+        .motion-retro  { background: rgba(255, 77, 109, 0.2); color: #ff758f; }
+
+        .kb-inline-box {
+            margin-top: 14px;
+            padding: 12px;
+            border-radius: 10px;
+            background: rgba(10, 14, 23, 0.65);
+            border: 1px solid rgba(78, 168, 222, 0.24);
+            font-size: 0.88rem;
         }
 
-        .motion-retro {
-            background: rgba(255, 77, 109, 0.2);
-            color: #ff758f;
-        }
-
-        /* MODULE 4 : Matrice d'Impact sur les Règnes du Vivant & Minéral */
-        .section-title-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 14px;
-        }
-
-        .section-title-bar h2 {
-            margin: 0;
-            font-size: 1.35rem;
-            color: var(--text-light);
-        }
-
+        /* Vue 3 : 4 Règnes */
         .vivant-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
-            margin-bottom: 24px;
+            grid-template-columns: 1fr;
+            gap: 14px;
         }
 
-        @media (max-width: 820px) {
+        @media (min-width: 768px) {
             .vivant-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: repeat(2, 1fr);
             }
         }
 
-        .card.mineral h3 {
-            color: #e0aaff;
-        }
+        .card.mineral h3 { color: #e0aaff; }
 
         .realm-tag {
             display: inline-block;
-            font-size: 0.76rem;
+            font-size: 0.75rem;
             font-weight: 700;
-            padding: 3px 9px;
+            padding: 3px 8px;
             border-radius: 6px;
-            margin-bottom: 10px;
-            background: rgba(255, 255, 255, 0.06);
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.07);
             color: var(--text-muted);
         }
 
         .realm-list {
             margin: 0;
             padding-left: 18px;
-            line-height: 1.55;
-            font-size: 0.92rem;
-            color: rgba(244, 246, 249, 0.9);
+            font-size: 0.9rem;
+            line-height: 1.5;
         }
 
-        .realm-list li {
-            margin-bottom: 7px;
-        }
+        .realm-list li { margin-bottom: 6px; }
 
-        /* Sous-module Duo dans la carte Humain */
-        .duo-subpanel {
-            margin-top: 14px;
-            padding-top: 12px;
-            border-top: 1px dashed rgba(255, 77, 109, 0.35);
-        }
-
-        .duo-subpanel h4 {
-            margin: 0 0 8px 0;
-            font-size: 0.95rem;
-            color: #ff8fa3;
-        }
-
+        /* Vue 4 : Duo */
         .duo-result-box {
-            margin-top: 10px;
+            margin-top: 12px;
             background: rgba(10, 14, 23, 0.65);
-            padding: 10px 12px;
+            padding: 12px;
             border-radius: 8px;
-            font-size: 0.84rem;
-            line-height: 1.45;
+            font-size: 0.86rem;
+            line-height: 1.5;
             border-left: 3px solid var(--love-color);
         }
     </style>
 </head>
-<body>
+<body data-theme="duo">
 
     <main class="app-container observatory-layout">
-        <!-- Barre supérieure conforme aux pages filles AstroHub -->
-        <div class="top-bar-nav">
-            <a href="index.html" class="calendar-day-link">← Retour au Hub</a>
-            <span id="ayanamsa-badge" class="badge-pill">Précession / Ayanamsa : calcul...</span>
-        </div>
+        <!-- Navigation unifiée -->
+        <nav class="obs-nav" aria-label="Navigation principale">
+            <div class="nav-links-group">
+                <a href="index.html" class="back-link">← Hub</a>
+                <a href="horoscope-zodiac.html" class="back-link">Zodiaque</a>
+                <a href="kb.html" class="back-link">Savoirs</a>
+                <a href="stats.html" class="back-link">Stats</a>
+            </div>
+            <span id="ayanamsa-badge" class="badge-pill">Ayanamsa : calcul...</span>
+        </nav>
 
         <header class="app-header">
             <h1 id="main-title">Observatoire Spatial</h1>
-            <p class="subtitle-header">Bio-Astronomie Temps Réel • Double Repère Sidéral &amp; Tropical • Les 5 Échelles Cosmiques</p>
-            <h2 id="current-date-display">Initialisation des éphémérides...</h2>
+            <p id="current-date-display">Initialisation des éphémérides...</p>
         </header>
 
-        <!-- MODULE 1 : Bandeau Spatio-Temporel (Les Contrôles) -->
-        <section class="control-panel" aria-label="Contrôles Spatio-Temporels">
-            <div class="control-group">
-                <span class="control-label">⏱️ Instant T (Échelles 1 à 5)</span>
-                <div class="input-row">
-                    <input type="datetime-local" id="datetime-picker" class="obs-input" aria-label="Date et heure d'observation">
+        <!-- Panneau Spatio-Temporel repliable -->
+        <details class="obs-controls-details">
+            <summary class="obs-controls-summary">
+                <span>⏱️ Réglages Instant T, Lieu &amp; Référentiel</span>
+                <span id="observer-location-short" style="font-size:0.78rem; color:var(--text-muted);">Bavent • Double Anneau</span>
+            </summary>
+            <div class="control-panel">
+                <div class="control-group">
+                    <span class="control-label">Date &amp; Heure</span>
+                    <input type="datetime-local" id="datetime-picker" class="obs-input" aria-label="Date et heure">
+                    <div class="input-row">
+                        <button type="button" class="btn-obs" data-shift-hours="-24">-1j</button>
+                        <button type="button" class="btn-obs" data-shift-hours="-1">-1h</button>
+                        <button type="button" class="btn-obs accent-green" id="btn-now">Maintenant</button>
+                        <button type="button" class="btn-obs" data-shift-hours="1">+1h</button>
+                        <button type="button" class="btn-obs" data-shift-hours="24">+1j</button>
+                    </div>
                 </div>
-                <div class="input-row">
-                    <button type="button" class="btn-obs" data-shift-hours="-24">-1 jour</button>
-                    <button type="button" class="btn-obs" data-shift-hours="-1">-1 h</button>
-                    <button type="button" class="btn-obs accent-green" id="btn-now">Maintenant</button>
-                    <button type="button" class="btn-obs" data-shift-hours="1">+1 h</button>
-                    <button type="button" class="btn-obs" data-shift-hours="24">+1 jour</button>
+
+                <div class="control-group">
+                    <span class="control-label">Station d'observation</span>
+                    <div class="input-row">
+                        <label style="font-size:0.8rem;">Lat <input type="number" step="0.01" id="obs-lat" class="obs-input coord" value="49.23"></label>
+                        <label style="font-size:0.8rem;">Lon <input type="number" step="0.01" id="obs-lon" class="obs-input coord" value="-0.18"></label>
+                        <button type="button" class="btn-obs" id="btn-bavent">Bavent</button>
+                        <button type="button" class="btn-obs" id="btn-geoloc">GPS</button>
+                    </div>
+                    <span id="observer-location-label" style="font-size:0.78rem; color:rgba(244,246,249,0.65);">Bavent (49.23° N, 0.18° O)</span>
+                </div>
+
+                <div class="control-group">
+                    <span class="control-label">Référentiel</span>
+                    <div class="input-row" role="group" aria-label="Choix du référentiel">
+                        <button type="button" class="btn-obs ref-btn active" data-ref="double">Double</button>
+                        <button type="button" class="btn-obs ref-btn" data-ref="sideral">Sidéral</button>
+                        <button type="button" class="btn-obs ref-btn" data-ref="tropical">Tropical</button>
+                    </div>
+                    <span id="referential-hint" style="font-size:0.78rem; color:rgba(244,246,249,0.65);">Constellations (ext.) + Saisons (int.).</span>
                 </div>
             </div>
+        </details>
 
-            <div class="control-group">
-                <span class="control-label">📍 Coordonnées Terrestres (Échelle 1)</span>
-                <div class="input-row">
-                    <label style="font-size:0.82rem;">Lat <input type="number" step="0.01" id="obs-lat" class="obs-input coord" value="49.23"></label>
-                    <label style="font-size:0.82rem;">Lon <input type="number" step="0.01" id="obs-lon" class="obs-input coord" value="-0.18"></label>
-                    <button type="button" class="btn-obs" id="btn-bavent" title="Bavent, Normandie">Bavent</button>
-                    <button type="button" class="btn-obs" id="btn-geoloc" title="Utiliser ma position GPS">GPS</button>
-                </div>
-                <span id="observer-location-label" style="font-size:0.8rem; color:rgba(244,246,249,0.65);">Station : Bavent (49.23° N, 0.18° O)</span>
+        <!-- Résumé KPI immédiat -->
+        <section class="obs-kpi-grid" aria-label="Indicateurs temps réel">
+            <div class="kpi-box">
+                <span>Phase lunaire</span>
+                <strong id="kpi-phase">--</strong>
             </div>
-
-            <div class="control-group">
-                <span class="control-label">🧭 Sélecteur de Référentiel</span>
-                <div class="input-row" role="group" aria-label="Choix du référentiel">
-                    <button type="button" class="btn-obs ref-btn active" data-ref="double">Double Anneau</button>
-                    <button type="button" class="btn-obs ref-btn" data-ref="sideral">Sidéral (Éch. 3-4)</button>
-                    <button type="button" class="btn-obs ref-btn" data-ref="tropical">Tropical (Éch. 1-2)</button>
-                </div>
-                <span id="referential-hint" style="font-size:0.8rem; color:rgba(244,246,249,0.65);">Superposition : Constellations réelles (extérieur) + Saisons (intérieur).</span>
+            <div class="kpi-box">
+                <span>Marée /120</span>
+                <strong id="kpi-tide" style="color:var(--activity-color);">--</strong>
+            </div>
+            <div class="kpi-box">
+                <span>Distance Lune</span>
+                <strong id="kpi-dist">--</strong>
+            </div>
+            <div class="kpi-box">
+                <span>Photopériode</span>
+                <strong id="kpi-daylen">--</strong>
             </div>
         </section>
 
-        <!-- MODULE 2 & 3 : Roue Concentrique des 5 Échelles & Télémétrie Physique -->
-        <section class="observatory-main-grid">
-            <!-- Carte Roue Zodiacale & 5 Échelles -->
-            <article class="wheel-card">
-                <div class="wheel-header">
-                    <h3>🌌 Roue Concentrique des 5 Échelles</h3>
-                    <span id="galactic-center-label" class="badge-pill" style="font-size:0.75rem;">Centre Galactique : 266.8°</span>
+        <!-- Onglets de navigation mobile-first -->
+        <div class="obs-tabs" role="tablist" aria-label="Vues de l'observatoire">
+            <button type="button" class="obs-tab-btn active" role="tab" aria-selected="true" data-panel="panel-wheel">🌌 Roue &amp; Marées</button>
+            <button type="button" class="obs-tab-btn" role="tab" aria-selected="false" data-panel="panel-ephemeris">🛰️ 10 Astres</button>
+            <button type="button" class="obs-tab-btn" role="tab" aria-selected="false" data-panel="panel-vivant">🧬 4 Règnes</button>
+            <button type="button" class="obs-tab-btn" role="tab" aria-selected="false" data-panel="panel-duo">💖 Duo &amp; Liens</button>
+        </div>
+
+        <!-- VUE 1 : Roue Concentrique & Marées -->
+        <section id="panel-wheel" class="wheel-layout" role="tabpanel">
+            <article class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+                    <h3 style="margin:0;">Roue des 5 Échelles</h3>
+                    <span id="galactic-center-label" class="badge-pill" style="font-size:0.72rem;">GC : 266.8°</span>
                 </div>
-
-                <svg id="cosmic-wheel-svg" viewBox="0 0 620 620" role="img" aria-label="Visualisation concentrique des 5 échelles cosmiques et positions planétaires"></svg>
-
+                <svg id="cosmic-wheel-svg" viewBox="0 0 620 620" role="img" aria-label="Roue concentrique des 5 échelles"></svg>
                 <div class="wheel-legend-bar">
                     <span><i class="legend-dot" style="background:#ff4d6d;"></i>Feu (Fruits)</span>
                     <span><i class="legend-dot" style="background:#52b788;"></i>Terre (Racines)</span>
                     <span><i class="legend-dot" style="background:#4ea8de;"></i>Air (Fleurs)</span>
                     <span><i class="legend-dot" style="background:#7b2cbf;"></i>Eau (Feuilles)</span>
-                    <span><i class="legend-dot" style="background:#b5179e;"></i>GC = Centre Galactique</span>
+                    <span><i class="legend-dot" style="background:#b5179e;"></i>GC</span>
                 </div>
             </article>
 
-            <!-- Colonne Droite : 5 Ensembles + Indice Gravitationnel -->
-            <div class="telemetry-stack">
-                <!-- Jauge Gravitationnelle & Marées (0 à 120) -->
+            <div>
                 <article class="tide-gauge-wrapper">
                     <div class="tide-header">
                         <div>
-                            <h3 style="margin:0; font-size:1.1rem; color:var(--activity-color);">🌊 Indice de Gravité &amp; Marées</h3>
-                            <span id="tide-regime-label" style="font-size:0.85rem; color:rgba(244,246,249,0.8);">Calcul syzygie Terre-Lune-Soleil</span>
+                            <h3 style="margin:0; font-size:1.05rem; color:var(--activity-color);">🌊 Gravité &amp; Marées</h3>
+                            <span id="tide-regime-label" style="font-size:0.82rem; color:rgba(244,246,249,0.8);">Calcul syzygie...</span>
                         </div>
-                        <div class="tide-score"><span id="tide-index-value">--</span><span style="font-size:0.95rem; font-weight:500; color:rgba(244,246,249,0.6);">/120</span></div>
+                        <div class="tide-score"><span id="tide-index-value">--</span><span style="font-size:0.9rem; font-weight:500; color:rgba(244,246,249,0.6);">/120</span></div>
                     </div>
-
-                    <div class="progress-track">
-                        <div id="tide-progress-fill" class="progress-fill"></div>
-                    </div>
-
-                    <div class="metrics-mini-grid">
-                        <div class="metric-box">
-                            <span>Distance Terre–Lune (Éch. 1)</span>
-                            <strong id="moon-distance-km">-- km</strong>
-                        </div>
-                        <div class="metric-box">
-                            <span>Orbite Elliptique Lunaire</span>
-                            <strong id="moon-apsis-label">--</strong>
-                        </div>
-                        <div class="metric-box">
-                            <span>Phase &amp; Illumination</span>
-                            <strong id="moon-phase-label">--</strong>
-                        </div>
-                        <div class="metric-box">
-                            <span>Dynamique Déclinaison (Sève)</span>
-                            <strong id="moon-asc-desc-label">--</strong>
-                        </div>
-                        <div class="metric-box" style="grid-column: span 2;">
-                            <span>Photopériode Locale (Chronobiologie Échelle 1)</span>
-                            <strong id="day-length-label">--</strong>
-                        </div>
+                    <div class="progress-track"><div id="tide-progress-fill" class="progress-fill"></div></div>
+                    <div style="font-size:0.82rem; display:flex; flex-direction:column; gap:4px;">
+                        <div>Orbite : <strong id="moon-apsis-label">--</strong></div>
+                        <div>Sève : <strong id="moon-asc-desc-label">--</strong></div>
                     </div>
                 </article>
 
-                <!-- Les 5 Ensembles Imbriqués -->
-                <article class="card" style="padding:16px;">
-                    <h3 style="margin-top:0; margin-bottom:10px; font-size:1.05rem; color:var(--text-muted);">🔭 Théorie des Ensembles : Les 5 Échelles</h3>
+                <article class="card">
+                    <h3 style="margin-top:0; margin-bottom:10px; font-size:1rem;">🔭 Les 5 Échelles Cosmiques</h3>
                     <div id="scales-container" class="scales-list"></div>
                 </article>
             </div>
         </section>
 
-        <!-- MODULE 3 (Suite) : Tableau des 10 Astres -->
-        <section class="table-card" aria-labelledby="ephemeris-heading">
-            <h3 id="ephemeris-heading">🛰️ Télémétrie Orbitale des 10 Astres (Sidéral, Tropical &amp; Horizon Local)</h3>
-            <table class="ephemeris-table">
-                <thead>
-                    <tr>
-                        <th>Astre</th>
-                        <th>Repère Tropical (Éch. 2)</th>
-                        <th>Repère Sidéral (Éch. 3)</th>
-                        <th>Constellation UAI</th>
-                        <th>Horizon Local (H / Az)</th>
-                        <th>Distance Terre</th>
-                        <th>Vitesse &amp; Sens</th>
-                    </tr>
-                </thead>
-                <tbody id="ephemeris-tbody"></tbody>
-            </table>
+        <!-- VUE 2 : Tableau des 10 Astres + Fiche KB intégrée -->
+        <section id="panel-ephemeris" role="tabpanel" hidden>
+            <article class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                    <h3 style="margin:0;">Télémétrie des 10 Astres</h3>
+                    <a href="kb.html" class="back-link" style="font-size:0.8rem;">Ouvrir toute la KB →</a>
+                </div>
+                <div class="table-wrap">
+                    <table class="ephemeris-table">
+                        <thead>
+                            <tr>
+                                <th>Astre</th>
+                                <th>Tropical</th>
+                                <th>Sidéral</th>
+                                <th>UAI</th>
+                                <th>H / Az</th>
+                                <th>Distance</th>
+                                <th>Mouvement</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ephemeris-tbody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Aperçu dynamique depuis data/kb/planets.json -->
+                <div id="kb-preview-box" class="kb-inline-box" hidden>
+                    <strong id="kb-preview-title" style="color:var(--text-muted);">Fiche planète</strong>
+                    <p id="kb-preview-physical" style="margin:6px 0 4px;"></p>
+                    <p id="kb-preview-symbolic" style="margin:0; color:var(--activity-color);"></p>
+                </div>
+            </article>
         </section>
 
-        <!-- MODULE 4 : Matrice d'Impact sur les Règnes du Vivant & Minéral -->
-        <section aria-labelledby="vivant-heading">
-            <div class="section-title-bar">
-                <h2 id="vivant-heading">🧬 Matrice Bio-Astronomique : Impact sur les Règnes</h2>
-                <span id="vivant-active-basis" class="badge-pill">Base : Lune &amp; Soleil du jour</span>
+        <!-- VUE 3 : Matrice des 4 Règnes -->
+        <section id="panel-vivant" role="tabpanel" hidden>
+            <div style="margin-bottom:10px;">
+                <span id="vivant-active-basis" class="badge-pill">Base : Lune &amp; Soleil</span>
             </div>
-
             <div class="vivant-grid">
-                <!-- Colonne 1 : Règne Humain + Module Duo -->
                 <article class="card love">
-                    <h3>💖 Règne Humain (Psychologie &amp; Chronobiologie)</h3>
+                    <h3>💖 Humain (Chronobiologie)</h3>
                     <span id="humain-tag" class="realm-tag">Soleil &amp; Lune</span>
                     <ul class="realm-list" id="humain-list"></ul>
-
-                    <!-- Module Duo optionnel -->
-                    <div class="duo-subpanel">
-                        <h4>🌌 Module Duo : Croisement avec le Ciel de l'Instant T</h4>
-                        <div class="input-row">
-                            <input type="date" id="duo-date-1" class="obs-input" value="1977-03-27" aria-label="Date de naissance Profil 1">
-                            <input type="date" id="duo-date-2" class="obs-input" value="1987-09-17" aria-label="Date de naissance Profil 2">
-                            <button type="button" class="btn-obs" id="btn-calc-duo">Analyser le Duo</button>
-                        </div>
-                        <div id="duo-output" class="duo-result-box"></div>
-                    </div>
                 </article>
 
-                <!-- Colonne 2 : Règne Animal (Éthologie) -->
                 <article class="card activities">
-                    <h3>🐾 Règne Animal (Éthologie &amp; Faune Littorale)</h3>
+                    <h3>🐾 Animal (Éthologie)</h3>
                     <span id="animal-tag" class="realm-tag">Illumination &amp; Marées</span>
                     <ul class="realm-list" id="animal-list"></ul>
                 </article>
 
-                <!-- Colonne 3 : Règne Végétal (Agronomie & Biodynamie) -->
                 <article class="card projects">
-                    <h3>🌱 Règne Végétal (Agronomie &amp; Biodynamie)</h3>
-                    <span id="vegetal-tag" class="realm-tag">Sève &amp; Élément Lunaire</span>
+                    <h3>🌱 Végétal (Biodynamie)</h3>
+                    <span id="vegetal-tag" class="realm-tag">Sève &amp; Constellation</span>
                     <ul class="realm-list" id="vegetal-list"></ul>
                 </article>
 
-                <!-- Colonne 4 : Règne Minéral & Géophysique -->
                 <article class="card mineral">
-                    <h3>💎 Règne Minéral &amp; Géophysique (Marées Terrestres)</h3>
-                    <span id="mineral-tag" class="realm-tag">Contrainte Gravitationnelle</span>
+                    <h3>💎 Minéral (Géophysique)</h3>
+                    <span id="mineral-tag" class="realm-tag">Marées Terrestres</span>
                     <ul class="realm-list" id="mineral-list"></ul>
                 </article>
             </div>
         </section>
 
+        <!-- VUE 4 : Module Duo & Passelles -->
+        <section id="panel-duo" role="tabpanel" hidden>
+            <article class="card love">
+                <h3>🌌 Croisement Duo avec le Ciel de l'Instant T</h3>
+                <div class="input-row">
+                    <input type="date" id="duo-date-1" class="obs-input" value="1977-03-27" aria-label="Naissance Profil 1">
+                    <input type="date" id="duo-date-2" class="obs-input" value="1987-09-17" aria-label="Naissance Profil 2">
+                    <button type="button" class="btn-obs" id="btn-calc-duo">Analyser</button>
+                </div>
+                <div id="duo-output" class="duo-result-box"></div>
+            </article>
+
+            <div class="vivant-grid" style="margin-top:14px;">
+                <a href="stats.html" class="card observatory-card">
+                    <h3>⚖️ Statistiques du Duo</h3>
+                    <p style="margin:0; font-size:0.88rem;">Radar des éléments, rythme Ancre/Voile et timeline des rétrogradations 2026–2027.</p>
+                    <span class="card-action-link">Ouvrir stats.html →</span>
+                </a>
+                <a href="kb.html" class="card divers-card">
+                    <h3>📚 Base de Connaissances</h3>
+                    <p style="margin:0; font-size:0.88rem;">Fiches astronomiques &amp; symboliques des planètes, marées et lexique.</p>
+                    <span class="card-action-link">Ouvrir kb.html →</span>
+                </a>
+            </div>
+        </section>
+
         <footer class="app-footer">
-            <p>AstroHub — Observatoire Spatial (Éphémérides JPL via astronomy-engine • Sidéral &amp; Tropical)</p>
+            <p>AstroHub — Observatoire Spatial (astronomy-engine • Sidéral &amp; Tropical)</p>
         </footer>
     </main>
 
-    <!-- Bibliothèque astronomy-engine (Éphémérides JPL NASA en local sans serveur) -->
     <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
     <script src="cosmology-engine.js"></script>
     <script>
@@ -674,13 +658,30 @@
             const engine = new CosmologyEngine();
             await engine.init();
 
+            // Chargement optionnel de la Base de Connaissances (data/kb/planets.json)
+            let kbPlanets = {};
+            try {
+                const kbRes = await fetch("./data/kb/planets.json");
+                if (kbRes.ok) {
+                    const kbData = await kbRes.json();
+                    (kbData.planets || []).forEach(p => {
+                        kbPlanets[p.id] = p;
+                    });
+                }
+            } catch { /* Autonome si absent */ }
+
             const dtPicker = document.getElementById("datetime-picker");
             const latInput = document.getElementById("obs-lat");
             const lonInput = document.getElementById("obs-lon");
             const locLabel = document.getElementById("observer-location-label");
+            const locShort = document.getElementById("observer-location-short");
             const refHint = document.getElementById("referential-hint");
 
-            // Initialiser le sélecteur datetime-local à l'instant présent
+            const KEY_TO_KB = {
+                Sun: "sun", Moon: "moon", Mercury: "mercury",
+                Venus: "venus", Mars: "mars", Jupiter: "jupiter", Saturn: "saturn"
+            };
+
             function toLocalDateTimeInputValue(date) {
                 const pad = n => String(n).padStart(2, "0");
                 return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
@@ -689,9 +690,8 @@
             let selectedDate = new Date();
             dtPicker.value = toLocalDateTimeInputValue(selectedDate);
 
-            // Afficher la liste statique des 5 Échelles
-            const scalesContainer = document.getElementById("scales-container");
-            scalesContainer.innerHTML = SCALES_INFO.map(s => `
+            // Les 5 échelles
+            document.getElementById("scales-container").innerHTML = SCALES_INFO.map(s => `
                 <div class="scale-item" data-scale="${s.id}">
                     <div class="scale-item-top">
                         <span>${s.name}</span>
@@ -700,6 +700,19 @@
                     <div class="scale-desc">${s.role}</div>
                 </div>
             `).join("");
+
+            function showKBPreview(bodyKey) {
+                const box = document.getElementById("kb-preview-box");
+                const p = kbPlanets[KEY_TO_KB[bodyKey]];
+                if (!p) {
+                    box.hidden = true;
+                    return;
+                }
+                document.getElementById("kb-preview-title").textContent = `${p.glyph || "✦"} ${p.name} — ${p.cycle}`;
+                document.getElementById("kb-preview-physical").innerHTML = `<strong>Physique :</strong> ${p.physical}`;
+                document.getElementById("kb-preview-symbolic").innerHTML = `<strong>Symbolique :</strong> ${p.symbolic}`;
+                box.hidden = false;
+            }
 
             function updateAll() {
                 const lat = parseFloat(latInput.value) || 49.23;
@@ -713,155 +726,144 @@
                     return;
                 }
 
-                // En-tête & Ayanamsa
-                const dateFormatted = selectedDate.toLocaleDateString("fr-FR", {
-                    weekday: "long", day: "numeric", month: "long", year: "numeric"
-                });
-                const timeFormatted = selectedDate.toLocaleTimeString("fr-FR", {
-                    hour: "2-digit", minute: "2-digit"
-                });
-                document.getElementById("current-date-display").textContent =
-                    `${dateFormatted.charAt(0).toUpperCase() + dateFormatted.slice(1)} — ${timeFormatted}`;
+                const dateStr = selectedDate.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "long", year: "numeric" });
+                const timeStr = selectedDate.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+                document.getElementById("current-date-display").textContent = `${dateStr} • ${timeStr}`;
+                document.getElementById("ayanamsa-badge").textContent = `Ayanamsa : ${snap.ayanamsaDeg.toFixed(2)}°`;
+                document.getElementById("galactic-center-label").textContent = `GC : ${snap.galacticCenterTropical.toFixed(1)}° T / ${snap.galacticCenterSidereal.toFixed(1)}° S`;
 
-                document.getElementById("ayanamsa-badge").textContent =
-                    `Ayanamsa Sidéral : ${snap.ayanamsaDeg.toFixed(2)}° | Précession J2000 : +${snap.precessionDeg.toFixed(3)}°`;
+                // KPIs
+                document.getElementById("kpi-phase").textContent = `${snap.phaseName} (${Math.round(snap.illuminationPct)}%)`;
+                document.getElementById("kpi-tide").textContent = `${snap.tidalIndex}/120`;
+                document.getElementById("kpi-dist").textContent = `${Math.round(snap.moon.distGeoKm).toLocaleString("fr-FR")} km`;
+                document.getElementById("kpi-daylen").textContent = snap.dayLengthStr;
 
-                document.getElementById("galactic-center-label").textContent =
-                    `Centre Galactique : ${snap.galacticCenterTropical.toFixed(1)}° Trop / ${snap.galacticCenterSidereal.toFixed(1)}° Sid`;
+                // Roue SVG
+                engine.renderCosmicWheelSVG(document.getElementById("cosmic-wheel-svg"), snap, engine.referentialMode);
 
-                // Roue SVG des 5 Échelles
-                const svgEl = document.getElementById("cosmic-wheel-svg");
-                engine.renderCosmicWheelSVG(svgEl, snap, engine.referentialMode);
-
-                // Télémétrie Gravitationnelle & Marées
+                // Marées
                 document.getElementById("tide-index-value").textContent = snap.tidalIndex;
                 document.getElementById("tide-regime-label").textContent = snap.tidalRegime;
                 document.getElementById("tide-progress-fill").style.width = `${Math.round((snap.tidalIndex / 120) * 100)}%`;
+                document.getElementById("moon-apsis-label").textContent = `${snap.apsisLabel} (${Math.round(snap.perigeeRatio)}%)`;
+                document.getElementById("moon-asc-desc-label").textContent = snap.isMoonAscending ? "⬆️ Montante (Sève haute)" : "⬇️ Descendante (Racines)";
 
-                document.getElementById("moon-distance-km").textContent =
-                    `${Math.round(snap.moon.distGeoKm).toLocaleString("fr-FR")} km`;
-                document.getElementById("moon-apsis-label").textContent =
-                    `${snap.apsisLabel} (${Math.round(snap.perigeeRatio)}%)`;
-                document.getElementById("moon-phase-label").textContent =
-                    `${snap.phaseName} (${snap.illuminationPct.toFixed(1)}%)`;
-                document.getElementById("moon-asc-desc-label").textContent =
-                    snap.isMoonAscending
-                        ? "⬆️ Lune Montante (Sève ascendante)"
-                        : "⬇️ Lune Descendante (Sève descendante)";
-                document.getElementById("day-length-label").textContent = snap.dayLengthStr;
-
-                // Tableau des 10 Astres
+                // Tableau des 10 astres (lignes cliquables vers la fiche KB)
                 const tbody = document.getElementById("ephemeris-tbody");
                 tbody.innerHTML = snap.bodies.map(b => {
                     const distStr = b.key === "Moon"
                         ? `${Math.round(b.distGeoKm).toLocaleString("fr-FR")} km`
-                        : `${b.distGeoAU.toFixed(3)} UA (${(b.distGeoKm / 1e6).toFixed(1)} M km)`;
-
+                        : `${b.distGeoAU.toFixed(3)} UA`;
                     const altColor = b.altitude >= 0 ? "#80ed99" : "rgba(244,246,249,0.5)";
                     const motionBadge = b.isRetrograde
-                        ? `<span class="motion-badge motion-retro">Rétrograde (${b.speedDegPerDay.toFixed(2)}°/j)</span>`
+                        ? `<span class="motion-badge motion-retro">Rétro (${b.speedDegPerDay.toFixed(2)}°/j)</span>`
                         : `<span class="motion-badge motion-direct">Direct (+${b.speedDegPerDay.toFixed(2)}°/j)</span>`;
+                    const clickable = KEY_TO_KB[b.key] ? 'style="cursor:pointer;" title="Voir la fiche KB"' : '';
 
                     return `
-                        <tr>
+                        <tr data-body="${b.key}" ${clickable}>
                             <td><strong style="color:${b.color};">${b.symbol} ${b.name}</strong></td>
                             <td>${b.tropicalZodiac.formatted}</td>
                             <td>${b.siderealZodiac.formatted}</td>
                             <td>${b.iauConstellation}</td>
-                            <td style="color:${altColor};">${b.altitude.toFixed(1)}° / ${Math.round(b.azimuth)}° (${b.azimuthDir})</td>
+                            <td style="color:${altColor};">${b.altitude.toFixed(1)}° / ${Math.round(b.azimuth)}°</td>
                             <td>${distStr}</td>
                             <td>${motionBadge}</td>
                         </tr>
                     `;
                 }).join("");
 
-                // Matrice des 4 Règnes (croisement Tropical Chronobiologique + Sidéral Stellaire)
+                tbody.querySelectorAll("tr[data-body]").forEach(row => {
+                    row.addEventListener("click", () => showKBPreview(row.dataset.body));
+                });
+
+                // 4 Règnes
                 const sunTropSign = snap.sun.tropicalZodiac.signName;
                 const moonTropSign = snap.moon.tropicalZodiac.signName;
                 const moonSidSign = snap.moon.siderealZodiac.signName;
-
                 const sunData = engine.vivantData[sunTropSign];
                 const moonTropData = engine.vivantData[moonTropSign];
                 const moonSidData = engine.vivantData[moonSidSign];
 
                 document.getElementById("vivant-active-basis").textContent =
-                    `Soleil ${sunData.symbol} ${sunTropSign} (Trop.) • Lune ${moonTropData.symbol} ${moonTropSign} (Trop.) / ${moonSidData.symbol} ${moonSidSign} (Sid.)`;
+                    `☉ ${sunTropSign} (T) • ☽ ${moonTropSign} (T) / ${moonSidSign} (S)`;
 
-                // 1. Règne Humain
-                document.getElementById("humain-tag").textContent =
-                    `Soleil en ${sunTropSign} • Lune en ${moonTropSign}`;
+                document.getElementById("humain-tag").textContent = `Soleil ${sunTropSign} • Lune ${moonTropSign}`;
                 document.getElementById("humain-list").innerHTML = `
-                    <li><strong>Tonus &amp; Énergie (Soleil ${sunTropSign}) :</strong> ${sunData.humain.energie}</li>
-                    <li><strong>Chronobiologie &amp; Sommeil :</strong> ${sunData.humain.chronobiologie} (Illumination lunaire : ${Math.round(snap.illuminationPct)}%).</li>
-                    <li><strong>Climat Émotionnel (Lune ${moonTropSign}) :</strong> ${moonTropData.humain.energie}</li>
-                    <li><strong>Action conseillée :</strong> ${moonTropData.humain.conseil}</li>
+                    <li><strong>Tonus :</strong> ${sunData.humain.energie}</li>
+                    <li><strong>Chronobiologie :</strong> ${sunData.humain.chronobiologie}</li>
+                    <li><strong>Émotions :</strong> ${moonTropData.humain.energie}</li>
+                    <li><strong>Conseil :</strong> ${moonTropData.humain.conseil}</li>
                 `;
 
-                // 2. Règne Animal
-                const nocturnalLevel = snap.illuminationPct >= 70
-                    ? "Forte luminosité nocturne : activité visuelle et prédation nocturne accrues."
+                const nocturnal = snap.illuminationPct >= 70
+                    ? "Forte luminosité nocturne : activité visuelle accrue."
                     : snap.illuminationPct <= 25
-                        ? "Nuit sombre : prédominance du pistage olfactif et auditif, repos diurne marqué."
+                        ? "Nuit sombre : prédominance olfactive et auditive."
                         : "Luminosité intermédiaire : rythme crépusculaire équilibré.";
-
-                const marineLevel = snap.tidalIndex >= 85
-                    ? `Coeff. ${snap.tidalIndex}/120 (Vive-Eau) : fort marnage sur le littoral normand, alimentation côtière et migrations stimulées.`
-                    : `Coeff. ${snap.tidalIndex}/120 (${snap.tidalRegime}) : courants modérés, stabilité des zones d'estran.`;
-
-                document.getElementById("animal-tag").textContent =
-                    `Illumination ${Math.round(snap.illuminationPct)}% • Marée ${snap.tidalIndex}/120`;
+                document.getElementById("animal-tag").textContent = `Illum. ${Math.round(snap.illuminationPct)}% • Marée ${snap.tidalIndex}/120`;
                 document.getElementById("animal-list").innerHTML = `
-                    <li><strong>Activité Nocturne &amp; Prédation :</strong> ${nocturnalLevel}</li>
-                    <li><strong>Faune Marine &amp; Littorale :</strong> ${marineLevel}</li>
-                    <li><strong>Éthologie du jour (Lune ${moonSidSign} sidéral) :</strong> ${moonSidData.animal.comportement}</li>
-                    <li><strong>Repère pratique :</strong> ${moonSidData.animal.conseil}</li>
+                    <li><strong>Nocturne :</strong> ${nocturnal}</li>
+                    <li><strong>Littoral :</strong> Coeff. ${snap.tidalIndex}/120 (${snap.tidalRegime}).</li>
+                    <li><strong>Éthologie :</strong> ${moonSidData.animal.comportement}</li>
+                    <li><strong>Repère :</strong> ${moonSidData.animal.conseil}</li>
                 `;
 
-                // 3. Règne Végétal (Agronomie & Biodynamie : repère sidéral / constellation réelle + déclinaison lunaire)
-                const sapDirection = snap.isMoonAscending
-                    ? "Lune Montante (déclinaison en hausse) : sève ascendante vers les parties aériennes — privilégier greffes, récoltes de fruits/feuilles et semis aériens."
-                    : "Lune Descendante (déclinaison en baisse) : sève descendante vers les racines — privilégier tailles, repiquages, travail du sol et semis racines.";
-
-                document.getElementById("vegetal-tag").textContent =
-                    `Constellation ${moonSidData.constellation} • Jour ${moonSidData.biodynamicPart} (${moonSidData.element})`;
+                const sapDir = snap.isMoonAscending
+                    ? "Lune Montante : sève vers les parties aériennes (greffes, fruits, semis aériens)."
+                    : "Lune Descendante : sève vers les racines (tailles, repiquages, travail du sol).";
+                document.getElementById("vegetal-tag").textContent = `${moonSidData.constellation} • Jour ${moonSidData.biodynamicPart}`;
                 document.getElementById("vegetal-list").innerHTML = `
-                    <li><strong>Dynamique de la Sève :</strong> ${sapDirection}</li>
-                    <li><strong>Organe Biodynamique (${moonSidData.element}) :</strong> ${moonSidData.vegetal.organe} — ${moonSidData.vegetal.seve}</li>
-                    <li><strong>Travaux au Jardin &amp; Verger :</strong> ${moonSidData.vegetal.action}</li>
+                    <li><strong>Sève :</strong> ${sapDir}</li>
+                    <li><strong>Organe :</strong> ${moonSidData.vegetal.organe} — ${moonSidData.vegetal.seve}</li>
+                    <li><strong>Action :</strong> ${moonSidData.vegetal.action}</li>
                 `;
 
-                // 4. Règne Minéral & Géophysique
                 const earthTideCm = Math.round(15 + (snap.tidalIndex / 120) * 35);
-                document.getElementById("mineral-tag").textContent =
-                    `Marée Terrestre ~${earthTideCm} cm • Élément ${moonSidData.element}`;
+                document.getElementById("mineral-tag").textContent = `Marée terrestre ~${earthTideCm} cm`;
                 document.getElementById("mineral-list").innerHTML = `
-                    <li><strong>Déformation Élastique de la Croûte :</strong> Soulèvement gravimétrique estimé à ~${earthTideCm} cm sous l'effet conjugué Lune–Soleil (${snap.apsisLabel}).</li>
-                    <li><strong>Résonance Minérale (${moonSidSign}) :</strong> ${moonSidData.mineral.resonance}</li>
+                    <li><strong>Croûte terrestre :</strong> Déformation estimée à ~${earthTideCm} cm (${snap.apsisLabel}).</li>
+                    <li><strong>Résonance :</strong> ${moonSidData.mineral.resonance}</li>
                 `;
 
-                // Recalcul du Module Duo
                 updateDuo(snap);
             }
 
             function updateDuo(snap) {
                 const d1 = document.getElementById("duo-date-1").value;
                 const d2 = document.getElementById("duo-date-2").value;
-                const duoBox = document.getElementById("duo-output");
-                const analysis = engine.analyzeDuoWithSky(d1, d2, snap);
-                if (!analysis) {
-                    duoBox.textContent = "Saisissez deux dates de naissance valides pour calculer le croisement astral.";
+                const box = document.getElementById("duo-output");
+                const a = engine.analyzeDuoWithSky(d1, d2, snap);
+                if (!a) {
+                    box.textContent = "Saisissez deux dates valides.";
                     return;
                 }
-                duoBox.innerHTML = `
-                    <div><strong>Profil 1 (${analysis.pA.dateStr}) :</strong> Soleil ${analysis.pA.sunTrop.formatted} (Sid. ${analysis.pA.sunSid.signName}) • Lune ${analysis.pA.moonTrop.signName}</div>
-                    <div><strong>Profil 2 (${analysis.pB.dateStr}) :</strong> Soleil ${analysis.pB.sunTrop.formatted} (Sid. ${analysis.pB.sunSid.signName}) • Lune ${analysis.pB.moonTrop.signName}</div>
-                    <div style="margin-top:5px; color:#ffd166;"><strong>Synergie Structurelle :</strong> ${analysis.synergieBase}</div>
-                    <div style="margin-top:3px;"><strong>Ciel du jour → Profil 1 :</strong> ${analysis.transitA}</div>
-                    <div><strong>Ciel du jour → Profil 2 :</strong> ${analysis.transitB}</div>
+                box.innerHTML = `
+                    <div><strong>Profil 1 :</strong> Soleil ${a.pA.sunTrop.formatted} • Lune ${a.pA.moonTrop.signName}</div>
+                    <div><strong>Profil 2 :</strong> Soleil ${a.pB.sunTrop.formatted} • Lune ${a.pB.moonTrop.signName}</div>
+                    <div style="margin-top:6px; color:#ffd166;"><strong>Synergie :</strong> ${a.synergieBase}</div>
+                    <div><strong>Transit → P1 :</strong> ${a.transitA}</div>
+                    <div><strong>Transit → P2 :</strong> ${a.transitB}</div>
                 `;
             }
 
-            // Événements du Bandeau Spatio-Temporel
+            // Gestion des onglets
+            document.querySelectorAll(".obs-tab-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".obs-tab-btn").forEach(b => {
+                        b.classList.remove("active");
+                        b.setAttribute("aria-selected", "false");
+                    });
+                    btn.classList.add("active");
+                    btn.setAttribute("aria-selected", "true");
+                    const target = btn.dataset.panel;
+                    ["panel-wheel", "panel-ephemeris", "panel-vivant", "panel-duo"].forEach(id => {
+                        document.getElementById(id).hidden = id !== target;
+                    });
+                });
+            });
+
+            // Événements spatio-temporels
             dtPicker.addEventListener("change", () => {
                 const parsed = new Date(dtPicker.value);
                 if (!isNaN(parsed.getTime())) {
@@ -872,8 +874,7 @@
 
             document.querySelectorAll("[data-shift-hours]").forEach(btn => {
                 btn.addEventListener("click", () => {
-                    const hours = parseFloat(btn.dataset.shiftHours);
-                    selectedDate = new Date(selectedDate.getTime() + hours * 3600 * 1000);
+                    selectedDate = new Date(selectedDate.getTime() + parseFloat(btn.dataset.shiftHours) * 3600 * 1000);
                     dtPicker.value = toLocalDateTimeInputValue(selectedDate);
                     updateAll();
                 });
@@ -885,20 +886,20 @@
                 updateAll();
             });
 
-            latInput.addEventListener("change", () => {
-                locLabel.textContent = `Station : ${parseFloat(latInput.value).toFixed(2)}°, ${parseFloat(lonInput.value).toFixed(2)}°`;
-                updateAll();
-            });
+            function refreshLocText(prefix = "Station") {
+                const lat = parseFloat(latInput.value).toFixed(2);
+                const lon = parseFloat(lonInput.value).toFixed(2);
+                locLabel.textContent = `${prefix} (${lat}°, ${lon}°)`;
+                locShort.textContent = `${prefix} • ${engine.referentialMode}`;
+            }
 
-            lonInput.addEventListener("change", () => {
-                locLabel.textContent = `Station : ${parseFloat(latInput.value).toFixed(2)}°, ${parseFloat(lonInput.value).toFixed(2)}°`;
-                updateAll();
-            });
+            latInput.addEventListener("change", () => { refreshLocText(); updateAll(); });
+            lonInput.addEventListener("change", () => { refreshLocText(); updateAll(); });
 
             document.getElementById("btn-bavent").addEventListener("click", () => {
                 latInput.value = "49.23";
                 lonInput.value = "-0.18";
-                locLabel.textContent = "Station : Bavent (49.23° N, 0.18° O)";
+                refreshLocText("Bavent");
                 updateAll();
             });
 
@@ -907,25 +908,21 @@
                 navigator.geolocation.getCurrentPosition(pos => {
                     latInput.value = pos.coords.latitude.toFixed(2);
                     lonInput.value = pos.coords.longitude.toFixed(2);
-                    locLabel.textContent = `Station GPS : ${latInput.value}°, ${lonInput.value}°`;
+                    refreshLocText("GPS");
                     updateAll();
                 });
             });
 
-            // Sélecteur de Référentiel
             document.querySelectorAll(".ref-btn").forEach(btn => {
                 btn.addEventListener("click", () => {
                     document.querySelectorAll(".ref-btn").forEach(b => b.classList.remove("active"));
                     btn.classList.add("active");
                     engine.referentialMode = btn.dataset.ref;
-
-                    if (engine.referentialMode === "sideral") {
-                        refHint.textContent = "Repère Sidéral actif : constellations astronomiques réelles & Centre Galactique (Échelles 3 & 4).";
-                    } else if (engine.referentialMode === "tropical") {
-                        refHint.textContent = "Repère Tropical actif : saisons terrestres, équinoxes et chronobiologie (Échelles 1 & 2).";
-                    } else {
-                        refHint.textContent = "Superposition : Constellations réelles (extérieur) + Saisons (intérieur).";
-                    }
+                    refHint.textContent =
+                        engine.referentialMode === "sideral" ? "Constellations réelles & Centre Galactique." :
+                        engine.referentialMode === "tropical" ? "Saisons terrestres & chronobiologie." :
+                        "Constellations (ext.) + Saisons (int.).";
+                    locShort.textContent = `Station • ${engine.referentialMode}`;
                     updateAll();
                 });
             });
@@ -934,7 +931,6 @@
                 if (engine.lastSnapshot) updateDuo(engine.lastSnapshot);
             });
 
-            // Premier rendu immédiat
             updateAll();
         });
     </script>

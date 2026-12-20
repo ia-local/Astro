@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistiques du Duo — AstroHub</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <style>
+        .stats-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 16px 0 24px;
+        }
+        .kpi-card {
+            background: var(--glass-bg, rgba(20, 27, 45, 0.78));
+            border: 1px solid var(--glass-border, rgba(244, 246, 249, 0.12));
+            border-radius: var(--border-radius);
+            padding: 14px 8px;
+            text-align: center;
+        }
+        .kpi-value {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+        .kpi-label {
+            display: block;
+            font-size: 0.75rem;
+            color: rgba(244, 246, 249, 0.72);
+            margin-top: 4px;
+        }
+        .chart-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 380px;
+            margin: 12px auto 0;
+        }
+        .rhythm-bar {
+            display: flex;
+            height: 14px;
+            border-radius: 999px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.08);
+            margin: 10px 0 6px;
+        }
+        .rhythm-ancre {
+            background: linear-gradient(90deg, #d97706, #52b788);
+            height: 100%;
+        }
+        .rhythm-voile {
+            background: linear-gradient(90deg, #06b6d4, #ff758f);
+            height: 100%;
+        }
+        .rhythm-legend {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            color: rgba(244, 246, 249, 0.82);
+        }
+        .retro-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .retro-item {
+            background: rgba(10, 14, 23, 0.55);
+            border-radius: 8px;
+            padding: 10px 12px;
+            border-left: 3px solid var(--text-muted);
+        }
+        .retro-item strong {
+            display: block;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+        .retro-dates {
+            font-size: 0.82rem;
+            color: rgba(244, 246, 249, 0.78);
+        }
+        .retro-track {
+            position: relative;
+            height: 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        .retro-seg {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body data-theme="duo">
+
+    <main class="app-container">
+        <nav class="top-nav" aria-label="Navigation secondaire">
+            <a href="index.html" class="back-link">← Hub AstroHub</a>
+            <a href="kb.html" class="back-link">Base de savoirs →</a>
+        </nav>
+
+        <header class="app-header">
+            <h1>Statistiques du Duo</h1>
+            <p id="current-date-display">L'Ancre &amp; La Voile — Équilibre &amp; Cycles</p>
+        </header>
+
+        <!-- Compteurs rapides -->
+        <section class="stats-kpi-grid" aria-label="Indicateurs des archives">
+            <div class="kpi-card">
+                <span class="kpi-value" id="kpi-couple">—</span>
+                <span class="kpi-label">Archives Duo</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-value" id="kpi-mickael" style="color: var(--accent-ancre, #52b788);">—</span>
+                <span class="kpi-label">Mickael</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-value" id="kpi-sandra" style="color: var(--accent-voile, #ff758f);">—</span>
+                <span class="kpi-label">Sandra</span>
+            </div>
+        </section>
+
+        <!-- 1. Radar des éléments -->
+        <section class="card" aria-label="Répartition des éléments">
+            <h3>⚖️ Distribution des Éléments</h3>
+            <p style="margin: 0; font-size: 0.9rem; color: rgba(244,246,249,0.75);">
+                Comparaison natalité : <strong>L'Ancre</strong> (Terre / Terre) vs <strong>La Voile</strong> (Feu / Air).
+            </p>
+            <div class="chart-wrap">
+                <canvas id="elementsRadarChart"></canvas>
+            </div>
+        </section>
+
+        <!-- 2. Compteur de rythme -->
+        <section class="card" style="margin-top: 16px;" aria-label="Compteur de rythme">
+            <h3>🧭 Compteur de Rythme</h3>
+            <p style="margin: 0; font-size: 0.9rem; color: rgba(244,246,249,0.75);">
+                Synergie quotidienne entre structure concrète et élan créatif.
+            </p>
+            <div class="rhythm-bar" role="img" aria-label="50% Structure Ancre, 50% Élan Voile">
+                <div class="rhythm-ancre" style="width: 50%;"></div>
+                <div class="rhythm-voile" style="width: 50%;"></div>
+            </div>
+            <div class="rhythm-legend">
+                <span>⚓ Structure (Ancre) : 50 %</span>
+                <span>⛵ Élan (Voile) : 50 %</span>
+            </div>
+        </section>
+
+        <!-- 3. Timeline des rétrogradations -->
+        <section class="card" style="margin-top: 16px;" aria-label="Timeline des rétrogradations">
+            <h3>🪐 Timeline des Rétrogradations (2026–2027)</h3>
+            <p style="margin: 0; font-size: 0.85rem; color: rgba(244,246,249,0.7);">
+                Repères annuels indicatifs (effets de perspective orbitale).
+            </p>
+            <div class="retro-list">
+                <div class="retro-item" style="border-left-color: var(--el-air, #38bdf8);">
+                    <strong>☿ Mercure — Communication &amp; Passerelle</strong>
+                    <div class="retro-dates">Fév–Mars • Juin–Juil • Oct–Nov 2026</div>
+                    <div class="retro-track">
+                        <span class="retro-seg" style="left: 15%; width: 7%; background: #38bdf8;"></span>
+                        <span class="retro-seg" style="left: 48%; width: 7%; background: #38bdf8;"></span>
+                        <span class="retro-seg" style="left: 80%; width: 7%; background: #38bdf8;"></span>
+                    </div>
+                </div>
+                <div class="retro-item" style="border-left-color: var(--accent-voile, #ff758f);">
+                    <strong>♀ Vénus — Affectivité &amp; Valeurs</strong>
+                    <div class="retro-dates">Oct–Nov 2026</div>
+                    <div class="retro-track">
+                        <span class="retro-seg" style="left: 76%; width: 11%; background: #ff758f;"></span>
+                    </div>
+                </div>
+                <div class="retro-item" style="border-left-color: var(--el-feu, #f97316);">
+                    <strong>♂ Mars — Élan &amp; Initiative</strong>
+                    <div class="retro-dates">Jan–Avr 2027 (prochain cycle majeur)</div>
+                    <div class="retro-track">
+                        <span class="retro-seg" style="left: 8%; width: 22%; background: #f97316;"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="app-footer">
+            <p>AstroHub — L'Ancre &amp; La Voile (GitHub Pages)</p>
+        </footer>
+    </main>
+
+    <script>
+        async function countDates(configPath) {
+            try {
+                const res = await fetch(configPath);
+                if (!res.ok) return 0;
+                const data = await res.json();
+                return Array.isArray(data.availableDates) ? data.availableDates.length : 0;
+            } catch {
+                return 0;
+            }
+        }
+
+        async function loadKPIs() {
+            const [couple, mickael, sandra] = await Promise.all([
+                countDates("./config.json"),
+                countDates("./config-mickael.json"),
+                countDates("./config-sandra.json")
+            ]);
+            document.getElementById("kpi-couple").textContent = couple || "—";
+            document.getElementById("kpi-mickael").textContent = mickael || "—";
+            document.getElementById("kpi-sandra").textContent = sandra || "—";
+        }
+
+        function initRadarChart() {
+            const ctx = document.getElementById("elementsRadarChart").getContext("2d");
+            new Chart(ctx, {
+                type: "radar",
+                data: {
+                    labels: ["Feu", "Terre", "Air", "Eau"],
+                    datasets: [
+                        {
+                            label: "Mickael (L'Ancre)",
+                            data: [20, 85, 30, 35],
+                            backgroundColor: "rgba(82, 183, 136, 0.25)",
+                            borderColor: "#52b788",
+                            pointBackgroundColor: "#52b788",
+                            borderWidth: 2
+                        },
+                        {
+                            label: "Sandra (La Voile)",
+                            data: [80, 25, 75, 30],
+                            backgroundColor: "rgba(255, 117, 143, 0.25)",
+                            borderColor: "#ff758f",
+                            pointBackgroundColor: "#ff758f",
+                            borderWidth: 2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: 100,
+                            ticks: { display: false },
+                            grid: { color: "rgba(244, 246, 249, 0.14)" },
+                            angleLines: { color: "rgba(244, 246, 249, 0.14)" },
+                            pointLabels: {
+                                color: "#f4f6f9",
+                                font: { size: 13, weight: "600" }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: "bottom",
+                            labels: { color: "#f4f6f9", padding: 14 }
+                        }
+                    }
+                }
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            loadKPIs();
+            initRadarChart();
+        });
+    </script>
+</body>
+</html>
