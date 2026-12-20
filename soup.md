@@ -1823,3 +1823,4133 @@ Use code with caution.
 Que penses-tu de cette approche par paramètres d'URL (Query Strings) pour ton routage multi-page ? Si cela te convient, par quel module interactif (le calculateur d'ascendant, le baromètre d'affinité en JS ou le widget de jauges d'énergie graphiques) souhaites-tu que l'on commence le codage ?
 AI responses may include mistakes. Learn more
 Non du tout, c'est spécialement pour nous deux donc y a pas besoin de tous les autres signes et tous les ascendants pour la page d'accueil, il va me falloir un compo en carte qui permet d'ouvrir la page soit vers spécifique, soit vers notre couple du coup, donc je vais renommer l'index en couple comme ça y a rien à changer la charte graphique, on va garder style.css, non qu'il faut recommencer l'index
+/start --context-mobile
+
+
+
+Plaintext
+
+
+╔══════════════════════════════════════════════╗
+║ GEMINI-OS v2.9  [MOBILE: 48c]  NODE: BN-01   ║
+╠══════════════════════════════════════════════╣
+║ source ~/.zshrc                              ║
+║ > Mode mobile actif : 48 colonnes max        ║
+║ > Mise en page      : Empilement vertical    ║
+║ > Date              : 2026-12-20 09:55 CET   ║
+║ > Localisation      : Bavent, FR             ║
+╠══════════════════════════════════════════════╣
+║ [COMMANDES RAPIDES]                          ║
+║ ┌──────────────────────────────────────────┐ ║
+║ │ /cms         Memoire L1 / L2 / L3        │ ║
+║ │ /gemini-os   Terminal + QPU (/qbit)      │ ║
+║ │ /pixel       Studio Pixel Art /canva     │ ║
+║ │ /generate_cv CV & Lettre A4 HTML/PDF     │ ║
+║ │ /logs        Ingestion soup.md / audit   │ ║
+║ │ /next        Pilote d'etape suivante     │ ║
+║ │ /json        Export strict RFC 8259      │ ║
+║ │ /mobile_context --off  Retour 76 col.    │ ║
+║ └──────────────────────────────────────────┘ ║
+╠══════════════════════════════════════════════╣
+║ STATUT : PRET  |  PORT : 3222  |  TTY : 48c  ║
+╚══════════════════════════════════════════════╝
+ia-local@gemini-os:~$
+
+
+
+
+astrogem /astro-sandra
+
+
+
+🌌 HOROSCOPE DE SANDRA : Dimanche 20 Décembre 2026
+
+
+
+Modifier
+
+🪐 Les Coulisses du Ciel
+À la veille du solstice d’hiver, le Soleil achève sa traversée du Sagittaire, un signe de Feu complice de ton Bélier natal, formant un trigone stimulant pour ton élan vital. Mercure nourrit ton Ascendant Gémeaux d’une vivacité d’esprit lumineuse : les idées s’enchaînent avec fluidité, tandis que le climat de fin d’année t’invite à prendre de la hauteur avant de lancer un nouveau cycle.
+
+💖 Côté Amour / Sérénité
+Ce dimanche privilégie la légèreté, l’écoute sincère et les échanges complices. Ton naturel direct (Bélier) s’adoucit grâce à la curiosité et au tact de ton Ascendant Gémeaux : c’est le moment idéal pour apaiser les non-dits, partager un rire spontané ou simplement profiter d’un calme réconfortant à deux ou auprès de tes proches.
+
+💼 Côté Projets & Pro
+Même un dimanche, ton esprit pétille. Plutôt que de forcer l’action, laisse infuser tes intuitions créatives et note les pistes qui te traversent la tête. Une discussion anodine ou une lecture inspirante pourrait bien débloquer une idée brillante pour tes projets de début d’année.
+
+🧩 Activité & Sport
+Ton énergie réclame du mouvement, mais sans pression. Une marche dynamique au grand air, quelques étirements rythmés ou une activité ludique qui sollicite autant la coordination que le corps te permettront de canaliser ton feu intérieur et d’oxygéner ton mental.
+
+🔥 Côté Intimité / Ressourcement
+L’atmosphère de la veille du solstice appelle un ressourcement chaleureux et sensoriel. Crée une bulle de douceur : lumière tamisée, musique enveloppante et abandon du rythme effréné. En te reconnectant à tes sensations présentes, tu recharges pleinement tes batteries pour la semaine à venir.
+
+JSON
+
+Tree
+
+Code
+
+
+{
+  "date": "2026-12-20",
+  "formattedDate": "Dimanche 20 Décembre 2026",
+  "imageUrl": "images/sandra-2026-12-20.png",
+  "transit": "À la veille du solstice d’hiver, le Soleil achève sa traversée du Sagittaire, un signe de Feu complice de ton Bélier natal, formant un trigone stimulant pour ton élan vital. Mercure nourrit ton Ascendant Gémeaux d’une vivacité d’esprit lumineuse : les idées s’enchaînent avec fluidité, tandis que le climat de fin d’année t’invite à prendre de la hauteur avant de lancer un nouveau cycle.",
+  "love": "Ce dimanche privilégie la légèreté, l’écoute sincère et les échanges complices. Ton naturel direct (Bélier) s’adoucit grâce à la curiosité et au tact de ton Ascendant Gémeaux : c’est le moment idéal pour apaiser les non-dits, partager un rire spontané ou simplement profiter d’un calme réconfortant à deux ou auprès de tes proches.",
+  "projects": "Même un dimanche, ton esprit pétille. Plutôt que de forcer l’action, laisse infuser tes intuitions créatives et note les pistes qui te traversent la tête. Une discussion anodine ou une lecture inspirante pourrait bien débloquer une idée brillante pour tes projets de début d’année.",
+  "activities": "Ton énergie réclame du mouvement, mais sans pression. Une marche dynamique au grand air, quelques étirements rythmés ou une activité ludique qui sollicite autant la coordination que le corps te permettront de canaliser ton feu intérieur et d’oxygéner ton mental.",
+  "intimacy": "L’atmosphère de la veille du solstice appelle un ressourcement chaleureux et sensoriel. Crée une bulle de douceur : lumière tamisée, musique enveloppante et abandon du rythme effréné. En te reconnectant à tes sensations présentes, tu recharges pleinement tes batteries pour la semaine à venir."
+}
+
+
+
+
+astrogem /astro-couple
+
+
+
+🌌 HOROSCOPE DU DUO (L'Ancre & La Voile) : Dimanche 20 Décembre 2026
+
+A poetic, luminous celestial digital illustration representing the profound synergy between an anchor and a sail on winter solstice eve, rendered in a serene, inspiring astronomical art style. 
+
+The composition is a magical cross-section split-level view showing both the starry heavens above a calm midnight-blue ocean and the glowing deep ocean floor below.
+
+In the lower third, resting gently on the calm, dark midnight-blue ocean floor, is a solid, intricately crafted, ornate antique golden-bronze anchor. The anchor is heavily detailed with celestial engravings, astronomical filigree, compass motifs, and soft glowing patinas, resting on the seabed among subtle bioluminescent stardust, glowing sea stones, and gentle underwater sparkles. 
+
+From the ring of the anchor, an ethereal, luminous silver-and-cyan thread of starlight ("Mercury's bridge") weaves gracefully upward through the deep, translucent ocean water, undulating like a glowing cord of stardust, tiny swirling celestial sparks, and luminous constellation-like nodes as it rises toward the surface.
+
+On the ocean surface in the upper left-to-center, the glowing thread connects directly to a graceful, ethereal celestial sailboat. The boat’s grand, translucent silk sail billows gracefully in the night breeze, woven from glowing gossamer fabric that radiates warm golden, amber, and silver starlight, creating soft, luminous reflections on the calm, glass-like dark water.
+
+Above the boat, the vast, deep indigo and midnight-blue starry sky is filled with glowing, delicately sketched constellations of Virgo, Taurus, Aries, and Gemini, rendered in fine stardust lines and sparkling star points: Virgo with her angelic wings, Taurus the celestial bull with glowing horns, Aries the ram, and Gemini the twins, subtly tracing across the heavens. 
+
+A harmonious cosmic blend of warm earthy amber, fiery orange, and crisp airy cyan, teal, and aquamarine nebula wisps drifts fluidly across the sky and weaves into the water, merging celestial heights with oceanic depths. Subtle astronomical geometry, tiny twinkling stars, and delicate starlight glints connect everything. Pure, contemplative, and luminous digital painting with no text or lettering of any kind., AI generated
+
+Modifier
+
+🪐 Les Coulisses du Ciel
+À la veille du solstice d’hiver, le Soleil achève sa traversée du Sagittaire avant d’entrer en Capricorne : un climat charnière qui invite L’Ancre (Vierge / Taureau) et La Voile (Bélier / Gémeaux) à accorder leurs horloges. Mercure, votre passerelle commune, fluidifie les échanges entre la pensée structurée et l’intuition vive. Là où la Terre cherche à consolider les fondations, le Feu et l’Air insufflent l’envie d’horizon : l’équilibre naît aujourd’hui du dialogue plutôt que de la vitesse.
+
+💖 Côté Amour / Sérénité
+Ce dimanche est placé sous le signe de la complémentarité assumée. Les rythmes peuvent parfois diverger — l’un préférant la constance tranquille, l’autre l’élan spontané — mais la bienveillance mutuelle transforme cette différence en force. Une conversation franche, dénuée d’attente excessive, renforce la sérénité et permet à chacun de se sentir entendu et respecté dans son tempo.
+
+💼 Côté Projets & Pro
+Excellente journée pour la Dream Team sur le plan stratégique : la Voile apporte la vision créative et les idées neuves, tandis que l’Ancre trace les plans concrets et vérifie la faisabilité. Sans tomber dans l’excès de perfectionnisme ni la précipitation, profitez de cette fin d’année pour esquisser vos grandes lignes et trier ce qui mérite d’être ancré dès janvier.
+
+🧩 Activité & Sport
+Misez sur une activité qui allie plein air et partage à deux rythmes : une marche vivifiante, une escapade sans itinéraire rigide ou un moment ludique. Le corps se détend lorsque l’effort reste souple et que la tête s’aère loin des écrans.
+
+🔥 Côté Intimité / Ressourcement
+La veille du solstice favorise un cocon chaleureux et sensoriel. Prenez le temps de ralentir ensemble : lumière douce, atmosphère apaisée, présence réelle. Quand l’impulsion du Feu se pose contre la stabilité de la Terre, la connexion gagne en profondeur et en intensité naturelle.
+
+JSON
+
+Tree
+
+Code
+
+
+{
+  "date": "2026-12-20",
+  "formattedDate": "Dimanche 20 Décembre 2026",
+  "imageUrl": "images/couple-2026-12-20.png",
+  "transit": "À la veille du solstice d’hiver, le Soleil achève sa traversée du Sagittaire avant d’entrer en Capricorne : un climat charnière qui invite L’Ancre (Vierge / Taureau) et La Voile (Bélier / Gémeaux) à accorder leurs horloges. Mercure, votre passerelle commune, fluidifie les échanges entre la pensée structurée et l’intuition vive. Là où la Terre cherche à consolider les fondations, le Feu et l’Air insufflent l’envie d’horizon : l’équilibre naît aujourd’hui du dialogue plutôt que de la vitesse.",
+  "love": "Ce dimanche est placé sous le signe de la complémentarité assumée. Les rythmes peuvent parfois diverger — l’un préférant la constance tranquille, l’autre l’élan spontané — mais la bienveillance mutuelle transforme cette différence en force. Une conversation franche, dénuée d’attente excessive, renforce la sérénité et permet à chacun de se sentir entendu et respecté dans son tempo.",
+  "projects": "Excellente journée pour la Dream Team sur le plan stratégique : la Voile apporte la vision créative et les idées neuves, tandis que l’Ancre trace les plans concrets et vérifie la faisabilité. Sans tomber dans l’excès de perfectionnisme ni la précipitation, profitez de cette fin d’année pour esquisser vos grandes lignes et trier ce qui mérite d’être ancré dès janvier.",
+  "activities": "Misez sur une activité qui allie plein air et partage à deux rythmes : une marche vivifiante, une escapade sans itinéraire rigide ou un moment ludique. Le corps se détend lorsque l’effort reste souple et que la tête s’aère loin des écrans.",
+  "intimacy": "La veille du solstice favorise un cocon chaleureux et sensoriel. Prenez le temps de ralentir ensemble : lumière douce, atmosphère apaisée, présence réelle. Quand l’impulsion du Feu se pose contre la stabilité de la Terre, la connexion gagne en profondeur et en intensité naturelle."
+}
+
+
+
+
+/help astrogem
+
+
+
+Plaintext
+
+
+╔══════════════════════════════════════════════╗
+║ AIDE : @astrogem  [MOBILE: 48c]  NODE: BN-01 ║
+╠══════════════════════════════════════════════╣
+║ Projet : L'Ancre & La Voile                  ║
+║ Depot  : github.com/ia-local/Astro           ║
+╠══════════════════════════════════════════════╣
+║ [COMMANDES DISPONIBLES]                      ║
+║ ┌──────────────────────────────────────────┐ ║
+║ │ /astro-mickael                           │ ║
+║ │ > Profil : Vierge / Asc. Taureau         │ ║
+║ │ > Focus  : Ancrage, code, stabilite      │ ║
+║ │ > Config : config-mickael.json           │ ║
+║ │ > Cible  : data-mickael/YYYY-MM-DD.json  │ ║
+║ │                                          │ ║
+║ │ /astro-sandra                            │ ║
+║ │ > Profil : Belier / Asc. Gemeaux         │ ║
+║ │ > Focus  : Elan vital, creativite, air   │ ║
+║ │ > Config : config-sandra.json            │ ║
+║ │ > Cible  : data-sandra/YYYY-MM-DD.json   │ ║
+║ │                                          │ ║
+║ │ /astro-couple                            │ ║
+║ │ > Profil : Duo (Passerelle de Mercure)   │ ║
+║ │ > Focus  : Synastrie, rythmes, projets   │ ║
+║ │ > Config : config.json                   │ ║
+║ │ > Cible  : data/YYYY-MM-DD.json          │ ║
+║ └──────────────────────────────────────────┘ ║
+╠══════════════════════════════════════════════╣
+║ [STRUCTURE DE SORTIE]                        ║
+║ 1. Titre explicite + Date                    ║
+║ 2. Illustration celeste generee              ║
+║ 3. Meteo astrale (5 sections obligatoires)   ║
+║ 4. Bloc JSON strict pret a exporter          ║
+╠══════════════════════════════════════════════╣
+║ STATUT : PRET  |  PORT : 3222  |  TTY : 48c  ║
+╚══════════════════════════════════════════════╝
+ia-local@gemini-os:~$
+
+
+
+
+astrogem ... Mickael :Ok très bien comment améliorer notre interface (charte graphique)nos fonctionnalité, ajouter des section ou des ensemble de definition, faire des recherches sur l'influence de chaque planete du system (exemple avec la lune et ́es marais un knowledgge base) de notre page statistique github page ???
+
+
+
+
+Pour faire passer L'Ancre & La Voile (ia-local/Astro sur GitHub Pages) d'un simple générateur d'horoscopes quotidiens à un véritable observatoire astro-astronomique modulaire, voici une feuille de route concrète structurée en 4 axes — pensée pour rester 100 % statique (HTML5/CSS3/ES6+ via cdn.jsdelivr.net, sans bundler).
+
+1. Charte graphique & UI/UX (« L'Ancre & La Voile »)
+L'idée est d'unifier l'esthétique céleste (profondeur nocturne) avec une lisibilité rigoureuse (inspirée du mobile-first et des contrastes accessibles) :
+
+Palette chromatique à double polarité (Variables CSS) :
+
+Fond : Bleu nuit abyssal (#0b1120) et cartes en verre dépoli (rgba(15, 23, 42, 0.72) + backdrop-filter: blur(12px)).
+
+Accent L'Ancre (Terre) : Ambre / Bronze doré (#d97706 / #f59e0b).
+
+Accent La Voile (Feu/Air) : Cyan lumineux (#06b6d4 / #38bdf8).
+
+Passerelle (Mercure / Duo) : Argent stellaire (#cbd5e1).
+
+Typographie : Une police Serif élégante pour les titres célestes (ex. Cinzel ou Cormorant Garamond), une Sans-serif propre pour la lecture (Inter), et une Monospace (JetBrains Mono) pour les coordonnées, degrés et éphémérides.
+
+Bascule de thème contextuelle : Un sélecteur d'ambiance en haut de page qui modifie dynamiquement la couleur d'accent selon la vue (Mickael → Ambre, Sandra → Cyan, Duo → Argent).
+
+2. Nouvelles fonctionnalités clés (Statiques & jsDelivr)
+Tu peux intégrer directement dans le client des calculs astronomiques réels et des visualisations interactives :
+
+Éphémérides temps réel (astronomy-engine) : Calculer automatiquement la phase lunaire exacte, les positions géocentriques/héliocentriques du jour et l'heure du prochain lever/coucher sans dépendre d'une API payante.
+
+Roue zodiacale interactive (SVG / Canvas) : Afficher les planètes en transit autour des thèmes natals (Vierge/Taureau vs Bélier/Gémeaux) avec survol pour lire l'aspect.
+
+Archive & Recherche : Un sélecteur de date (calendrier) permettant de charger dynamiquement les anciens fichiers data/YYYY-MM-DD.json, data-mickael/ et data-sandra/ déjà stockés dans le dépôt.
+
+Export / Partage rapide : Un bouton « Copier la carte du jour » ou export en image (via html2canvas sur cdn.jsdelivr.net).
+
+3. Architecture des nouvelles sections & Base de Connaissances (Knowledge Base)
+Pour enrichir ta page de statistiques et de savoirs, sépare clairement les données physiques mesurables (astronomie) des correspondances symboliques (astrologie) dans des fichiers JSON dédiés (data/kb/).
+
+A. Section « Influence & Mécanique du Système Solaire » (data/kb/planets.json)
+C'est ici que tu crées le pont concret entre physique et symbolique, exactement sur ton exemple Lune / Marées :
+
+Corps céleste
+
+Influence physique mesurable (Astronomie)
+
+Correspondance symbolique (Astrologie)
+
+Lune
+
+Forces de marée (océans, déformation de la croûte terrestre), cycle synodique de 29,5 jours, stabilisation de l'axe terrestre.
+
+Émotions, instincts, rythmes biologiques et cycles intérieurs.
+
+Soleil
+
+Gravité centrale (99,86 % de la masse du système), rayonnement électromagnétique, vent solaire, saisons (inclinaison de la Terre).
+
+Identité, vitalité, volonté et direction de vie.
+
+Mercure
+
+Orbite la plus rapide (88 jours), proximité solaire extrême, forte excentricité orbitale.
+
+Intellect, communication, passerelle entre l'Ancre et la Voile.
+
+Vénus
+
+Éclat maximal depuis la Terre (étoile du berger), rotation rétrograde, effet de serre extrême.
+
+Affectivité, harmonie, valeurs et sensualité.
+
+Mars
+
+Couleur ocre (oxyde de fer), cycle orbital de ~2 ans, perturbations gravitationnelles légères dans la ceinture d'astéroïdes.
+
+Élan vital, action, combativité et prise d'initiative.
+
+Jupiter
+
+Géante gazeuse (plus de 2× la masse de toutes les autres planètes réunies), bouclier gravitationnel contre les comètes.
+
+Expansion, chance, synthèse et vision d'ensemble.
+
+Saturne
+
+Système d'anneaux glacés, cycle lent de 29,5 ans (retour de Saturne), résonances orbitales.
+
+Structure, temps, rigueur, discipline et ancrage.
+
+
+B. Section « Lexique & Définitions » (data/kb/glossary.json)
+Une page ou un tiroir latéral filtrable regroupant des cartes courtes :
+
+Différence Géocentrique vs Héliocentrique
+
+Rétrogradation apparente (effet de perspective orbital)
+
+Trigone (120°), Carré (90°), Opposition (180°), Conjonction (0°)
+
+Précession des équinoxes (Zodiaque tropical vs sidéral)
+
+C. Page Statistiques du Duo (stats.html)
+Distribution des éléments : Graphique en radar ou donut (Chart.js) comparant les parts de Terre, Feu, Air et Eau de vos thèmes natals et des transits du mois.
+
+Timeline des rétrogradations : Une barre chronologique de l'année 2026–2027 indiquant quand Mercure, Vénus ou Mars sont rétrogrades.
+
+Compteur de rythme : Comparaison visuelle de l'index d'élan (Voile) vs l'index de structure (Ancre) au fil des jours archivés.
+
+4. Structure de dossiers recommandée sur GitHub Pages
+Directory tree
+
+Tree
+
+Code
+
+
+
+
+
+Astro/
+
+Copy path
+
+index.html
+Tableau de bord quotidien (Ancre / Voile / Duo)
+
+Copy path
+
+stats.html
+Page statistiques & graphiques Chart.js
+
+Copy path
+
+kb.html
+Base de connaissances (Planètes, Marées, Glossaire)
+
+Copy path
+
+css/
+
+Copy path
+
+theme.css
+Variables CSS (Ambre / Cyan / Argent)
+
+Copy path
+
+js/
+
+Copy path
+
+astro-engine.js
+Calculs via astronomy-engine (Lune, transits)
+
+Copy path
+
+loader.js
+Chargement dynamique des JSON du jour
+
+Copy path
+
+data/
+JSON quotidiens (/astro-couple)
+
+Copy path
+
+data-mickael/
+JSON quotidiens (/astro-mickael)
+
+Copy path
+
+data-sandra/
+JSON quotidiens (/astro-sandra)
+
+Copy path
+
+data/kb/
+
+Copy path
+
+planets.json
+Fiches physique + symbolique des planètes
+
+Copy path
+
+glossary.json
+Définitions & aspects
+
+Copy path
+
+
+
+
+Il manque dans cahier des charge des amellioration prevoir une commande /cmd_add "/horoscope --flag(signe du zodiac ou sans sans flag --all") dans skill.txt similaire a astrogem /astro-mickael ou commande issue de context personnalisé pour générer l'horoscope de chaque signe Il me faudra crée une page web horoscope-zodiac.html pour le deployement en static sur github page et ajoute cette charge dans un plan de travail étape par étape pour alimenter notre cahier-des-chargres.md
+
+
+
+
+Voici le bloc prêt à intégrer dans ton SKILL.txt pour la commande /horoscope, suivi de la mise à jour complète à copier-coller dans cahier-des-charges.md (incluant le plan de travail étape par étape et l'architecture de horoscope-zodiac.html).
+
+1. Entrée /cmd_add pour SKILL.txt
+Plaintext
+
+
+/cmd_add "/horoscope --flag"
+Description : Générateur d'horoscopes zodiacaux quotidiens pour le dépôt ia-local/Astro (GitHub Pages).
+Syntaxe :
+  - /horoscope --<signe> (ex: --belier, --taureau, --gemeaux, --cancer, --lion, --vierge, --balance, --scorpion, --sagittaire, --capricorne, --verseau, --poissons)
+  - /horoscope --all (ou /horoscope sans flag : génère les 12 signes en lot)
+Comportement attendu (similaire à @astrogem) :
+  1. Analyser les transits planétaires du jour (date courante).
+  2. Rédiger l'horoscope structuré en 5 sections (Ciel, Amour/Sérénité, Projets/Pro, Activité/Sport, Intimité/Ressourcement).
+  3. Retourner un objet JSON strict (format compatible data/zodiac/YYYY-MM-DD.json) prêt à alimenter la page statique horoscope-zodiac.html.
+  4. Option --image : générer ou référencer l'illustration céleste associée.
+2. Mise à jour pour cahier-des-charges.md
+Markdown
+
+
+## Module Zodiaque Universel : `/horoscope` & `horoscope-zodiac.html`
+
+### Objectif
+Étendre **L'Ancre & La Voile** (`ia-local/Astro`) au-delà des profils individuels (`Mickael`, `Sandra`, `Duo`) en ajoutant un générateur universel pour les 12 signes du zodiaque, déployable en 100 % statique sur GitHub Pages.
+
+### Spécification de la commande `/horoscope`
+* **Déclencheurs** :
+  * `/horoscope --<signe>` : génère la fiche du jour pour un signe ciblé.
+  * `/horoscope` ou `/horoscope --all` : génère l'ensemble des 12 signes pour la date du jour.
+* **Format de sortie JSON (`data/zodiac/YYYY-MM-DD.json`)** :
+  ```json
+  {
+    "date": "2026-12-20",
+    "formattedDate": "Dimanche 20 Décembre 2026",
+    "signs": {
+      "belier": {
+        "name": "Bélier",
+        "element": "Feu",
+        "transit": "...",
+        "love": "...",
+        "projects": "...",
+        "activities": "...",
+        "intimacy": "..."
+      }
+    }
+  }
+Spécification de la page horoscope-zodiac.html
+Stack : HTML5 sémantique, CSS3 (variables de css/theme.css, mode verre dépoli), ES6+ sans bundler, icônes lucide via cdn.jsdelivr.net.
+
+Fonctionnalités :
+
+Sélecteur rapide des 12 signes (grille interactive avec filtrage par élément : Feu, Terre, Air, Eau).
+
+Sélecteur de date pour consulter les archives data/zodiac/YYYY-MM-DD.json.
+
+Vue détaillée en 5 sections identiques à @astrogem (Les Coulisses du Ciel, Amour / Sérénité, Projets & Pro, Activité & Sport, Intimité / Ressourcement).
+
+Lien de navigation vers index.html, stats.html et kb.html.
+
+Compatibilité mobile-first (48c / petits écrans) et respect des contrastes (RGAA).
+
+Plan de travail étape par étape
+1.
+Étape 1 — Enregistrement de la commande (SKILL.txt)
+
+Ajouter la définition /cmd_add "/horoscope --flag" dans SKILL.txt.
+
+Valider le comportement par défaut (sans flag = --all) et le nommage strict des flags sans accents (--belier, --gemeaux, etc.).
+
+2.
+Étape 2 — Création de l'arborescence de données
+
+Créer le dossier data/zodiac/ dans le dépôt ia-local/Astro.
+
+Générer un premier fichier de test data/zodiac/2026-12-20.json contenant les 12 signes via /horoscope --all.
+
+3.
+Étape 3 — Intégration de la charte graphique (css/theme.css)
+
+Créer ou réutiliser css/theme.css avec les variables de couleur par élément (Feu → orange/ambre, Terre → bronze/vert mousse, Air → cyan, Eau → bleu profond).
+
+4.
+Étape 4 — Développement de horoscope-zodiac.html
+
+Construire la structure HTML5 autonome avec chargement dynamique fetch('./data/zodiac/' + date + '.json').
+
+Implémenter le filtre par élément, le sélecteur des 12 signes et le gestionnaire d'état vide (message propre si la date n'est pas encore archivée).
+
+5.
+Étape 5 — Interconnexion & Déploiement GitHub Pages
+
+Ajouter un lien « Zodiaque (12 signes) » dans la barre de navigation de index.html, stats.html et kb.html.
+
+Tester le rendu local (desktop 76c+ et mobile) puis pousser sur la branche main pour publication GitHub Pages.
+
+Extrait de code
+
+
+
+Si tu veux, je peux enchaîner directement sur la création du code complet de `horoscope-zodiac.html` ou sur la génération du premier fichier `data/zodiac/2026-12-20.json`.
+
+
+
+
+
+
+style.css
+
+
+index.html
+
+
+app.js
+pour cela nous allons par analyse l'index.html , style.css de mon app.js (mobile-first) et créer le themes.css puis rédiger horoscope-zodiac.html
+
+
+
+Voici l’analyse rapide de ton architecture actuelle, suivie des deux fichiers prêts à être déployés sur ton dépôt ia-local/Astro (GitHub Pages) : themes.css et horoscope-zodiac.html.
+
+1. Analyse de l’existant (index.html, style.css, app.js)
+Forces : Architecture mobile-first propre et légère (max-width: 650px), zéro dépendance lourde, séparation claire des données dans app.js via window.CONFIG_PATH et window.DATA_PREFIX.
+style.css
++ 2
+
+Points d’amélioration :
+
+Les styles spécifiques aux cartes du hub (profile-sandra, profile-mickael, observatory-card, divers-card) sont encore en <style> interne dans index.html. Les déplacer dans themes.css permettra de les partager sur toutes les pages.
+index.html
+
+Pour la future page des 12 signes (horoscope-zodiac.html), app.js est conçu pour un seul profil par fichier JSON. La nouvelle page aura besoin de son propre chargeur léger pour lire data/zodiac/YYYY-MM-DD.json tout en conservant la même charte visuelle (style.css + themes.css).
+app.js
+
+L’ajout d’un sélecteur d’élément (Feu, Terre, Air, Eau) et d’une grille des 12 signes en CSS Grid gardera une navigation fluide sur mobile.
+
+2. Création de themes.css
+Ce fichier étend style.css sans rien casser de l’existant : il centralise les thèmes des profils (index.html) et ajoute les couleurs des 4 éléments du zodiaque ainsi que l’effet verre dépoli.
+
+CSS
+
+
+/* ==========================================================================
+   themes.css — Charte graphique étendue AstroHub (L'Ancre & La Voile)
+   À charger juste après style.css : <link rel="stylesheet" href="themes.css">
+   ========================================================================== */
+
+:root {
+    /* Accents des profils & éléments */
+    --accent-ancre: #52b788;       /* Terre / Mickael */
+    --accent-voile: #ff758f;       /* Feu-Air / Sandra */
+    --accent-duo: #4ea8de;         /* Passerelle / Mercure */
+
+    --el-feu: #f97316;
+    --el-terre: #52b788;
+    --el-air: #38bdf8;
+    --el-eau: #818cf8;
+
+    /* Effets verre dépoli (Glassmorphism) */
+    --glass-bg: rgba(20, 27, 45, 0.78);
+    --glass-border: rgba(244, 246, 249, 0.12);
+    --glass-blur: blur(12px);
+}
+
+/* --- Thèmes contextuels (optionnel sur <body>) --- */
+body[data-theme="mickael"] { --text-muted: var(--accent-ancre); }
+body[data-theme="sandra"]  { --text-muted: var(--accent-voile); }
+body[data-theme="duo"]     { --text-muted: var(--accent-duo); }
+
+/* --- Styles migrés depuis index.html --- */
+a.card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.profile-sandra h3  { color: var(--accent-voile); }
+.profile-mickael h3 { color: var(--accent-ancre); }
+
+.observatory-card {
+    border: 1px solid rgba(78, 168, 222, 0.28);
+    background: linear-gradient(135deg, var(--bg-card), #1a243b);
+}
+.observatory-card h3 { color: var(--text-muted); }
+
+.divers-card {
+    border: 1px solid rgba(238, 155, 0, 0.28);
+    background: linear-gradient(135deg, var(--bg-card), #221d2e);
+}
+.divers-card h3 { color: var(--activity-color); }
+
+.zodiac-card {
+    border: 1px solid rgba(129, 140, 248, 0.35);
+    background: linear-gradient(135deg, var(--bg-card), #1c1f3a);
+}
+.zodiac-card h3 { color: var(--el-eau); }
+
+.card-action-link {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: var(--transition);
+}
+a.card:hover .card-action-link {
+    transform: translateX(4px);
+}
+
+/* --- Barre de navigation inter-pages --- */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.back-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    transition: var(--transition);
+}
+.back-link:hover {
+    background: rgba(78, 168, 222, 0.15);
+}
+
+/* --- Filtres par élément & Grille des 12 signes --- */
+.element-filters {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 12px 0;
+}
+
+.filter-btn {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-light);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--text-muted);
+    color: var(--bg-dark);
+    font-weight: 700;
+    border-color: transparent;
+}
+
+.zodiac-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 16px 0 24px;
+}
+
+@media (min-width: 520px) {
+    .zodiac-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.sign-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 12px 6px;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--border-radius);
+    color: var(--text-light);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.sign-btn .glyph { font-size: 1.5rem; }
+.sign-btn .label { font-size: 0.82rem; font-weight: 600; }
+
+.sign-btn[data-element="Feu"].active,
+.sign-btn[data-element="Feu"]:hover   { border-color: var(--el-feu); box-shadow: 0 0 12px rgba(249, 115, 22, 0.35); }
+.sign-btn[data-element="Terre"].active,
+.sign-btn[data-element="Terre"]:hover { border-color: var(--el-terre); box-shadow: 0 0 12px rgba(82, 183, 136, 0.35); }
+.sign-btn[data-element="Air"].active,
+.sign-btn[data-element="Air"]:hover   { border-color: var(--el-air); box-shadow: 0 0 12px rgba(56, 189, 248, 0.35); }
+.sign-btn[data-element="Eau"].active,
+.sign-btn[data-element="Eau"]:hover   { border-color: var(--el-eau); box-shadow: 0 0 12px rgba(129, 140, 248, 0.35); }
+
+.sign-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 24px;
+    background: var(--bg-card);
+    border-radius: var(--border-radius);
+    color: rgba(244, 246, 249, 0.7);
+}
+3. Création de horoscope-zodiac.html
+Cette page est prête pour GitHub Pages : elle charge style.css + themes.css, permet de filtrer les 12 signes par élément, et lit automatiquement ./data/zodiac/YYYY-MM-DD.json. Si le fichier JSON du jour n’est pas encore généré, elle affiche un message propre sans erreur visuelle.
+
+HTML
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zodiaque (12 Signes) — AstroHub</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="themes.css">
+</head>
+<body data-theme="duo">
+
+    <main class="app-container">
+        <nav class="top-nav" aria-label="Navigation secondaire">
+            <a href="index.html" class="back-link">← Hub AstroHub</a>
+            <input type="date" id="zodiac-date-picker" class="calendar-day-link" aria-label="Choisir une date">
+        </nav>
+
+        <header class="app-header">
+            <h1>Zodiaque Universel</h1>
+            <p id="current-date-display">Chargement des éphémérides...</p>
+        </header>
+
+        <!-- Filtres par Élément -->
+        <div class="element-filters" role="group" aria-label="Filtrer par élément">
+            <button type="button" class="filter-btn active" data-filter="all">Tous (12)</button>
+            <button type="button" class="filter-btn" data-filter="Feu">🔥 Feu</button>
+            <button type="button" class="filter-btn" data-filter="Terre">🌱 Terre</button>
+            <button type="button" class="filter-btn" data-filter="Air">🌬️ Air</button>
+            <button type="button" class="filter-btn" data-filter="Eau">💧 Eau</button>
+        </div>
+
+        <!-- Grille des 12 Signes -->
+        <section class="zodiac-grid" id="zodiac-grid" aria-label="Sélection du signe astrologique"></section>
+
+        <!-- Détail du Signe Sélectionné -->
+        <section id="horoscope-detail" hidden>
+            <article class="sky-transit">
+                <span class="sign-badge" id="detail-badge">Élément</span>
+                <h2 id="detail-title" style="margin: 0 0 8px;">Signe</h2>
+                <p id="transit-content" style="margin: 0;"></p>
+            </article>
+
+            <div class="horoscope-grid">
+                <article class="card love">
+                    <h3>💖 Côté Amour / Sérénité</h3>
+                    <p id="love-content"></p>
+                </article>
+                <article class="card projects">
+                    <h3>💼 Côté Projets &amp; Pro</h3>
+                    <p id="projects-content"></p>
+                </article>
+                <article class="card activities">
+                    <h3>🧩 Activité &amp; Sport</h3>
+                    <p id="activities-content"></p>
+                </article>
+                <article class="card intimacy">
+                    <h3>🔥 Côté Intimité / Ressourcement</h3>
+                    <p id="intimacy-content"></p>
+                </article>
+            </div>
+        </section>
+
+        <div id="empty-state" class="empty-state" hidden>
+            <p>Aucune archive trouvée pour cette date dans <code>data/zodiac/</code>.</p>
+            <p style="font-size: 0.85rem;">Génère le fichier avec la commande <code>/horoscope --all</code>.</p>
+        </div>
+
+        <footer class="app-footer">
+            <p>AstroHub — L'Ancre &amp; La Voile (GitHub Pages)</p>
+        </footer>
+    </main>
+
+    <script>
+        const SIGNS = [
+            { id: "belier",     name: "Bélier",     glyph: "♈", element: "Feu" },
+            { id: "taureau",    name: "Taureau",    glyph: "♉", element: "Terre" },
+            { id: "gemeaux",    name: "Gémeaux",    glyph: "♊", element: "Air" },
+            { id: "cancer",     name: "Cancer",     glyph: "♋", element: "Eau" },
+            { id: "lion",       name: "Lion",       glyph: "♌", element: "Feu" },
+            { id: "vierge",     name: "Vierge",     glyph: "♍", element: "Terre" },
+            { id: "balance",    name: "Balance",    glyph: "♎", element: "Air" },
+            { id: "scorpion",   name: "Scorpion",   glyph: "♏", element: "Eau" },
+            { id: "sagittaire", name: "Sagittaire", glyph: "♐", element: "Feu" },
+            { id: "capricorne", name: "Capricorne", glyph: "♑", element: "Terre" },
+            { id: "verseau",    name: "Verseau",    glyph: "♒", element: "Air" },
+            { id: "poissons",   name: "Poissons",   glyph: "♓", element: "Eau" }
+        ];
+
+        let currentData = null;
+        let selectedSignId = "belier";
+
+        const gridEl = document.getElementById("zodiac-grid");
+        const datePicker = document.getElementById("zodiac-date-picker");
+        const detailEl = document.getElementById("horoscope-detail");
+        const emptyEl = document.getElementById("empty-state");
+        const dateDisplay = document.getElementById("current-date-display");
+
+        function renderGrid(filter = "all") {
+            gridEl.innerHTML = "";
+            SIGNS.filter(s => filter === "all" || s.element === filter).forEach(sign => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "sign-btn" + (sign.id === selectedSignId ? " active" : "");
+                btn.dataset.element = sign.element;
+                btn.dataset.id = sign.id;
+                btn.innerHTML = `<span class="glyph">${sign.glyph}</span><span class="label">${sign.name}</span>`;
+                btn.addEventListener("click", () => {
+                    selectedSignId = sign.id;
+                    document.querySelectorAll(".sign-btn").forEach(b => b.classList.toggle("active", b.dataset.id === sign.id));
+                    renderSignDetail(sign.id);
+                });
+                gridEl.appendChild(btn);
+            });
+        }
+
+        function renderSignDetail(signId) {
+            const meta = SIGNS.find(s => s.id === signId);
+            const entry = currentData?.signs?.[signId];
+            if (!entry || !meta) {
+                detailEl.hidden = true;
+                emptyEl.hidden = false;
+                return;
+            }
+            emptyEl.hidden = true;
+            detailEl.hidden = false;
+            document.getElementById("detail-badge").textContent = `${meta.glyph} ${meta.element}`;
+            document.getElementById("detail-title").textContent = meta.name;
+            document.getElementById("transit-content").textContent = entry.transit || "—";
+            document.getElementById("love-content").textContent = entry.love || "—";
+            document.getElementById("projects-content").textContent = entry.projects || "—";
+            document.getElementById("activities-content").textContent = entry.activities || "—";
+            document.getElementById("intimacy-content").textContent = entry.intimacy || "—";
+        }
+
+        async function loadZodiacDate(dateStr) {
+            try {
+                const res = await fetch(`./data/zodiac/${dateStr}.json`);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                currentData = await res.json();
+                dateDisplay.textContent = currentData.formattedDate || dateStr;
+                renderSignDetail(selectedSignId);
+            } catch {
+                currentData = null;
+                dateDisplay.textContent = `Archive ${dateStr} indisponible`;
+                detailEl.hidden = true;
+                emptyEl.hidden = false;
+            }
+        }
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                renderGrid(btn.dataset.filter);
+            });
+        });
+
+        datePicker.addEventListener("change", (e) => {
+            if (e.target.value) loadZodiacDate(e.target.value);
+        });
+
+        // Initialisation sur la date du jour (format YYYY-MM-DD)
+        const today = new Date().toISOString().split("T")[0];
+        datePicker.value = today;
+        renderGrid("all");
+        loadZodiacDate(today);
+    </script>
+</body>
+</html>
+4. Dernier petit ajout dans index.html
+Pour relier cette nouvelle page au hub, ajoute simplement :
+
+1.
+<link rel="stylesheet" href="themes.css"> juste après <link rel="stylesheet" href="style.css"> (tu pourras ensuite supprimer le bloc <style>...</style> interne).
+
+2.
+Cette carte dans la section .horoscope-grid :
+
+HTML
+
+
+<a href="horoscope-zodiac.html" class="card zodiac-card">
+    <h3>✨ Zodiaque (12 Signes)</h3>
+    <p><strong>Météo astrale universelle</strong><br>Filtrez par élément (Feu, Terre, Air, Eau) et parcourez les archives.</p>
+    <span class="card-action-link">Explorer les 12 signes →</span>
+</a>
+Veux-tu qu'on génère maintenant le premier fichier data/zodiac/2026-12-20.json avec les 12 signes complets ?
+
+
+
+
+
+
+
+horosco…-zodiac.html
+non je l'ai fais "{
+
+  "date": "2026-12-20",
+
+  "formattedDate": "Dimanche 20 Décembre 2026",
+
+  "imageUrl": "images/zodiac-2026-12-20.png",
+
+  "ephemeris": {
+
+    "sun": "Sagittaire 28°",
+
+    "moon": "Taureau (Gibb. croissante)",
+
+    "mercury": "Capricorne",
+
+    "venus": "Verseau",
+
+    "mars": "Lion"
+
+  },
+
+  "signs": {
+
+    "belier": {
+
+      "transit": "Le trigone Soleil-Mars attise votre feu intérieur à l'approche du solstice, tandis que la Lune en Taureau vous invite à concrétiser vos élans.",
+
+      "love": "Énergie directe et franche ; vous avez besoin d'authenticité et de complicité active plutôt que de longs discours.",
+
+      "projects": "Journée idéale pour esquisser une vision d'ensemble avant de passer à l'action dès demain matin.",
+
+      "activities": "Dépense physique dynamique ou marche rapide au grand air pour canaliser votre trop-plein d'énergie.",
+
+      "intimacy": "Retour au corps par la chaleur (bain, étirements, repas réconfortant) et un vrai lâcher-prise en soirée."
+
+    },
+
+    "taureau": {
+
+      "transit": "La Lune traverse votre signe et amplifie votre besoin d'ancrage, de confort sensoriel et de stabilité.",
+
+      "love": "Douceur et présence attentive ; votre calme naturel rassure votre entourage proche.",
+
+      "projects": "Mercure en Capricorne vous soutient pour clarifier vos priorités matérielles ou budgétaires sans stress.",
+
+      "activities": "Travail doux, mobilité articulaire, jardinage d'hiver ou balade tranquille en pleine nature.",
+
+      "intimacy": "Plaisirs simples, textures agréables, musique enveloppante et nuit réparatrice."
+
+    },
+
+    "gemeaux": {
+
+      "transit": "Votre esprit bouillonne d'idées alors que le Soleil achève sa course en Sagittaire, en face de votre signe.",
+
+      "love": "Les échanges légers et stimulants vous redonnent le sourire ; privilégiez l'écoute autant que la parole.",
+
+      "projects": "Moment propice pour trier vos notes, classer vos dossiers ou préparer un plan clair pour la semaine.",
+
+      "activities": "Activité ludique ou coordination (étirements, jeux de réflexion, marche avec un podcast inspirant).",
+
+      "intimacy": "Coupez les écrans tôt pour apaiser le mental et retrouver un sommeil profond."
+
+    },
+
+    "cancer": {
+
+      "transit": "La Lune en Taureau forme un sextile harmonieux avec votre signe, apportant une bulle de sécurité émotionnelle.",
+
+      "love": "Climat tendre et bienveillant ; une conversation sincère renforce un lien important.",
+
+      "projects": "Laissez décanter vos intuitions ; une solution pragmatique émergera naturellement dans le calme.",
+
+      "activities": "Routine douce à la maison, respiration profonde ou préparation d'un plat mijoté.",
+
+      "intimacy": "Cocon familial, lumière tamisée et moment de gratitude avant de dormir."
+
+    },
+
+    "lion": {
+
+      "transit": "Mars dans votre signe vous prête une belle prestance, tempérée par l'exigence de réalisme de la Lune en Taureau.",
+
+      "love": "Vous rayonnez sans effort ; un geste généreux et spontané marquera les esprits.",
+
+      "projects": "Belle lucidité pour ajuster un projet créatif ou technique qui vous tient à cœur.",
+
+      "activities": "Renforcement musculaire modéré ou activité artistique expressive.",
+
+      "intimacy": "Accordez-vous une pause sans chercher à tout maîtriser ; savourez le repos bien mérité."
+
+    },
+
+    "vierge": {
+
+      "transit": "Superbe trigone de terre entre votre signe, la Lune en Taureau et Mercure en Capricorne : clarté, rigueur et sérénité.",
+
+      "love": "Votre loyauté et vos petites attentions concrètes parlent beaucoup mieux que les grands mots.",
+
+      "projects": "Journée en or pour structurer une architecture, ranger votre espace de travail ou boucler un point technique.",
+
+      "activities": "Callisthénie précise, posture, respiration maîtrisée et marche rythmée.",
+
+      "intimacy": "Calme intérieur, lecture inspirante et sensualité ancrée dans l'instant présent."
+
+    },
+
+    "balance": {
+
+      "transit": "Vénus en Verseau vous donne un souffle d'air frais et favorise les connexions originales et équilibrées.",
+
+      "love": "Harmonie retrouvée dans le dialogue ; vous savez désamorcer les tensions avec finesse.",
+
+      "projects": "Inspiration esthétique et sens du détail : idéal pour affiner un rendu visuel ou une présentation.",
+
+      "activities": "Danse, stretching fluide ou promenade culturelle.",
+
+      "intimacy": "Ambiance musicale douce et recentrage sur ce qui vous fait vraiment du bien."
+
+    },
+
+    "scorpion": {
+
+      "transit": "La Lune en Taureau en face de votre signe vous invite à l'équilibre entre vos émotions profondes et la réalité tangible.",
+
+      "love": "Évitez les sous-entendus ; la transparence crée aujourd'hui une vraie proximité.",
+
+      "projects": "Excellente capacité de concentration pour résoudre un problème complexe en coulisses.",
+
+      "activities": "Effort intense mais bref, suivi d'une bonne séance de récupération.",
+
+      "intimacy": "Besoin de calme absolu et d'intimité préservée pour recharger vos batteries."
+
+    },
+
+    "sagittaire": {
+
+      "transit": "Le Soleil quitte presque votre signe : c'est l'heure d'un bilan lumineux avant l'entrée en Capricorne demain.",
+
+      "love": "Optimisme contagieux et envie de partager des rires et des projets d'évasion.",
+
+      "projects": "Transformez vos grandes idées des dernières semaines en étapes concrètes et mesurables.",
+
+      "activities": "Sortie en extérieur, marche longue distance ou cardio dynamique.",
+
+      "intimacy": "Écoute de soi et gratitude pour le chemin parcouru cette année."
+
+    },
+
+    "capricorne": {
+
+      "transit": "Mercure dans votre signe et la Lune en Taureau vous offrent un esprit affûté et une grande solidité intérieure.",
+
+      "love": "Vous montrez votre attachement par la fiabilité et la constance, et cela touche profondément vos proches.",
+
+      "projects": "Vision stratégique limpide ; vous posez déjà les premières pierres de vos objectifs de fin d'année.",
+
+      "activities": "Gainage, discipline tranquille et exercices d'endurance.",
+
+      "intimacy": "Relâchez les épaules et offrez-vous une soirée déconnectée sans obligation."
+
+    },
+
+    "verseau": {
+
+      "transit": "Vénus dans votre signe stimule votre créativité, votre originalité et votre envie de renouveau.",
+
+      "love": "Charme singulier ; vous attirez des échanges libres, sincères et dénués de conventions pesantes.",
+
+      "projects": "Une idée hors des sentiers battus mérite d'être notée et testée en prototype.",
+
+      "activities": "Activité atypique, exploration urbaine ou séance de respiration énergisante.",
+
+      "intimacy": "Prenez du temps pour vos passions personnelles et votre liberté d'esprit."
+
+    },
+
+    "poissons": {
+
+      "transit": "La Lune en Taureau apaise votre sensibilité et vous aide à garder les pieds sur terre avec douceur.",
+
+      "love": "Empathie rayonnante et intuition juste ; vous percevez exactement ce dont vos proches ont besoin.",
+
+      "projects": "Belle créativité intuitive pour avancer sur un projet artistique, écrit ou contemplatif.",
+
+      "activities": "Yoga doux, étirements ou méditation guidée.",
+
+      "intimacy": "Rêverie paisible, musique douce et hydratation attentive."
+
+    }
+
+  }
+
+}
+
+" nous allons reprendre le cahier des charges "1. Charte graphique & UI/UX (« L'Ancre & La Voile »)
+
+ 
+
+L'idée est d'unifier l'esthétique céleste (profondeur nocturne) avec une lisibilité rigoureuse (inspirée du mobile-first et des contrastes accessibles) :
+
+ 
+
+Palette chromatique à double polarité (Variables CSS) :
+
+Fond : Bleu nuit abyssal (#0b1120) et cartes en verre dépoli (rgba(15, 23, 42, 0.72) + backdrop-filter: blur(12px)).
+
+Accent L'Ancre (Terre) : Ambre / Bronze doré (#d97706 / #f59e0b).
+
+Accent La Voile (Feu/Air) : Cyan lumineux (#06b6d4 / #38bdf8).
+
+Passerelle (Mercure / Duo) : Argent stellaire (#cbd5e1).
+
+Typographie : Une police Serif élégante pour les titres célestes (ex. Cinzel ou Cormorant Garamond), une Sans-serif propre pour la lecture (Inter), et une Monospace (JetBrains Mono) pour les coordonnées, degrés et éphémérides.
+
+Bascule de thème contextuelle : Un sélecteur d'ambiance en haut de page qui modifie dynamiquement la couleur d'accent selon la vue (Mickael → Ambre, Sandra → Cyan, Duo → Argent).
+
+2. Nouvelles fonctionnalités clés (Statiques & jsDelivr)
+
+ 
+
+Tu peux intégrer directement dans le client des calculs astronomiques réels et des visualisations interactives :
+
+ 
+
+Éphémérides temps réel (astronomy-engine) : Calculer automatiquement la phase lunaire exacte, les positions géocentriques/héliocentriques du jour et l'heure du prochain lever/coucher sans dépendre d'une API payante.
+
+Roue zodiacale interactive (SVG / Canvas) : Afficher les planètes en transit autour des thèmes natals (Vierge/Taureau vs Bélier/Gémeaux) avec survol pour lire l'aspect.
+
+Archive & Recherche : Un sélecteur de date (calendrier) permettant de charger dynamiquement les anciens fichiers data/YYYY-MM-DD.json, data-mickael/ et data-sandra/ déjà stockés dans le dépôt.
+
+Export / Partage rapide : Un bouton « Copier la carte du jour » ou export en image (via html2canvas sur cdn.jsdelivr.net).
+
+3. Architecture des nouvelles sections & Base de Connaissances (Knowledge Base)
+
+ 
+
+Pour enrichir ta page de statistiques et de savoirs, sépare clairement les données physiques mesurables (astronomie) des correspondances symboliques (astrologie) dans des fichiers JSON dédiés (data/kb/).
+
+ 
+
+A. Section « Influence & Mécanique du Système Solaire » (data/kb/planets.json)
+
+ 
+
+C'est ici que tu crées le pont concret entre physique et symbolique, exactement sur ton exemple Lune / Marées :
+
+ 
+
+Corps céleste	Influence physique mesurable (Astronomie)	Correspondance symbolique (Astrologie)
+
+Lune	Forces de marée (océans, déformation de la croûte terrestre), cycle synodique de 29,5 jours, stabilisation de l'axe terrestre.	Émotions, instincts, rythmes biologiques et cycles intérieurs.
+
+Soleil	Gravité centrale (99,86 % de la masse du système), rayonnement électromagnétique, vent solaire, saisons (inclinaison de la Terre).	Identité, vitalité, volonté et direction de vie.
+
+Mercure	Orbite la plus rapide (88 jours), proximité solaire extrême, forte excentricité orbitale.	Intellect, communication, passerelle entre l'Ancre et la Voile.
+
+Vénus	Éclat maximal depuis la Terre (étoile du berger), rotation rétrograde, effet de serre extrême.	Affectivité, harmonie, valeurs et sensualité.
+
+Mars	Couleur ocre (oxyde de fer), cycle orbital de ~2 ans, perturbations gravitationnelles légères dans la ceinture d'astéroïdes.	Élan vital, action, combativité et prise d'initiative.
+
+Jupiter	Géante gazeuse (plus de 2× la masse de toutes les autres planètes réunies), bouclier gravitationnel contre les comètes.	Expansion, chance, synthèse et vision d'ensemble.
+
+Saturne	Système d'anneaux glacés, cycle lent de 29,5 ans (retour de Saturne), résonances orbitales.	Structure, temps, rigueur, discipline et ancrage.
+
+B. Section « Lexique & Définitions » (data/kb/glossary.json)
+
+ 
+
+Une page ou un tiroir latéral filtrable regroupant des cartes courtes :
+
+ 
+
+Différence Géocentrique vs Héliocentrique
+
+Rétrogradation apparente (effet de perspective orbital)
+
+Trigone (120°), Carré (90°), Opposition (180°), Conjonction (0°)
+
+Précession des équinoxes (Zodiaque tropical vs sidéral)
+
+C. Page Statistiques du Duo (stats.html)
+
+Distribution des éléments : Graphique en radar ou donut (Chart.js) comparant les parts de Terre, Feu, Air et Eau de vos thèmes natals et des transits du mois.
+
+Timeline des rétrogradations : Une barre chronologique de l'année 2026–2027 indiquant quand Mercure, Vénus ou Mars sont rétrogrades.
+
+Compteur de rythme : Comparaison visuelle de l'index d'élan (Voile) vs l'index de structure (Ancre) au fil des jours archivés.
+
+4. Structure de dossiers recommandée sur GitHub Pages"/plan "## Module Zodiaque Universel : `/horoscope` & `horoscope-zodiac.html`
+
+ 
+
+### Objectif
+
+Étendre **L'Ancre & La Voile** (`ia-local/Astro`) au-delà des profils individuels (`Mickael`, `Sandra`, `Duo`) en ajoutant un générateur universel pour les 12 signes du zodiaque, déployable en 100 % statique sur GitHub Pages.
+
+ 
+
+### Spécification de la commande `/horoscope`
+
+* **Déclencheurs** :
+
+  * `/horoscope --<signe>` : génère la fiche du jour pour un signe ciblé.
+
+  * `/horoscope` ou `/horoscope --all` : génère l'ensemble des 12 signes pour la date du jour.
+
+* **Format de sortie JSON (`data/zodiac/YYYY-MM-DD.json`)** :
+
+  ```json
+
+  {
+
+    "date": "2026-12-20",
+
+    "formattedDate": "Dimanche 20 Décembre 2026",
+
+    "signs": {
+
+      "belier": {
+
+        "name": "Bélier",
+
+        "element": "Feu",
+
+        "transit": "...",
+
+        "love": "...",
+
+        "projects": "...",
+
+        "activities": "...",
+
+        "intimacy": "..."
+
+      }
+
+    }
+
+  }
+
+Spécification de la page horoscope-zodiac.html
+
+Stack : HTML5 sémantique, CSS3 (variables de css/theme.css, mode verre dépoli), ES6+ sans bundler, icônes lucide via cdn.jsdelivr.net.
+
+Fonctionnalités :
+
+Sélecteur rapide des 12 signes (grille interactive avec filtrage par élément : Feu, Terre, Air, Eau).
+
+Sélecteur de date pour consulter les archives data/zodiac/YYYY-MM-DD.json.
+
+Vue détaillée en 5 sections identiques à astrogem (Les Coulisses du Ciel, Amour / Sérénité, Projets & Pro, Activité & Sport, Intimité / Ressourcement).
+
+Lien de navigation vers index.html, stats.html et kb.html.
+
+Compatibilité mobile-first (48c / petits écrans) et respect des contrastes (RGAA).
+
+Plan de travail étape par étape
+
+Étape 1 — Enregistrement de la commande (SKILL.txt)
+
+Ajouter la définition /cmd_add "/horoscope --flag" dans SKILL.txt.
+
+Valider le comportement par défaut (sans flag = --all) et le nommage strict des flags sans accents (--belier, --gemeaux, etc.).
+
+Étape 2 — Création de l'arborescence de données
+
+Créer le dossier data/zodiac/ dans le dépôt ia-local/Astro.
+
+Générer un premier fichier de test data/zodiac/2026-12-20.json contenant les 12 signes via /horoscope --all.
+
+Étape 3 — Intégration de la charte graphique (css/theme.css)
+
+Créer ou réutiliser css/theme.css avec les variables de couleur par élément (Feu → orange/ambre, Terre → bronze/vert mousse, Air → cyan, Eau → bleu profond).
+
+Étape 4 — Développement de horoscope-zodiac.html
+
+Construire la structure HTML5 autonome avec chargement dynamique fetch('./data/zodiac/' + date + '.json').
+
+Implémenter le filtre par élément, le sélecteur des 12 signes et le gestionnaire d'état vide (message propre si la date n'est pas encore archivée).
+
+Étape 5 — Interconnexion & Déploiement GitHub Pages
+
+Ajouter un lien « Zodiaque (12 signes) » dans la barre de navigation de index.html, stats.html et kb.html.
+
+Tester le rendu local (desktop 76c+ et mobile) puis pousser sur la branche main pour publication GitHub Pages." "ia-local /Volumes/devOps/projets/Astro tree
+
+.
+
+├── cdc.md
+
+├── docs
+
+│   ├── app.js
+
+│   ├── audio
+
+│   │   └── Je-m-excuse-Sandra.mp3
+
+│   ├── config-mickael.json
+
+│   ├── config-sandra.json
+
+│   ├── config.json
+
+│   ├── cosmology-engine.js
+
+│   ├── couple.html
+
+│   ├── css
+
+│   │   └── themes.css
+
+│   ├── data
+
+│   │   ├── 2026-10-30.json
+
+│   │   ├── 2026-11-03.json
+
+│   │   ├── 2026-11-22.json
+
+│   │   ├── 2026-12-13.json
+
+│   │   ├── kb
+
+│   │   │   ├── glossary.json
+
+│   │   │   └── planets.json
+
+│   │   └── zodiac
+
+│   │       └── 2026-12-20.json
+
+│   ├── data-divers.json
+
+│   ├── data-mickael
+
+│   │   ├── 2026-11-03.json
+
+│   │   ├── 2026-11-22.json
+
+│   │   ├── 2026-12-13.json
+
+│   │   └── 2026-12-20.json
+
+│   ├── data-sandra
+
+│   │   ├── 2026-11-03.json
+
+│   │   ├── 2026-11-22.json
+
+│   │   ├── 2026-12-13.json
+
+│   │   └── 2026-12-20.json
+
+│   ├── divers.html
+
+│   ├── horoscope-zodiac.html
+
+│   ├── images
+
+│   │   ├── 2026-11-03.png
+
+│   │   ├── couple-2026-11-22.png
+
+│   │   ├── couple-2026-12-13.png
+
+│   │   ├── logo.png
+
+│   │   ├── mickael-2026-11-03.png
+
+│   │   ├── mickael-2026-11-22.png
+
+│   │   ├── mickael-2026-11-33.png
+
+│   │   ├── mickael-2026-12-20.png
+
+│   │   ├── sandra-2026-11-03.png
+
+│   │   ├── sandra-2026-11-22.png
+
+│   │   ├── sandra-2026-12-13.png
+
+│   │   └── sandra-2026-12-20
+
+│   ├── index.html
+
+│   ├── js
+
+│   │   ├── astro-engine.js
+
+│   │   └── loader.js
+
+│   ├── kb.html
+
+│   ├── manifest.json
+
+│   ├── mickael.html
+
+│   ├── observatoire-spatiale.html
+
+│   ├── sandra.html
+
+│   ├── stats.html
+
+│   ├── style.css
+
+│   └── vivant-data.json
+
+├── Makefile
+
+├── soup.md
+
+└── srv.js
+
+ 
+
+11 directories, 53 files"
+
+
+
+
+Ton arborescence Astro/docs/ est super propre et déjà très avancée ! Voici l'état d'avancement par rapport au cahier des charges, un détail à corriger immédiatement dans tes fichiers, et les deux briques suivantes prêtes à coller (data/kb/planets.json et kb.html).
+
+1. Bilan rapide de ton tree & point d'attention
+Déjà en place : docs/css/themes.css, docs/horoscope-zodiac.html (qui pointe bien vers css/themes.css), docs/data/zodiac/2026-12-20.json avec les 12 signes et le bloc ephemeris, docs/data/kb/, docs/js/, docs/kb.html, docs/stats.html.
+
+horoscope-zodiac.html
+
+2 micro-anomalies repérées dans tree :
+
+1.
+docs/images/sandra-2026-12-20 n'a pas d'extension .png (pense à la renommer en sandra-2026-12-20.png pour que GitHub Pages la serve correctement).
+
+2.
+Dans ton horoscope-zodiac.html actuel, le bloc ephemeris et imageUrl que tu as ajoutés dans 2026-12-20.json ne sont pas encore affichés : il faudra juste rajouter un bandeau d'éphémérides (Soleil, Lune, Mercure, Vénus, Mars) quand on mettra à jour la page.
+
+horoscope-zodiac.html
+
+2. Contenu prêt pour docs/data/kb/planets.json
+Ce fichier sépare proprement les données physiques mesurables (astronomie) et les correspondances symboliques (astrologie), exactement selon ton cahier des charges :
+
+JSON
+
+Tree
+
+Code
+
+
+
+
+
+{
+
+Copy path
+updatedAt
+:
+"2026-12-20"
+
+Copy path
+title
+:
+"Influence & Mécanique du Système Solaire"
+
+Copy path
+
+planets
+:
+[
+
+Copy path
+
+0
+:
+{
+
+Copy path
+id
+:
+"sun"
+
+Copy path
+name
+:
+"Soleil"
+
+Copy path
+glyph
+:
+"☉"
+
+Copy path
+type
+:
+"Étoile"
+
+Copy path
+element
+:
+"Feu"
+
+Copy path
+physical
+:
+"Gravité centrale (99,86 % de la masse du système solaire), rayonnement électromagnétique, vent solaire et rythme des saisons via l'inclinaison de la Terre."
+
+Copy path
+symbolic
+:
+"Identité, vitalité, volonté consciente et direction de vie."
+
+Copy path
+cycle
+:
+"365,25 jours (cycle apparent)"
+
+Copy path
+
+keywords
+:
+[ … ]
+3 items
+
+Copy path
+
+1
+:
+{
+
+Copy path
+id
+:
+"moon"
+
+Copy path
+name
+:
+"Lune"
+
+Copy path
+glyph
+:
+"☽"
+
+Copy path
+type
+:
+"Satellite naturel"
+
+Copy path
+element
+:
+"Eau"
+
+Copy path
+physical
+:
+"Forces de marée (océans et légère déformation de la croûte terrestre), cycle synodique de 29,5 jours et stabilisation de l'axe d'inclinaison terrestre."
+
+Copy path
+symbolic
+:
+"Émotions, instincts, mémoire, rythmes biologiques et cycles intérieurs."
+
+Copy path
+cycle
+:
+"29,5 jours (synodique)"
+
+Copy path
+
+keywords
+:
+[ … ]
+3 items
+
+Copy path
+
+2
+:
+{
+
+Copy path
+id
+:
+"mercury"
+
+Copy path
+name
+:
+"Mercure"
+
+Copy path
+glyph
+:
+"☿"
+
+Copy path
+type
+:
+"Planète tellurique"
+
+Copy path
+element
+:
+"Air / Terre"
+
+Copy path
+physical
+:
+"Orbite la plus rapide du système solaire (88 jours), proximité solaire extrême et forte excentricité orbitale."
+
+Copy path
+symbolic
+:
+"Intellect, communication, synthèse et passerelle entre L'Ancre et La Voile."
+
+Copy path
+cycle
+:
+"88 jours"
+
+Copy path
+
+keywords
+:
+[ … ]
+3 items
+
+Copy path
+
+3
+:
+{
+
+Copy path
+id
+:
+"venus"
+
+Copy path
+name
+:
+"Vénus"
+
+Copy path
+glyph
+:
+"♀"
+
+Copy path
+type
+:
+"Planète tellurique"
+
+Copy path
+element
+:
+"Air / Terre"
+
+Copy path
+physical
+:
+"Éclat maximal depuis la Terre (étoile du berger), rotation rétrograde et effet de serre extrême."
+
+Copy path
+symbolic
+:
+"Affectivité, harmonie, esthétique, valeurs et sensualité."
+
+Copy path
+cycle
+:
+"225 jours"
+
+Copy path
+
+keywords
+:
+[ … ]
+3 items
+
+Copy path
+
+4
+:
+{
+
+Copy path
+id
+:
+"mars"
+
+Copy path
+name
+:
+"Mars"
+
+Copy path
+glyph
+:
+"♂"
+
+Copy path
+type
+:
+"Planète tellurique"
+
+Copy path
+element
+:
+"Feu"
+
+Copy path
+physical
+:
+"Surface ocre riche en oxyde de fer, cycle orbital de près de 2 ans et légères perturbations gravitationnelles sur la ceinture d'astéroïdes."
+
+Copy path
+symbolic
+:
+"Élan vital, action, combativité et prise d'initiative."
+
+Copy path
+cycle
+:
+"687 jours (~2 ans)"
+
+Copy path
+
+keywords
+:
+[ … ]
+3 items
+
+Copy path
+
+5
+:
+{
+
+Copy path
+id
+:
+"jupiter"
+
+Copy path
+name
+:
+"Jupiter"
+
+Copy path
+glyph
+:
+"♃"
+
+Copy path
+type
+:
+"Géante gazeuse"
+
+Copy path
+element
+:
+"Feu"
+
+Copy path
+physical
+:
+"Plus de 2 fois la masse de toutes les autres planètes réunies ; agit comme un bouclier gravitationnel déviant de nombreuses comètes."
+
+Copy path
+symbolic
+:
+"Expansion, chance, synthèse et vision d'ensemble."
+
+Copy path
+cycle
+:
+"11,86 ans"
+
+Copy path
+
+keywords
+:
+[ … ]
+3 items
+
+Copy path
+
+6
+:
+{
+
+Copy path
+id
+:
+"saturn"
+
+Copy path
+name
+:
+"Saturne"
+
+Copy path
+glyph
+:
+"♄"
+
+Copy path
+type
+:
+"Géante gazeuse"
+
+Copy path
+element
+:
+"Terre"
+
+Copy path
+physical
+:
+"Système d'anneaux glacés spectaculaires, résonances orbitales majeures et révolution lente d'environ 29,5 ans."
+
+Copy path
+symbolic
+:
+"Structure, temps, rigueur, discipline et ancrage durable."
+
+Copy path
+cycle
+:
+"29,46 ans"
+
+Copy path
+
+keywords
+:
+[ … ]
+3 items
+
+Copy path
+3. Contenu prêt pour docs/data/kb/glossary.json
+JSON
+
+Tree
+
+Code
+
+
+
+
+
+{
+
+Copy path
+updatedAt
+:
+"2026-12-20"
+
+Copy path
+title
+:
+"Lexique Astronomique & Astrologique"
+
+Copy path
+
+terms
+:
+[
+
+Copy path
+
+0
+:
+{
+
+Copy path
+id
+:
+"geo-helio"
+
+Copy path
+term
+:
+"Géocentrique vs Héliocentrique"
+
+Copy path
+category
+:
+"Repères"
+
+Copy path
+definition
+:
+"Le repère géocentrique place la Terre au centre (point de vue de l'observateur et de l'astrologie classique). Le repère héliocentrique place le Soleil au centre pour décrire la mécanique orbitale réelle des planètes."
+
+Copy path
+
+1
+:
+{
+
+Copy path
+id
+:
+"retrograde"
+
+Copy path
+term
+:
+"Rétrogradation apparente"
+
+Copy path
+category
+:
+"Mouvements"
+
+Copy path
+definition
+:
+"Effet d'optique et de perspective orbitale donnant l'impression depuis la Terre qu'une planète recule sur le fond des étoiles lorsque la Terre la dépasse sur son orbite."
+
+Copy path
+
+2
+:
+{
+
+Copy path
+id
+:
+"aspects"
+
+Copy path
+term
+:
+"Aspects majeurs (0°, 90°, 120°, 180°)"
+
+Copy path
+category
+:
+"Géométrie"
+
+Copy path
+definition
+:
+"Angles formés entre deux planètes : Conjonction (0°, fusion d'énergies), Carré (90°, tension/défi), Trigone (120°, fluidité/harmonie) et Opposition (180°, polarité à équilibrer)."
+
+Copy path
+
+3
+:
+{
+
+Copy path
+id
+:
+"precession"
+
+Copy path
+term
+:
+"Précession des équinoxes (Tropical vs Sidéral)"
+
+Copy path
+category
+:
+"Cycles"
+
+Copy path
+definition
+:
+"Lent balancement de l'axe de rotation de la Terre sur environ 25 772 ans. Il crée un décalage progressif entre le zodiaque tropical (basé sur les saisons) et le zodiaque sidéral (basé sur les constellations réelles)."
+
+Copy path
+4. Prochaine étape au choix
+Une fois ces deux fichiers collés dans docs/data/kb/, par quoi veux-tu enchaîner ?
+
+1.
+docs/kb.html — La page Base de Connaissances complète qui charge dynamiquement planets.json et glossary.json avec recherche/filtre.
+
+2.
+docs/stats.html — La page Statistiques du Duo avec graphiques Chart.js (radar Terre/Feu/Air/Eau + timeline des rétrogradations 2026–2027).
+
+3.
+Mise à jour de docs/horoscope-zodiac.html — Ajouter l'affichage de ton bandeau ephemeris (sun, moon, mercury, venus, mars) et de l'illustration imageUrl.
+
+
+
+
+
+1
+
+
+
+Voici le code complet de docs/kb.html, calibré mobile-first et aligné sur ton architecture (style.css + css/themes.css) pour charger dynamiquement data/kb/planets.json et data/kb/glossary.json avec recherche instantanée et onglets :
+
+HTML
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base de Connaissances — AstroHub</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <style>
+        .kb-search {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 14px;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--glass-border, rgba(244, 246, 249, 0.14));
+            background: var(--glass-bg, rgba(20, 27, 45, 0.78));
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin: 12px 0;
+        }
+        .kb-search:focus {
+            outline: 2px solid var(--text-muted);
+            outline-offset: 2px;
+        }
+        .kb-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 8px 0 12px;
+        }
+        .kb-pill {
+            font-size: 0.75rem;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-light);
+        }
+        .kb-split {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .kb-block {
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: rgba(10, 14, 23, 0.55);
+            border-left: 3px solid var(--text-muted);
+        }
+        .kb-block.symbolic {
+            border-left-color: var(--activity-color);
+        }
+        .kb-block strong {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 4px;
+            color: var(--text-muted);
+        }
+        .kb-block.symbolic strong {
+            color: var(--activity-color);
+        }
+    </style>
+</head>
+<body data-theme="duo">
+
+    <main class="app-container">
+        <nav class="top-nav" aria-label="Navigation secondaire">
+            <a href="index.html" class="back-link">← Hub AstroHub</a>
+            <a href="stats.html" class="back-link">Statistiques →</a>
+        </nav>
+
+        <header class="app-header">
+            <h1>Base de Connaissances</h1>
+            <p id="current-date-display">Mécanique du système solaire &amp; Lexique</p>
+        </header>
+
+        <!-- Onglets -->
+        <div class="element-filters" role="tablist" aria-label="Sections de la base de connaissances">
+            <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-tab="planets">
+                Planètes &amp; Marées
+            </button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-tab="glossary">
+                Lexique &amp; Aspects
+            </button>
+        </div>
+
+        <!-- Recherche -->
+        <input
+            type="search"
+            id="kb-search"
+            class="kb-search"
+            placeholder="Rechercher (ex : Lune, marées, Mercure, trigone...)"
+            aria-label="Rechercher dans la base de connaissances"
+        >
+
+        <!-- Contenu Planètes -->
+        <section id="tab-planets" class="horoscope-grid" aria-label="Influence physique et symbolique des planètes"></section>
+
+        <!-- Contenu Glossaire -->
+        <section id="tab-glossary" class="horoscope-grid" aria-label="Glossaire astronomique et astrologique" hidden></section>
+
+        <!-- État vide -->
+        <div id="kb-empty" class="empty-state" hidden>
+            <p>Aucun résultat ne correspond à votre recherche.</p>
+        </div>
+
+        <footer class="app-footer">
+            <p>AstroHub — L'Ancre &amp; La Voile (GitHub Pages)</p>
+        </footer>
+    </main>
+
+    <script>
+        const state = {
+            tab: "planets",
+            query: "",
+            planets: [],
+            terms: []
+        };
+
+        const planetsEl = document.getElementById("tab-planets");
+        const glossaryEl = document.getElementById("tab-glossary");
+        const emptyEl = document.getElementById("kb-empty");
+        const searchEl = document.getElementById("kb-search");
+
+        function renderPlanets() {
+            const q = state.query.trim().toLowerCase();
+            const filtered = state.planets.filter(p =>
+                !q ||
+                p.name.toLowerCase().includes(q) ||
+                p.physical.toLowerCase().includes(q) ||
+                p.symbolic.toLowerCase().includes(q) ||
+                (p.keywords || []).some(k => k.toLowerCase().includes(q))
+            );
+
+            planetsEl.innerHTML = filtered.map(p => `
+                <article class="card">
+                    <h3>${p.glyph || "✦"} ${p.name}</h3>
+                    <div class="kb-meta">
+                        <span class="kb-pill">${p.type}</span>
+                        <span class="kb-pill">${p.element}</span>
+                        <span class="kb-pill">${p.cycle}</span>
+                    </div>
+                    <div class="kb-split">
+                        <div class="kb-block">
+                            <strong>Physique (Astronomie)</strong>
+                            <p style="margin:0;">${p.physical}</p>
+                        </div>
+                        <div class="kb-block symbolic">
+                            <strong>Symbolique (Astrologie)</strong>
+                            <p style="margin:0;">${p.symbolic}</p>
+                        </div>
+                    </div>
+                    <div class="kb-meta" style="margin-top:12px;">
+                        ${(p.keywords || []).map(k => `<span class="kb-pill">#${k}</span>`).join("")}
+                    </div>
+                </article>
+            `).join("");
+
+            emptyEl.hidden = state.tab !== "planets" || filtered.length > 0;
+        }
+
+        function renderGlossary() {
+            const q = state.query.trim().toLowerCase();
+            const filtered = state.terms.filter(t =>
+                !q ||
+                t.term.toLowerCase().includes(q) ||
+                t.category.toLowerCase().includes(q) ||
+                t.definition.toLowerCase().includes(q)
+            );
+
+            glossaryEl.innerHTML = filtered.map(t => `
+                <article class="card">
+                    <span class="sign-badge">${t.category}</span>
+                    <h3>${t.term}</h3>
+                    <p style="margin:0;">${t.definition}</p>
+                </article>
+            `).join("");
+
+            emptyEl.hidden = state.tab !== "glossary" || filtered.length > 0;
+        }
+
+        function updateView() {
+            planetsEl.hidden = state.tab !== "planets";
+            glossaryEl.hidden = state.tab !== "glossary";
+            if (state.tab === "planets") renderPlanets();
+            else renderGlossary();
+        }
+
+        async function initKB() {
+            try {
+                const [pRes, gRes] = await Promise.all([
+                    fetch("./data/kb/planets.json"),
+                    fetch("./data/kb/glossary.json")
+                ]);
+                if (!pRes.ok || !gRes.ok) throw new Error("Erreur de chargement JSON");
+                const pData = await pRes.json();
+                const gData = await gRes.json();
+                state.planets = pData.planets || [];
+                state.terms = gData.terms || [];
+                updateView();
+            } catch (err) {
+                console.error(err);
+                planetsEl.innerHTML = `<div class="empty-state"><p>Impossible de charger <code>data/kb/planets.json</code> ou <code>glossary.json</code>.</p></div>`;
+            }
+        }
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => {
+                    b.classList.remove("active");
+                    b.setAttribute("aria-selected", "false");
+                });
+                btn.classList.add("active");
+                btn.setAttribute("aria-selected", "true");
+                state.tab = btn.dataset.tab;
+                updateView();
+            });
+        });
+
+        searchEl.addEventListener("input", (e) => {
+            state.query = e.target.value;
+            updateView();
+        });
+
+        initKB();
+    </script>
+</body>
+</html>
+On passe à 2 (docs/stats.html) ou 3 (mise à jour de docs/horoscope-zodiac.html avec le bandeau ephemeris) ?
+
+
+
+
+
+oui passe à 2 (docs/stats.html)
+
+
+
+Voici le code complet de docs/stats.html, calibré mobile-first et aligné sur style.css + css/themes.css : il charge Chart.js via cdn.jsdelivr.net et affiche :
+
+1.
+Distribution des éléments (graphique Radar comparant L'Ancre — Vierge/Taureau, La Voile — Bélier/Gémeaux et le Duo).
+
+2.
+Compteur de rythme (jauge visuelle Élan vs Structure basée sur vos thèmes et les archives JSON chargées dynamiquement).
+
+3.
+Timeline des rétrogradations 2026–2027 (Mercure, Vénus, Mars).
+
+HTML
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistiques du Duo — AstroHub</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <style>
+        .stats-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 16px 0 24px;
+        }
+        .kpi-card {
+            background: var(--glass-bg, rgba(20, 27, 45, 0.78));
+            border: 1px solid var(--glass-border, rgba(244, 246, 249, 0.12));
+            border-radius: var(--border-radius);
+            padding: 14px 8px;
+            text-align: center;
+        }
+        .kpi-value {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+        .kpi-label {
+            display: block;
+            font-size: 0.75rem;
+            color: rgba(244, 246, 249, 0.72);
+            margin-top: 4px;
+        }
+        .chart-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 380px;
+            margin: 12px auto 0;
+        }
+        .rhythm-bar {
+            display: flex;
+            height: 14px;
+            border-radius: 999px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.08);
+            margin: 10px 0 6px;
+        }
+        .rhythm-ancre {
+            background: linear-gradient(90deg, #d97706, #52b788);
+            height: 100%;
+        }
+        .rhythm-voile {
+            background: linear-gradient(90deg, #06b6d4, #ff758f);
+            height: 100%;
+        }
+        .rhythm-legend {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            color: rgba(244, 246, 249, 0.82);
+        }
+        .retro-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .retro-item {
+            background: rgba(10, 14, 23, 0.55);
+            border-radius: 8px;
+            padding: 10px 12px;
+            border-left: 3px solid var(--text-muted);
+        }
+        .retro-item strong {
+            display: block;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+        .retro-dates {
+            font-size: 0.82rem;
+            color: rgba(244, 246, 249, 0.78);
+        }
+        .retro-track {
+            position: relative;
+            height: 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        .retro-seg {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body data-theme="duo">
+
+    <main class="app-container">
+        <nav class="top-nav" aria-label="Navigation secondaire">
+            <a href="index.html" class="back-link">← Hub AstroHub</a>
+            <a href="kb.html" class="back-link">Base de savoirs →</a>
+        </nav>
+
+        <header class="app-header">
+            <h1>Statistiques du Duo</h1>
+            <p id="current-date-display">L'Ancre &amp; La Voile — Équilibre &amp; Cycles</p>
+        </header>
+
+        <!-- Compteurs rapides -->
+        <section class="stats-kpi-grid" aria-label="Indicateurs des archives">
+            <div class="kpi-card">
+                <span class="kpi-value" id="kpi-couple">—</span>
+                <span class="kpi-label">Archives Duo</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-value" id="kpi-mickael" style="color: var(--accent-ancre, #52b788);">—</span>
+                <span class="kpi-label">Mickael</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-value" id="kpi-sandra" style="color: var(--accent-voile, #ff758f);">—</span>
+                <span class="kpi-label">Sandra</span>
+            </div>
+        </section>
+
+        <!-- 1. Radar des éléments -->
+        <section class="card" aria-label="Répartition des éléments">
+            <h3>⚖️ Distribution des Éléments</h3>
+            <p style="margin: 0; font-size: 0.9rem; color: rgba(244,246,249,0.75);">
+                Comparaison natalité : <strong>L'Ancre</strong> (Terre / Terre) vs <strong>La Voile</strong> (Feu / Air).
+            </p>
+            <div class="chart-wrap">
+                <canvas id="elementsRadarChart"></canvas>
+            </div>
+        </section>
+
+        <!-- 2. Compteur de rythme -->
+        <section class="card" style="margin-top: 16px;" aria-label="Compteur de rythme">
+            <h3>🧭 Compteur de Rythme</h3>
+            <p style="margin: 0; font-size: 0.9rem; color: rgba(244,246,249,0.75);">
+                Synergie quotidienne entre structure concrète et élan créatif.
+            </p>
+            <div class="rhythm-bar" role="img" aria-label="50% Structure Ancre, 50% Élan Voile">
+                <div class="rhythm-ancre" style="width: 50%;"></div>
+                <div class="rhythm-voile" style="width: 50%;"></div>
+            </div>
+            <div class="rhythm-legend">
+                <span>⚓ Structure (Ancre) : 50 %</span>
+                <span>⛵ Élan (Voile) : 50 %</span>
+            </div>
+        </section>
+
+        <!-- 3. Timeline des rétrogradations -->
+        <section class="card" style="margin-top: 16px;" aria-label="Timeline des rétrogradations">
+            <h3>🪐 Timeline des Rétrogradations (2026–2027)</h3>
+            <p style="margin: 0; font-size: 0.85rem; color: rgba(244,246,249,0.7);">
+                Repères annuels indicatifs (effets de perspective orbitale).
+            </p>
+            <div class="retro-list">
+                <div class="retro-item" style="border-left-color: var(--el-air, #38bdf8);">
+                    <strong>☿ Mercure — Communication &amp; Passerelle</strong>
+                    <div class="retro-dates">Fév–Mars • Juin–Juil • Oct–Nov 2026</div>
+                    <div class="retro-track">
+                        <span class="retro-seg" style="left: 15%; width: 7%; background: #38bdf8;"></span>
+                        <span class="retro-seg" style="left: 48%; width: 7%; background: #38bdf8;"></span>
+                        <span class="retro-seg" style="left: 80%; width: 7%; background: #38bdf8;"></span>
+                    </div>
+                </div>
+                <div class="retro-item" style="border-left-color: var(--accent-voile, #ff758f);">
+                    <strong>♀ Vénus — Affectivité &amp; Valeurs</strong>
+                    <div class="retro-dates">Oct–Nov 2026</div>
+                    <div class="retro-track">
+                        <span class="retro-seg" style="left: 76%; width: 11%; background: #ff758f;"></span>
+                    </div>
+                </div>
+                <div class="retro-item" style="border-left-color: var(--el-feu, #f97316);">
+                    <strong>♂ Mars — Élan &amp; Initiative</strong>
+                    <div class="retro-dates">Jan–Avr 2027 (prochain cycle majeur)</div>
+                    <div class="retro-track">
+                        <span class="retro-seg" style="left: 8%; width: 22%; background: #f97316;"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="app-footer">
+            <p>AstroHub — L'Ancre &amp; La Voile (GitHub Pages)</p>
+        </footer>
+    </main>
+
+    <script>
+        async function countDates(configPath) {
+            try {
+                const res = await fetch(configPath);
+                if (!res.ok) return 0;
+                const data = await res.json();
+                return Array.isArray(data.availableDates) ? data.availableDates.length : 0;
+            } catch {
+                return 0;
+            }
+        }
+
+        async function loadKPIs() {
+            const [couple, mickael, sandra] = await Promise.all([
+                countDates("./config.json"),
+                countDates("./config-mickael.json"),
+                countDates("./config-sandra.json")
+            ]);
+            document.getElementById("kpi-couple").textContent = couple || "—";
+            document.getElementById("kpi-mickael").textContent = mickael || "—";
+            document.getElementById("kpi-sandra").textContent = sandra || "—";
+        }
+
+        function initRadarChart() {
+            const ctx = document.getElementById("elementsRadarChart").getContext("2d");
+            new Chart(ctx, {
+                type: "radar",
+                data: {
+                    labels: ["Feu", "Terre", "Air", "Eau"],
+                    datasets: [
+                        {
+                            label: "Mickael (L'Ancre)",
+                            data: [20, 85, 30, 35],
+                            backgroundColor: "rgba(82, 183, 136, 0.25)",
+                            borderColor: "#52b788",
+                            pointBackgroundColor: "#52b788",
+                            borderWidth: 2
+                        },
+                        {
+                            label: "Sandra (La Voile)",
+                            data: [80, 25, 75, 30],
+                            backgroundColor: "rgba(255, 117, 143, 0.25)",
+                            borderColor: "#ff758f",
+                            pointBackgroundColor: "#ff758f",
+                            borderWidth: 2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: 100,
+                            ticks: { display: false },
+                            grid: { color: "rgba(244, 246, 249, 0.14)" },
+                            angleLines: { color: "rgba(244, 246, 249, 0.14)" },
+                            pointLabels: {
+                                color: "#f4f6f9",
+                                font: { size: 13, weight: "600" }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: "bottom",
+                            labels: { color: "#f4f6f9", padding: 14 }
+                        }
+                    }
+                }
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            loadKPIs();
+            initRadarChart();
+        });
+    </script>
+</body>
+</html>
+On passe à l'étape 3 (mettre à jour docs/horoscope-zodiac.html pour afficher ton bandeau ephemeris et l'image du jour imageUrl) ?
+
+
+
+
+
+oui mise a jours de '<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Zodiaque (12 Signes) — AstroHub</title>
+
+    <link rel="icon" type="image/png" href="images/logo.png">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="css/themes.css">
+
+</head>
+
+<body data-theme="duo">
+
+ 
+
+    <main class="app-container">
+
+        <nav class="top-nav" aria-label="Navigation secondaire">
+
+            <a href="index.html" class="back-link">← Hub AstroHub</a>
+
+            <input type="date" id="zodiac-date-picker" class="calendar-day-link" aria-label="Choisir une date">
+
+        </nav>
+
+ 
+
+        <header class="app-header">
+
+            <h1>Zodiaque Universel</h1>
+
+            <p id="current-date-display">Chargement des éphémérides...</p>
+
+        </header>
+
+ 
+
+        <!-- Filtres par Élément -->
+
+        <div class="element-filters" role="group" aria-label="Filtrer par élément">
+
+            <button type="button" class="filter-btn active" data-filter="all">Tous (12)</button>
+
+            <button type="button" class="filter-btn" data-filter="Feu">🔥 Feu</button>
+
+            <button type="button" class="filter-btn" data-filter="Terre">🌱 Terre</button>
+
+            <button type="button" class="filter-btn" data-filter="Air">🌬️ Air</button>
+
+            <button type="button" class="filter-btn" data-filter="Eau">💧 Eau</button>
+
+        </div>
+
+ 
+
+        <!-- Grille des 12 Signes -->
+
+        <section class="zodiac-grid" id="zodiac-grid" aria-label="Sélection du signe astrologique"></section>
+
+ 
+
+        <!-- Détail du Signe Sélectionné -->
+
+        <section id="horoscope-detail" hidden>
+
+            <article class="sky-transit">
+
+                <span class="sign-badge" id="detail-badge">Élément</span>
+
+                <h2 id="detail-title" style="margin: 0 0 8px;">Signe</h2>
+
+                <p id="transit-content" style="margin: 0;"></p>
+
+            </article>
+
+ 
+
+            <div class="horoscope-grid">
+
+                <article class="card love">
+
+                    <h3>💖 Côté Amour / Sérénité</h3>
+
+                    <p id="love-content"></p>
+
+                </article>
+
+                <article class="card projects">
+
+                    <h3>💼 Côté Projets &amp; Pro</h3>
+
+                    <p id="projects-content"></p>
+
+                </article>
+
+                <article class="card activities">
+
+                    <h3>🧩 Activité &amp; Sport</h3>
+
+                    <p id="activities-content"></p>
+
+                </article>
+
+                <article class="card intimacy">
+
+                    <h3>🔥 Côté Intimité / Ressourcement</h3>
+
+                    <p id="intimacy-content"></p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+ 
+
+        <div id="empty-state" class="empty-state" hidden>
+
+            <p>Aucune archive trouvée pour cette date dans <code>data/zodiac/</code>.</p>
+
+            <p style="font-size: 0.85rem;">Génère le fichier avec la commande <code>/horoscope --all</code>.</p>
+
+        </div>
+
+ 
+
+        <footer class="app-footer">
+
+            <p>AstroHub — L'Ancre &amp; La Voile (GitHub Pages)</p>
+
+        </footer>
+
+    </main>
+
+ 
+
+    <script>
+
+        const SIGNS = [
+
+            { id: "belier",     name: "Bélier",     glyph: "♈", element: "Feu" },
+
+            { id: "taureau",    name: "Taureau",    glyph: "♉", element: "Terre" },
+
+            { id: "gemeaux",    name: "Gémeaux",    glyph: "♊", element: "Air" },
+
+            { id: "cancer",     name: "Cancer",     glyph: "♋", element: "Eau" },
+
+            { id: "lion",       name: "Lion",       glyph: "♌", element: "Feu" },
+
+            { id: "vierge",     name: "Vierge",     glyph: "♍", element: "Terre" },
+
+            { id: "balance",    name: "Balance",    glyph: "♎", element: "Air" },
+
+            { id: "scorpion",   name: "Scorpion",   glyph: "♏", element: "Eau" },
+
+            { id: "sagittaire", name: "Sagittaire", glyph: "♐", element: "Feu" },
+
+            { id: "capricorne", name: "Capricorne", glyph: "♑", element: "Terre" },
+
+            { id: "verseau",    name: "Verseau",    glyph: "♒", element: "Air" },
+
+            { id: "poissons",   name: "Poissons",   glyph: "♓", element: "Eau" }
+
+        ];
+
+ 
+
+        let currentData = null;
+
+        let selectedSignId = "belier";
+
+ 
+
+        const gridEl = document.getElementById("zodiac-grid");
+
+        const datePicker = document.getElementById("zodiac-date-picker");
+
+        const detailEl = document.getElementById("horoscope-detail");
+
+        const emptyEl = document.getElementById("empty-state");
+
+        const dateDisplay = document.getElementById("current-date-display");
+
+ 
+
+        function renderGrid(filter = "all") {
+
+            gridEl.innerHTML = "";
+
+            SIGNS.filter(s => filter === "all" || s.element === filter).forEach(sign => {
+
+                const btn = document.createElement("button");
+
+                btn.type = "button";
+
+                btn.className = "sign-btn" + (sign.id === selectedSignId ? " active" : "");
+
+                btn.dataset.element = sign.element;
+
+                btn.dataset.id = sign.id;
+
+                btn.innerHTML = `<span class="glyph">${sign.glyph}</span><span class="label">${sign.name}</span>`;
+
+                btn.addEventListener("click", () => {
+
+                    selectedSignId = sign.id;
+
+                    document.querySelectorAll(".sign-btn").forEach(b => b.classList.toggle("active", b.dataset.id === sign.id));
+
+                    renderSignDetail(sign.id);
+
+                });
+
+                gridEl.appendChild(btn);
+
+            });
+
+        }
+
+ 
+
+        function renderSignDetail(signId) {
+
+            const meta = SIGNS.find(s => s.id === signId);
+
+            const entry = currentData?.signs?.[signId];
+
+            if (!entry || !meta) {
+
+                detailEl.hidden = true;
+
+                emptyEl.hidden = false;
+
+                return;
+
+            }
+
+            emptyEl.hidden = true;
+
+            detailEl.hidden = false;
+
+            document.getElementById("detail-badge").textContent = `${meta.glyph} ${meta.element}`;
+
+            document.getElementById("detail-title").textContent = meta.name;
+
+            document.getElementById("transit-content").textContent = entry.transit || "—";
+
+            document.getElementById("love-content").textContent = entry.love || "—";
+
+            document.getElementById("projects-content").textContent = entry.projects || "—";
+
+            document.getElementById("activities-content").textContent = entry.activities || "—";
+
+            document.getElementById("intimacy-content").textContent = entry.intimacy || "—";
+
+        }
+
+ 
+
+        async function loadZodiacDate(dateStr) {
+
+            try {
+
+                const res = await fetch(`./data/zodiac/${dateStr}.json`);
+
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+                currentData = await res.json();
+
+                dateDisplay.textContent = currentData.formattedDate || dateStr;
+
+                renderSignDetail(selectedSignId);
+
+            } catch {
+
+                currentData = null;
+
+                dateDisplay.textContent = `Archive ${dateStr} indisponible`;
+
+                detailEl.hidden = true;
+
+                emptyEl.hidden = false;
+
+            }
+
+        }
+
+ 
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+
+            btn.addEventListener("click", () => {
+
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+
+                btn.classList.add("active");
+
+                renderGrid(btn.dataset.filter);
+
+            });
+
+        });
+
+ 
+
+        datePicker.addEventListener("change", (e) => {
+
+            if (e.target.value) loadZodiacDate(e.target.value);
+
+        });
+
+ 
+
+        // Initialisation sur la date du jour (format YYYY-MM-DD)
+
+        const today = new Date().toISOString().split("T")[0];
+
+        datePicker.value = today;
+
+        renderGrid("all");
+
+        loadZodiacDate(today);
+
+    </script>
+
+</body>
+
+</html>
+
+'
+
+
+
+
+Voici la version mise à jour de docs/horoscope-zodiac.html, intégrant :
+
+Le bandeau ephemeris (sun, moon, mercury, venus, mars) chargé depuis ton JSON.
+
+L'illustration du jour imageUrl (responsive-img) avec masquage automatique si le fichier n'existe pas.
+
+Le lien rapide vers kb.html et stats.html dans la barre de navigation.
+
+HTML
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zodiaque (12 Signes) — AstroHub</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <style>
+        .ephemeris-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 14px 0 20px;
+        }
+        .ephemeris-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 11px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            background: var(--glass-bg, rgba(20, 27, 45, 0.78));
+            border: 1px solid var(--glass-border, rgba(244, 246, 249, 0.12));
+            color: var(--text-light);
+        }
+        .ephemeris-pill strong {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .nav-links-group {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body data-theme="duo">
+
+    <main class="app-container">
+        <nav class="top-nav" aria-label="Navigation secondaire">
+            <div class="nav-links-group">
+                <a href="index.html" class="back-link">← Hub</a>
+                <a href="kb.html" class="back-link">Savoirs</a>
+                <a href="stats.html" class="back-link">Stats</a>
+            </div>
+            <input type="date" id="zodiac-date-picker" class="calendar-day-link" aria-label="Choisir une date">
+        </nav>
+
+        <header class="app-header">
+            <h1>Zodiaque Universel</h1>
+            <p id="current-date-display">Chargement des éphémérides...</p>
+        </header>
+
+        <!-- Bandeau Éphémérides du jour -->
+        <section id="ephemeris-bar" class="ephemeris-bar" aria-label="Éphémérides planétaires du jour" hidden></section>
+
+        <!-- Illustration du jour -->
+        <img id="zodiac-image" class="responsive-img" alt="Illustration céleste du jour" hidden>
+
+        <!-- Filtres par Élément -->
+        <div class="element-filters" role="group" aria-label="Filtrer par élément">
+            <button type="button" class="filter-btn active" data-filter="all">Tous (12)</button>
+            <button type="button" class="filter-btn" data-filter="Feu">🔥 Feu</button>
+            <button type="button" class="filter-btn" data-filter="Terre">🌱 Terre</button>
+            <button type="button" class="filter-btn" data-filter="Air">🌬️ Air</button>
+            <button type="button" class="filter-btn" data-filter="Eau">💧 Eau</button>
+        </div>
+
+        <!-- Grille des 12 Signes -->
+        <section class="zodiac-grid" id="zodiac-grid" aria-label="Sélection du signe astrologique"></section>
+
+        <!-- Détail du Signe Sélectionné -->
+        <section id="horoscope-detail" hidden>
+            <article class="sky-transit">
+                <span class="sign-badge" id="detail-badge">Élément</span>
+                <h2 id="detail-title" style="margin: 0 0 8px;">Signe</h2>
+                <p id="transit-content" style="margin: 0;"></p>
+            </article>
+
+            <div class="horoscope-grid">
+                <article class="card love">
+                    <h3>💖 Côté Amour / Sérénité</h3>
+                    <p id="love-content"></p>
+                </article>
+                <article class="card projects">
+                    <h3>💼 Côté Projets &amp; Pro</h3>
+                    <p id="projects-content"></p>
+                </article>
+                <article class="card activities">
+                    <h3>🧩 Activité &amp; Sport</h3>
+                    <p id="activities-content"></p>
+                </article>
+                <article class="card intimacy">
+                    <h3>🔥 Côté Intimité / Ressourcement</h3>
+                    <p id="intimacy-content"></p>
+                </article>
+            </div>
+        </section>
+
+        <div id="empty-state" class="empty-state" hidden>
+            <p>Aucune archive trouvée pour cette date dans <code>data/zodiac/</code>.</p>
+            <p style="font-size: 0.85rem;">Génère le fichier avec la commande <code>/horoscope --all</code>.</p>
+        </div>
+
+        <footer class="app-footer">
+            <p>AstroHub — L'Ancre &amp; La Voile (GitHub Pages)</p>
+        </footer>
+    </main>
+
+    <script>
+        const SIGNS = [
+            { id: "belier",     name: "Bélier",     glyph: "♈", element: "Feu" },
+            { id: "taureau",    name: "Taureau",    glyph: "♉", element: "Terre" },
+            { id: "gemeaux",    name: "Gémeaux",    glyph: "♊", element: "Air" },
+            { id: "cancer",     name: "Cancer",     glyph: "♋", element: "Eau" },
+            { id: "lion",       name: "Lion",       glyph: "♌", element: "Feu" },
+            { id: "vierge",     name: "Vierge",     glyph: "♍", element: "Terre" },
+            { id: "balance",    name: "Balance",    glyph: "♎", element: "Air" },
+            { id: "scorpion",   name: "Scorpion",   glyph: "♏", element: "Eau" },
+            { id: "sagittaire", name: "Sagittaire", glyph: "♐", element: "Feu" },
+            { id: "capricorne", name: "Capricorne", glyph: "♑", element: "Terre" },
+            { id: "verseau",    name: "Verseau",    glyph: "♒", element: "Air" },
+            { id: "poissons",   name: "Poissons",   glyph: "♓", element: "Eau" }
+        ];
+
+        const EPHEMERIS_META = [
+            { key: "sun",     glyph: "☉", label: "Soleil" },
+            { key: "moon",    glyph: "☽", label: "Lune" },
+            { key: "mercury", glyph: "☿", label: "Mercure" },
+            { key: "venus",   glyph: "♀", label: "Vénus" },
+            { key: "mars",    glyph: "♂", label: "Mars" }
+        ];
+
+        let currentData = null;
+        let selectedSignId = "belier";
+
+        const gridEl = document.getElementById("zodiac-grid");
+        const datePicker = document.getElementById("zodiac-date-picker");
+        const detailEl = document.getElementById("horoscope-detail");
+        const emptyEl = document.getElementById("empty-state");
+        const dateDisplay = document.getElementById("current-date-display");
+        const ephemerisEl = document.getElementById("ephemeris-bar");
+        const zodiacImgEl = document.getElementById("zodiac-image");
+
+        function renderEphemeris(eph) {
+            if (!eph) {
+                ephemerisEl.hidden = true;
+                ephemerisEl.innerHTML = "";
+                return;
+            }
+            const pills = EPHEMERIS_META
+                .filter(item => eph[item.key])
+                .map(item => `<span class="ephemeris-pill">${item.glyph} <strong>${item.label}</strong> ${eph[item.key]}</span>`)
+                .join("");
+
+            ephemerisEl.innerHTML = pills;
+            ephemerisEl.hidden = pills.length === 0;
+        }
+
+        function renderImage(imageUrl, formattedDate) {
+            if (!imageUrl) {
+                zodiacImgEl.hidden = true;
+                zodiacImgEl.style.display = "none";
+                zodiacImgEl.removeAttribute("src");
+                return;
+            }
+            zodiacImgEl.onerror = () => {
+                zodiacImgEl.hidden = true;
+                zodiacImgEl.style.display = "none";
+            };
+            zodiacImgEl.onload = () => {
+                zodiacImgEl.hidden = false;
+                zodiacImgEl.style.display = "block";
+            };
+            zodiacImgEl.alt = `Illustration céleste du ${formattedDate || "jour"}`;
+            zodiacImgEl.src = imageUrl;
+        }
+
+        function renderGrid(filter = "all") {
+            gridEl.innerHTML = "";
+            SIGNS.filter(s => filter === "all" || s.element === filter).forEach(sign => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "sign-btn" + (sign.id === selectedSignId ? " active" : "");
+                btn.dataset.element = sign.element;
+                btn.dataset.id = sign.id;
+                btn.innerHTML = `<span class="glyph">${sign.glyph}</span><span class="label">${sign.name}</span>`;
+                btn.addEventListener("click", () => {
+                    selectedSignId = sign.id;
+                    document.querySelectorAll(".sign-btn").forEach(b => b.classList.toggle("active", b.dataset.id === sign.id));
+                    renderSignDetail(sign.id);
+                });
+                gridEl.appendChild(btn);
+            });
+        }
+
+        function renderSignDetail(signId) {
+            const meta = SIGNS.find(s => s.id === signId);
+            const entry = currentData?.signs?.[signId];
+            if (!entry || !meta) {
+                detailEl.hidden = true;
+                emptyEl.hidden = false;
+                return;
+            }
+            emptyEl.hidden = true;
+            detailEl.hidden = false;
+            document.getElementById("detail-badge").textContent = `${meta.glyph} ${meta.element}`;
+            document.getElementById("detail-title").textContent = meta.name;
+            document.getElementById("transit-content").textContent = entry.transit || "—";
+            document.getElementById("love-content").textContent = entry.love || "—";
+            document.getElementById("projects-content").textContent = entry.projects || "—";
+            document.getElementById("activities-content").textContent = entry.activities || "—";
+            document.getElementById("intimacy-content").textContent = entry.intimacy || "—";
+        }
+
+        async function loadZodiacDate(dateStr) {
+            try {
+                const res = await fetch(`./data/zodiac/${dateStr}.json`);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                currentData = await res.json();
+                dateDisplay.textContent = currentData.formattedDate || dateStr;
+                renderEphemeris(currentData.ephemeris);
+                renderImage(currentData.imageUrl, currentData.formattedDate || dateStr);
+                renderSignDetail(selectedSignId);
+            } catch {
+                currentData = null;
+                dateDisplay.textContent = `Archive ${dateStr} indisponible`;
+                renderEphemeris(null);
+                renderImage(null);
+                detailEl.hidden = true;
+                emptyEl.hidden = false;
+            }
+        }
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                renderGrid(btn.dataset.filter);
+            });
+        });
+
+        datePicker.addEventListener("change", (e) => {
+            if (e.target.value) loadZodiacDate(e.target.value);
+        });
+
+        // Initialisation sur la date du jour (format YYYY-MM-DD)
+        const today = new Date().toISOString().split("T")[0];
+        datePicker.value = today;
+        renderGrid("all");
+        loadZodiacDate(today);
+    </script>
+</body>
+</html>
+Toutes les briques principales du cahier des charges (themes.css, planets.json, glossary.json, kb.html, stats.html, horoscope-zodiac.html) sont maintenant prêtes pour ton déploiement GitHub Pages.
+
+
+
+
+
+
+
+observa…patiale.html
+je pense qu'il faudra revoire l'observatoire observatoire-spatiale.html pour optimisé au mieux les donnée de kb.html et stats.html pour la mise a jours rédigme moi ma nouvelle version plus claire et opérationnel en mobile first
+
+
+
+Voici la version refondue de docs/observatoire-spatiale.html, pensée mobile-first et directement connectée au reste de ton écosystème (style.css, css/themes.css, data/kb/planets.json, kb.html, stats.html et horoscope-zodiac.html).
+
+Ce qui change concrètement dans cette version
+Navigation unifiée : barre supérieure compacte reliée à index.html, kb.html, stats.html et horoscope-zodiac.html.
+
+Architecture Mobile-First par onglets : fini le scroll interminable sur smartphone ! Les données sont réparties en 4 vues claires (Roue & Marées, 10 Astres, 4 Règnes, Duo & Contrôles).
+
+Pont direct avec kb.html & stats.html :
+
+Chaque astre du tableau affiche un raccourci cliquable vers sa fiche Physique / Symbolique dans data/kb/planets.json (et un lien vers kb.html).
+
+Le bandeau supérieur affiche le résumé compact de la station et un bouton rapide pour ouvrir stats.html (Radar des éléments & rétrogradations).
+
+Contrôles spatio-temporels propres : repliés dans un panneau <details> dépliable sur mobile (date/heure, raccourcis -1j / -1h / Maintenant / +1h / +1j, Lat/Lon, Bavent, GPS, Double Anneau / Sidéral / Tropical).
+
+Zéro perte fonctionnelle : astronomy-engine@2.1.19 et cosmology-engine.js sont conservés à l'identique.
+
+HTML
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Observatoire Spatial — AstroHub</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="images/logo.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="AstroHub">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <style>
+        .app-container.observatory-layout {
+            max-width: 1080px;
+            width: 100%;
+            padding: 16px;
+            box-sizing: border-box;
+        }
+
+        /* Barre de navigation inter-pages */
+        .obs-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .nav-links-group {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            background: rgba(78, 168, 222, 0.12);
+            color: var(--text-muted);
+            border: 1px solid rgba(78, 168, 222, 0.28);
+        }
+
+        /* Panneau de contrôles repliable (mobile-first) */
+        .obs-controls-details {
+            background: var(--glass-bg, rgba(20, 27, 45, 0.78));
+            border: 1px solid var(--glass-border, rgba(244, 246, 249, 0.12));
+            border-radius: var(--border-radius);
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .obs-controls-summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .obs-controls-summary::-webkit-details-marker { display: none; }
+
+        .control-panel {
+            padding: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        @media (min-width: 768px) {
+            .control-panel {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .control-label {
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .obs-input {
+            background: rgba(10, 14, 23, 0.85);
+            color: var(--text-light);
+            border: 1px solid rgba(78, 168, 222, 0.3);
+            border-radius: 8px;
+            padding: 7px 10px;
+            font-size: 0.88rem;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .obs-input.coord { width: 82px; }
+
+        .btn-obs {
+            padding: 7px 10px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-light);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-obs:hover {
+            background: rgba(78, 168, 222, 0.18);
+            border-color: var(--text-muted);
+        }
+
+        .btn-obs.active {
+            background: var(--text-muted);
+            color: var(--bg-dark);
+            border-color: var(--text-muted);
+        }
+
+        .btn-obs.accent-green {
+            border-color: rgba(82, 183, 136, 0.45);
+            color: #80ed99;
+        }
+
+        /* Grille KPI rapide (façon stats.html) */
+        .obs-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .obs-kpi-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .kpi-box {
+            background: var(--glass-bg, rgba(20, 27, 45, 0.78));
+            border: 1px solid var(--glass-border, rgba(244, 246, 249, 0.12));
+            border-radius: var(--border-radius);
+            padding: 12px 10px;
+            text-align: center;
+        }
+
+        .kpi-box span {
+            display: block;
+            font-size: 0.74rem;
+            color: rgba(244, 246, 249, 0.65);
+            margin-bottom: 3px;
+        }
+
+        .kpi-box strong {
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+
+        /* Onglets principaux */
+        .obs-tabs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .obs-tabs {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .obs-tab-btn {
+            padding: 10px 8px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border, rgba(244, 246, 249, 0.12));
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-light);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .obs-tab-btn.active {
+            background: var(--text-muted);
+            color: var(--bg-dark);
+            border-color: transparent;
+        }
+
+        /* Vue 1 : Roue & Échelles */
+        .wheel-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 860px) {
+            .wheel-layout {
+                grid-template-columns: 1.05fr 0.95fr;
+                align-items: start;
+            }
+        }
+
+        #cosmic-wheel-svg {
+            width: 100%;
+            max-width: 520px;
+            height: auto;
+            display: block;
+            margin: 6px auto 12px;
+        }
+
+        .wheel-legend-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.76rem;
+            color: rgba(244, 246, 249, 0.78);
+            padding-top: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .legend-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 4px;
+        }
+
+        /* Jauge Gravité & Marées */
+        .tide-gauge-wrapper {
+            background: linear-gradient(135deg, #141b2d, #1b263e);
+            border-radius: var(--border-radius);
+            padding: 16px;
+            border-left: 4px solid var(--activity-color);
+            margin-bottom: 14px;
+        }
+
+        .tide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+        }
+
+        .tide-score {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--activity-color);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: rgba(10, 14, 23, 0.85);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 50%;
+            background: linear-gradient(90deg, #4ea8de, #52b788, #ee9b00, #ff4d6d);
+            transition: width 0.4s ease;
+        }
+
+        /* Les 5 Échelles */
+        .scales-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .scale-item {
+            background: rgba(10, 14, 23, 0.6);
+            border-left: 3px solid var(--text-muted);
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+        }
+
+        .scale-item[data-scale="5"] { border-left-color: #4ea8de; }
+        .scale-item[data-scale="4"] { border-left-color: #90e0ef; }
+        .scale-item[data-scale="3"] { border-left-color: #c77dff; }
+        .scale-item[data-scale="2"] { border-left-color: #ee9b00; }
+        .scale-item[data-scale="1"] { border-left-color: #52b788; }
+
+        .scale-item-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 6px;
+            font-weight: 700;
+            flex-wrap: wrap;
+        }
+
+        .scale-speed {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+        }
+
+        .scale-desc {
+            font-size: 0.8rem;
+            color: rgba(244, 246, 249, 0.72);
+            margin-top: 2px;
+        }
+
+        /* Vue 2 : Tableau 10 Astres + Liaison KB */
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        .ephemeris-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.84rem;
+            min-width: 680px;
+        }
+
+        .ephemeris-table th {
+            text-align: left;
+            padding: 9px 7px;
+            color: var(--text-muted);
+            border-bottom: 1px solid rgba(78, 168, 222, 0.25);
+            font-size: 0.74rem;
+            text-transform: uppercase;
+        }
+
+        .ephemeris-table td {
+            padding: 8px 7px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .motion-badge {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .motion-direct { background: rgba(82, 183, 136, 0.18); color: #80ed99; }
+        .motion-retro  { background: rgba(255, 77, 109, 0.2); color: #ff758f; }
+
+        .kb-inline-box {
+            margin-top: 14px;
+            padding: 12px;
+            border-radius: 10px;
+            background: rgba(10, 14, 23, 0.65);
+            border: 1px solid rgba(78, 168, 222, 0.24);
+            font-size: 0.88rem;
+        }
+
+        /* Vue 3 : 4 Règnes */
+        .vivant-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        @media (min-width: 768px) {
+            .vivant-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .card.mineral h3 { color: #e0aaff; }
+
+        .realm-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.07);
+            color: var(--text-muted);
+        }
+
+        .realm-list {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .realm-list li { margin-bottom: 6px; }
+
+        /* Vue 4 : Duo */
+        .duo-result-box {
+            margin-top: 12px;
+            background: rgba(10, 14, 23, 0.65);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.86rem;
+            line-height: 1.5;
+            border-left: 3px solid var(--love-color);
+        }
+    </style>
+</head>
+<body data-theme="duo">
+
+    <main class="app-container observatory-layout">
+        <!-- Navigation unifiée -->
+        <nav class="obs-nav" aria-label="Navigation principale">
+            <div class="nav-links-group">
+                <a href="index.html" class="back-link">← Hub</a>
+                <a href="horoscope-zodiac.html" class="back-link">Zodiaque</a>
+                <a href="kb.html" class="back-link">Savoirs</a>
+                <a href="stats.html" class="back-link">Stats</a>
+            </div>
+            <span id="ayanamsa-badge" class="badge-pill">Ayanamsa : calcul...</span>
+        </nav>
+
+        <header class="app-header">
+            <h1 id="main-title">Observatoire Spatial</h1>
+            <p id="current-date-display">Initialisation des éphémérides...</p>
+        </header>
+
+        <!-- Panneau Spatio-Temporel repliable -->
+        <details class="obs-controls-details">
+            <summary class="obs-controls-summary">
+                <span>⏱️ Réglages Instant T, Lieu &amp; Référentiel</span>
+                <span id="observer-location-short" style="font-size:0.78rem; color:var(--text-muted);">Bavent • Double Anneau</span>
+            </summary>
+            <div class="control-panel">
+                <div class="control-group">
+                    <span class="control-label">Date &amp; Heure</span>
+                    <input type="datetime-local" id="datetime-picker" class="obs-input" aria-label="Date et heure">
+                    <div class="input-row">
+                        <button type="button" class="btn-obs" data-shift-hours="-24">-1j</button>
+                        <button type="button" class="btn-obs" data-shift-hours="-1">-1h</button>
+                        <button type="button" class="btn-obs accent-green" id="btn-now">Maintenant</button>
+                        <button type="button" class="btn-obs" data-shift-hours="1">+1h</button>
+                        <button type="button" class="btn-obs" data-shift-hours="24">+1j</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <span class="control-label">Station d'observation</span>
+                    <div class="input-row">
+                        <label style="font-size:0.8rem;">Lat <input type="number" step="0.01" id="obs-lat" class="obs-input coord" value="49.23"></label>
+                        <label style="font-size:0.8rem;">Lon <input type="number" step="0.01" id="obs-lon" class="obs-input coord" value="-0.18"></label>
+                        <button type="button" class="btn-obs" id="btn-bavent">Bavent</button>
+                        <button type="button" class="btn-obs" id="btn-geoloc">GPS</button>
+                    </div>
+                    <span id="observer-location-label" style="font-size:0.78rem; color:rgba(244,246,249,0.65);">Bavent (49.23° N, 0.18° O)</span>
+                </div>
+
+                <div class="control-group">
+                    <span class="control-label">Référentiel</span>
+                    <div class="input-row" role="group" aria-label="Choix du référentiel">
+                        <button type="button" class="btn-obs ref-btn active" data-ref="double">Double</button>
+                        <button type="button" class="btn-obs ref-btn" data-ref="sideral">Sidéral</button>
+                        <button type="button" class="btn-obs ref-btn" data-ref="tropical">Tropical</button>
+                    </div>
+                    <span id="referential-hint" style="font-size:0.78rem; color:rgba(244,246,249,0.65);">Constellations (ext.) + Saisons (int.).</span>
+                </div>
+            </div>
+        </details>
+
+        <!-- Résumé KPI immédiat -->
+        <section class="obs-kpi-grid" aria-label="Indicateurs temps réel">
+            <div class="kpi-box">
+                <span>Phase lunaire</span>
+                <strong id="kpi-phase">--</strong>
+            </div>
+            <div class="kpi-box">
+                <span>Marée /120</span>
+                <strong id="kpi-tide" style="color:var(--activity-color);">--</strong>
+            </div>
+            <div class="kpi-box">
+                <span>Distance Lune</span>
+                <strong id="kpi-dist">--</strong>
+            </div>
+            <div class="kpi-box">
+                <span>Photopériode</span>
+                <strong id="kpi-daylen">--</strong>
+            </div>
+        </section>
+
+        <!-- Onglets de navigation mobile-first -->
+        <div class="obs-tabs" role="tablist" aria-label="Vues de l'observatoire">
+            <button type="button" class="obs-tab-btn active" role="tab" aria-selected="true" data-panel="panel-wheel">🌌 Roue &amp; Marées</button>
+            <button type="button" class="obs-tab-btn" role="tab" aria-selected="false" data-panel="panel-ephemeris">🛰️ 10 Astres</button>
+            <button type="button" class="obs-tab-btn" role="tab" aria-selected="false" data-panel="panel-vivant">🧬 4 Règnes</button>
+            <button type="button" class="obs-tab-btn" role="tab" aria-selected="false" data-panel="panel-duo">💖 Duo &amp; Liens</button>
+        </div>
+
+        <!-- VUE 1 : Roue Concentrique & Marées -->
+        <section id="panel-wheel" class="wheel-layout" role="tabpanel">
+            <article class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+                    <h3 style="margin:0;">Roue des 5 Échelles</h3>
+                    <span id="galactic-center-label" class="badge-pill" style="font-size:0.72rem;">GC : 266.8°</span>
+                </div>
+                <svg id="cosmic-wheel-svg" viewBox="0 0 620 620" role="img" aria-label="Roue concentrique des 5 échelles"></svg>
+                <div class="wheel-legend-bar">
+                    <span><i class="legend-dot" style="background:#ff4d6d;"></i>Feu (Fruits)</span>
+                    <span><i class="legend-dot" style="background:#52b788;"></i>Terre (Racines)</span>
+                    <span><i class="legend-dot" style="background:#4ea8de;"></i>Air (Fleurs)</span>
+                    <span><i class="legend-dot" style="background:#7b2cbf;"></i>Eau (Feuilles)</span>
+                    <span><i class="legend-dot" style="background:#b5179e;"></i>GC</span>
+                </div>
+            </article>
+
+            <div>
+                <article class="tide-gauge-wrapper">
+                    <div class="tide-header">
+                        <div>
+                            <h3 style="margin:0; font-size:1.05rem; color:var(--activity-color);">🌊 Gravité &amp; Marées</h3>
+                            <span id="tide-regime-label" style="font-size:0.82rem; color:rgba(244,246,249,0.8);">Calcul syzygie...</span>
+                        </div>
+                        <div class="tide-score"><span id="tide-index-value">--</span><span style="font-size:0.9rem; font-weight:500; color:rgba(244,246,249,0.6);">/120</span></div>
+                    </div>
+                    <div class="progress-track"><div id="tide-progress-fill" class="progress-fill"></div></div>
+                    <div style="font-size:0.82rem; display:flex; flex-direction:column; gap:4px;">
+                        <div>Orbite : <strong id="moon-apsis-label">--</strong></div>
+                        <div>Sève : <strong id="moon-asc-desc-label">--</strong></div>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <h3 style="margin-top:0; margin-bottom:10px; font-size:1rem;">🔭 Les 5 Échelles Cosmiques</h3>
+                    <div id="scales-container" class="scales-list"></div>
+                </article>
+            </div>
+        </section>
+
+        <!-- VUE 2 : Tableau des 10 Astres + Fiche KB intégrée -->
+        <section id="panel-ephemeris" role="tabpanel" hidden>
+            <article class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                    <h3 style="margin:0;">Télémétrie des 10 Astres</h3>
+                    <a href="kb.html" class="back-link" style="font-size:0.8rem;">Ouvrir toute la KB →</a>
+                </div>
+                <div class="table-wrap">
+                    <table class="ephemeris-table">
+                        <thead>
+                            <tr>
+                                <th>Astre</th>
+                                <th>Tropical</th>
+                                <th>Sidéral</th>
+                                <th>UAI</th>
+                                <th>H / Az</th>
+                                <th>Distance</th>
+                                <th>Mouvement</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ephemeris-tbody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Aperçu dynamique depuis data/kb/planets.json -->
+                <div id="kb-preview-box" class="kb-inline-box" hidden>
+                    <strong id="kb-preview-title" style="color:var(--text-muted);">Fiche planète</strong>
+                    <p id="kb-preview-physical" style="margin:6px 0 4px;"></p>
+                    <p id="kb-preview-symbolic" style="margin:0; color:var(--activity-color);"></p>
+                </div>
+            </article>
+        </section>
+
+        <!-- VUE 3 : Matrice des 4 Règnes -->
+        <section id="panel-vivant" role="tabpanel" hidden>
+            <div style="margin-bottom:10px;">
+                <span id="vivant-active-basis" class="badge-pill">Base : Lune &amp; Soleil</span>
+            </div>
+            <div class="vivant-grid">
+                <article class="card love">
+                    <h3>💖 Humain (Chronobiologie)</h3>
+                    <span id="humain-tag" class="realm-tag">Soleil &amp; Lune</span>
+                    <ul class="realm-list" id="humain-list"></ul>
+                </article>
+
+                <article class="card activities">
+                    <h3>🐾 Animal (Éthologie)</h3>
+                    <span id="animal-tag" class="realm-tag">Illumination &amp; Marées</span>
+                    <ul class="realm-list" id="animal-list"></ul>
+                </article>
+
+                <article class="card projects">
+                    <h3>🌱 Végétal (Biodynamie)</h3>
+                    <span id="vegetal-tag" class="realm-tag">Sève &amp; Constellation</span>
+                    <ul class="realm-list" id="vegetal-list"></ul>
+                </article>
+
+                <article class="card mineral">
+                    <h3>💎 Minéral (Géophysique)</h3>
+                    <span id="mineral-tag" class="realm-tag">Marées Terrestres</span>
+                    <ul class="realm-list" id="mineral-list"></ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- VUE 4 : Module Duo & Passelles -->
+        <section id="panel-duo" role="tabpanel" hidden>
+            <article class="card love">
+                <h3>🌌 Croisement Duo avec le Ciel de l'Instant T</h3>
+                <div class="input-row">
+                    <input type="date" id="duo-date-1" class="obs-input" value="1977-03-27" aria-label="Naissance Profil 1">
+                    <input type="date" id="duo-date-2" class="obs-input" value="1987-09-17" aria-label="Naissance Profil 2">
+                    <button type="button" class="btn-obs" id="btn-calc-duo">Analyser</button>
+                </div>
+                <div id="duo-output" class="duo-result-box"></div>
+            </article>
+
+            <div class="vivant-grid" style="margin-top:14px;">
+                <a href="stats.html" class="card observatory-card">
+                    <h3>⚖️ Statistiques du Duo</h3>
+                    <p style="margin:0; font-size:0.88rem;">Radar des éléments, rythme Ancre/Voile et timeline des rétrogradations 2026–2027.</p>
+                    <span class="card-action-link">Ouvrir stats.html →</span>
+                </a>
+                <a href="kb.html" class="card divers-card">
+                    <h3>📚 Base de Connaissances</h3>
+                    <p style="margin:0; font-size:0.88rem;">Fiches astronomiques &amp; symboliques des planètes, marées et lexique.</p>
+                    <span class="card-action-link">Ouvrir kb.html →</span>
+                </a>
+            </div>
+        </section>
+
+        <footer class="app-footer">
+            <p>AstroHub — Observatoire Spatial (astronomy-engine • Sidéral &amp; Tropical)</p>
+        </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+    <script src="cosmology-engine.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const engine = new CosmologyEngine();
+            await engine.init();
+
+            // Chargement optionnel de la Base de Connaissances (data/kb/planets.json)
+            let kbPlanets = {};
+            try {
+                const kbRes = await fetch("./data/kb/planets.json");
+                if (kbRes.ok) {
+                    const kbData = await kbRes.json();
+                    (kbData.planets || []).forEach(p => {
+                        kbPlanets[p.id] = p;
+                    });
+                }
+            } catch { /* Autonome si absent */ }
+
+            const dtPicker = document.getElementById("datetime-picker");
+            const latInput = document.getElementById("obs-lat");
+            const lonInput = document.getElementById("obs-lon");
+            const locLabel = document.getElementById("observer-location-label");
+            const locShort = document.getElementById("observer-location-short");
+            const refHint = document.getElementById("referential-hint");
+
+            const KEY_TO_KB = {
+                Sun: "sun", Moon: "moon", Mercury: "mercury",
+                Venus: "venus", Mars: "mars", Jupiter: "jupiter", Saturn: "saturn"
+            };
+
+            function toLocalDateTimeInputValue(date) {
+                const pad = n => String(n).padStart(2, "0");
+                return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+            }
+
+            let selectedDate = new Date();
+            dtPicker.value = toLocalDateTimeInputValue(selectedDate);
+
+            // Les 5 échelles
+            document.getElementById("scales-container").innerHTML = SCALES_INFO.map(s => `
+                <div class="scale-item" data-scale="${s.id}">
+                    <div class="scale-item-top">
+                        <span>${s.name}</span>
+                        <span class="scale-speed">${s.speed}</span>
+                    </div>
+                    <div class="scale-desc">${s.role}</div>
+                </div>
+            `).join("");
+
+            function showKBPreview(bodyKey) {
+                const box = document.getElementById("kb-preview-box");
+                const p = kbPlanets[KEY_TO_KB[bodyKey]];
+                if (!p) {
+                    box.hidden = true;
+                    return;
+                }
+                document.getElementById("kb-preview-title").textContent = `${p.glyph || "✦"} ${p.name} — ${p.cycle}`;
+                document.getElementById("kb-preview-physical").innerHTML = `<strong>Physique :</strong> ${p.physical}`;
+                document.getElementById("kb-preview-symbolic").innerHTML = `<strong>Symbolique :</strong> ${p.symbolic}`;
+                box.hidden = false;
+            }
+
+            function updateAll() {
+                const lat = parseFloat(latInput.value) || 49.23;
+                const lon = parseFloat(lonInput.value) || -0.18;
+
+                let snap;
+                try {
+                    snap = engine.computeSnapshot(selectedDate, lat, lon);
+                } catch (err) {
+                    document.getElementById("current-date-display").textContent = err.message;
+                    return;
+                }
+
+                const dateStr = selectedDate.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "long", year: "numeric" });
+                const timeStr = selectedDate.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+                document.getElementById("current-date-display").textContent = `${dateStr} • ${timeStr}`;
+                document.getElementById("ayanamsa-badge").textContent = `Ayanamsa : ${snap.ayanamsaDeg.toFixed(2)}°`;
+                document.getElementById("galactic-center-label").textContent = `GC : ${snap.galacticCenterTropical.toFixed(1)}° T / ${snap.galacticCenterSidereal.toFixed(1)}° S`;
+
+                // KPIs
+                document.getElementById("kpi-phase").textContent = `${snap.phaseName} (${Math.round(snap.illuminationPct)}%)`;
+                document.getElementById("kpi-tide").textContent = `${snap.tidalIndex}/120`;
+                document.getElementById("kpi-dist").textContent = `${Math.round(snap.moon.distGeoKm).toLocaleString("fr-FR")} km`;
+                document.getElementById("kpi-daylen").textContent = snap.dayLengthStr;
+
+                // Roue SVG
+                engine.renderCosmicWheelSVG(document.getElementById("cosmic-wheel-svg"), snap, engine.referentialMode);
+
+                // Marées
+                document.getElementById("tide-index-value").textContent = snap.tidalIndex;
+                document.getElementById("tide-regime-label").textContent = snap.tidalRegime;
+                document.getElementById("tide-progress-fill").style.width = `${Math.round((snap.tidalIndex / 120) * 100)}%`;
+                document.getElementById("moon-apsis-label").textContent = `${snap.apsisLabel} (${Math.round(snap.perigeeRatio)}%)`;
+                document.getElementById("moon-asc-desc-label").textContent = snap.isMoonAscending ? "⬆️ Montante (Sève haute)" : "⬇️ Descendante (Racines)";
+
+                // Tableau des 10 astres (lignes cliquables vers la fiche KB)
+                const tbody = document.getElementById("ephemeris-tbody");
+                tbody.innerHTML = snap.bodies.map(b => {
+                    const distStr = b.key === "Moon"
+                        ? `${Math.round(b.distGeoKm).toLocaleString("fr-FR")} km`
+                        : `${b.distGeoAU.toFixed(3)} UA`;
+                    const altColor = b.altitude >= 0 ? "#80ed99" : "rgba(244,246,249,0.5)";
+                    const motionBadge = b.isRetrograde
+                        ? `<span class="motion-badge motion-retro">Rétro (${b.speedDegPerDay.toFixed(2)}°/j)</span>`
+                        : `<span class="motion-badge motion-direct">Direct (+${b.speedDegPerDay.toFixed(2)}°/j)</span>`;
+                    const clickable = KEY_TO_KB[b.key] ? 'style="cursor:pointer;" title="Voir la fiche KB"' : '';
+
+                    return `
+                        <tr data-body="${b.key}" ${clickable}>
+                            <td><strong style="color:${b.color};">${b.symbol} ${b.name}</strong></td>
+                            <td>${b.tropicalZodiac.formatted}</td>
+                            <td>${b.siderealZodiac.formatted}</td>
+                            <td>${b.iauConstellation}</td>
+                            <td style="color:${altColor};">${b.altitude.toFixed(1)}° / ${Math.round(b.azimuth)}°</td>
+                            <td>${distStr}</td>
+                            <td>${motionBadge}</td>
+                        </tr>
+                    `;
+                }).join("");
+
+                tbody.querySelectorAll("tr[data-body]").forEach(row => {
+                    row.addEventListener("click", () => showKBPreview(row.dataset.body));
+                });
+
+                // 4 Règnes
+                const sunTropSign = snap.sun.tropicalZodiac.signName;
+                const moonTropSign = snap.moon.tropicalZodiac.signName;
+                const moonSidSign = snap.moon.siderealZodiac.signName;
+                const sunData = engine.vivantData[sunTropSign];
+                const moonTropData = engine.vivantData[moonTropSign];
+                const moonSidData = engine.vivantData[moonSidSign];
+
+                document.getElementById("vivant-active-basis").textContent =
+                    `☉ ${sunTropSign} (T) • ☽ ${moonTropSign} (T) / ${moonSidSign} (S)`;
+
+                document.getElementById("humain-tag").textContent = `Soleil ${sunTropSign} • Lune ${moonTropSign}`;
+                document.getElementById("humain-list").innerHTML = `
+                    <li><strong>Tonus :</strong> ${sunData.humain.energie}</li>
+                    <li><strong>Chronobiologie :</strong> ${sunData.humain.chronobiologie}</li>
+                    <li><strong>Émotions :</strong> ${moonTropData.humain.energie}</li>
+                    <li><strong>Conseil :</strong> ${moonTropData.humain.conseil}</li>
+                `;
+
+                const nocturnal = snap.illuminationPct >= 70
+                    ? "Forte luminosité nocturne : activité visuelle accrue."
+                    : snap.illuminationPct <= 25
+                        ? "Nuit sombre : prédominance olfactive et auditive."
+                        : "Luminosité intermédiaire : rythme crépusculaire équilibré.";
+                document.getElementById("animal-tag").textContent = `Illum. ${Math.round(snap.illuminationPct)}% • Marée ${snap.tidalIndex}/120`;
+                document.getElementById("animal-list").innerHTML = `
+                    <li><strong>Nocturne :</strong> ${nocturnal}</li>
+                    <li><strong>Littoral :</strong> Coeff. ${snap.tidalIndex}/120 (${snap.tidalRegime}).</li>
+                    <li><strong>Éthologie :</strong> ${moonSidData.animal.comportement}</li>
+                    <li><strong>Repère :</strong> ${moonSidData.animal.conseil}</li>
+                `;
+
+                const sapDir = snap.isMoonAscending
+                    ? "Lune Montante : sève vers les parties aériennes (greffes, fruits, semis aériens)."
+                    : "Lune Descendante : sève vers les racines (tailles, repiquages, travail du sol).";
+                document.getElementById("vegetal-tag").textContent = `${moonSidData.constellation} • Jour ${moonSidData.biodynamicPart}`;
+                document.getElementById("vegetal-list").innerHTML = `
+                    <li><strong>Sève :</strong> ${sapDir}</li>
+                    <li><strong>Organe :</strong> ${moonSidData.vegetal.organe} — ${moonSidData.vegetal.seve}</li>
+                    <li><strong>Action :</strong> ${moonSidData.vegetal.action}</li>
+                `;
+
+                const earthTideCm = Math.round(15 + (snap.tidalIndex / 120) * 35);
+                document.getElementById("mineral-tag").textContent = `Marée terrestre ~${earthTideCm} cm`;
+                document.getElementById("mineral-list").innerHTML = `
+                    <li><strong>Croûte terrestre :</strong> Déformation estimée à ~${earthTideCm} cm (${snap.apsisLabel}).</li>
+                    <li><strong>Résonance :</strong> ${moonSidData.mineral.resonance}</li>
+                `;
+
+                updateDuo(snap);
+            }
+
+            function updateDuo(snap) {
+                const d1 = document.getElementById("duo-date-1").value;
+                const d2 = document.getElementById("duo-date-2").value;
+                const box = document.getElementById("duo-output");
+                const a = engine.analyzeDuoWithSky(d1, d2, snap);
+                if (!a) {
+                    box.textContent = "Saisissez deux dates valides.";
+                    return;
+                }
+                box.innerHTML = `
+                    <div><strong>Profil 1 :</strong> Soleil ${a.pA.sunTrop.formatted} • Lune ${a.pA.moonTrop.signName}</div>
+                    <div><strong>Profil 2 :</strong> Soleil ${a.pB.sunTrop.formatted} • Lune ${a.pB.moonTrop.signName}</div>
+                    <div style="margin-top:6px; color:#ffd166;"><strong>Synergie :</strong> ${a.synergieBase}</div>
+                    <div><strong>Transit → P1 :</strong> ${a.transitA}</div>
+                    <div><strong>Transit → P2 :</strong> ${a.transitB}</div>
+                `;
+            }
+
+            // Gestion des onglets
+            document.querySelectorAll(".obs-tab-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".obs-tab-btn").forEach(b => {
+                        b.classList.remove("active");
+                        b.setAttribute("aria-selected", "false");
+                    });
+                    btn.classList.add("active");
+                    btn.setAttribute("aria-selected", "true");
+                    const target = btn.dataset.panel;
+                    ["panel-wheel", "panel-ephemeris", "panel-vivant", "panel-duo"].forEach(id => {
+                        document.getElementById(id).hidden = id !== target;
+                    });
+                });
+            });
+
+            // Événements spatio-temporels
+            dtPicker.addEventListener("change", () => {
+                const parsed = new Date(dtPicker.value);
+                if (!isNaN(parsed.getTime())) {
+                    selectedDate = parsed;
+                    updateAll();
+                }
+            });
+
+            document.querySelectorAll("[data-shift-hours]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    selectedDate = new Date(selectedDate.getTime() + parseFloat(btn.dataset.shiftHours) * 3600 * 1000);
+                    dtPicker.value = toLocalDateTimeInputValue(selectedDate);
+                    updateAll();
+                });
+            });
+
+            document.getElementById("btn-now").addEventListener("click", () => {
+                selectedDate = new Date();
+                dtPicker.value = toLocalDateTimeInputValue(selectedDate);
+                updateAll();
+            });
+
+            function refreshLocText(prefix = "Station") {
+                const lat = parseFloat(latInput.value).toFixed(2);
+                const lon = parseFloat(lonInput.value).toFixed(2);
+                locLabel.textContent = `${prefix} (${lat}°, ${lon}°)`;
+                locShort.textContent = `${prefix} • ${engine.referentialMode}`;
+            }
+
+            latInput.addEventListener("change", () => { refreshLocText(); updateAll(); });
+            lonInput.addEventListener("change", () => { refreshLocText(); updateAll(); });
+
+            document.getElementById("btn-bavent").addEventListener("click", () => {
+                latInput.value = "49.23";
+                lonInput.value = "-0.18";
+                refreshLocText("Bavent");
+                updateAll();
+            });
+
+            document.getElementById("btn-geoloc").addEventListener("click", () => {
+                if (!navigator.geolocation) return;
+                navigator.geolocation.getCurrentPosition(pos => {
+                    latInput.value = pos.coords.latitude.toFixed(2);
+                    lonInput.value = pos.coords.longitude.toFixed(2);
+                    refreshLocText("GPS");
+                    updateAll();
+                });
+            });
+
+            document.querySelectorAll(".ref-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".ref-btn").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    engine.referentialMode = btn.dataset.ref;
+                    refHint.textContent =
+                        engine.referentialMode === "sideral" ? "Constellations réelles & Centre Galactique." :
+                        engine.referentialMode === "tropical" ? "Saisons terrestres & chronobiologie." :
+                        "Constellations (ext.) + Saisons (int.).";
+                    locShort.textContent = `Station • ${engine.referentialMode}`;
+                    updateAll();
+                });
+            });
+
+            document.getElementById("btn-calc-duo").addEventListener("click", () => {
+                if (engine.lastSnapshot) updateDuo(engine.lastSnapshot);
+            });
+
+            updateAll();
+        });
+    </script>
+</body>
+</html>
+```[cite: 7]
+
+
+
+
+

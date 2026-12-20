@@ -20,6 +20,11 @@
             box-sizing: border-box;
         }
 
+        /* Empêche .wheel-layout (display: grid) d'écraser l'attribut hidden */
+        [role="tabpanel"][hidden] {
+            display: none !important;
+        }
+
         /* Barre de navigation inter-pages */
         .obs-nav {
             display: flex;
@@ -148,7 +153,7 @@
             color: #80ed99;
         }
 
-        /* Grille KPI rapide (façon stats.html) */
+        /* Grille KPI rapide */
         .obs-kpi-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -243,7 +248,7 @@
             gap: 8px;
             font-size: 0.76rem;
             color: rgba(244, 246, 249, 0.78);
-            padding-top: 8px;
+            padding-top: 10px;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
         }
 
@@ -253,6 +258,45 @@
             height: 8px;
             border-radius: 50%;
             margin-right: 4px;
+        }
+
+        /* Filtres interactifs de la Roue des 5 Échelles */
+        .wheel-filter-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-light);
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .wheel-filter-btn:hover {
+            background: rgba(78, 168, 222, 0.16);
+            border-color: var(--text-muted);
+        }
+
+        .wheel-filter-btn.active {
+            background: var(--text-muted);
+            color: var(--bg-dark);
+            border-color: transparent;
+        }
+
+        /* Atténuation fluide des calques SVG filtrés */
+        #cosmic-wheel-svg .svg-dimmed {
+            opacity: 0.16 !important;
+            transition: opacity 0.25s ease;
+        }
+
+        #cosmic-wheel-svg .svg-highlighted {
+            opacity: 1 !important;
+            filter: drop-shadow(0 0 6px currentColor);
+            transition: opacity 0.25s ease, filter 0.25s ease;
         }
 
         /* Jauge Gravité & Marées */
@@ -306,6 +350,17 @@
             padding: 8px 10px;
             border-radius: 8px;
             font-size: 0.84rem;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .scale-item:hover {
+            background: rgba(78, 168, 222, 0.12);
+        }
+
+        .scale-item.active {
+            background: rgba(78, 168, 222, 0.2);
+            transform: translateX(3px);
         }
 
         .scale-item[data-scale="5"] { border-left-color: #4ea8de; }
@@ -523,12 +578,13 @@
                     <span id="galactic-center-label" class="badge-pill" style="font-size:0.72rem;">GC : 266.8°</span>
                 </div>
                 <svg id="cosmic-wheel-svg" viewBox="0 0 620 620" role="img" aria-label="Roue concentrique des 5 échelles"></svg>
-                <div class="wheel-legend-bar">
-                    <span><i class="legend-dot" style="background:#ff4d6d;"></i>Feu (Fruits)</span>
-                    <span><i class="legend-dot" style="background:#52b788;"></i>Terre (Racines)</span>
-                    <span><i class="legend-dot" style="background:#4ea8de;"></i>Air (Fleurs)</span>
-                    <span><i class="legend-dot" style="background:#7b2cbf;"></i>Eau (Feuilles)</span>
-                    <span><i class="legend-dot" style="background:#b5179e;"></i>GC</span>
+                <div class="wheel-legend-bar" id="wheel-filter-bar" role="group" aria-label="Filtrer la roue par élément">
+                    <button type="button" class="wheel-filter-btn active" data-wheel-filter="all">Tous</button>
+                    <button type="button" class="wheel-filter-btn" data-wheel-filter="feu"><i class="legend-dot" style="background:#ff4d6d;"></i>Feu (Fruits)</button>
+                    <button type="button" class="wheel-filter-btn" data-wheel-filter="terre"><i class="legend-dot" style="background:#52b788;"></i>Terre (Racines)</button>
+                    <button type="button" class="wheel-filter-btn" data-wheel-filter="air"><i class="legend-dot" style="background:#4ea8de;"></i>Air (Fleurs)</button>
+                    <button type="button" class="wheel-filter-btn" data-wheel-filter="eau"><i class="legend-dot" style="background:#7b2cbf;"></i>Eau (Feuilles)</button>
+                    <button type="button" class="wheel-filter-btn" data-wheel-filter="gc"><i class="legend-dot" style="background:#b5179e;"></i>GC</button>
                 </div>
             </article>
 
@@ -620,7 +676,7 @@
             </div>
         </section>
 
-        <!-- VUE 4 : Module Duo & Passelles -->
+        <!-- VUE 4 : Module Duo & Passerelles -->
         <section id="panel-duo" role="tabpanel" hidden>
             <article class="card love">
                 <h3>🌌 Croisement Duo avec le Ciel de l'Instant T</h3>
@@ -655,8 +711,136 @@
     <script src="cosmology-engine.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", async () => {
-            const engine = new CosmologyEngine();
-            await engine.init();
+            // État global des filtres SVG
+            let activeWheelFilter = "all";
+            let activeScaleFilter = null;
+            let engine = null;
+
+            const ELEMENT_COLOR_MAP = {
+                feu:   ["#ff4d6d", "rgb(255, 77, 109)", "#f97316"],
+                terre: ["#52b788", "rgb(82, 183, 136)"],
+                air:   ["#4ea8de", "rgb(78, 168, 222)", "#38bdf8"],
+                eau:   ["#7b2cbf", "rgb(123, 44, 191)", "#818cf8"],
+                gc:    ["#b5179e", "rgb(181, 23, 158)"]
+            };
+
+            function matchesElementFilter(el, filterKey) {
+                const colors = ELEMENT_COLOR_MAP[filterKey] || [];
+                const fill = (el.getAttribute("fill") || "").toLowerCase();
+                const stroke = (el.getAttribute("stroke") || "").toLowerCase();
+                const dataEl = (el.getAttribute("data-element") || "").toLowerCase();
+                const text = (el.textContent || "").toLowerCase();
+
+                if (dataEl && dataEl === filterKey) return true;
+                if (filterKey === "gc" && text.includes("gc")) return true;
+                return colors.some(c => fill.includes(c.toLowerCase()) || stroke.includes(c.toLowerCase()));
+            }
+
+            function applyWheelFilters() {
+                const svg = document.getElementById("cosmic-wheel-svg");
+                if (!svg) return;
+
+                const nodes = svg.querySelectorAll("path, circle, line, text, g");
+                nodes.forEach(node => node.classList.remove("svg-dimmed", "svg-highlighted"));
+
+                if (activeWheelFilter === "all" && !activeScaleFilter) return;
+
+                if (activeWheelFilter !== "all") {
+                    const shapes = svg.querySelectorAll("path, circle, line, text");
+                    shapes.forEach(el => {
+                        if (matchesElementFilter(el, activeWheelFilter)) {
+                            el.classList.add("svg-highlighted");
+                        } else {
+                            el.classList.add("svg-dimmed");
+                        }
+                    });
+                }
+
+                if (activeScaleFilter) {
+                    const scaleGroups = svg.querySelectorAll(`[data-scale="${activeScaleFilter}"]`);
+                    if (scaleGroups.length > 0) {
+                        svg.querySelectorAll("[data-scale]").forEach(g => {
+                            g.classList.toggle("svg-highlighted", g.getAttribute("data-scale") === String(activeScaleFilter));
+                            g.classList.toggle("svg-dimmed", g.getAttribute("data-scale") !== String(activeScaleFilter));
+                        });
+                    }
+                }
+            }
+
+            function updateWheelOnly() {
+                const svg = document.getElementById("cosmic-wheel-svg");
+                if (!svg) return;
+                if (engine && engine.lastSnapshot && typeof engine.renderCosmicWheelSVG === "function") {
+                    engine.renderCosmicWheelSVG(svg, engine.lastSnapshot, engine.referentialMode);
+                    applyWheelFilters();
+                }
+            }
+
+            // 1. GESTION DES ONGLETS — exécutée immédiatement (indépendante de engine.init())
+            const tabBtns = document.querySelectorAll(".obs-tab-btn");
+            const panels = ["panel-wheel", "panel-ephemeris", "panel-vivant", "panel-duo"];
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const targetId = btn.dataset.panel;
+
+                    tabBtns.forEach(b => {
+                        const isActive = b === btn;
+                        b.classList.toggle("active", isActive);
+                        b.setAttribute("aria-selected", String(isActive));
+                    });
+
+                    panels.forEach(id => {
+                        const el = document.getElementById(id);
+                        if (el) el.hidden = (id !== targetId);
+                    });
+
+                    if (targetId === "panel-wheel") {
+                        updateWheelOnly();
+                    }
+                });
+            });
+
+            // 2. BOUTONS DE FILTRE SOUS LA ROUE — exécutés immédiatement
+            document.querySelectorAll(".wheel-filter-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".wheel-filter-btn").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    activeWheelFilter = btn.dataset.wheelFilter;
+                    activeScaleFilter = null;
+                    document.querySelectorAll(".scale-item").forEach(item => item.classList.remove("active"));
+                    applyWheelFilters();
+                });
+            });
+
+            // 3. CARTES DES 5 ÉCHELLES CLIQUABLES — exécutées immédiatement
+            document.getElementById("scales-container").addEventListener("click", (e) => {
+                const item = e.target.closest(".scale-item");
+                if (!item) return;
+                const scaleId = item.dataset.scale;
+                if (activeScaleFilter === scaleId) {
+                    activeScaleFilter = null;
+                    item.classList.remove("active");
+                } else {
+                    activeScaleFilter = scaleId;
+                    document.querySelectorAll(".scale-item").forEach(el => el.classList.toggle("active", el === item));
+                }
+                applyWheelFilters();
+            });
+
+            // 4. INITIALISATION SÉCURISÉE DU MOTEUR
+            engine = typeof CosmologyEngine !== "undefined" ? new CosmologyEngine() : null;
+            if (engine) {
+                try {
+                    await engine.init();
+                } catch (err) {
+                    console.warn("engine.init() avertissement :", err);
+                }
+            } else {
+                document.getElementById("current-date-display").textContent =
+                    "Erreur : cosmology-engine.js non chargé.";
+                return;
+            }
 
             // Chargement optionnel de la Base de Connaissances (data/kb/planets.json)
             let kbPlanets = {};
@@ -691,15 +875,17 @@
             dtPicker.value = toLocalDateTimeInputValue(selectedDate);
 
             // Les 5 échelles
-            document.getElementById("scales-container").innerHTML = SCALES_INFO.map(s => `
-                <div class="scale-item" data-scale="${s.id}">
-                    <div class="scale-item-top">
-                        <span>${s.name}</span>
-                        <span class="scale-speed">${s.speed}</span>
+            if (typeof SCALES_INFO !== "undefined" && Array.isArray(SCALES_INFO)) {
+                document.getElementById("scales-container").innerHTML = SCALES_INFO.map(s => `
+                    <div class="scale-item" data-scale="${s.id}">
+                        <div class="scale-item-top">
+                            <span>${s.name}</span>
+                            <span class="scale-speed">${s.speed}</span>
+                        </div>
+                        <div class="scale-desc">${s.role}</div>
                     </div>
-                    <div class="scale-desc">${s.role}</div>
-                </div>
-            `).join("");
+                `).join("");
+            }
 
             function showKBPreview(bodyKey) {
                 const box = document.getElementById("kb-preview-box");
@@ -721,6 +907,7 @@
                 let snap;
                 try {
                     snap = engine.computeSnapshot(selectedDate, lat, lon);
+                    engine.lastSnapshot = snap;
                 } catch (err) {
                     document.getElementById("current-date-display").textContent = err.message;
                     return;
@@ -738,8 +925,8 @@
                 document.getElementById("kpi-dist").textContent = `${Math.round(snap.moon.distGeoKm).toLocaleString("fr-FR")} km`;
                 document.getElementById("kpi-daylen").textContent = snap.dayLengthStr;
 
-                // Roue SVG
-                engine.renderCosmicWheelSVG(document.getElementById("cosmic-wheel-svg"), snap, engine.referentialMode);
+                // Roue SVG + ré-application des filtres actifs
+                updateWheelOnly();
 
                 // Marées
                 document.getElementById("tide-index-value").textContent = snap.tidalIndex;
@@ -846,22 +1033,6 @@
                     <div><strong>Transit → P2 :</strong> ${a.transitB}</div>
                 `;
             }
-
-            // Gestion des onglets
-            document.querySelectorAll(".obs-tab-btn").forEach(btn => {
-                btn.addEventListener("click", () => {
-                    document.querySelectorAll(".obs-tab-btn").forEach(b => {
-                        b.classList.remove("active");
-                        b.setAttribute("aria-selected", "false");
-                    });
-                    btn.classList.add("active");
-                    btn.setAttribute("aria-selected", "true");
-                    const target = btn.dataset.panel;
-                    ["panel-wheel", "panel-ephemeris", "panel-vivant", "panel-duo"].forEach(id => {
-                        document.getElementById(id).hidden = id !== target;
-                    });
-                });
-            });
 
             // Événements spatio-temporels
             dtPicker.addEventListener("change", () => {
