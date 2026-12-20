@@ -2,97 +2,90 @@
   "date": "2026-12-20",
   "formattedDate": "Dimanche 20 Décembre 2026",
   "imageUrl": "images/zodiac-2026-12-20.png",
-  "ephemeris": {
-    "sun": "Sagittaire 28°",
-    "moon": "Taureau (Gibb. croissante)",
-    "mercury": "Capricorne",
-    "venus": "Verseau",
-    "mars": "Lion"
-  },
   "signs": {
     "belier": {
-      "transit": "Le trigone Soleil-Mars attise votre feu intérieur à l'approche du solstice, tandis que la Lune en Taureau vous invite à concrétiser vos élans.",
-      "love": "Énergie directe et franche ; vous avez besoin d'authenticité et de complicité active plutôt que de longs discours.",
-      "projects": "Journée idéale pour esquisser une vision d'ensemble avant de passer à l'action dès demain matin.",
-      "activities": "Dépense physique dynamique ou marche rapide au grand air pour canaliser votre trop-plein d'énergie.",
-      "intimacy": "Retour au corps par la chaleur (bain, étirements, repas réconfortant) et un vrai lâcher-prise en soirée."
+      "transit": "Le Soleil en Sagittaire forme un trigone énergisant à votre signe tandis que la fin du cycle solaire vous pousse à structurer vos envies avant le tournant hivernal.",
+      "love": "Une discussion franche et apaisée remet les compteurs à zéro ; privilégiez l'écoute autant que la spontanéité.",
+      "projects": "Idéal pour tracer les grandes lignes d'un projet à lancer dès la semaine prochaine sans vous disperser.",
+      "activities": "Une séance dynamique en extérieur ou du cardio court vous aidera à canaliser votre trop-plein d'énergie.",
+      "intimacy": "Besoin de chaleur humaine et d'un moment complice loin des écrans en fin de soirée."
     },
     "taureau": {
-      "transit": "La Lune traverse votre signe et amplifie votre besoin d'ancrage, de confort sensoriel et de stabilité.",
-      "love": "Douceur et présence attentive ; votre calme naturel rassure votre entourage proche.",
-      "projects": "Mercure en Capricorne vous soutient pour clarifier vos priorités matérielles ou budgétaires sans stress.",
-      "activities": "Travail doux, mobilité articulaire, jardinage d'hiver ou balade tranquille en pleine nature.",
-      "intimacy": "Plaisirs simples, textures agréables, musique enveloppante et nuit réparatrice."
+      "transit": "L'ambiance pré-solstice résonne avec votre besoin de stabilité ; la Terre se prépare à l'ancrage hivernal du Capricorne.",
+      "love": "La tendresse et les gestes concrets parlent plus fort que les grands discours aujourd'hui.",
+      "projects": "Faites le tri dans vos priorités et consolidez vos bases financières ou organisationnelles.",
+      "activities": "Marche tranquille, étirements ou travail manuel doux pour détendre la nuque et les épaules.",
+      "intimacy": "Ambiance cocooning, repas réconfortant et sommeil réparateur au programme."
     },
     "gemeaux": {
-      "transit": "Votre esprit bouillonne d'idées alors que le Soleil achève sa course en Sagittaire, en face de votre signe.",
-      "love": "Les échanges légers et stimulants vous redonnent le sourire ; privilégiez l'écoute autant que la parole.",
-      "projects": "Moment propice pour trier vos notes, classer vos dossiers ou préparer un plan clair pour la semaine.",
-      "activities": "Activité ludique ou coordination (étirements, jeux de réflexion, marche avec un podcast inspirant).",
-      "intimacy": "Coupez les écrans tôt pour apaiser le mental et retrouver un sommeil profond."
+      "transit": "Face au Soleil en Sagittaire, votre esprit est en effervescence et cherche à relier les points entre plusieurs idées.",
+      "love": "Un échange stimulant ou un message inattendu éclaire votre journée et renforce vos liens.",
+      "projects": "Notez vos intuitions mais attendez demain pour trancher ; la clarté arrive avec le solstice.",
+      "activities": "Activité ludique ou sortie rythmée qui occupe à la fois le corps et l'esprit.",
+      "intimacy": "Accordez-vous une vraie pause mentale avant de dormir pour éviter de ruminer."
     },
     "cancer": {
-      "transit": "La Lune en Taureau forme un sextile harmonieux avec votre signe, apportant une bulle de sécurité émotionnelle.",
-      "love": "Climat tendre et bienveillant ; une conversation sincère renforce un lien important.",
-      "projects": "Laissez décanter vos intuitions ; une solution pragmatique émergera naturellement dans le calme.",
-      "activities": "Routine douce à la maison, respiration profonde ou préparation d'un plat mijoté.",
-      "intimacy": "Cocon familial, lumière tamisée et moment de gratitude avant de dormir."
+      "transit": "L'atmosphère dominicale favorise l'introspection douce et la clôture émotionnelle de la semaine.",
+      "love": "Vous recherchez la sécurité affective ; entourez-vous des personnes qui vous apportent de la vraie paix.",
+      "projects": "Prenez du recul sur une question pro ou administrative : la réponse viendra naturellement avec un peu de repos.",
+      "activities": "Yoga, respiration profonde ou bain chaud pour relâcher les tensions accumulées.",
+      "intimacy": "Soirée calme et enveloppante, parfaite pour recharger vos batteries intérieures."
     },
     "lion": {
-      "transit": "Mars dans votre signe vous prête une belle prestance, tempérée par l'exigence de réalisme de la Lune en Taureau.",
-      "love": "Vous rayonnez sans effort ; un geste généreux et spontané marquera les esprits.",
-      "projects": "Belle lucidité pour ajuster un projet créatif ou technique qui vous tient à cœur.",
-      "activities": "Renforcement musculaire modéré ou activité artistique expressive.",
-      "intimacy": "Accordez-vous une pause sans chercher à tout maîtriser ; savourez le repos bien mérité."
+      "transit": "Le Soleil en signe de Feu soutient encore votre rayonnement et vous donne l'envie de conclure le week-end en beauté.",
+      "love": "Votre générosité naturelle attire les sourires ; partagez un moment simple et joyeux.",
+      "projects": "Une idée créative mérite d'être couchée sur papier aujourd'hui avant qu'elle ne s'envole.",
+      "activities": "Renforcement musculaire modéré ou activité artistique qui stimule votre expression.",
+      "intimacy": "Chaleur, rires et lâcher-prise pour aborder la nouvelle semaine avec confiance."
     },
     "vierge": {
-      "transit": "Superbe trigone de terre entre votre signe, la Lune en Taureau et Mercure en Capricorne : clarté, rigueur et sérénité.",
-      "love": "Votre loyauté et vos petites attentions concrètes parlent beaucoup mieux que les grands mots.",
-      "projects": "Journée en or pour structurer une architecture, ranger votre espace de travail ou boucler un point technique.",
-      "activities": "Callisthénie précise, posture, respiration maîtrisée et marche rythmée.",
-      "intimacy": "Calme intérieur, lecture inspirante et sensualité ancrée dans l'instant présent."
+      "transit": "La fin du transit en Sagittaire vous pousse à mettre de l'ordre dans vos pensées pour accueillir sereinement l'énergie terrestre du Capricorne.",
+      "love": "Baissez le niveau d'exigence envers vous-même et vos proches : l'imperfection a du charme aujourd'hui.",
+      "projects": "Journée idéale pour ranger votre espace, documenter un projet ou planifier vos prochaines étapes.",
+      "activities": "Routine de gainage, mobilité articulaire ou promenade au grand air à rythme régulier.",
+      "intimacy": "Un moment de silence ou de lecture apaisera votre esprit analytique."
     },
     "balance": {
-      "transit": "Vénus en Verseau vous donne un souffle d'air frais et favorise les connexions originales et équilibrées.",
-      "love": "Harmonie retrouvée dans le dialogue ; vous savez désamorcer les tensions avec finesse.",
-      "projects": "Inspiration esthétique et sens du détail : idéal pour affiner un rendu visuel ou une présentation.",
-      "activities": "Danse, stretching fluide ou promenade culturelle.",
-      "intimacy": "Ambiance musicale douce et recentrage sur ce qui vous fait vraiment du bien."
+      "transit": "Vous ressentez le besoin d'harmoniser vos relations et de trouver le juste équilibre entre action et repos.",
+      "love": "Climat propice aux réconciliations et aux attentions délicates qui font toute la différence.",
+      "projects": "Faites le point sur vos collaborations ; une alliance équilibrée se profile.",
+      "activities": "Danse, étirements fluides ou balade esthétique dans un lieu qui vous inspire.",
+      "intimacy": "Créez une ambiance douce (lumière tamisée, musique calme) pour vous recentrer."
     },
     "scorpion": {
-      "transit": "La Lune en Taureau en face de votre signe vous invite à l'équilibre entre vos émotions profondes et la réalité tangible.",
-      "love": "Évitez les sous-entendus ; la transparence crée aujourd'hui une vraie proximité.",
-      "projects": "Excellente capacité de concentration pour résoudre un problème complexe en coulisses.",
-      "activities": "Effort intense mais bref, suivi d'une bonne séance de récupération.",
-      "intimacy": "Besoin de calme absolu et d'intimité préservée pour recharger vos batteries."
+      "transit": "Ce dimanche de fin de cycle renforce votre lucidité et votre capacité à laisser derrière vous ce qui ne sert plus.",
+      "love": "Authenticité totale : vous préférez une vérité franche à un compromis flou.",
+      "projects": "Concentrez-vous sur un seul objectif de fond plutôt que sur les détails périphériques.",
+      "activities": "Effort soutenu mais maîtrisé pour évacuer la pression accumulée.",
+      "intimacy": "Connexion profonde et besoin d'intimité vraie loin du bruit ambiant."
     },
     "sagittaire": {
-      "transit": "Le Soleil quitte presque votre signe : c'est l'heure d'un bilan lumineux avant l'entrée en Capricorne demain.",
-      "love": "Optimisme contagieux et envie de partager des rires et des projets d'évasion.",
-      "projects": "Transformez vos grandes idées des dernières semaines en étapes concrètes et mesurables.",
-      "activities": "Sortie en extérieur, marche longue distance ou cardio dynamique.",
-      "intimacy": "Écoute de soi et gratitude pour le chemin parcouru cette année."
+      "transit": "Dernier jour du Soleil dans votre signe : savourez ce bilan annuel et célébrez le chemin parcouru.",
+      "love": "Votre optimisme est contagieux ; une conversation inspirante réchauffe l'atmosphère.",
+      "projects": "Transformez votre vision d'ensemble en un premier pas concret dès demain matin.",
+      "activities": "Marche rapide ou grand bol d'air pour prolonger votre élan vital.",
+      "intimacy": "Gratitude et sérénité avant d'entrer dans une phase plus posée et constructive."
     },
     "capricorne": {
-      "transit": "Mercure dans votre signe et la Lune en Taureau vous offrent un esprit affûté et une grande solidité intérieure.",
-      "love": "Vous montrez votre attachement par la fiabilité et la constance, et cela touche profondément vos proches.",
-      "projects": "Vision stratégique limpide ; vous posez déjà les premières pierres de vos objectifs de fin d'année.",
-      "activities": "Gainage, discipline tranquille et exercices d'endurance.",
-      "intimacy": "Relâchez les épaules et offrez-vous une soirée déconnectée sans obligation."
+      "transit": "Le Soleil s'apprête à entrer chez vous demain pour le solstice d'hiver : vous sentez déjà monter une concentration nouvelle.",
+      "love": "Votre loyauté rassure ; prenez le temps de montrer votre attachement sans retenue.",
+      "projects": "Excellent moment pour définir une feuille de route claire et réaliste pour les quatre prochaines semaines.",
+      "activities": "Callisthénie, randonnée ou exercice d'endurance qui forge le mental.",
+      "intimacy": "Calme, sobriété et repos profond pour être prêt dès l'ouverture de votre saison."
     },
     "verseau": {
-      "transit": "Vénus dans votre signe stimule votre créativité, votre originalité et votre envie de renouveau.",
-      "love": "Charme singulier ; vous attirez des échanges libres, sincères et dénués de conventions pesantes.",
-      "projects": "Une idée hors des sentiers battus mérite d'être notée et testée en prototype.",
-      "activities": "Activité atypique, exploration urbaine ou séance de respiration énergisante.",
-      "intimacy": "Prenez du temps pour vos passions personnelles et votre liberté d'esprit."
+      "transit": "Les échanges d'idées et les perspectives originales vous stimulent particulièrement en ce dimanche.",
+      "love": "Privilégiez la complicité intellectuelle et la liberté d'être soi-même dans vos relations.",
+      "projects": "Une réflexion atypique pourrait débloquer une situation technique ou collective.",
+      "activities": "Activité hors routine ou exercice respiratoire pour oxygéner l'esprit.",
+      "intimacy": "Déconnexion numérique partielle recommandée pour préserver votre énergie nerveuse."
     },
     "poissons": {
-      "transit": "La Lune en Taureau apaise votre sensibilité et vous aide à garder les pieds sur terre avec douceur.",
-      "love": "Empathie rayonnante et intuition juste ; vous percevez exactement ce dont vos proches ont besoin.",
-      "projects": "Belle créativité intuitive pour avancer sur un projet artistique, écrit ou contemplatif.",
-      "activities": "Yoga doux, étirements ou méditation guidée.",
-      "intimacy": "Rêverie paisible, musique douce et hydratation attentive."
+      "transit": "Votre sensibilité est affinée par la veille du solstice ; fiez-vous à votre intuition tout en gardant les pieds sur terre.",
+      "love": "Bienveillance et douceur guident vos échanges ; un geste attentionné vous touche profondément.",
+      "projects": "Laissez mûrir une idée créative sans vous presser ; sa forme finale se précisera bientôt.",
+      "activities": "Natation, relaxation guidée ou marche tranquille près de l'eau si possible.",
+      "intimacy": "Rêverie, musique douce et récupération complète pour attaquer la semaine apaisé."
     }
   }
 }
