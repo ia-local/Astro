@@ -706,6 +706,30 @@
             <p>AstroHub — Observatoire Spatial (astronomy-engine • Sidéral &amp; Tropical)</p>
         </footer>
     </main>
+<!-- 1. On garde la librairie externe classique (via jsDelivr) -->
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+
+<!-- 2. On ouvre un script de type "module" pour importer nos 3 fichiers -->
+<script type="module">
+    import { AstroEngine } from "./js/astro-engine.js";
+    import { loadPlanetsKB } from "./js/loader.js";
+    import { renderZodiacWheel, renderSolarHorizon, renderTimeline } from "./js/zodiac-map-svg.js";
+
+    // 3. On les utilise tout de suite ici :
+    const engine = new AstroEngine();
+    await engine.init();
+
+    const kb = await loadPlanetsKB();
+    const snap = engine.computeSnapshot(new Date(), 49.23, -0.18);
+
+    // On dessine les 3 SVG dans les balises <svg> de la page
+    renderZodiacWheel(document.getElementById("cosmic-wheel-svg"), snap, { referentialMode: "double" });
+    renderSolarHorizon(document.getElementById("solar-horizon-svg"), snap);
+    renderTimeline(document.getElementById("timeline-svg"), [
+        { label: "Nouvelle Lune", date: "20 déc.", color: "#4ea8de" },
+        { label: "Pleine Lune",   date: "3 jan.",  color: "#ffd166" }
+    ]);
+</script>
 
     <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
     <script src="cosmology-engine.js"></script>
