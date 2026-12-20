@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-20",
+  "formattedDate": "Dimanche 20 Décembre 2026",
+  "imageUrl": "images/zodiac-2026-12-20.png",
+  "ephemeris": {
+    "sun": "Sagittaire 28°",
+    "moon": "Taureau (Gibb. croissante)",
+    "mercury": "Capricorne",
+    "venus": "Verseau",
+    "mars": "Lion"
+  },
+  "signs": {
+    "belier": {
+      "transit": "Le trigone Soleil-Mars attise votre feu intérieur à l'approche du solstice, tandis que la Lune en Taureau vous invite à concrétiser vos élans.",
+      "love": "Énergie directe et franche ; vous avez besoin d'authenticité et de complicité active plutôt que de longs discours.",
+      "projects": "Journée idéale pour esquisser une vision d'ensemble avant de passer à l'action dès demain matin.",
+      "activities": "Dépense physique dynamique ou marche rapide au grand air pour canaliser votre trop-plein d'énergie.",
+      "intimacy": "Retour au corps par la chaleur (bain, étirements, repas réconfortant) et un vrai lâcher-prise en soirée."
+    },
+    "taureau": {
+      "transit": "La Lune traverse votre signe et amplifie votre besoin d'ancrage, de confort sensoriel et de stabilité.",
+      "love": "Douceur et présence attentive ; votre calme naturel rassure votre entourage proche.",
+      "projects": "Mercure en Capricorne vous soutient pour clarifier vos priorités matérielles ou budgétaires sans stress.",
+      "activities": "Travail doux, mobilité articulaire, jardinage d'hiver ou balade tranquille en pleine nature.",
+      "intimacy": "Plaisirs simples, textures agréables, musique enveloppante et nuit réparatrice."
+    },
+    "gemeaux": {
+      "transit": "Votre esprit bouillonne d'idées alors que le Soleil achève sa course en Sagittaire, en face de votre signe.",
+      "love": "Les échanges légers et stimulants vous redonnent le sourire ; privilégiez l'écoute autant que la parole.",
+      "projects": "Moment propice pour trier vos notes, classer vos dossiers ou préparer un plan clair pour la semaine.",
+      "activities": "Activité ludique ou coordination (étirements, jeux de réflexion, marche avec un podcast inspirant).",
+      "intimacy": "Coupez les écrans tôt pour apaiser le mental et retrouver un sommeil profond."
+    },
+    "cancer": {
+      "transit": "La Lune en Taureau forme un sextile harmonieux avec votre signe, apportant une bulle de sécurité émotionnelle.",
+      "love": "Climat tendre et bienveillant ; une conversation sincère renforce un lien important.",
+      "projects": "Laissez décanter vos intuitions ; une solution pragmatique émergera naturellement dans le calme.",
+      "activities": "Routine douce à la maison, respiration profonde ou préparation d'un plat mijoté.",
+      "intimacy": "Cocon familial, lumière tamisée et moment de gratitude avant de dormir."
+    },
+    "lion": {
+      "transit": "Mars dans votre signe vous prête une belle prestance, tempérée par l'exigence de réalisme de la Lune en Taureau.",
+      "love": "Vous rayonnez sans effort ; un geste généreux et spontané marquera les esprits.",
+      "projects": "Belle lucidité pour ajuster un projet créatif ou technique qui vous tient à cœur.",
+      "activities": "Renforcement musculaire modéré ou activité artistique expressive.",
+      "intimacy": "Accordez-vous une pause sans chercher à tout maîtriser ; savourez le repos bien mérité."
+    },
+    "vierge": {
+      "transit": "Superbe trigone de terre entre votre signe, la Lune en Taureau et Mercure en Capricorne : clarté, rigueur et sérénité.",
+      "love": "Votre loyauté et vos petites attentions concrètes parlent beaucoup mieux que les grands mots.",
+      "projects": "Journée en or pour structurer une architecture, ranger votre espace de travail ou boucler un point technique.",
+      "activities": "Callisthénie précise, posture, respiration maîtrisée et marche rythmée.",
+      "intimacy": "Calme intérieur, lecture inspirante et sensualité ancrée dans l'instant présent."
+    },
+    "balance": {
+      "transit": "Vénus en Verseau vous donne un souffle d'air frais et favorise les connexions originales et équilibrées.",
+      "love": "Harmonie retrouvée dans le dialogue ; vous savez désamorcer les tensions avec finesse.",
+      "projects": "Inspiration esthétique et sens du détail : idéal pour affiner un rendu visuel ou une présentation.",
+      "activities": "Danse, stretching fluide ou promenade culturelle.",
+      "intimacy": "Ambiance musicale douce et recentrage sur ce qui vous fait vraiment du bien."
+    },
+    "scorpion": {
+      "transit": "La Lune en Taureau en face de votre signe vous invite à l'équilibre entre vos émotions profondes et la réalité tangible.",
+      "love": "Évitez les sous-entendus ; la transparence crée aujourd'hui une vraie proximité.",
+      "projects": "Excellente capacité de concentration pour résoudre un problème complexe en coulisses.",
+      "activities": "Effort intense mais bref, suivi d'une bonne séance de récupération.",
+      "intimacy": "Besoin de calme absolu et d'intimité préservée pour recharger vos batteries."
+    },
+    "sagittaire": {
+      "transit": "Le Soleil quitte presque votre signe : c'est l'heure d'un bilan lumineux avant l'entrée en Capricorne demain.",
+      "love": "Optimisme contagieux et envie de partager des rires et des projets d'évasion.",
+      "projects": "Transformez vos grandes idées des dernières semaines en étapes concrètes et mesurables.",
+      "activities": "Sortie en extérieur, marche longue distance ou cardio dynamique.",
+      "intimacy": "Écoute de soi et gratitude pour le chemin parcouru cette année."
+    },
+    "capricorne": {
+      "transit": "Mercure dans votre signe et la Lune en Taureau vous offrent un esprit affûté et une grande solidité intérieure.",
+      "love": "Vous montrez votre attachement par la fiabilité et la constance, et cela touche profondément vos proches.",
+      "projects": "Vision stratégique limpide ; vous posez déjà les premières pierres de vos objectifs de fin d'année.",
+      "activities": "Gainage, discipline tranquille et exercices d'endurance.",
+      "intimacy": "Relâchez les épaules et offrez-vous une soirée déconnectée sans obligation."
+    },
+    "verseau": {
+      "transit": "Vénus dans votre signe stimule votre créativité, votre originalité et votre envie de renouveau.",
+      "love": "Charme singulier ; vous attirez des échanges libres, sincères et dénués de conventions pesantes.",
+      "projects": "Une idée hors des sentiers battus mérite d'être notée et testée en prototype.",
+      "activities": "Activité atypique, exploration urbaine ou séance de respiration énergisante.",
+      "intimacy": "Prenez du temps pour vos passions personnelles et votre liberté d'esprit."
+    },
+    "poissons": {
+      "transit": "La Lune en Taureau apaise votre sensibilité et vous aide à garder les pieds sur terre avec douceur.",
+      "love": "Empathie rayonnante et intuition juste ; vous percevez exactement ce dont vos proches ont besoin.",
+      "projects": "Belle créativité intuitive pour avancer sur un projet artistique, écrit ou contemplatif.",
+      "activities": "Yoga doux, étirements ou méditation guidée.",
+      "intimacy": "Rêverie paisible, musique douce et hydratation attentive."
+    }
+  }
+}

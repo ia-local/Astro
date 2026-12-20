@@ -1,0 +1,176 @@
+/* ==========================================================================
+   themes.css — Charte graphique étendue AstroHub (L'Ancre & La Voile)
+   À charger juste après style.css : <link rel="stylesheet" href="themes.css">
+   ========================================================================== */
+
+:root {
+    /* Accents des profils & éléments */
+    --accent-ancre: #52b788;       /* Terre / Mickael */
+    --accent-voile: #ff758f;       /* Feu-Air / Sandra */
+    --accent-duo: #4ea8de;         /* Passerelle / Mercure */
+
+    --el-feu: #f97316;
+    --el-terre: #52b788;
+    --el-air: #38bdf8;
+    --el-eau: #818cf8;
+
+    /* Effets verre dépoli (Glassmorphism) */
+    --glass-bg: rgba(20, 27, 45, 0.78);
+    --glass-border: rgba(244, 246, 249, 0.12);
+    --glass-blur: blur(12px);
+}
+
+/* --- Thèmes contextuels (optionnel sur <body>) --- */
+body[data-theme="mickael"] { --text-muted: var(--accent-ancre); }
+body[data-theme="sandra"]  { --text-muted: var(--accent-voile); }
+body[data-theme="duo"]     { --text-muted: var(--accent-duo); }
+
+/* --- Styles migrés depuis index.html --- */
+a.card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.profile-sandra h3  { color: var(--accent-voile); }
+.profile-mickael h3 { color: var(--accent-ancre); }
+
+.observatory-card {
+    border: 1px solid rgba(78, 168, 222, 0.28);
+    background: linear-gradient(135deg, var(--bg-card), #1a243b);
+}
+.observatory-card h3 { color: var(--text-muted); }
+
+.divers-card {
+    border: 1px solid rgba(238, 155, 0, 0.28);
+    background: linear-gradient(135deg, var(--bg-card), #221d2e);
+}
+.divers-card h3 { color: var(--activity-color); }
+
+.zodiac-card {
+    border: 1px solid rgba(129, 140, 248, 0.35);
+    background: linear-gradient(135deg, var(--bg-card), #1c1f3a);
+}
+.zodiac-card h3 { color: var(--el-eau); }
+
+.card-action-link {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: var(--transition);
+}
+a.card:hover .card-action-link {
+    transform: translateX(4px);
+}
+
+/* --- Barre de navigation inter-pages --- */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.back-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    transition: var(--transition);
+}
+.back-link:hover {
+    background: rgba(78, 168, 222, 0.15);
+}
+
+/* --- Filtres par élément & Grille des 12 signes --- */
+.element-filters {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 12px 0;
+}
+
+.filter-btn {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-light);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--text-muted);
+    color: var(--bg-dark);
+    font-weight: 700;
+    border-color: transparent;
+}
+
+.zodiac-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 16px 0 24px;
+}
+
+@media (min-width: 520px) {
+    .zodiac-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.sign-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 12px 6px;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--border-radius);
+    color: var(--text-light);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.sign-btn .glyph { font-size: 1.5rem; }
+.sign-btn .label { font-size: 0.82rem; font-weight: 600; }
+
+.sign-btn[data-element="Feu"].active,
+.sign-btn[data-element="Feu"]:hover   { border-color: var(--el-feu); box-shadow: 0 0 12px rgba(249, 115, 22, 0.35); }
+.sign-btn[data-element="Terre"].active,
+.sign-btn[data-element="Terre"]:hover { border-color: var(--el-terre); box-shadow: 0 0 12px rgba(82, 183, 136, 0.35); }
+.sign-btn[data-element="Air"].active,
+.sign-btn[data-element="Air"]:hover   { border-color: var(--el-air); box-shadow: 0 0 12px rgba(56, 189, 248, 0.35); }
+.sign-btn[data-element="Eau"].active,
+.sign-btn[data-element="Eau"]:hover   { border-color: var(--el-eau); box-shadow: 0 0 12px rgba(129, 140, 248, 0.35); }
+
+.sign-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 24px;
+    background: var(--bg-card);
+    border-radius: var(--border-radius);
+    color: rgba(244, 246, 249, 0.7);
+}

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zodiaque (12 Signes) — AstroHub</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/themes.css">
+</head>
+<body data-theme="duo">
+
+    <main class="app-container">
+        <nav class="top-nav" aria-label="Navigation secondaire">
+            <a href="index.html" class="back-link">← Hub AstroHub</a>
+            <input type="date" id="zodiac-date-picker" class="calendar-day-link" aria-label="Choisir une date">
+        </nav>
+
+        <header class="app-header">
+            <h1>Zodiaque Universel</h1>
+            <p id="current-date-display">Chargement des éphémérides...</p>
+        </header>
+
+        <!-- Filtres par Élément -->
+        <div class="element-filters" role="group" aria-label="Filtrer par élément">
+            <button type="button" class="filter-btn active" data-filter="all">Tous (12)</button>
+            <button type="button" class="filter-btn" data-filter="Feu">🔥 Feu</button>
+            <button type="button" class="filter-btn" data-filter="Terre">🌱 Terre</button>
+            <button type="button" class="filter-btn" data-filter="Air">🌬️ Air</button>
+            <button type="button" class="filter-btn" data-filter="Eau">💧 Eau</button>
+        </div>
+
+        <!-- Grille des 12 Signes -->
+        <section class="zodiac-grid" id="zodiac-grid" aria-label="Sélection du signe astrologique"></section>
+
+        <!-- Détail du Signe Sélectionné -->
+        <section id="horoscope-detail" hidden>
+            <article class="sky-transit">
+                <span class="sign-badge" id="detail-badge">Élément</span>
+                <h2 id="detail-title" style="margin: 0 0 8px;">Signe</h2>
+                <p id="transit-content" style="margin: 0;"></p>
+            </article>
+
+            <div class="horoscope-grid">
+                <article class="card love">
+                    <h3>💖 Côté Amour / Sérénité</h3>
+                    <p id="love-content"></p>
+                </article>
+                <article class="card projects">
+                    <h3>💼 Côté Projets &amp; Pro</h3>
+                    <p id="projects-content"></p>
+                </article>
+                <article class="card activities">
+                    <h3>🧩 Activité &amp; Sport</h3>
+                    <p id="activities-content"></p>
+                </article>
+                <article class="card intimacy">
+                    <h3>🔥 Côté Intimité / Ressourcement</h3>
+                    <p id="intimacy-content"></p>
+                </article>
+            </div>
+        </section>
+
+        <div id="empty-state" class="empty-state" hidden>
+            <p>Aucune archive trouvée pour cette date dans <code>data/zodiac/</code>.</p>
+            <p style="font-size: 0.85rem;">Génère le fichier avec la commande <code>/horoscope --all</code>.</p>
+        </div>
+
+        <footer class="app-footer">
+            <p>AstroHub — L'Ancre &amp; La Voile (GitHub Pages)</p>
+        </footer>
+    </main>
+
+    <script>
+        const SIGNS = [
+            { id: "belier",     name: "Bélier",     glyph: "♈", element: "Feu" },
+            { id: "taureau",    name: "Taureau",    glyph: "♉", element: "Terre" },
+            { id: "gemeaux",    name: "Gémeaux",    glyph: "♊", element: "Air" },
+            { id: "cancer",     name: "Cancer",     glyph: "♋", element: "Eau" },
+            { id: "lion",       name: "Lion",       glyph: "♌", element: "Feu" },
+            { id: "vierge",     name: "Vierge",     glyph: "♍", element: "Terre" },
+            { id: "balance",    name: "Balance",    glyph: "♎", element: "Air" },
+            { id: "scorpion",   name: "Scorpion",   glyph: "♏", element: "Eau" },
+            { id: "sagittaire", name: "Sagittaire", glyph: "♐", element: "Feu" },
+            { id: "capricorne", name: "Capricorne", glyph: "♑", element: "Terre" },
+            { id: "verseau",    name: "Verseau",    glyph: "♒", element: "Air" },
+            { id: "poissons",   name: "Poissons",   glyph: "♓", element: "Eau" }
+        ];
+
+        let currentData = null;
+        let selectedSignId = "belier";
+
+        const gridEl = document.getElementById("zodiac-grid");
+        const datePicker = document.getElementById("zodiac-date-picker");
+        const detailEl = document.getElementById("horoscope-detail");
+        const emptyEl = document.getElementById("empty-state");
+        const dateDisplay = document.getElementById("current-date-display");
+
+        function renderGrid(filter = "all") {
+            gridEl.innerHTML = "";
+            SIGNS.filter(s => filter === "all" || s.element === filter).forEach(sign => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "sign-btn" + (sign.id === selectedSignId ? " active" : "");
+                btn.dataset.element = sign.element;
+                btn.dataset.id = sign.id;
+                btn.innerHTML = `<span class="glyph">${sign.glyph}</span><span class="label">${sign.name}</span>`;
+                btn.addEventListener("click", () => {
+                    selectedSignId = sign.id;
+                    document.querySelectorAll(".sign-btn").forEach(b => b.classList.toggle("active", b.dataset.id === sign.id));
+                    renderSignDetail(sign.id);
+                });
+                gridEl.appendChild(btn);
+            });
+        }
+
+        function renderSignDetail(signId) {
+            const meta = SIGNS.find(s => s.id === signId);
+            const entry = currentData?.signs?.[signId];
+            if (!entry || !meta) {
+                detailEl.hidden = true;
+                emptyEl.hidden = false;
+                return;
+            }
+            emptyEl.hidden = true;
+            detailEl.hidden = false;
+            document.getElementById("detail-badge").textContent = `${meta.glyph} ${meta.element}`;
+            document.getElementById("detail-title").textContent = meta.name;
+            document.getElementById("transit-content").textContent = entry.transit || "—";
+            document.getElementById("love-content").textContent = entry.love || "—";
+            document.getElementById("projects-content").textContent = entry.projects || "—";
+            document.getElementById("activities-content").textContent = entry.activities || "—";
+            document.getElementById("intimacy-content").textContent = entry.intimacy || "—";
+        }
+
+        async function loadZodiacDate(dateStr) {
+            try {
+                const res = await fetch(`./data/zodiac/${dateStr}.json`);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                currentData = await res.json();
+                dateDisplay.textContent = currentData.formattedDate || dateStr;
+                renderSignDetail(selectedSignId);
+            } catch {
+                currentData = null;
+                dateDisplay.textContent = `Archive ${dateStr} indisponible`;
+                detailEl.hidden = true;
+                emptyEl.hidden = false;
+            }
+        }
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                renderGrid(btn.dataset.filter);
+            });
+        });
+
+        datePicker.addEventListener("change", (e) => {
+            if (e.target.value) loadZodiacDate(e.target.value);
+        });
+
+        // Initialisation sur la date du jour (format YYYY-MM-DD)
+        const today = new Date().toISOString().split("T")[0];
+        datePicker.value = today;
+        renderGrid("all");
+        loadZodiacDate(today);
+    </script>
+</body>
+</html>
