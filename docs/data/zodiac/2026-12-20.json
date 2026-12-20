@@ -1,91 +1,91 @@
 {
   "date": "2026-12-20",
-  "formattedDate": "Dimanche 20 Décembre 2026",
+  "formattedDate": "dimanche 20 décembre 2026",
   "imageUrl": "images/zodiac-2026-12-20.png",
   "signs": {
     "belier": {
-      "transit": "Le Soleil en Sagittaire forme un trigone énergisant à votre signe tandis que la fin du cycle solaire vous pousse à structurer vos envies avant le tournant hivernal.",
-      "love": "Une discussion franche et apaisée remet les compteurs à zéro ; privilégiez l'écoute autant que la spontanéité.",
-      "projects": "Idéal pour tracer les grandes lignes d'un projet à lancer dès la semaine prochaine sans vous disperser.",
-      "activities": "Une séance dynamique en extérieur ou du cardio court vous aidera à canaliser votre trop-plein d'énergie.",
-      "intimacy": "Besoin de chaleur humaine et d'un moment complice loin des écrans en fin de soirée."
+      "transit": "Saturne exige votre patience face à des retard administratifs.",
+      "love": "Une communication sincère est nécessaire pour dénouer une légère tension.",
+      "projects": "Concentrez vos efforts sur l'organisation plutôt que l'action immédiate.",
+      "activities": "Une marche en extérieur vous aidera à regagner votre sérénité.",
+      "intimacy": "Privilégiez des moments de calme complice à la maison."
     },
     "taureau": {
-      "transit": "L'ambiance pré-solstice résonne avec votre besoin de stabilité ; la Terre se prépare à l'ancrage hivernal du Capricorne.",
-      "love": "La tendresse et les gestes concrets parlent plus fort que les grands discours aujourd'hui.",
-      "projects": "Faites le tri dans vos priorités et consolidez vos bases financières ou organisationnelles.",
-      "activities": "Marche tranquille, étirements ou travail manuel doux pour détendre la nuque et les épaules.",
-      "intimacy": "Ambiance cocooning, repas réconfortant et sommeil réparateur au programme."
+      "transit": "Vénus favorise les opportunités inattendues dans votre sphère sociale.",
+      "love": "Les chances de rencontre sont élevées, gardez les yeux ouverts.",
+      "projects": "Faites confiance à votre instinct pour prendre une décision clé.",
+      "activities": "Un dîner chez des amis sera source de réjouissance.",
+      "intimacy": "L'échange émotionnel sera plus fort que jamais."
     },
     "gemeaux": {
-      "transit": "Face au Soleil en Sagittaire, votre esprit est en effervescence et cherche à relier les points entre plusieurs idées.",
-      "love": "Un échange stimulant ou un message inattendu éclaire votre journée et renforce vos liens.",
-      "projects": "Notez vos intuitions mais attendez demain pour trancher ; la clarté arrive avec le solstice.",
-      "activities": "Activité ludique ou sortie rythmée qui occupe à la fois le corps et l'esprit.",
-      "intimacy": "Accordez-vous une vraie pause mentale avant de dormir pour éviter de ruminer."
+      "transit": "Mercure en rétrograde vous oblige à relire vos vieux projets non terminés.",
+      "love": "Il est crucial de vérifier les faits avant de vous engager.",
+      "projects": "C'est le moment de finaliser une tâche qui traîne depuis des mois.",
+      "activities": "La lecture d'un ouvrage documentaire sera éducative.",
+      "intimacy": "Vos partenaires sauront apprécier votre écoute attentive."
     },
     "cancer": {
-      "transit": "L'atmosphère dominicale favorise l'introspection douce et la clôture émotionnelle de la semaine.",
-      "love": "Vous recherchez la sécurité affective ; entourez-vous des personnes qui vous apportent de la vraie paix.",
-      "projects": "Prenez du recul sur une question pro ou administrative : la réponse viendra naturellement avec un peu de repos.",
-      "activities": "Yoga, respiration profonde ou bain chaud pour relâcher les tensions accumulées.",
-      "intimacy": "Soirée calme et enveloppante, parfaite pour recharger vos batteries intérieures."
+      "transit": "La Lune vous donne la force de faire face à une petite épreuve familiale.",
+      "love": "L'intuition s'affûte, soyez vigilant face aux idées reçues.",
+      "projects": "Après trois semaines de gestion, l'heure est à la réflexion.",
+      "activities": "Un moment de détente au sauna ou dans un bain chaud.",
+      "intimacy": "Le calme des vôtres sera votre meilleur soutien."
     },
     "lion": {
-      "transit": "Le Soleil en signe de Feu soutient encore votre rayonnement et vous donne l'envie de conclure le week-end en beauté.",
-      "love": "Votre générosité naturelle attire les sourires ; partagez un moment simple et joyeux.",
-      "projects": "Une idée créative mérite d'être couchée sur papier aujourd'hui avant qu'elle ne s'envole.",
-      "activities": "Renforcement musculaire modéré ou activité artistique qui stimule votre expression.",
-      "intimacy": "Chaleur, rires et lâcher-prise pour aborder la nouvelle semaine avec confiance."
+      "transit": "Mars stimule l'énergie cérébrale, l'énergie est inépuisable aujourd'hui.",
+      "love": "La curiosité intellectuelle sera mise en avant dans vos relations.",
+      "projects": "Passez à la phase d'action, l'analyse est désormais terminée.",
+      "activities": "Une négociation sur un prix se terminera favorablement.",
+      "intimacy": "La curiosité et le plaisir d'essayer seront vos guides."
     },
     "vierge": {
-      "transit": "La fin du transit en Sagittaire vous pousse à mettre de l'ordre dans vos pensées pour accueillir sereinement l'énergie terrestre du Capricorne.",
-      "love": "Baissez le niveau d'exigence envers vous-même et vos proches : l'imperfection a du charme aujourd'hui.",
-      "projects": "Journée idéale pour ranger votre espace, documenter un projet ou planifier vos prochaines étapes.",
-      "activities": "Routine de gainage, mobilité articulaire ou promenade au grand air à rythme régulier.",
-      "intimacy": "Un moment de silence ou de lecture apaisera votre esprit analytique."
+      "transit": "Saturne vous encourage à évaluer vos dépenses et leurs priorités.",
+      "love": "L'analyse des risques vous aidera à avancer plus sereinement.",
+      "projects": "Faites un état des lieux de vos engagements futurs.",
+      "activities": "Refinanciarisation possible ; réexaminez vos plans.",
+      "intimacy": "Le bilan des émotions sera clair, ne vous laissez pas traîner."
     },
     "balance": {
-      "transit": "Vous ressentez le besoin d'harmoniser vos relations et de trouver le juste équilibre entre action et repos.",
-      "love": "Climat propice aux réconciliations et aux attentions délicates qui font toute la différence.",
-      "projects": "Faites le point sur vos collaborations ; une alliance équilibrée se profile.",
-      "activities": "Danse, étirements fluides ou balade esthétique dans un lieu qui vous inspire.",
-      "intimacy": "Créez une ambiance douce (lumière tamisée, musique calme) pour vous recentrer."
+      "transit": "Mars active votre zone de transformation personnelle, c'est le signal de bascule.",
+      "love": "Un moment de vérité approche, préparez-vous à regarder l'essentiel.",
+      "projects": "Prenez un temps pour vous définir vos nouveaux objectifs.",
+      "activities": "Le yoga ou le souffle profond seront bénéfiques.",
+      "intimacy": "L'important est de poser les bases de l'avenir ensemble."
     },
     "scorpion": {
-      "transit": "Ce dimanche de fin de cycle renforce votre lucidité et votre capacité à laisser derrière vous ce qui ne sert plus.",
-      "love": "Authenticité totale : vous préférez une vérité franche à un compromis flou.",
-      "projects": "Concentrez-vous sur un seul objectif de fond plutôt que sur les détails périphériques.",
-      "activities": "Effort soutenu mais maîtrisé pour évacuer la pression accumulée.",
-      "intimacy": "Connexion profonde et besoin d'intimité vraie loin du bruit ambiant."
+      "transit": "Vénus favorise la communication fluide et les échanges enrichissants.",
+      "love": "Vous profiterez pleinement de relations harmonieuses.",
+      "projects": "La patience et la diplomatie vous mèneront vers un accord.",
+      "activities": "Un voyage s'annonce, préparez vos valises.",
+      "intimacy": "Le plaisir est pleinement favorisé, savourez-la."
     },
     "sagittaire": {
-      "transit": "Dernier jour du Soleil dans votre signe : savourez ce bilan annuel et célébrez le chemin parcouru.",
-      "love": "Votre optimisme est contagieux ; une conversation inspirante réchauffe l'atmosphère.",
-      "projects": "Transformez votre vision d'ensemble en un premier pas concret dès demain matin.",
-      "activities": "Marche rapide ou grand bol d'air pour prolonger votre élan vital.",
-      "intimacy": "Gratitude et sérénité avant d'entrer dans une phase plus posée et constructive."
+      "transit": "Jupiter encourage la créativité et la formation, le bon moment pour apprendre.",
+      "love": "Votre débrouillardise sera naturellement mise au premier plan.",
+      "projects": "Un investissement rentable s'annonce, ne doutez plus.",
+      "activities": "Le plaisir est pleinement favorisé, vous serez séduisant.",
+      "intimacy": "Votre bienveillance naturelle attirera les faveurs."
     },
     "capricorne": {
-      "transit": "Le Soleil s'apprête à entrer chez vous demain pour le solstice d'hiver : vous sentez déjà monter une concentration nouvelle.",
-      "love": "Votre loyauté rassure ; prenez le temps de montrer votre attachement sans retenue.",
-      "projects": "Excellent moment pour définir une feuille de route claire et réaliste pour les quatre prochaines semaines.",
-      "activities": "Callisthénie, randonnée ou exercice d'endurance qui forge le mental.",
-      "intimacy": "Calme, sobriété et repos profond pour être prêt dès l'ouverture de votre saison."
+      "transit": "Mars vous offre une réussite après trois semaines de patience.",
+      "love": "C'est le grand jour de votre vie, sur le plan intime largement favorisé.",
+      "projects": "Récupération de votre liberté d'action après une longue pause.",
+      "activities": "L'énergie est au maximum, utilisez-la pour en faire.",
+      "intimacy": "Vous démontrez une force, une vitalité qui impressionnent."
     },
     "verseau": {
-      "transit": "Les échanges d'idées et les perspectives originales vous stimulent particulièrement en ce dimanche.",
-      "love": "Privilégiez la complicité intellectuelle et la liberté d'être soi-même dans vos relations.",
-      "projects": "Une réflexion atypique pourrait débloquer une situation technique ou collective.",
-      "activities": "Activité hors routine ou exercice respiratoire pour oxygéner l'esprit.",
-      "intimacy": "Déconnexion numérique partielle recommandée pour préserver votre énergie nerveuse."
+      "transit": "Vénus vous encourage à faire une pause et à vous ressourcer.",
+      "love": "L'enthousiasme gagne toute votre sphère, le plaisir est grand.",
+      "projects": "Une situation se renouvelle après trois semaines de préparation.",
+      "activities": "Mises au point nécessaires pour vendre votre projet.",
+      "intimacy": "Ouvrez votre cœur à une réconciliation possible."
     },
     "poissons": {
-      "transit": "Votre sensibilité est affinée par la veille du solstice ; fiez-vous à votre intuition tout en gardant les pieds sur terre.",
-      "love": "Bienveillance et douceur guident vos échanges ; un geste attentionné vous touche profondément.",
-      "projects": "Laissez mûrir une idée créative sans vous presser ; sa forme finale se précisera bientôt.",
-      "activities": "Natation, relaxation guidée ou marche tranquille près de l'eau si possible.",
-      "intimacy": "Rêverie, musique douce et récupération complète pour attaquer la semaine apaisé."
+      "transit": "Pluton active vos finances, y compris l'argent d'autrui.",
+      "love": "Le partenariat ou la grande rencontre du jour est fortement favorisée.",
+      "projects": "Vous obtenez la sécurité matérielle souhaitée depuis longtemps.",
+      "activities": "Des problèmes déjà compris seront résolus aujourd'hui.",
+      "intimacy": "Montrez votre désintérêt, tout se jouera sans effort."
     }
   }
 }

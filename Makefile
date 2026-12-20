@@ -11,6 +11,7 @@ update:
 daily:
 	@echo "${Daily_MSG}"
 	@node docs/scripts/generate-daily.mjs
-	@git add .git/workflows/daily-astro.yml scripts/generate-daily.mjs
-	@git commit -m "ci: ajout du workflow quotidien astrohub"
+	@git add .
+	@git commit -m "daily update astro"
 	@git push
+	@echo "✨ Mise à jour terminée✨"
