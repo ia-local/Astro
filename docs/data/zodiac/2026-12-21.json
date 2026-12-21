@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-21",
+  "formattedDate": "Lundi 21 Décembre 2026",
+  "imageUrl": "images/zodiac-2026-12-21.png",
+  "signs": {
+    "belier": {
+      "transit": "Solstice d'hiver : le Soleil entre en Capricorne et structure votre élan naturel.",
+      "love": "Misez sur la sincérité calme plutôt que sur la précipitation.",
+      "projects": "Canalisez votre énergie sur une seule priorité concrète.",
+      "activities": "Marche rapide ou séance courte mais intense pour évacuer la tension.",
+      "intimacy": "Un temps de pause au calme vous aidera à recharger vos batteries."
+    },
+    "taureau": {
+      "transit": "Le passage du Soleil en Capricorne forme un trigone de Terre très porteur.",
+      "love": "Climat tendre, rassurant et fidèle à vos valeurs de stabilité.",
+      "projects": "Avancée régulière sur un dossier de fond qui demande de la patience.",
+      "activities": "Balade tranquille ou étirements doux pour dénouer les épaules.",
+      "intimacy": "Soirée cocooning, confort sensoriel et repos profond."
+    },
+    "gemeaux": {
+      "transit": "Clarté mentale accrue en ce jour de solstice d'hiver.",
+      "love": "Les échanges légers et honnêtes dissipent les petits malentendus.",
+      "projects": "Bon moment pour trier vos messages, notes et idées de début d'année.",
+      "activities": "Alternance de mouvement léger et de pauses respiratoires.",
+      "intimacy": "Déconnectez des écrans tôt pour apaiser l'esprit."
+    },
+    "cancer": {
+      "transit": "Le Soleil en Capricorne éclaire vos relations et votre besoin d'équilibre.",
+      "love": "Écoute bienveillante et gestes protecteurs renforcent la complicité.",
+      "projects": "Appuyez-vous sur un partenaire fiable pour finaliser une tâche.",
+      "activities": "Activité douce, respiration ou marche près de l'eau.",
+      "intimacy": "Atmosphère douce, intime et sécurisante."
+    },
+    "lion": {
+      "transit": "Le solstice invite à revenir à l'essentiel et à l'efficacité quotidienne.",
+      "love": "Générosité simple et chaleur authentique au rendez-vous.",
+      "projects": "Mettez de l'ordre dans votre organisation pour aborder la suite sereinement.",
+      "activities": "Travail postural ou gainage pour entretenir votre vitalité.",
+      "intimacy": "Prenez soin de votre récupération avec une soirée reposante."
+    },
+    "vierge": {
+      "transit": "Superbe trigone de Terre avec le Soleil entrant en Capricorne.",
+      "love": "Sérénité partagée et petites attentions concrètes très appréciées.",
+      "projects": "Productivité fluide : idéal pour structurer, coder ou documenter.",
+      "activities": "Calisthénie maîtrisée ou marche régulière en plein air.",
+      "intimacy": "Détente simple et chaleur domestique pour relâcher la pression."
+    },
+    "balance": {
+      "transit": "Le solstice d'hiver vous recentre sur votre foyer et votre équilibre intérieur.",
+      "love": "Harmonie retrouvée grâce à un dialogue posé et équitable.",
+      "projects": "Prenez le temps de réajuster vos priorités avant de vous engager.",
+      "activities": "Yoga doux, stretching ou balade esthétique.",
+      "intimacy": "Ambiance feutrée, musique apaisante et repos mérité."
+    },
+    "scorpion": {
+      "transit": "Le Soleil en Capricorne aiguise votre concentration et votre lucidité.",
+      "love": "Intensité calme et échanges profonds sans détour.",
+      "projects": "Excellente journée pour la recherche, l'analyse et les décisions nettes.",
+      "activities": "Effort d'endurance modéré pour canaliser votre énergie.",
+      "intimacy": "Besoin d'intimité vraie et de silence complice."
+    },
+    "sagittaire": {
+      "transit": "Après votre saison, le Soleil passe en Capricorne et ancre vos grands projets.",
+      "love": "Envie de bâtir quelque chose de concret tout en gardant votre bonne humeur.",
+      "projects": "Transformez une inspiration récente en plan d'action réaliste.",
+      "activities": "Grand bol d'air frais indispensable pour garder l'élan.",
+      "intimacy": "Ralentissez le rythme pour savourer l'instant présent."
+    },
+    "capricorne": {
+      "transit": "Joyeux solstice et début de votre saison solaire ! Regain de clarté et de force.",
+      "love": "Votre assurance tranquille attire la confiance et la tendresse.",
+      "projects": "C'est votre moment pour poser vos intentions des prochains mois.",
+      "activities": "Séance structurée et progressive pour renforcer votre endurance.",
+      "intimacy": "Célébrez cette nouvelle étape dans le calme et la chaleur."
+    },
+    "verseau": {
+      "transit": "Le solstice d'hiver invite au recul et à l'observation avant l'action.",
+      "love": "Besoin d'espace respectueux et de complicité intellectuelle.",
+      "projects": "Temps idéal pour incuber une idée neuve en toute discrétion.",
+      "activities": "Marche tranquille pour laisser décanter les pensées.",
+      "intimacy": "Repos réparateur et soirée sans contrainte."
+    },
+    "poissons": {
+      "transit": "Le Soleil en Capricorne soutient vos rêves en leur donnant une forme concrète.",
+      "love": "Douceur intuitive et écoute profonde favorisent la proximité.",
+      "projects": "Un échange amical ou collaboratif peut vous ouvrir une belle piste.",
+      "activities": "Mouvement fluide, natation ou étirements relaxants.",
+      "intimacy": "Soirée rêveuse, apaisante et enveloppante."
+    }
+  }
+}
