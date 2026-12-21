@@ -96,7 +96,7 @@
         .legend-item { display: inline-flex; align-items: center; gap: 5px; }
         .legend-swatch { width: 12px; height: 3px; border-radius: 2px; display: inline-block; }
 
-        /* Sélecteur de $signe */
+        /* Sélecteur de signe */
         .sign-picker {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -357,15 +357,16 @@
                 <div class="legend-row">
                     <span class="legend-item"><i class="legend-swatch" style="background:#ffd166;"></i>Horizon Solaire</span>
                     <span class="legend-item"><i class="legend-swatch" style="background:#90e0ef;"></i>Horizon Lunaire</span>
-                    <span class="legend-item"><i class="legend-swatch" style="background:#ff4d6d;"></i>Cible $signe</span>
+                    <span class="legend-item"><i class="legend-swatch" style="background:#ff4d6d;"></i>Signe ciblé</span>
+                    <span class="legend-item" id="legend-sidereal"><i class="legend-swatch" style="background:#c77dff;"></i>Signes sidéraux (anneau extérieur)</span>
                 </div>
             </article>
 
-            <!-- Colonne droite : Sélecteur de $signe + Prédiction déterministe + « Pourquoi ce message ? » -->
+            <!-- Colonne droite : Sélecteur de signe + Prédiction déterministe + « Pourquoi ce message ? » -->
             <div style="display:flex; flex-direction:column; gap:12px;">
                 <article class="card card-pad">
                     <div class="card-head">
-                        <h2>Cibler un $signe</h2>
+                        <h2>Cibler un signe</h2>
                         <button type="button" class="pill-btn" id="copy-bulletin-btn">Copier le bulletin</button>
                     </div>
 
@@ -460,6 +461,28 @@ const CX = 310;
 const CY = 310;
 const NS = "http://www.w3.org/2000/svg";
 
+// Fuseau d'affichage et clé de jour : le "jour" du bulletin change à minuit LOCAL (et non à minuit UTC)
+const TZ = "Europe/Paris";
+const dayKeyFmt = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" });
+const localDayKey = (date) => dayKeyFmt.format(date); // AAAA-MM-JJ
+
+// Contrat avec astro-engine.js : snap.bodies[] (clé "Sun", "Moon"…) + alias snap.sun, snap.mercury…
+function bodyOf(snap, id) {
+    const key = String(id).toLowerCase();
+    return snap?.bodies?.find(b => b.key.toLowerCase() === key) ?? snap?.[key] ?? null;
+}
+function lonOf(body, sidereal) {
+    if (!body) return null;
+    const v = sidereal
+        ? (body.siderealLonDeg ?? body.siderealZodiac?.degreeTotal)
+        : (body.tropicalLonDeg ?? body.tropicalZodiac?.degreeTotal);
+    return typeof v === "number" ? v : null;
+}
+function skyLons(snap, sidereal) {
+    return { sunLon: lonOf(bodyOf(snap, "sun"), sidereal), moonLon: lonOf(bodyOf(snap, "moon"), sidereal) };
+}
+const REF_LABELS = { double: "Double", sideral: "Sidéral", tropical: "Tropical" };
+
 // Rayons strictement hiérarchisés (zéro superposition)
 const R = {
     E5_OUTER: 294,         // Cadre cosmique fixe + HORIZON ▲
@@ -525,7 +548,13 @@ let selectedSignId = "Virgo";
 let lastBulletinText = "";
 
 const engine = new AstroEngine();
-await engine.init();
+try {
+    await engine.init();
+} catch (err) {
+    console.error("[Lab] Initialisation impossible :", err);
+    document.getElementById("lab-date-label").textContent = `⚠ Moteur astronomique indisponible : ${err.message}`;
+    throw err;
+}
 
 // Chargement unifié via loader.js (avec cache)
 const [constellationsData, planetsData, echelleData] = await Promise.all([
@@ -568,15 +597,10 @@ function renderLabWheel(svg, snap, targetSign, currentDate) {
     if (!svg || !snap) return;
     svg.innerHTML = "";
 
-    const useSidereal = engine.referentialMode === "sideral";
-    const sunLon = useSidereal
-        ? (snap.sun?.siderealLonDeg ?? ((snap.sun?.tropicalLonDeg ?? 0) - snap.ayanamsaDeg + 360) % 360)
-        : (snap.sun?.tropicalLonDeg ?? 0);
-    const moonLon = useSidereal
-        ? (snap.moon?.siderealLonDeg ?? ((snap.moon?.tropicalLonDeg ?? 0) - snap.ayanamsaDeg + 360) % 360)
-        : (snap.moon?.tropicalLonDeg ?? 0);
+    const useSidereal = engine.referentialMode === "sideral"; // "double" = lecture tropicale + anneau sidéral
+    const { sunLon, moonLon } = skyLons(snap, useSidereal);
 
-    // Rotation unique pour aligner le $signe cible en haut (HORIZON ▲)
+    // Rotation unique pour aligner le signe cible en haut (HORIZON ▲)
     const targetMidLon = targetSign.lonStart + 15;
     const wheelRot = -targetMidLon;
 
@@ -601,6 +625,28 @@ function renderLabWheel(svg, snap, targetSign, currentDate) {
 
     // É4 — Anneau galactique
     gWheel.appendChild(svgEl("circle", { cx: CX, cy: CY, r: R.E4_GALACTIC, fill: "none", stroke: "rgba(199,125,255,0.45)", "stroke-width": 1 }));
+
+    // Mode Double : anneau des 12 signes sidéraux (décalés de l'ayanamsa), lus avec la même aiguille
+    if (engine.referentialMode === "double" && typeof snap.ayanamsaDeg === "number") {
+        ZODIAC_DATA.forEach(z => {
+            const start = z.lonStart + snap.ayanamsaDeg;
+            const a = polarToXY(R.E4_GALACTIC + 3, start);
+            const b = polarToXY(R.E5_OUTER - 3, start);
+            gWheel.appendChild(svgEl("line", {
+                x1: a.x.toFixed(1), y1: a.y.toFixed(1), x2: b.x.toFixed(1), y2: b.y.toFixed(1),
+                stroke: "rgba(199,125,255,0.55)", "stroke-width": 1, "stroke-dasharray": "2 2"
+            }));
+            const gp = polarToXY((R.E4_GALACTIC + R.E5_OUTER) / 2, start + 15);
+            const gt = svgEl("text", {
+                x: gp.x.toFixed(1), y: gp.y.toFixed(1),
+                "text-anchor": "middle", "dominant-baseline": "central",
+                fill: EL_COLOR[z.element] || "#f4f6f9", "font-size": 11, opacity: 0.85,
+                transform: `rotate(${(-wheelRot).toFixed(2)} ${gp.x.toFixed(1)} ${gp.y.toFixed(1)})`
+            });
+            gt.textContent = z.glyph;
+            gWheel.appendChild(gt);
+        });
+    }
 
     // 12 secteurs du zodiaque + É3 constellations.json
     ZODIAC_DATA.forEach(z => {
@@ -648,8 +694,8 @@ function renderLabWheel(svg, snap, targetSign, currentDate) {
     // É2 — Orbite des planètes (planets.json + positions snap)
     gWheel.appendChild(svgEl("circle", { cx: CX, cy: CY, r: R.E2_PLANETS, fill: "none", stroke: "rgba(238,155,0,0.35)", "stroke-dasharray": "4 4", "stroke-width": 1 }));
     planetsKB.forEach(pInfo => {
-        const body = snap[pInfo.id];
-        const lon = useSidereal ? body?.siderealLonDeg : body?.tropicalLonDeg;
+        const body = bodyOf(snap, pInfo.id);
+        const lon = lonOf(body, useSidereal);
         if (typeof lon !== "number") return;
         const pos = polarToXY(R.E2_PLANETS, lon);
         const col = pInfo.id === "sun" ? "#ffd166" : pInfo.id === "moon" ? "#90e0ef" : "#f4f6f9";
@@ -669,6 +715,7 @@ function renderLabWheel(svg, snap, targetSign, currentDate) {
     // 3. Aiguilles d'horizon (dans le repère fixe aligné sur wheelRot)
     const gNeedles = svgEl("g", { id: "lab-needles-layer", "pointer-events": "none" });
     const drawNeedle = (astroLon, r, color, dash) => {
+        if (typeof astroLon !== "number") return;
         const apparent = (astroLon + wheelRot + 360) % 360;
         const tip = polarToXY(r, apparent);
         gNeedles.appendChild(svgEl("line", {
@@ -692,7 +739,7 @@ function renderLabWheel(svg, snap, targetSign, currentDate) {
     const tPhase = svgEl("text", { x: CX, y: CY - 14, "text-anchor": "middle", fill: "#90e0ef", "font-size": 10.5, "font-weight": 700 });
     tPhase.textContent = snap.phaseName || "Phase";
     const tDate = svgEl("text", { x: CX, y: CY + 4, "text-anchor": "middle", fill: "#f4f6f9", "font-size": 11.5, "font-weight": 700 });
-    tDate.textContent = currentDate.toISOString().slice(0, 10);
+    tDate.textContent = localDayKey(currentDate);
     const tTide = svgEl("text", { x: CX, y: CY + 22, "text-anchor": "middle", fill: "#ffd166", "font-size": 10, "font-weight": 600 });
     tTide.textContent = `Marée ${snap.tidalIndex}/120`;
     gCore.append(tPhase, tDate, tTide);
@@ -702,7 +749,7 @@ function renderLabWheel(svg, snap, targetSign, currentDate) {
 function getConstellationMeta(signId) {
     const c = constellationsKB.find(x => x.id === signId);
     if (!c) return { starsText: "", count: 0 };
-    const topStars = (c.stars || []).slice(0, 2).map(s => s.name).join(", ");
+    const topStars = [...(c.stars || [])].sort((a, b) => (a.mag ?? 9) - (b.mag ?? 9)).slice(0, 2).map(s => s.name).join(", ");
     return { starsText: topStars, count: (c.stars || []).length };
 }
 
@@ -737,21 +784,16 @@ function getAspectInfo(deg) {
 }
 
 function computePrediction(snap, currentDate, targetSign) {
-    const useSidereal = engine.referentialMode === "sideral";
-    const sunLon = useSidereal
-        ? (snap.sun?.siderealLonDeg ?? ((snap.sun?.tropicalLonDeg ?? 0) - snap.ayanamsaDeg + 360) % 360)
-        : (snap.sun?.tropicalLonDeg ?? 0);
-    const moonLon = useSidereal
-        ? (snap.moon?.siderealLonDeg ?? ((snap.moon?.tropicalLonDeg ?? 0) - snap.ayanamsaDeg + 360) % 360)
-        : (snap.moon?.tropicalLonDeg ?? 0);
+    const useSidereal = engine.referentialMode === "sideral"; // "double" = lecture tropicale + anneau sidéral
+    const { sunLon, moonLon } = skyLons(snap, useSidereal);
 
     const targetLon = targetSign.lonStart + 15;
     const deltaSun = angularDiff(sunLon, targetLon);
     const deltaMoon = angularDiff(moonLon, targetLon);
     const aspect = getAspectInfo(deltaSun);
 
-    const dateKey = currentDate.toISOString().slice(0, 10);
-    const seed = hashSeed(`${dateKey}:${targetSign.id}:${engine.referentialMode}`);
+    const dateKey = localDayKey(currentDate);
+    const seed = hashSeed(`${dateKey}:${targetSign.id}:${useSidereal ? "sideral" : "tropical"}`);
     const list = FRAGMENTS[aspect.key] || FRAGMENTS.neutral;
     const baseMsg = list[seed % list.length];
 
@@ -811,11 +853,13 @@ function renderAll(currentDate) {
     const snap = engine.computeSnapshot(currentDate, LAT, LON);
     const targetSign = ZODIAC_DATA.find(z => z.id === selectedSignId) || ZODIAC_DATA[0];
 
-    const dateStr = currentDate.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
-    const timeStr = currentDate.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    const dateStr = currentDate.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: TZ });
+    const timeStr = currentDate.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: TZ });
     document.getElementById("lab-date-label").textContent = `${dateStr} • ${timeStr} (Bavent)`;
     document.getElementById("lab-ayanamsa").textContent = `Ayanamsa : ${snap.ayanamsaDeg.toFixed(2)}°`;
-    document.getElementById("lab-ref-badge").textContent = engine.referentialMode;
+    document.getElementById("lab-ref-badge").textContent = REF_LABELS[engine.referentialMode] || engine.referentialMode;
+    const legendSid = document.getElementById("legend-sidereal");
+    if (legendSid) legendSid.style.display = engine.referentialMode === "double" ? "" : "none";
 
     renderLabWheel(document.getElementById("cosmic-wheel-svg"), snap, targetSign, currentDate);
 
@@ -840,8 +884,8 @@ function renderAll(currentDate) {
         <div class="why-cell"><small>Seed déterministe</small><strong>#${pred.seed.toString(16).slice(0, 6)} (${pred.dateKey})</strong></div>
     `;
 
-    document.getElementById("compare-tropical").textContent = `${targetSign.name} : ${targetSign.tropical} • Soleil en ${snap.sun.tropicalZodiac.signName}`;
-    document.getElementById("compare-sidereal").textContent = `${targetSign.name} : ${targetSign.sidereal} • Lune en ${snap.moon.siderealZodiac.signName}`;
+    document.getElementById("compare-tropical").textContent = `${targetSign.name} : ${targetSign.tropical} • ☀ ${snap.sun.tropicalZodiac.signName} • ☾ ${snap.moon.tropicalZodiac.signName}`;
+    document.getElementById("compare-sidereal").textContent = `${targetSign.name} : ${targetSign.sidereal} • ☀ ${snap.sun.siderealZodiac.signName} • ☾ ${snap.moon.siderealZodiac.signName}`;
 
     lastBulletinText = `[AstroHub ${pred.dateKey}] ${targetSign.glyph} ${targetSign.name} (${pred.aspect.label})\n${pred.message}`;
     renderAllTwelveHoroscopes(snap, currentDate);

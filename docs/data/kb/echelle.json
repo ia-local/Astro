@@ -1,6 +1,27 @@
 {
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "Les 5 échelles de lecture astronomique et astrologique d'AstroHub",
+  "meta": {
+    "viewBoxSize": 620,
+    "center": { "x": 310, "y": 310 },
+    "coreRadius": 84,
+    "galacticCenterLon": 266
+  },
+  "planetScale": {
+    "scaleId": 2,
+    "code": "É2",
+    "source": "./data/kb/planets.json",
+    "orbitRadius": 146,
+    "bodies": [
+      { "id": "sun",     "name": "Soleil",  "glyph": "☉", "order": 0, "cycleDays": 365.25,   "color": "#ffd166" },
+      { "id": "moon",    "name": "Lune",    "glyph": "☽", "order": 1, "cycleDays": 29.53,    "color": "#90e0ef" },
+      { "id": "mercury", "name": "Mercure", "glyph": "☿", "order": 2, "cycleDays": 87.97,    "color": "#adb5bd" },
+      { "id": "venus",   "name": "Vénus",   "glyph": "♀", "order": 3, "cycleDays": 224.7,    "color": "#f4a261" },
+      { "id": "mars",    "name": "Mars",    "glyph": "♂", "order": 4, "cycleDays": 686.98,   "color": "#ff4d6d" },
+      { "id": "jupiter", "name": "Jupiter", "glyph": "♃", "order": 5, "cycleDays": 4332.59,  "color": "#ee9b00" },
+      { "id": "saturn",  "name": "Saturne", "glyph": "♄", "order": 6, "cycleDays": 10759.22, "color": "#c77dff" }
+    ]
+  },
   "scales": [
     {
       "id": 5,
@@ -8,6 +29,7 @@
       "slug": "univers-cosmos",
       "name": "Univers & Cosmos",
       "color": "#4ea8de",
+      "radius": 294,
       "speed": "~25 772 ans (Précession)",
       "referential": "Cosmologique / Équatorial",
       "scope": "L'espace-temps global, la voûte céleste profonde et le lent pivotement de l'axe terrestre (précession des équinoxes).",
@@ -20,6 +42,7 @@
       "slug": "galactique",
       "name": "Échelle Galactique",
       "color": "#90e0ef",
+      "radius": 274,
       "speed": "~225–250 Ma (Année galactique)",
       "referential": "Voie Lactée / Centre Galactique (GC)",
       "scope": "La position du Système solaire au sein de la Voie lactée et l'axe du Centre Galactique (Sagittaire).",
@@ -32,35 +55,41 @@
       "slug": "constellations",
       "name": "Échelle des Constellations (Sidéral)",
       "color": "#c77dff",
+      "radius": 218,
+      "innerRadius": 176,
       "speed": "1° / ~72 ans de dérive",
       "referential": "Sidéral (Étoiles fixes / UAI)",
       "scope": "Les 12 ensembles d'étoiles réels (et Ophiuchus) traversés visuellement par le Soleil, la Lune et les planètes.",
       "role": "Permet d'observer la position astronomique réelle des astres devant la toile de fond étoilée.",
       "examples": ["Bélier, Taureau, Gémeaux...", "Étoiles repères (Aldébaran, Spica, Antarès)", "Constellations UAI"]
     },
-    {
-      "id": 2,
-      "code": "É2",
-      "slug": "systeme-solaire-lunaire",
-      "name": "Système Solaire & Lunaire",
-      "color": "#ee9b00",
-      "speed": "27,3j (Lune) à 248 ans (Pluton)",
-      "referential": "Écliptique / Héliocentrique & Géocentrique",
-      "scope": "La mécanique gravitationnelle et orbitale des planètes, du couple Terre-Lune, des phases et des marées.",
-      "role": "Rythme les cycles quotidiens, mensuels (lunaisons, marées /120) et planétaires visibles depuis la Terre.",
-      "examples": ["Phases lunaires", "Coefficient de marée", "Aspects planétaires (conjonction, trigone...)"]
-    },
-    {
-      "id": 1,
-      "code": "É1",
-      "slug": "tropical-saisons",
-      "name": "Échelle Tropicale (Saisons)",
-      "color": "#52b788",
-      "speed": "365,25 jours (1 an)",
-      "referential": "Tropical (Équinoxes & Solstices)",
-      "scope": "Le cycle annuel de l'inclinaison terrestre par rapport au Soleil, divisé en 12 secteurs égaux de 30° à partir du point vernal (0° Bélier).",
-      "role": "Relie directement les 12 signes astrologiques aux 4 saisons terrestres, à la durée du jour et au vivant (biodynamie).",
-      "examples": ["Équinoxe de printemps (21 mars)", "Solstice d'été (21 juin)", "12 signes tropicaux"]
-    }
+{
+  "id": 2,
+  "code": "É2",
+  "slug": "systeme-solaire",
+  "name": "Système solaire (planets.json)",
+  "color": "#ee9b00",
+  "radius": 146,
+  "speed": "88 jours (Mercure) à 29,5 ans (Saturne)",
+  "referential": "Écliptique / Héliocentrique & Géocentrique",
+  "scope": "Le système solaire et les corps référencés dans planets.json (Soleil, Lune, planètes et leurs cycles orbitaux).",
+  "role": "Porte la couche planétaire É2 (orbites, glyphes, positions et aspects).",
+  "examples": ["planets.json", "Orbite É2 (r = 146)", "Aspects planétaires"],
+  "planetsRef": "planetScale.bodies"
+},
+{
+  "id": 1,
+  "code": "É1",
+  "slug": "echelle-tropicale-influence-lune",
+  "name": "Échelle tropicale & influence de la Lune",
+  "color": "#52b788",
+  "radius": 84,
+  "speed": "365,25 jours (saisons) & 29,53 jours (lunaison)",
+  "referential": "Tropical (Saisons) & Lunaire (Marées / Phases)",
+  "scope": "L'échelle tropicale (12 secteurs de 30° depuis 0° Bélier, saisons) et l'influence directe de la Lune (phases, marées /120, rythmes du vivant).",
+  "role": "Ancrage central É1 reliant le calendrier saisonnier aux effets lunaires.",
+  "examples": ["Équinoxes & solstices", "Phases lunaires", "Influence des marées (/120)"]
+}
+
   ]
 }

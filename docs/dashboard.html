@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Cockpit Multi-Échelles É1–É5 — AstroHub</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <style>
+        .dash-app {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 12px 12px calc(136px + env(safe-area-inset-bottom));
+            box-sizing: border-box;
+        }
+        .dash-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        .dash-nav-links {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .dash-header h1 { margin: 0 0 4px; font-size: 1.32rem; }
+        .dash-header p {
+            margin: 0 0 12px;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Bandeau de télémétrie compact */
+        .kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        @media (min-width: 680px) {
+            .kpi-strip { grid-template-columns: repeat(4, 1fr); }
+        }
+        .kpi-card {
+            background: rgba(10, 14, 23, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-variant-numeric: tabular-nums;
+        }
+        .kpi-card small {
+            display: block;
+            font-size: 0.69rem;
+            color: rgba(244, 246, 249, 0.62);
+            margin-bottom: 2px;
+        }
+        .kpi-card strong {
+            font-size: 0.96rem;
+            color: #f4f6f9;
+        }
+
+        /* Grille principale */
+        .dash-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        @media (min-width: 920px) {
+            .dash-app { padding: 18px; }
+            .dash-grid {
+                display: grid;
+                grid-template-columns: 1.08fr 0.92fr;
+                align-items: start;
+                gap: 16px;
+            }
+            .dock-toolbar {
+                position: static !important;
+                margin-top: 12px;
+                border-radius: var(--border-radius) !important;
+                border: 1px solid rgba(244, 246, 249, 0.14);
+                box-shadow: none !important;
+                backdrop-filter: none !important;
+            }
+        }
+        .card-pad { padding: 14px; }
+        .card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        .card-head h2 { margin: 0; font-size: 0.98rem; }
+        .badge-mini {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: rgba(78, 168, 222, 0.14);
+            color: var(--text-muted);
+            border: 1px solid rgba(78, 168, 222, 0.28);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Roue SVG */
+        #dashboard-wheel-svg {
+            width: 100%;
+            max-width: 540px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+        #dash-zodiac-wheel {
+            transform-box: view-box;
+            transform-origin: 310px 310px;
+        }
+        .axis-switch {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        .legend-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            font-size: 0.73rem;
+            margin-top: 8px;
+            color: rgba(244, 246, 249, 0.78);
+        }
+        .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+        .legend-swatch { width: 12px; height: 3px; border-radius: 2px; display: inline-block; }
+
+        /* Théorie des ensembles É5 ⊃ É4 ⊃ É3 ⊃ É2 ⊃ É1 */
+        .scale-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .scale-item {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 10px;
+            align-items: center;
+            padding: 9px 11px;
+            border-radius: 10px;
+            background: rgba(10, 14, 23, 0.68);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-left: 4px solid #4ea8de;
+            transition: opacity 0.15s ease;
+        }
+        .scale-item.is-off { opacity: 0.42; }
+        .scale-code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 4px 7px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.06);
+        }
+        .scale-info strong { display: block; font-size: 0.84rem; margin-bottom: 2px; }
+        .scale-info small { display: block; font-size: 0.72rem; color: rgba(244, 246, 249, 0.66); line-height: 1.35; }
+        .scale-toggle {
+            min-height: 30px;
+            padding: 0 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(78, 168, 222, 0.18);
+            color: #f4f6f9;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .scale-toggle[aria-pressed="false"] {
+            background: rgba(255, 255, 255, 0.05);
+            color: rgba(244, 246, 249, 0.6);
+        }
+
+        /* Grille live des planètes */
+        .planets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 8px;
+        }
+        .planet-card {
+            background: rgba(10, 14, 23, 0.68);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 9px;
+            padding: 8px 10px;
+            font-size: 0.75rem;
+            font-variant-numeric: tabular-nums;
+        }
+        .planet-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+        .planet-card small { display: block; color: rgba(244, 246, 249, 0.64); font-size: 0.69rem; }
+
+        /* Dock Timeline */
+        .dock-toolbar {
+            position: fixed;
+            left: 0; right: 0; bottom: 0;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+            background: rgba(10, 14, 23, 0.94);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(244, 246, 249, 0.14);
+        }
+        .toolbar-row {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            overflow-x: auto;
+        }
+        .tl-controls-row { display: flex; align-items: center; gap: 8px; }
+        .tl-clock {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.82rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: var(--text-light);
+            background: rgba(20, 27, 45, 0.9);
+            padding: 6px 8px;
+            border-radius: 8px;
+            border: 1px solid rgba(78, 168, 222, 0.3);
+            min-width: 72px;
+            text-align: center;
+        }
+        .tl-select {
+            background: rgba(20, 27, 45, 0.9);
+            color: var(--text-light);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 999px;
+            padding: 0 10px;
+            min-height: 36px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+        .tl-scrubber { flex: 1; min-height: 32px; accent-color: #4ea8de; cursor: pointer; }
+        .pill-btn {
+            flex: 0 0 auto;
+            min-height: 34px;
+            padding: 0 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-light);
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .pill-btn.active,
+        .pill-btn[aria-pressed="true"] {
+            background: var(--text-muted);
+            color: var(--bg-dark);
+            border-color: transparent;
+        }
+    </style>
+</head>
+<body data-theme="duo">
+
+    <main class="dash-app">
+        <nav class="dash-nav" aria-label="Navigation">
+            <div class="dash-nav-links">
+                <a href="index.html" class="back-link">← Hub</a>
+                <a href="lab.html" class="back-link">Labo</a>
+                <a href="numerologie.html" class="back-link">Numérologie</a>
+                <a href="observatoire-spatiale.html" class="back-link">Cartographie</a>
+                <a href="kb.html" class="back-link">Savoirs</a>
+            </div>
+            <span id="dash-ayanamsa" class="badge-mini">Ayanamsa : --</span>
+        </nav>
+
+        <header class="dash-header">
+            <h1>🛰️ Cockpit Multi-Échelles — Ensembles É1 à É5</h1>
+            <p id="dash-date-label">Initialisation...</p>
+        </header>
+
+        <!-- Télémétrie live -->
+        <section class="kpi-strip" aria-label="Télémétrie instantanée">
+            <div class="kpi-card">
+                <small>Timestamp (timeline.js)</small>
+                <strong id="kpi-ts">--</strong>
+            </div>
+            <div class="kpi-card">
+                <small>Axe Horizon Solaire</small>
+                <strong id="kpi-sun">--</strong>
+            </div>
+            <div class="kpi-card">
+                <small>Axe Horizon Lunaire</small>
+                <strong id="kpi-moon">--</strong>
+            </div>
+            <div class="kpi-card">
+                <small>Phase &amp; Marée</small>
+                <strong id="kpi-tide">--</strong>
+            </div>
+        </section>
+
+        <div class="dash-grid">
+            <!-- Colonne gauche : Roue SVG rotative sur l'axe solaire -->
+            <article class="card card-pad">
+                <div class="card-head">
+                    <h2>Roue Concentrique (É5 ⊃ É4 ⊃ É3 ⊃ É2 ⊃ É1)</h2>
+                    <span id="dash-ref-badge" class="badge-mini">Double</span>
+                </div>
+
+                <svg id="dashboard-wheel-svg" viewBox="0 0 620 620" role="img" aria-label="Roue SVG multi-échelles alignée sur l'axe horizon solaire"></svg>
+
+                <div class="axis-switch" role="group" aria-label="Axe de rotation de la roue">
+                    <button type="button" class="pill-btn axis-btn active" data-axis="sun">☀ Aligner Horizon Solaire</button>
+                    <button type="button" class="pill-btn axis-btn" data-axis="moon">☾ Aligner Horizon Lunaire</button>
+                    <button type="button" class="pill-btn axis-btn" data-axis="zero">♈ Fixer 0° Bélier</button>
+                </div>
+
+                <div class="legend-row">
+                    <span class="legend-item"><i class="legend-swatch" style="background:#ffd166;"></i>Horizon Solaire</span>
+                    <span class="legend-item"><i class="legend-swatch" style="background:#90e0ef;"></i>Horizon Lunaire</span>
+                    <span class="legend-item"><i class="legend-swatch" style="background:#c77dff;"></i>Centre Galactique (GC)</span>
+                </div>
+            </article>
+
+            <!-- Colonne droite : Filtres de la théorie des ensembles (echelle.json) + Planètes live -->
+            <div style="display:flex; flex-direction:column; gap:12px;">
+                <article class="card card-pad">
+                    <div class="card-head">
+                        <h2>Théorie des Ensembles (echelle.json)</h2>
+                        <span id="active-scales-count" class="badge-mini">5/5 actifs</span>
+                    </div>
+                    <div id="scale-list" class="scale-list"></div>
+                </article>
+
+                <article class="card card-pad">
+                    <div class="card-head">
+                        <h2>Planètes &amp; Luminaires (planets.json)</h2>
+                        <span class="badge-mini">Live É2</span>
+                    </div>
+                    <div id="planets-grid" class="planets-grid"></div>
+                </article>
+            </div>
+        </div>
+
+        <!-- Dock Timeline -->
+        <section class="dock-toolbar" aria-label="Contrôles temporels">
+            <div class="toolbar-row" style="justify-content:space-between;">
+                <div style="display:flex; gap:6px;">
+                    <button type="button" class="pill-btn ref-btn active" data-ref="double">Double</button>
+                    <button type="button" class="pill-btn ref-btn" data-ref="sideral">Sidéral</button>
+                    <button type="button" class="pill-btn ref-btn" data-ref="tropical">Tropical</button>
+                </div>
+                <div style="display:flex; gap:6px;">
+                    <button type="button" class="pill-btn" data-shift="-24">-1j</button>
+                    <button type="button" class="pill-btn" id="tl-now-btn">Maint.</button>
+                    <button type="button" class="pill-btn" data-shift="24">+1j</button>
+                </div>
+            </div>
+            <div class="tl-controls-row">
+                <button type="button" class="pill-btn" id="tl-play-btn" aria-pressed="false">▶</button>
+                <span id="tl-clock-label" class="tl-clock">--:--:--</span>
+                <select id="tl-speed-select" class="tl-select" aria-label="Vitesse"></select>
+                <input type="range" id="tl-scrubber" class="tl-scrubber" min="0" max="86399" step="1" aria-label="Curseur 24h">
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+    <script type="module">
+        import { AstroEngine } from "./js/astro-engine.js";
+        import { TimelineController, bindTimelineControls } from "./js/timeline.js";
+        import { loadJSON } from "./js/loader.js";
+
+        const LAT = 49.23;
+        const LON = -0.18;
+        const CX = 310;
+        const CY = 310;
+        const GC_LON = 266;
+        const NS = "http://www.w3.org/2000/svg";
+
+        const R = {
+            E5_OUTER: 294,
+            E4_GALACTIC: 274,
+            ZODIAC_OUTER: 266,
+            ZODIAC_INNER: 226,
+            E3_CONST_OUTER: 218,
+            E3_CONST_INNER: 176,
+            E2_PLANETS: 146,
+            E1_CORE: 84
+        };
+
+        const ZODIAC_DATA = [
+            { id: "Aries",       name: "Bélier",     glyph: "♈", element: "feu",   lonStart: 0 },
+            { id: "Taurus",      name: "Taureau",    glyph: "♉", element: "terre", lonStart: 30 },
+            { id: "Gemini",      name: "Gémeaux",    glyph: "♊", element: "air",   lonStart: 60 },
+            { id: "Cancer",      name: "Cancer",     glyph: "♋", element: "eau",   lonStart: 90 },
+            { id: "Leo",         name: "Lion",       glyph: "♌", element: "feu",   lonStart: 120 },
+            { id: "Virgo",       name: "Vierge",     glyph: "♍", element: "terre", lonStart: 150 },
+            { id: "Libra",       name: "Balance",    glyph: "♎", element: "air",   lonStart: 180 },
+            { id: "Scorpius",    name: "Scorpion",   glyph: "♏", element: "eau",   lonStart: 210 },
+            { id: "Sagittarius", name: "Sagittaire", glyph: "♐", element: "feu",   lonStart: 240 },
+            { id: "Capricornus", name: "Capricorne", glyph: "♑", element: "terre", lonStart: 270 },
+            { id: "Aquarius",    name: "Verseau",    glyph: "♒", element: "air",   lonStart: 300 },
+            { id: "Pisces",      name: "Poissons",   glyph: "♓", element: "eau",   lonStart: 330 }
+        ];
+
+        const EL_COLOR = { feu: "#ff4d6d", terre: "#52b788", air: "#4ea8de", eau: "#c77dff" };
+
+        let alignAxis = "sun"; // "sun" | "moon" | "zero"
+        const visibleScales = { 5: true, 4: true, 3: true, 2: true, 1: true };
+
+        const engine = new AstroEngine();
+        await engine.init();
+
+        const [constellationsData, planetsData, echelleData] = await Promise.all([
+            loadJSON("./data/kb/constellations.json", { constellations: [] }),
+            loadJSON("./data/kb/planets.json", { planets: [] }),
+            loadJSON("./data/kb/echelle.json", { scales: [] })
+        ]);
+        const constellationsKB = Array.isArray(constellationsData?.constellations) ? constellationsData.constellations : [];
+        const planetsKB = Array.isArray(planetsData?.planets) ? planetsData.planets : [];
+        const scalesKB = Array.isArray(echelleData?.scales) ? echelleData.scales : [];
+
+        function svgEl(tag, attrs = {}) {
+            const el = document.createElementNS(NS, tag);
+            for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+            return el;
+        }
+
+        function polarToXY(r, angleDeg) {
+            const rad = ((angleDeg - 90) * Math.PI) / 180;
+            return { x: CX + Math.cos(rad) * r, y: CY + Math.sin(rad) * r };
+        }
+
+        function sectorPath(rIn, rOut, aStart, aEnd) {
+            const p1 = polarToXY(rOut, aStart);
+            const p2 = polarToXY(rOut, aEnd);
+            const p3 = polarToXY(rIn, aEnd);
+            const p4 = polarToXY(rIn, aStart);
+            return `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} A ${rOut} ${rOut} 0 0 1 ${p2.x.toFixed(1)} ${p2.y.toFixed(1)} L ${p3.x.toFixed(1)} ${p3.y.toFixed(1)} A ${rIn} ${rIn} 0 0 0 ${p4.x.toFixed(1)} ${p4.y.toFixed(1)} Z`;
+        }
+
+        function projectStarInSector(star, sectorStartLon) {
+            const lon = sectorStartLon + 3 + star.x * 24;
+            const r = R.E3_CONST_OUTER - star.y * (R.E3_CONST_OUTER - R.E3_CONST_INNER);
+            return polarToXY(r, lon);
+        }
+
+        function getBodyFromSnap(snap, planetId) {
+            if (snap?.[planetId] && typeof snap[planetId] === "object") return snap[planetId];
+            if (Array.isArray(snap?.planets)) return snap.planets.find(p => (p.id || "").toLowerCase() === planetId) || null;
+            if (snap?.planets && typeof snap.planets === "object") return snap.planets[planetId] || null;
+            return null;
+        }
+
+        function getLon(body, snap, useSidereal) {
+            if (!body) return null;
+            if (useSidereal) {
+                if (typeof body.siderealLonDeg === "number") return body.siderealLonDeg;
+                if (typeof body.tropicalLonDeg === "number") return (body.tropicalLonDeg - snap.ayanamsaDeg + 360) % 360;
+                return null;
+            }
+            return typeof body.tropicalLonDeg === "number" ? body.tropicalLonDeg : null;
+        }
+
+        function signFromLon(lon) {
+            if (typeof lon !== "number") return ZODIAC_DATA[0];
+            return ZODIAC_DATA[Math.floor(((lon % 360) + 360) % 360 / 30)];
+        }
+
+        function renderScaleList() {
+            const el = document.getElementById("scale-list");
+            const activeCount = Object.values(visibleScales).filter(Boolean).length;
+            document.getElementById("active-scales-count").textContent = `${activeCount}/5 actifs`;
+
+            el.innerHTML = scalesKB.map(s => {
+                const on = visibleScales[s.id] !== false;
+                return `
+                    <div class="scale-item ${on ? "" : "is-off"}" style="border-left-color:${s.color || "#4ea8de"};">
+                        <span class="scale-code" style="color:${s.color || "#4ea8de"};">${s.code}</span>
+                        <div class="scale-info">
+                            <strong>${s.name}</strong>
+                            <small>${s.referential} • ${s.speed}</small>
+                        </div>
+                        <button type="button" class="scale-toggle" data-scale-id="${s.id}" aria-pressed="${on}">
+                            ${on ? "Actif" : "Masqué"}
+                        </button>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function renderPlanetsGrid(snap, useSidereal) {
+            const grid = document.getElementById("planets-grid");
+            grid.innerHTML = planetsKB.map(pInfo => {
+                const body = getBodyFromSnap(snap, pInfo.id);
+                const lon = getLon(body, snap, useSidereal);
+                const sign = signFromLon(lon);
+                return `
+                    <div class="planet-card">
+                        <div class="planet-head">
+                            <span>${pInfo.glyph} ${pInfo.name}</span>
+                            <span>${typeof lon === "number" ? `${lon.toFixed(1)}°` : "--"}</span>
+                        </div>
+                        <small>${sign.glyph} ${sign.name} • ${pInfo.element}</small>
+                        <small>${pInfo.cycle}</small>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function renderDashboardWheel(svg, snap, currentDate) {
+            if (!svg || !snap) return;
+            svg.innerHTML = "";
+
+            const useSidereal = engine.referentialMode === "sideral";
+            const sunLon = getLon(snap.sun, snap, useSidereal) ?? 0;
+            const moonLon = getLon(snap.moon, snap, useSidereal) ?? 0;
+
+            const pivotLon = alignAxis === "sun" ? sunLon : alignAxis === "moon" ? moonLon : 0;
+            const wheelRot = -pivotLon;
+
+            // É5 — Cadre cosmique fixe
+            if (visibleScales[5]) {
+                const gE5 = svgEl("g", { id: "layer-scale-5" });
+                gE5.appendChild(svgEl("circle", { cx: CX, cy: CY, r: R.E5_OUTER, fill: "rgba(10,14,23,0.72)", stroke: "rgba(78,168,222,0.38)", "stroke-width": 1.2 }));
+                for (let deg = 0; deg < 360; deg += 30) {
+                    const a = polarToXY(R.E5_OUTER - 6, deg);
+                    const b = polarToXY(R.E5_OUTER + 2, deg);
+                    gE5.appendChild(svgEl("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: "rgba(244,246,249,0.28)", "stroke-width": 1 }));
+                }
+                const horizonTxt = svgEl("text", { x: CX, y: 12, "text-anchor": "middle", fill: "#ffd166", "font-size": 10, "font-weight": 700 });
+                horizonTxt.textContent = "HORIZON ▲";
+                gE5.appendChild(horizonTxt);
+                svg.appendChild(gE5);
+            }
+
+            // Groupe rotatif unique (É4 + Zodiaque + É3 + É2)
+            const gWheel = svgEl("g", {
+                id: "dash-zodiac-wheel",
+                transform: `rotate(${wheelRot.toFixed(2)} ${CX} ${CY})`
+            });
+
+            // É4 — Anneau galactique & repère GC (~266°)
+            if (visibleScales[4]) {
+                gWheel.appendChild(svgEl("circle", { cx: CX, cy: CY, r: R.E4_GALACTIC, fill: "none", stroke: "rgba(199,125,255,0.5)", "stroke-width": 1 }));
+                const gcPos = polarToXY(R.E4_GALACTIC, GC_LON);
+                gWheel.appendChild(svgEl("circle", { cx: gcPos.x.toFixed(1), cy: gcPos.y.toFixed(1), r: 4, fill: "#c77dff" }));
+            }
+
+            // 12 secteurs du zodiaque + É3 constellations.json
+            ZODIAC_DATA.forEach(z => {
+                const col = EL_COLOR[z.element] || "#4ea8de";
+                const isSunSign = z.id === signFromLon(sunLon).id;
+                gWheel.appendChild(svgEl("path", {
+                    d: sectorPath(R.ZODIAC_INNER, R.ZODIAC_OUTER, z.lonStart, z.lonStart + 30),
+                    fill: isSunSign ? col : "rgba(20,27,45,0.72)",
+                    "fill-opacity": isSunSign ? 0.34 : 0.72,
+                    stroke: isSunSign ? col : "rgba(255,255,255,0.16)",
+                    "stroke-width": isSunSign ? 1.8 : 0.8
+                }));
+
+                const gp = polarToXY((R.ZODIAC_INNER + R.ZODIAC_OUTER) / 2, z.lonStart + 15);
+                const gt = svgEl("text", {
+                    x: gp.x.toFixed(1), y: gp.y.toFixed(1),
+                    "text-anchor": "middle", "dominant-baseline": "central",
+                    fill: "#f4f6f9", "font-size": 16, "font-weight": 700,
+                    transform: `rotate(${(-wheelRot).toFixed(2)} ${gp.x.toFixed(1)} ${gp.y.toFixed(1)})`
+                });
+                gt.textContent = z.glyph;
+                gWheel.appendChild(gt);
+
+                if (visibleScales[3]) {
+                    const c = constellationsKB.find(x => x.id === z.id);
+                    if (c && Array.isArray(c.stars)) {
+                        const pts = c.stars.map(s => projectStarInSector(s, z.lonStart));
+                        (c.links || []).forEach(([i, j]) => {
+                            if (!pts[i] || !pts[j]) return;
+                            gWheel.appendChild(svgEl("line", {
+                                x1: pts[i].x.toFixed(1), y1: pts[i].y.toFixed(1),
+                                x2: pts[j].x.toFixed(1), y2: pts[j].y.toFixed(1),
+                                stroke: col, "stroke-width": 0.9, opacity: 0.78
+                            }));
+                        });
+                        pts.forEach((p, idx) => {
+                            const mag = c.stars[idx]?.mag ?? 3;
+                            const rStar = mag <= 1.6 ? 2.4 : mag <= 2.8 ? 1.8 : 1.3;
+                            gWheel.appendChild(svgEl("circle", { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: rStar, fill: "#f4f6f9", opacity: 0.92 }));
+                        });
+                    }
+                }
+            });
+
+            // É2 — Orbite des planètes (planets.json)
+            if (visibleScales[2]) {
+                gWheel.appendChild(svgEl("circle", { cx: CX, cy: CY, r: R.E2_PLANETS, fill: "none", stroke: "rgba(238,155,0,0.4)", "stroke-dasharray": "4 4", "stroke-width": 1 }));
+                planetsKB.forEach(pInfo => {
+                    const body = getBodyFromSnap(snap, pInfo.id);
+                    const lon = getLon(body, snap, useSidereal);
+                    if (typeof lon !== "number") return;
+                    const pos = polarToXY(R.E2_PLANETS, lon);
+                    const col = pInfo.id === "sun" ? "#ffd166" : pInfo.id === "moon" ? "#90e0ef" : "#f4f6f9";
+                    gWheel.appendChild(svgEl("circle", { cx: pos.x.toFixed(1), cy: pos.y.toFixed(1), r: 9, fill: "#0a0e17", stroke: col, "stroke-width": 1.4 }));
+                    const pt = svgEl("text", {
+                        x: pos.x.toFixed(1), y: pos.y.toFixed(1),
+                        "text-anchor": "middle", "dominant-baseline": "central",
+                        fill: col, "font-size": 10, "font-weight": 700,
+                        transform: `rotate(${(-wheelRot).toFixed(2)} ${pos.x.toFixed(1)} ${pos.y.toFixed(1)})`
+                    });
+                    pt.textContent = pInfo.glyph;
+                    gWheel.appendChild(pt);
+                });
+            }
+
+            svg.appendChild(gWheel);
+
+            // Aiguilles fixes d'horizon (soleil & lune alignés sur wheelRot)
+            const gNeedles = svgEl("g", { id: "dash-needles-layer", "pointer-events": "none" });
+            const drawNeedle = (astroLon, r, color, dash) => {
+                const apparent = (astroLon + wheelRot + 360) % 360;
+                const tip = polarToXY(r, apparent);
+                gNeedles.appendChild(svgEl("line", {
+                    x1: CX, y1: CY, x2: tip.x.toFixed(1), y2: tip.y.toFixed(1),
+                    stroke: color, "stroke-width": 2.2,
+                    ...(dash ? { "stroke-dasharray": dash } : {})
+                }));
+                gNeedles.appendChild(svgEl("circle", {
+                    cx: tip.x.toFixed(1), cy: tip.y.toFixed(1), r: 4.5,
+                    fill: color, stroke: "#0a0e17", "stroke-width": 1.2
+                }));
+            };
+            drawNeedle(sunLon, R.ZODIAC_OUTER + 2, "#ffd166", "6 4");
+            drawNeedle(moonLon, R.E3_CONST_INNER, "#90e0ef", "");
+            svg.appendChild(gNeedles);
+
+            // É1 — Noyau central FIXE (hors rotation)
+            if (visibleScales[1]) {
+                const gCore = svgEl("g", { id: "layer-scale-1" });
+                gCore.appendChild(svgEl("circle", { cx: CX, cy: CY, r: R.E1_CORE, fill: "#0a0e17", stroke: "#52b788", "stroke-width": 1.5 }));
+                const tPhase = svgEl("text", { x: CX, y: CY - 14, "text-anchor": "middle", fill: "#90e0ef", "font-size": 10.5, "font-weight": 700 });
+                tPhase.textContent = snap.phaseName || "Phase";
+                const tDate = svgEl("text", { x: CX, y: CY + 4, "text-anchor": "middle", fill: "#f4f6f9", "font-size": 11.5, "font-weight": 700 });
+                tDate.textContent = currentDate.toISOString().slice(0, 10);
+                const tTide = svgEl("text", { x: CX, y: CY + 22, "text-anchor": "middle", fill: "#ffd166", "font-size": 10, "font-weight": 600 });
+                tTide.textContent = `Marée ${snap.tidalIndex}/120`;
+                gCore.append(tPhase, tDate, tTide);
+                svg.appendChild(gCore);
+            }
+        }
+
+        function renderAll(currentDate) {
+            const snap = engine.computeSnapshot(currentDate, LAT, LON);
+            const useSidereal = engine.referentialMode === "sideral";
+            const sunLon = getLon(snap.sun, snap, useSidereal) ?? 0;
+            const moonLon = getLon(snap.moon, snap, useSidereal) ?? 0;
+            const sunSign = signFromLon(sunLon);
+            const moonSign = signFromLon(moonLon);
+
+            const dateStr = currentDate.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+            const timeStr = currentDate.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+
+            document.getElementById("dash-date-label").textContent = `${dateStr} • ${timeStr} (Bavent)`;
+            document.getElementById("dash-ayanamsa").textContent = `Ayanamsa : ${snap.ayanamsaDeg.toFixed(2)}°`;
+            document.getElementById("dash-ref-badge").textContent = engine.referentialMode;
+
+            document.getElementById("kpi-ts").textContent = String(currentDate.getTime());
+            document.getElementById("kpi-sun").textContent = `${sunSign.glyph} ${sunSign.name} (${sunLon.toFixed(1)}°)`;
+            document.getElementById("kpi-moon").textContent = `${moonSign.glyph} ${moonSign.name} (${moonLon.toFixed(1)}°)`;
+            document.getElementById("kpi-tide").textContent = `${snap.phaseName} • ${snap.tidalIndex}/120`;
+
+            renderDashboardWheel(document.getElementById("dashboard-wheel-svg"), snap, currentDate);
+            renderPlanetsGrid(snap, useSidereal);
+        }
+
+        renderScaleList();
+
+        const timeline = new TimelineController({
+            initialDate: new Date(),
+            speed: 1,
+            minIntervalMs: 500,
+            onTick: (date) => renderAll(date)
+        });
+
+        bindTimelineControls(timeline, {
+            play: "#tl-play-btn",
+            now: "#tl-now-btn",
+            speed: "#tl-speed-select",
+            clock: "#tl-clock-label",
+            scrubber: "#tl-scrubber"
+        });
+
+        document.getElementById("scale-list").addEventListener("click", (e) => {
+            const btn = e.target.closest("[data-scale-id]");
+            if (!btn) return;
+            const id = Number(btn.dataset.scaleId);
+            visibleScales[id] = !visibleScales[id];
+            renderScaleList();
+            timeline.emit(true);
+        });
+
+        document.querySelectorAll(".axis-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".axis-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                alignAxis = btn.dataset.axis;
+                timeline.emit(true);
+            });
+        });
+
+        document.querySelectorAll(".ref-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".ref-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                engine.referentialMode = btn.dataset.ref;
+                timeline.emit(true);
+            });
+        });
+
+        document.querySelectorAll("[data-shift]").forEach(btn => {
+            btn.addEventListener("click", () => timeline.shiftSeconds(Number(btn.dataset.shift) * 3600));
+        });
+    </script>
+</body>
+</html>
