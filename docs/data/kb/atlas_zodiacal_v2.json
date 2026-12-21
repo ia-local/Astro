@@ -1,0 +1,1971 @@
+{
+  "metadata": {
+    "title": "Atlas astronomique des constellations zodiacales",
+    "schemaVersion": "2.0.0",
+    "language": "fr",
+    "coordinateFrame": "ICRS",
+    "referenceEpoch": "J2000.0",
+    "raUnit": "degree",
+    "decUnit": "degree",
+    "magnitudeBand": "V (visuel; valeurs arrondies)",
+    "distanceUnit": "light_year",
+    "chartCoordinates": {
+      "system": "normalized_local_equirectangular",
+      "xRange": [
+        0,
+        1
+      ],
+      "yRange": [
+        0,
+        1
+      ],
+      "origin": "top-left",
+      "note": "x/y calculés à partir de RA/Dec; projection locale de visualisation, non coordonnées officielles IAU."
+    },
+    "linkSemantics": "Liens de représentation (stick figures) indicatifs; l'UAI ne prescrit pas de tracé unique des figures.",
+    "astrology": {
+      "elements": "classification astrologique traditionnelle, non scientifique"
+    },
+    "dataQuality": "Données de travail compilées et arrondies. Les positions et magnitudes doivent être recroisées objet par objet avec SIMBAD/VizieR ou Gaia avant diffusion scientifique. Les champs non renseignés restent null.",
+    "sources": [
+      {
+        "name": "SIMBAD",
+        "url": "https://simbad.cds.unistra.fr/simbad/",
+        "role": "identifiants, coordonnées, magnitudes, types spectraux, parallaxes et mouvements propres"
+      },
+      {
+        "name": "IAU Constellations",
+        "url": "https://www.iau.org/IAU/IAU/Astronomy-FAQs/Constellations.aspx?hkey=bb9dc841-0618-41b5-ac70-149741062141",
+        "role": "noms, abréviations, génitifs et frontières officielles"
+      },
+      {
+        "name": "ESA Gaia",
+        "url": "https://www.cosmos.esa.int/gaia",
+        "role": "astrométrie de haute précision"
+      }
+    ],
+    "importantNotes": [
+      "Les constellations sont des régions officiellement délimitées du ciel; les traits entre étoiles sont des conventions graphiques.",
+      "Les 12 constellations de ce fichier ne couvrent pas toute la bande zodiacale traversée par l'écliptique: Ophiuchus est également traversée par le Soleil.",
+      "Les amas comme les Pléiades et les Hyades sont stockés dans deepSkyObjects, et non dans stars.",
+      "Les coordonnées sont fournies en degrés décimaux et arrondies; ne pas les traiter comme une réduction astrométrique Gaia complète."
+    ]
+  },
+  "constellations": [
+    {
+      "id": "Aries",
+      "name": "Bélier",
+      "iauAbbreviation": "Ari",
+      "iauGenitive": "Arietis",
+      "element": "feu",
+      "elementIsAstrological": true,
+      "stars": [
+        {
+          "id": "aries_1",
+          "name": "Hamal",
+          "designation": "Alpha Arietis",
+          "catalogIds": [],
+          "raDeg": 31.793,
+          "decDeg": 23.462,
+          "magnitudeV": 2.0,
+          "spectralType": "K2III",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.2247,
+          "y": 0.47,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "aries_2",
+          "name": "Sheratan",
+          "designation": "Beta Arietis",
+          "catalogIds": [],
+          "raDeg": 28.66,
+          "decDeg": 20.808,
+          "magnitudeV": 2.64,
+          "spectralType": "A5V",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.0183,
+          "y": 0.7987,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "aries_3",
+          "name": "Mesarthim",
+          "designation": "Gamma Arietis",
+          "catalogIds": [],
+          "raDeg": 28.383,
+          "decDeg": 19.294,
+          "magnitudeV": 3.88,
+          "spectralType": "A1p",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.0,
+          "y": 0.9861,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "aries_4",
+          "name": "Botein",
+          "designation": "Delta Arietis",
+          "catalogIds": [],
+          "raDeg": 42.495,
+          "decDeg": 19.182,
+          "magnitudeV": 4.35,
+          "spectralType": "K2III",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.9298,
+          "y": 1.0,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "aries_5",
+          "name": "41 Ari",
+          "designation": "41 Arietis",
+          "catalogIds": [],
+          "raDeg": 43.561,
+          "decDeg": 27.258,
+          "magnitudeV": 3.63,
+          "spectralType": "B8V",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 1.0,
+          "y": 0.0,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "style": "conventional"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "style": "conventional"
+        },
+        {
+          "from": 0,
+          "to": 3,
+          "style": "conventional"
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "style": "conventional"
+        }
+      ],
+      "deepSkyObjects": [],
+      "boundaryReference": "IAU Delporte boundaries (J2000; import official boundary file separately)",
+      "description": null
+    },
+    {
+      "id": "Taurus",
+      "name": "Taureau",
+      "iauAbbreviation": "Tau",
+      "iauGenitive": "Tauri",
+      "element": "terre",
+      "elementIsAstrological": true,
+      "stars": [
+        {
+          "id": "taurus_1",
+          "name": "Aldébaran",
+          "designation": "Alpha Tauri",
+          "catalogIds": [],
+          "raDeg": 68.98,
+          "decDeg": 16.509,
+          "magnitudeV": 0.86,
+          "spectralType": "K5III",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.4397,
+          "y": 1.0,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "taurus_2",
+          "name": "Elnath",
+          "designation": "Beta Tauri",
+          "catalogIds": [],
+          "raDeg": 81.573,
+          "decDeg": 28.608,
+          "magnitudeV": 1.65,
+          "spectralType": "B7III",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.8969,
+          "y": 0.0,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "taurus_3",
+          "name": "Zeta Tauri",
+          "designation": "Zeta Tauri",
+          "catalogIds": [],
+          "raDeg": 84.411,
+          "decDeg": 21.143,
+          "magnitudeV": 3.0,
+          "spectralType": "B2III",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 1.0,
+          "y": 0.617,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "taurus_4",
+          "name": "Ain",
+          "designation": "Epsilon Tauri",
+          "catalogIds": [],
+          "raDeg": 67.154,
+          "decDeg": 19.18,
+          "magnitudeV": 3.53,
+          "spectralType": "K0III",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.3734,
+          "y": 0.7792,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "taurus_5",
+          "name": "Alcyone",
+          "designation": "Eta Tauri",
+          "catalogIds": [],
+          "raDeg": 56.871,
+          "decDeg": 24.105,
+          "magnitudeV": 2.87,
+          "spectralType": "B7III",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.0,
+          "y": 0.3722,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "taurus_6",
+          "name": "Atlas",
+          "designation": "27 Tauri",
+          "catalogIds": [],
+          "raDeg": 57.29,
+          "decDeg": 24.053,
+          "magnitudeV": 3.62,
+          "spectralType": "B8III",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.0152,
+          "y": 0.3765,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        }
+      ],
+      "links": [
+        {
+          "from": 4,
+          "to": 5,
+          "style": "conventional"
+        },
+        {
+          "from": 5,
+          "to": 0,
+          "style": "conventional"
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "style": "conventional"
+        },
+        {
+          "from": 0,
+          "to": 2,
+          "style": "conventional"
+        },
+        {
+          "from": 0,
+          "to": 3,
+          "style": "conventional"
+        }
+      ],
+      "deepSkyObjects": [
+        {
+          "id": "M45",
+          "name": "Pléiades",
+          "type": "open_cluster",
+          "catalog": "Messier 45",
+          "raDeg": 56.75,
+          "decDeg": 24.12
+        },
+        {
+          "id": "Melotte25",
+          "name": "Hyades",
+          "type": "open_cluster",
+          "catalog": "Melotte 25",
+          "raDeg": 66.75,
+          "decDeg": 15.87
+        }
+      ],
+      "boundaryReference": "IAU Delporte boundaries (J2000; import official boundary file separately)",
+      "description": null
+    },
+    {
+      "id": "Gemini",
+      "name": "Gémeaux",
+      "iauAbbreviation": "Gem",
+      "iauGenitive": "Geminorum",
+      "element": "air",
+      "elementIsAstrological": true,
+      "stars": [
+        {
+          "id": "gemini_1",
+          "name": "Castor",
+          "designation": "Alpha Geminorum",
+          "catalogIds": [],
+          "raDeg": 113.65,
+          "decDeg": 31.888,
+          "magnitudeV": 1.58,
+          "spectralType": "A1V",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.8699,
+          "y": 0.0,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "gemini_2",
+          "name": "Pollux",
+          "designation": "Beta Geminorum",
+          "catalogIds": [],
+          "raDeg": 116.329,
+          "decDeg": 28.026,
+          "magnitudeV": 1.14,
+          "spectralType": "K0III",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 1.0,
+          "y": 0.2493,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "gemini_3",
+          "name": "Alhena",
+          "designation": "Gamma Geminorum",
+          "catalogIds": [],
+          "raDeg": 99.428,
+          "decDeg": 16.399,
+          "magnitudeV": 1.93,
+          "spectralType": "A1.5IV",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.1791,
+          "y": 1.0,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "gemini_4",
+          "name": "Wasat",
+          "designation": "Delta Geminorum",
+          "catalogIds": [],
+          "raDeg": 110.031,
+          "decDeg": 21.982,
+          "magnitudeV": 3.5,
+          "spectralType": "F0IV",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.6941,
+          "y": 0.6396,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "gemini_5",
+          "name": "Mebsuta",
+          "designation": "Epsilon Geminorum",
+          "catalogIds": [],
+          "raDeg": 100.983,
+          "decDeg": 25.131,
+          "magnitudeV": 3.06,
+          "spectralType": "G8Ib",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.2547,
+          "y": 0.4362,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "gemini_6",
+          "name": "Tejat",
+          "designation": "Mu Geminorum",
+          "catalogIds": [],
+          "raDeg": 95.74,
+          "decDeg": 22.513,
+          "magnitudeV": 2.88,
+          "spectralType": "M3III",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.0,
+          "y": 0.6053,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 3,
+          "style": "conventional"
+        },
+        {
+          "from": 3,
+          "to": 2,
+          "style": "conventional"
+        },
+        {
+          "from": 1,
+          "to": 3,
+          "style": "conventional"
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "style": "conventional"
+        },
+        {
+          "from": 0,
+          "to": 4,
+          "style": "conventional"
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "style": "conventional"
+        }
+      ],
+      "deepSkyObjects": [],
+      "boundaryReference": "IAU Delporte boundaries (J2000; import official boundary file separately)",
+      "description": null
+    },
+    {
+      "id": "Cancer",
+      "name": "Cancer",
+      "iauAbbreviation": "Cnc",
+      "iauGenitive": "Cancri",
+      "element": "eau",
+      "elementIsAstrological": true,
+      "stars": [
+        {
+          "id": "cancer_1",
+          "name": "Altarf",
+          "designation": "Beta Cancri",
+          "catalogIds": [],
+          "raDeg": 124.129,
+          "decDeg": 9.186,
+          "magnitudeV": 3.52,
+          "spectralType": "K4III",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.0001,
+          "y": 1.0,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "cancer_2",
+          "name": "Asellus Borealis",
+          "designation": "Gamma Cancri",
+          "catalogIds": [],
+          "raDeg": 130.821,
+          "decDeg": 21.468,
+          "magnitudeV": 4.66,
+          "spectralType": "A1IV",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.6378,
+          "y": 0.3726,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "cancer_3",
+          "name": "Asellus Australis",
+          "designation": "Delta Cancri",
+          "catalogIds": [],
+          "raDeg": 131.171,
+          "decDeg": 18.154,
+          "magnitudeV": 3.94,
+          "spectralType": "K0III",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.6711,
+          "y": 0.5419,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "cancer_4",
+          "name": "Iota Cancri",
+          "designation": "Iota Cancri",
+          "catalogIds": [],
+          "raDeg": 134.622,
+          "decDeg": 28.763,
+          "magnitudeV": 4.02,
+          "spectralType": "G8Iab",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 1.0,
+          "y": 0.0,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "cancer_5",
+          "name": "Acubens",
+          "designation": "Alpha Cancri",
+          "catalogIds": [],
+          "raDeg": 134.622,
+          "decDeg": 11.858,
+          "magnitudeV": 4.26,
+          "spectralType": "A5m",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 1.0,
+          "y": 0.8635,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "cancer_6",
+          "name": "Tegmine",
+          "designation": "Zeta Cancri",
+          "catalogIds": [],
+          "raDeg": 124.128,
+          "decDeg": 17.647,
+          "magnitudeV": 4.67,
+          "spectralType": "F2V",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.0,
+          "y": 0.5678,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        }
+      ],
+      "links": [
+        {
+          "from": 1,
+          "to": 2,
+          "style": "conventional"
+        },
+        {
+          "from": 2,
+          "to": 0,
+          "style": "conventional"
+        },
+        {
+          "from": 1,
+          "to": 3,
+          "style": "conventional"
+        },
+        {
+          "from": 2,
+          "to": 4,
+          "style": "conventional"
+        },
+        {
+          "from": 0,
+          "to": 5,
+          "style": "conventional"
+        }
+      ],
+      "deepSkyObjects": [
+        {
+          "id": "M44",
+          "name": "Praesepe (amas de la Crèche)",
+          "type": "open_cluster",
+          "catalog": "Messier 44",
+          "raDeg": 130.1,
+          "decDeg": 19.67
+        }
+      ],
+      "boundaryReference": "IAU Delporte boundaries (J2000; import official boundary file separately)",
+      "description": null
+    },
+    {
+      "id": "Leo",
+      "name": "Lion",
+      "iauAbbreviation": "Leo",
+      "iauGenitive": "Leonis",
+      "element": "feu",
+      "elementIsAstrological": true,
+      "stars": [
+        {
+          "id": "leo_1",
+          "name": "Régulus",
+          "designation": "Alpha Leonis",
+          "catalogIds": [],
+          "raDeg": 152.093,
+          "decDeg": 11.967,
+          "magnitudeV": 1.35,
+          "spectralType": "B7V",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.0,
+          "y": 1.0,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "leo_2",
+          "name": "Algieba",
+          "designation": "Gamma Leonis",
+          "catalogIds": [],
+          "raDeg": 154.993,
+          "decDeg": 19.842,
+          "magnitudeV": 2.01,
+          "spectralType": "K1III",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.1152,
+          "y": 0.3122,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "leo_3",
+          "name": "Zosma",
+          "designation": "Delta Leonis",
+          "catalogIds": [],
+          "raDeg": 168.527,
+          "decDeg": 20.524,
+          "magnitudeV": 2.56,
+          "spectralType": "A4V",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.6529,
+          "y": 0.2527,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "leo_4",
+          "name": "Denebola",
+          "designation": "Beta Leonis",
+          "catalogIds": [],
+          "raDeg": 177.265,
+          "decDeg": 14.572,
+          "magnitudeV": 2.14,
+          "spectralType": "A3V",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 1.0,
+          "y": 0.7725,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "leo_5",
+          "name": "Chertan",
+          "designation": "Theta Leonis",
+          "catalogIds": [],
+          "raDeg": 168.56,
+          "decDeg": 15.43,
+          "magnitudeV": 3.34,
+          "spectralType": "A2V",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.6542,
+          "y": 0.6976,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "leo_6",
+          "name": "Adhafera",
+          "designation": "Zeta Leonis",
+          "catalogIds": [],
+          "raDeg": 154.173,
+          "decDeg": 23.417,
+          "magnitudeV": 3.44,
+          "spectralType": "F0III",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.0826,
+          "y": 0.0,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "style": "conventional"
+        },
+        {
+          "from": 1,
+          "to": 5,
+          "style": "conventional"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "style": "conventional"
+        },
+        {
+          "from": 2,
+          "to": 4,
+          "style": "conventional"
+        },
+        {
+          "from": 4,
+          "to": 3,
+          "style": "conventional"
+        }
+      ],
+      "deepSkyObjects": [
+        {
+          "id": "M65",
+          "name": "Galaxie M65",
+          "type": "galaxy",
+          "catalog": "Messier 65",
+          "raDeg": 169.733,
+          "decDeg": 13.092
+        },
+        {
+          "id": "M66",
+          "name": "Galaxie M66",
+          "type": "galaxy",
+          "catalog": "Messier 66",
+          "raDeg": 170.063,
+          "decDeg": 12.991
+        }
+      ],
+      "boundaryReference": "IAU Delporte boundaries (J2000; import official boundary file separately)",
+      "description": null
+    },
+    {
+      "id": "Virgo",
+      "name": "Vierge",
+      "iauAbbreviation": "Vir",
+      "iauGenitive": "Virginis",
+      "element": "terre",
+      "elementIsAstrological": true,
+      "stars": [
+        {
+          "id": "virgo_1",
+          "name": "Spica",
+          "designation": "Alpha Virginis",
+          "catalogIds": [],
+          "raDeg": 201.298,
+          "decDeg": -11.161,
+          "magnitudeV": 0.98,
+          "spectralType": "B1III-IV",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 1.0,
+          "y": 1.0,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "virgo_2",
+          "name": "Vindemiatrix",
+          "designation": "Epsilon Virginis",
+          "catalogIds": [],
+          "raDeg": 195.544,
+          "decDeg": 10.959,
+          "magnitudeV": 2.83,
+          "spectralType": "G8III",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.7564,
+          "y": 0.0,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "virgo_3",
+          "name": "Porrima",
+          "designation": "Gamma Virginis",
+          "catalogIds": [],
+          "raDeg": 190.416,
+          "decDeg": -1.449,
+          "magnitudeV": 2.74,
+          "spectralType": "F1V",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.5394,
+          "y": 0.5609,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "virgo_4",
+          "name": "Zavijava",
+          "designation": "Beta Virginis",
+          "catalogIds": [],
+          "raDeg": 177.673,
+          "decDeg": 1.764,
+          "magnitudeV": 3.6,
+          "spectralType": "F9V",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.0,
+          "y": 0.4157,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "virgo_5",
+          "name": "Heze",
+          "designation": "Zeta Virginis",
+          "catalogIds": [],
+          "raDeg": 197.497,
+          "decDeg": -0.667,
+          "magnitudeV": 3.38,
+          "spectralType": "A3V",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.8391,
+          "y": 0.5256,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "virgo_6",
+          "name": "Zaniah",
+          "designation": "Eta Virginis",
+          "catalogIds": [],
+          "raDeg": 183.952,
+          "decDeg": -0.666,
+          "magnitudeV": 3.89,
+          "spectralType": "A2IV",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.2658,
+          "y": 0.5255,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        }
+      ],
+      "links": [
+        {
+          "from": 3,
+          "to": 5,
+          "style": "conventional"
+        },
+        {
+          "from": 5,
+          "to": 2,
+          "style": "conventional"
+        },
+        {
+          "from": 2,
+          "to": 4,
+          "style": "conventional"
+        },
+        {
+          "from": 4,
+          "to": 0,
+          "style": "conventional"
+        },
+        {
+          "from": 3,
+          "to": 1,
+          "style": "conventional"
+        }
+      ],
+      "deepSkyObjects": [
+        {
+          "id": "M87",
+          "name": "Galaxie M87",
+          "type": "galaxy",
+          "catalog": "Messier 87",
+          "raDeg": 187.706,
+          "decDeg": 12.391
+        }
+      ],
+      "boundaryReference": "IAU Delporte boundaries (J2000; import official boundary file separately)",
+      "description": null
+    },
+    {
+      "id": "Libra",
+      "name": "Balance",
+      "iauAbbreviation": "Lib",
+      "iauGenitive": "Librae",
+      "element": "air",
+      "elementIsAstrological": true,
+      "stars": [
+        {
+          "id": "libra_1",
+          "name": "Zubenelgenubi",
+          "designation": "Alpha Librae",
+          "catalogIds": [],
+          "raDeg": 222.72,
+          "decDeg": -16.042,
+          "magnitudeV": 2.75,
+          "spectralType": "A3IV",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.0,
+          "y": 0.4188,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "libra_2",
+          "name": "Zubeneschamali",
+          "designation": "Beta Librae",
+          "catalogIds": [],
+          "raDeg": 229.252,
+          "decDeg": -9.383,
+          "magnitudeV": 2.61,
+          "spectralType": "B8V",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.5853,
+          "y": 0.0,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "libra_3",
+          "name": "Brachium",
+          "designation": "Sigma Librae",
+          "catalogIds": [],
+          "raDeg": 233.881,
+          "decDeg": -25.282,
+          "magnitudeV": 3.29,
+          "spectralType": "M3III",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 1.0,
+          "y": 1.0,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "libra_4",
+          "name": "Iota Librae",
+          "designation": "Iota Librae",
+          "catalogIds": [],
+          "raDeg": 228.056,
+          "decDeg": -19.805,
+          "magnitudeV": 4.54,
+          "spectralType": "A0V",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.4781,
+          "y": 0.6555,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "libra_5",
+          "name": "Gamma Librae",
+          "designation": "Gamma Librae",
+          "catalogIds": [],
+          "raDeg": 233.232,
+          "decDeg": -14.789,
+          "magnitudeV": 3.91,
+          "spectralType": "K0III",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.9419,
+          "y": 0.34,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "style": "conventional"
+        },
+        {
+          "from": 1,
+          "to": 4,
+          "style": "conventional"
+        },
+        {
+          "from": 4,
+          "to": 2,
+          "style": "conventional"
+        },
+        {
+          "from": 0,
+          "to": 3,
+          "style": "conventional"
+        }
+      ],
+      "deepSkyObjects": [],
+      "boundaryReference": "IAU Delporte boundaries (J2000; import official boundary file separately)",
+      "description": null
+    },
+    {
+      "id": "Scorpius",
+      "name": "Scorpion",
+      "iauAbbreviation": "Sco",
+      "iauGenitive": "Scorpii",
+      "element": "eau",
+      "elementIsAstrological": true,
+      "stars": [
+        {
+          "id": "scorpius_1",
+          "name": "Antarès",
+          "designation": "Alpha Scorpii",
+          "catalogIds": [],
+          "raDeg": 247.352,
+          "decDeg": -26.432,
+          "magnitudeV": 1.06,
+          "spectralType": "M1.5Iab",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.2998,
+          "y": 0.2857,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "scorpius_2",
+          "name": "Shaula",
+          "designation": "Lambda Scorpii",
+          "catalogIds": [],
+          "raDeg": 263.402,
+          "decDeg": -37.104,
+          "magnitudeV": 1.62,
+          "spectralType": "B2IV",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.9617,
+          "y": 0.7459,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "scorpius_3",
+          "name": "Dschubba",
+          "designation": "Delta Scorpii",
+          "catalogIds": [],
+          "raDeg": 240.083,
+          "decDeg": -22.622,
+          "magnitudeV": 2.32,
+          "spectralType": "B0.2IV",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.0,
+          "y": 0.1215,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "scorpius_4",
+          "name": "Sargas",
+          "designation": "Theta Scorpii",
+          "catalogIds": [],
+          "raDeg": 264.33,
+          "decDeg": -42.998,
+          "magnitudeV": 1.87,
+          "spectralType": "F1II",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 1.0,
+          "y": 1.0,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "scorpius_5",
+          "name": "Acrab",
+          "designation": "Beta Scorpii",
+          "catalogIds": [],
+          "raDeg": 241.359,
+          "decDeg": -19.805,
+          "magnitudeV": 2.62,
+          "spectralType": "B1V",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.0526,
+          "y": 0.0,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "scorpius_6",
+          "name": "Lesath",
+          "designation": "Upsilon Scorpii",
+          "catalogIds": [],
+          "raDeg": 262.691,
+          "decDeg": -37.296,
+          "magnitudeV": 2.7,
+          "spectralType": "B2IV",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.9324,
+          "y": 0.7541,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        }
+      ],
+      "links": [
+        {
+          "from": 4,
+          "to": 2,
+          "style": "conventional"
+        },
+        {
+          "from": 2,
+          "to": 0,
+          "style": "conventional"
+        },
+        {
+          "from": 0,
+          "to": 3,
+          "style": "conventional"
+        },
+        {
+          "from": 3,
+          "to": 5,
+          "style": "conventional"
+        },
+        {
+          "from": 5,
+          "to": 1,
+          "style": "conventional"
+        }
+      ],
+      "deepSkyObjects": [
+        {
+          "id": "M4",
+          "name": "Amas globulaire M4",
+          "type": "globular_cluster",
+          "catalog": "Messier 4",
+          "raDeg": 245.896,
+          "decDeg": -26.526
+        },
+        {
+          "id": "M6",
+          "name": "Amas du Papillon",
+          "type": "open_cluster",
+          "catalog": "Messier 6",
+          "raDeg": 265.083,
+          "decDeg": -32.217
+        },
+        {
+          "id": "M7",
+          "name": "Amas de Ptolémée",
+          "type": "open_cluster",
+          "catalog": "Messier 7",
+          "raDeg": 268.463,
+          "decDeg": -34.793
+        }
+      ],
+      "boundaryReference": "IAU Delporte boundaries (J2000; import official boundary file separately)",
+      "description": null
+    },
+    {
+      "id": "Sagittarius",
+      "name": "Sagittaire",
+      "iauAbbreviation": "Sgr",
+      "iauGenitive": "Sagittarii",
+      "element": "feu",
+      "elementIsAstrological": true,
+      "stars": [
+        {
+          "id": "sagittarius_1",
+          "name": "Kaus Australis",
+          "designation": "Epsilon Sagittarii",
+          "catalogIds": [],
+          "raDeg": 276.043,
+          "decDeg": -34.384,
+          "magnitudeV": 1.85,
+          "spectralType": "B9.5III",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.2352,
+          "y": 0.5899,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "sagittarius_2",
+          "name": "Nunki",
+          "designation": "Sigma Sagittarii",
+          "catalogIds": [],
+          "raDeg": 283.816,
+          "decDeg": -26.296,
+          "magnitudeV": 2.05,
+          "spectralType": "B2.5V",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.6334,
+          "y": 0.0576,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "sagittarius_3",
+          "name": "Ascella",
+          "designation": "Zeta Sagittarii",
+          "catalogIds": [],
+          "raDeg": 285.653,
+          "decDeg": -29.88,
+          "magnitudeV": 2.6,
+          "spectralType": "A2.5Va",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.7275,
+          "y": 0.2935,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "sagittarius_4",
+          "name": "Kaus Borealis",
+          "designation": "Lambda Sagittarii",
+          "catalogIds": [],
+          "raDeg": 276.993,
+          "decDeg": -25.421,
+          "magnitudeV": 2.82,
+          "spectralType": "K1III",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.2839,
+          "y": 0.0,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "sagittarius_5",
+          "name": "Kaus Media",
+          "designation": "Delta Sagittarii",
+          "catalogIds": [],
+          "raDeg": 275.249,
+          "decDeg": -29.828,
+          "magnitudeV": 2.7,
+          "spectralType": "K3III",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.1945,
+          "y": 0.29,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "sagittarius_6",
+          "name": "Alnasl",
+          "designation": "Gamma Sagittarii",
+          "catalogIds": [],
+          "raDeg": 271.452,
+          "decDeg": -30.424,
+          "magnitudeV": 3.0,
+          "spectralType": "K0III",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.0,
+          "y": 0.3293,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "sagittarius_7",
+          "name": "Rukbat",
+          "designation": "Alpha Sagittarii",
+          "catalogIds": [],
+          "raDeg": 290.972,
+          "decDeg": -40.616,
+          "magnitudeV": 3.97,
+          "spectralType": "B8V",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 1.0,
+          "y": 1.0,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        }
+      ],
+      "links": [
+        {
+          "from": 5,
+          "to": 4,
+          "style": "conventional"
+        },
+        {
+          "from": 4,
+          "to": 0,
+          "style": "conventional"
+        },
+        {
+          "from": 4,
+          "to": 2,
+          "style": "conventional"
+        },
+        {
+          "from": 2,
+          "to": 1,
+          "style": "conventional"
+        },
+        {
+          "from": 0,
+          "to": 3,
+          "style": "conventional"
+        },
+        {
+          "from": 3,
+          "to": 5,
+          "style": "conventional"
+        },
+        {
+          "from": 1,
+          "to": 6,
+          "style": "conventional"
+        }
+      ],
+      "deepSkyObjects": [
+        {
+          "id": "M8",
+          "name": "Nébuleuse de la Lagune",
+          "type": "nebula",
+          "catalog": "Messier 8",
+          "raDeg": 270.925,
+          "decDeg": -24.38
+        },
+        {
+          "id": "M20",
+          "name": "Nébuleuse Trifide",
+          "type": "nebula",
+          "catalog": "Messier 20",
+          "raDeg": 270.595,
+          "decDeg": -22.97
+        },
+        {
+          "id": "M22",
+          "name": "Amas globulaire M22",
+          "type": "globular_cluster",
+          "catalog": "Messier 22",
+          "raDeg": 279.1,
+          "decDeg": -23.905
+        }
+      ],
+      "boundaryReference": "IAU Delporte boundaries (J2000; import official boundary file separately)",
+      "description": null
+    },
+    {
+      "id": "Capricornus",
+      "name": "Capricorne",
+      "iauAbbreviation": "Cap",
+      "iauGenitive": "Capricorni",
+      "element": "terre",
+      "elementIsAstrological": true,
+      "stars": [
+        {
+          "id": "capricornus_1",
+          "name": "Algedi",
+          "designation": "Alpha Capricorni",
+          "catalogIds": [],
+          "raDeg": 304.513,
+          "decDeg": -12.544,
+          "magnitudeV": 3.57,
+          "spectralType": "G3Ib",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.0,
+          "y": 0.0,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "capricornus_2",
+          "name": "Dabih",
+          "designation": "Beta Capricorni",
+          "catalogIds": [],
+          "raDeg": 305.253,
+          "decDeg": -14.781,
+          "magnitudeV": 3.08,
+          "spectralType": "K0II",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.0333,
+          "y": 0.1549,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "capricornus_3",
+          "name": "Nashira",
+          "designation": "Gamma Capricorni",
+          "catalogIds": [],
+          "raDeg": 325.023,
+          "decDeg": -16.662,
+          "magnitudeV": 3.69,
+          "spectralType": "F0p",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.9219,
+          "y": 0.2851,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "capricornus_4",
+          "name": "Deneb Algedi",
+          "designation": "Delta Capricorni",
+          "catalogIds": [],
+          "raDeg": 326.76,
+          "decDeg": -16.127,
+          "magnitudeV": 2.85,
+          "spectralType": "A5m",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 1.0,
+          "y": 0.248,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "capricornus_5",
+          "name": "Omega Capricorni",
+          "designation": "Omega Capricorni",
+          "catalogIds": [],
+          "raDeg": 315.322,
+          "decDeg": -26.99,
+          "magnitudeV": 4.12,
+          "spectralType": "M0III",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.4859,
+          "y": 1.0,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "capricornus_6",
+          "name": "Psi Capricorni",
+          "designation": "Psi Capricorni",
+          "catalogIds": [],
+          "raDeg": 316.486,
+          "decDeg": -25.005,
+          "magnitudeV": 4.13,
+          "spectralType": "F5V",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.5382,
+          "y": 0.8626,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "style": "conventional"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "style": "conventional"
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "style": "conventional"
+        },
+        {
+          "from": 1,
+          "to": 4,
+          "style": "conventional"
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "style": "conventional"
+        }
+      ],
+      "deepSkyObjects": [
+        {
+          "id": "M30",
+          "name": "Amas globulaire M30",
+          "type": "globular_cluster",
+          "catalog": "Messier 30",
+          "raDeg": 325.092,
+          "decDeg": -23.18
+        }
+      ],
+      "boundaryReference": "IAU Delporte boundaries (J2000; import official boundary file separately)",
+      "description": null
+    },
+    {
+      "id": "Aquarius",
+      "name": "Verseau",
+      "iauAbbreviation": "Aqr",
+      "iauGenitive": "Aquarii",
+      "element": "air",
+      "elementIsAstrological": true,
+      "stars": [
+        {
+          "id": "aquarius_1",
+          "name": "Sadalmelik",
+          "designation": "Alpha Aquarii",
+          "catalogIds": [],
+          "raDeg": 331.446,
+          "decDeg": -0.319,
+          "magnitudeV": 2.95,
+          "spectralType": "G2Ib",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.6152,
+          "y": 0.0,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "aquarius_2",
+          "name": "Sadalsuud",
+          "designation": "Beta Aquarii",
+          "catalogIds": [],
+          "raDeg": 322.89,
+          "decDeg": -5.571,
+          "magnitudeV": 2.9,
+          "spectralType": "G0Ib",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.3456,
+          "y": 0.3388,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "aquarius_3",
+          "name": "Skat",
+          "designation": "Delta Aquarii",
+          "catalogIds": [],
+          "raDeg": 343.662,
+          "decDeg": -15.821,
+          "magnitudeV": 3.27,
+          "spectralType": "A3V",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 1.0,
+          "y": 1.0,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "aquarius_4",
+          "name": "Albali",
+          "designation": "Epsilon Aquarii",
+          "catalogIds": [],
+          "raDeg": 311.919,
+          "decDeg": -9.495,
+          "magnitudeV": 3.77,
+          "spectralType": "A1.5V",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.0,
+          "y": 0.5919,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "aquarius_5",
+          "name": "Sadachbia",
+          "designation": "Gamma Aquarii",
+          "catalogIds": [],
+          "raDeg": 335.414,
+          "decDeg": -1.387,
+          "magnitudeV": 3.84,
+          "spectralType": "A0V",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.7402,
+          "y": 0.0689,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "aquarius_6",
+          "name": "Ancha",
+          "designation": "Theta Aquarii",
+          "catalogIds": [],
+          "raDeg": 334.209,
+          "decDeg": -7.783,
+          "magnitudeV": 4.16,
+          "spectralType": "G8III",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.7022,
+          "y": 0.4815,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        }
+      ],
+      "links": [
+        {
+          "from": 1,
+          "to": 0,
+          "style": "conventional"
+        },
+        {
+          "from": 0,
+          "to": 4,
+          "style": "conventional"
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "style": "conventional"
+        },
+        {
+          "from": 1,
+          "to": 3,
+          "style": "conventional"
+        },
+        {
+          "from": 5,
+          "to": 2,
+          "style": "conventional"
+        }
+      ],
+      "deepSkyObjects": [
+        {
+          "id": "NGC7293",
+          "name": "Nébuleuse de l'Hélice",
+          "type": "planetary_nebula",
+          "catalog": "NGC 7293",
+          "raDeg": 337.41,
+          "decDeg": -20.837
+        }
+      ],
+      "boundaryReference": "IAU Delporte boundaries (J2000; import official boundary file separately)",
+      "description": null
+    },
+    {
+      "id": "Pisces",
+      "name": "Poissons",
+      "iauAbbreviation": "Psc",
+      "iauGenitive": "Piscium",
+      "element": "eau",
+      "elementIsAstrological": true,
+      "stars": [
+        {
+          "id": "pisces_1",
+          "name": "Alrescha",
+          "designation": "Alpha Piscium",
+          "catalogIds": [],
+          "raDeg": 30.511,
+          "decDeg": 2.764,
+          "magnitudeV": 3.82,
+          "spectralType": "A0p",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 1.0,
+          "y": 1.0,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "pisces_2",
+          "name": "Fum al Samakah",
+          "designation": "Beta Piscium",
+          "catalogIds": [],
+          "raDeg": 346.17,
+          "decDeg": 3.82,
+          "magnitudeV": 4.53,
+          "spectralType": "B6Ve",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.0,
+          "y": 0.9161,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "pisces_3",
+          "name": "Eta Piscium",
+          "designation": "Eta Piscium",
+          "catalogIds": [],
+          "raDeg": 22.76,
+          "decDeg": 15.346,
+          "magnitudeV": 3.62,
+          "spectralType": "G7III",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.8252,
+          "y": 0.0,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "pisces_4",
+          "name": "Gamma Piscium",
+          "designation": "Gamma Piscium",
+          "catalogIds": [],
+          "raDeg": 350.159,
+          "decDeg": 3.282,
+          "magnitudeV": 3.7,
+          "spectralType": "G8III",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.09,
+          "y": 0.9588,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "pisces_5",
+          "name": "Omega Piscium",
+          "designation": "Omega Piscium",
+          "catalogIds": [],
+          "raDeg": 359.827,
+          "decDeg": 6.863,
+          "magnitudeV": 4.01,
+          "spectralType": "F4IV",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.308,
+          "y": 0.6742,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "pisces_6",
+          "name": "Delta Piscium",
+          "designation": "Delta Piscium",
+          "catalogIds": [],
+          "raDeg": 12.17,
+          "decDeg": 7.585,
+          "magnitudeV": 4.44,
+          "spectralType": "K5III",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.5864,
+          "y": 0.6168,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        },
+        {
+          "id": "pisces_7",
+          "name": "Epsilon Piscium",
+          "designation": "Epsilon Piscium",
+          "catalogIds": [],
+          "raDeg": 14.263,
+          "decDeg": 7.89,
+          "magnitudeV": 4.27,
+          "spectralType": "K0III",
+          "distanceLy": null,
+          "parallaxMas": null,
+          "properMotionRaMasYr": null,
+          "properMotionDecMasYr": null,
+          "x": 0.6336,
+          "y": 0.5926,
+          "objectType": "star",
+          "dataStatus": "approximate_reference_value_requires_catalog_crossmatch"
+        }
+      ],
+      "links": [
+        {
+          "from": 3,
+          "to": 4,
+          "style": "conventional"
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "style": "conventional"
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "style": "conventional"
+        },
+        {
+          "from": 6,
+          "to": 0,
+          "style": "conventional"
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "style": "conventional"
+        },
+        {
+          "from": 0,
+          "to": 2,
+          "style": "conventional"
+        }
+      ],
+      "deepSkyObjects": [
+        {
+          "id": "M74",
+          "name": "Galaxie du Fantôme",
+          "type": "galaxy",
+          "catalog": "Messier 74",
+          "raDeg": 24.174,
+          "decDeg": 15.783
+        }
+      ],
+      "boundaryReference": "IAU Delporte boundaries (J2000; import official boundary file separately)",
+      "description": null
+    }
+  ]
+}
