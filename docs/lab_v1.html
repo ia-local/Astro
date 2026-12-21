@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Laboratoire Zodiacal — AstroHub</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <style>
+        .lab-app {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 12px 12px calc(132px + env(safe-area-inset-bottom));
+            box-sizing: border-box;
+        }
+        .lab-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        .lab-nav-links {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .lab-header h1 { margin: 0 0 4px; font-size: 1.32rem; }
+        .lab-header p {
+            margin: 0 0 12px;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+        }
+        .lab-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        @media (min-width: 900px) {
+            .lab-app { padding: 18px; }
+            .lab-grid {
+                display: grid;
+                grid-template-columns: 1.05fr 0.95fr;
+                align-items: start;
+                gap: 16px;
+            }
+            .dock-toolbar {
+                position: static !important;
+                margin-top: 12px;
+                border-radius: var(--border-radius) !important;
+                border: 1px solid rgba(244, 246, 249, 0.14);
+                box-shadow: none !important;
+                backdrop-filter: none !important;
+            }
+        }
+        .card-pad { padding: 14px; }
+        .card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        .card-head h2 { margin: 0; font-size: 0.98rem; }
+        .badge-mini {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: rgba(78, 168, 222, 0.14);
+            color: var(--text-muted);
+            border: 1px solid rgba(78, 168, 222, 0.28);
+            font-variant-numeric: tabular-nums;
+        }
+        #cosmic-wheel-svg {
+            width: 100%;
+            max-width: 520px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+        .legend-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            font-size: 0.74rem;
+            margin-top: 8px;
+            color: rgba(244, 246, 249, 0.78);
+        }
+        .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+        .legend-swatch { width: 12px; height: 3px; border-radius: 2px; display: inline-block; }
+
+        /* Sélecteur de $signe */
+        .sign-picker {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        @media (min-width: 500px) {
+            .sign-picker { grid-template-columns: repeat(4, 1fr); }
+        }
+        .sign-btn {
+            padding: 7px 6px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(10, 14, 23, 0.65);
+            color: var(--text-light);
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+        .sign-btn.active {
+            background: rgba(78, 168, 222, 0.28);
+            border-color: #4ea8de;
+            color: #fff;
+        }
+
+        /* Carte Prédiction du jour */
+        .prediction-box {
+            padding: 12px;
+            border-radius: 10px;
+            background: rgba(10, 14, 23, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #ffd166;
+        }
+        .prediction-box h3 {
+            margin: 0 0 6px;
+            font-size: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .prediction-text {
+            margin: 0 0 10px;
+            line-height: 1.5;
+            font-size: 0.9rem;
+            color: #f4f6f9;
+        }
+        .gauges {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 10px 0;
+        }
+        .gauge-item {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 6px 8px;
+            border-radius: 8px;
+            font-size: 0.72rem;
+        }
+        .gauge-item span { display: flex; justify-content: space-between; margin-bottom: 4px; }
+        .gauge-bar {
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+        .gauge-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+
+        /* Panneau « Pourquoi ce message ? » */
+        .why-details {
+            margin-top: 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(20, 27, 45, 0.55);
+            padding: 8px 10px;
+        }
+        .why-details summary {
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+        .why-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 0.74rem;
+            font-variant-numeric: tabular-nums;
+        }
+        .why-cell {
+            background: rgba(10, 14, 23, 0.6);
+            padding: 6px 8px;
+            border-radius: 6px;
+        }
+        .why-cell small { display: block; color: rgba(244, 246, 249, 0.6); font-size: 0.67rem; }
+
+        /* Comparateur Tropical / Sidéral */
+        .compare-strip {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        @media (min-width: 520px) {
+            .compare-strip { grid-template-columns: 1fr 1fr; }
+        }
+        .compare-card {
+            background: rgba(10, 14, 23, 0.62);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 0.76rem;
+        }
+        .compare-card strong { display: block; margin-bottom: 3px; color: var(--text-muted); }
+
+        /* Grille complète des 12 horoscopes croisés */
+        .all-signs-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        @media (min-width: 680px) {
+            .all-signs-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (min-width: 1020px) {
+            .all-signs-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        .mini-horoscope-card {
+            background: rgba(10, 14, 23, 0.68);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-left: 3px solid rgba(255, 255, 255, 0.2);
+            border-radius: 9px;
+            padding: 9px 11px;
+            font-size: 0.78rem;
+            line-height: 1.45;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+        .mini-horoscope-card:hover {
+            background: rgba(20, 27, 45, 0.85);
+        }
+        .mini-horoscope-card.is-selected {
+            border-color: #4ea8de;
+            background: rgba(78, 168, 222, 0.12);
+        }
+        .mini-horoscope-card.is-sun { border-left-color: #ffd166; }
+        .mini-horoscope-card.is-moon { border-left-color: #90e0ef; }
+        .mini-horoscope-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+        .mini-horoscope-meta {
+            font-size: 0.69rem;
+            color: rgba(244, 246, 249, 0.62);
+            margin-bottom: 5px;
+        }
+
+        /* Dock Timeline */
+        .dock-toolbar {
+            position: fixed;
+            left: 0; right: 0; bottom: 0;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+            background: rgba(10, 14, 23, 0.94);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(244, 246, 249, 0.14);
+        }
+        .toolbar-row {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            overflow-x: auto;
+        }
+        .tl-controls-row { display: flex; align-items: center; gap: 8px; }
+        .tl-clock {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.82rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: var(--text-light);
+            background: rgba(20, 27, 45, 0.9);
+            padding: 6px 8px;
+            border-radius: 8px;
+            border: 1px solid rgba(78, 168, 222, 0.3);
+            min-width: 72px;
+            text-align: center;
+        }
+        .tl-select {
+            background: rgba(20, 27, 45, 0.9);
+            color: var(--text-light);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 999px;
+            padding: 0 10px;
+            min-height: 36px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+        .tl-scrubber { flex: 1; min-height: 32px; accent-color: #4ea8de; cursor: pointer; }
+        .pill-btn {
+            flex: 0 0 auto;
+            min-height: 34px;
+            padding: 0 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-light);
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .pill-btn.active,
+        .pill-btn[aria-pressed="true"] {
+            background: var(--text-muted);
+            color: var(--bg-dark);
+            border-color: transparent;
+        }
+    </style>
+</head>
+<body data-theme="duo">
+
+    <main class="lab-app">
+        <nav class="lab-nav" aria-label="Navigation">
+            <div class="lab-nav-links">
+                <a href="index.html" class="back-link">← Hub</a>
+                <a href="observatoire-spatiale.html" class="back-link">Cartographie</a>
+                <a href="kb.html" class="back-link">Savoirs</a>
+                <a href="stats.html" class="back-link">Stats</a>
+            </div>
+            <span id="lab-ayanamsa" class="badge-mini">Ayanamsa : --</span>
+        </nav>
+
+        <header class="lab-header">
+            <h1>🧪 Laboratoire Zodiacal — Moteur de Prédiction</h1>
+            <p id="lab-date-label">Initialisation...</p>
+        </header>
+
+        <div class="lab-grid">
+            <!-- Colonne gauche : Cercle zodiacal + Double aiguille Solaire / Lunaire -->
+            <article class="card card-pad">
+                <div class="card-head">
+                    <h2>Roue des 5 Échelles &amp; Double Aiguille</h2>
+                    <span id="lab-ref-badge" class="badge-mini">Double</span>
+                </div>
+
+                <svg id="cosmic-wheel-svg" viewBox="0 0 620 620" role="img" aria-label="Cercle zodiacal avec double aiguille solaire et lunaire"></svg>
+
+                <div class="legend-row">
+                    <span class="legend-item"><i class="legend-swatch" style="background:#ffd166;"></i>Horizon Solaire</span>
+                    <span class="legend-item"><i class="legend-swatch" style="background:#90e0ef;"></i>Horizon Lunaire</span>
+                    <span class="legend-item"><i class="legend-swatch" style="background:#ff4d6d;"></i>Cible $signe</span>
+                </div>
+            </article>
+
+            <!-- Colonne droite : Sélecteur de $signe + Prédiction déterministe + « Pourquoi ce message ? » -->
+            <div style="display:flex; flex-direction:column; gap:12px;">
+                <article class="card card-pad">
+                    <div class="card-head">
+                        <h2>Cibler un $signe</h2>
+                        <button type="button" class="pill-btn" id="copy-bulletin-btn">Copier le bulletin</button>
+                    </div>
+
+                    <div id="sign-picker" class="sign-picker" role="group" aria-label="Sélection du signe zodiacal"></div>
+
+                    <div id="prediction-box" class="prediction-box">
+                        <h3>
+                            <span id="pred-title">Prédiction du jour</span>
+                            <span id="pred-aspect-badge" class="badge-mini">--</span>
+                        </h3>
+                        <p id="pred-text" class="prediction-text">Calcul en cours...</p>
+
+                        <div class="gauges">
+                            <div class="gauge-item">
+                                <span><small>Élan</small><strong id="g-elan-val">0%</strong></span>
+                                <div class="gauge-bar"><div id="g-elan-fill" class="gauge-fill" style="background:#ff4d6d; width:0%;"></div></div>
+                            </div>
+                            <div class="gauge-item">
+                                <span><small>Ancrage</small><strong id="g-ancrage-val">0%</strong></span>
+                                <div class="gauge-bar"><div id="g-ancrage-fill" class="gauge-fill" style="background:#52b788; width:0%;"></div></div>
+                            </div>
+                            <div class="gauge-item">
+                                <span><small>Intensité</small><strong id="g-intensite-val">0%</strong></span>
+                                <div class="gauge-bar"><div id="g-intensite-fill" class="gauge-fill" style="background:#4ea8de; width:0%;"></div></div>
+                            </div>
+                        </div>
+
+                        <details class="why-details">
+                            <summary>🔍 Pourquoi ce message ? (Détail du moteur)</summary>
+                            <div id="why-grid" class="why-grid"></div>
+                        </details>
+                    </div>
+
+                    <div class="compare-strip" aria-label="Comparateur Tropical vs Sidéral">
+                        <div class="compare-card">
+                            <strong>🌞 Lecture Tropicale</strong>
+                            <span id="compare-tropical">--</span>
+                        </div>
+                        <div class="compare-card">
+                            <strong>✨ Lecture Sidérale</strong>
+                            <span id="compare-sidereal">--</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- Matrice des 12 horoscopes croisés -->
+        <section class="card card-pad" style="margin-top:14px;" aria-label="Horoscopes croisés des 12 signes et constellations">
+            <div class="card-head">
+                <h2>✨ Prédictions du jour — Les 12 signes &amp; constellations</h2>
+                <span id="active-horizon-pair" class="badge-mini">☀ -- • ☾ --</span>
+            </div>
+            <p style="margin:0 0 8px; font-size:0.78rem; color:var(--text-muted);">
+                Chaque carte croise la ligne d'horizon solaire (constellation active &amp; dates), la ligne d'horizon lunaire (phase &amp; marée) et l'angle exact avec le signe. Cliquez sur une carte pour la cibler sur la roue.
+            </p>
+            <div id="all-signs-grid" class="all-signs-grid"></div>
+        </section>
+
+        <!-- Dock Timeline -->
+        <section class="dock-toolbar" aria-label="Contrôles temporels">
+            <div class="toolbar-row" style="justify-content:space-between;">
+                <div style="display:flex; gap:6px;">
+                    <button type="button" class="pill-btn ref-btn active" data-ref="double">Double</button>
+                    <button type="button" class="pill-btn ref-btn" data-ref="sideral">Sidéral</button>
+                    <button type="button" class="pill-btn ref-btn" data-ref="tropical">Tropical</button>
+                </div>
+                <div style="display:flex; gap:6px;">
+                    <button type="button" class="pill-btn" data-shift="-24">-1j</button>
+                    <button type="button" class="pill-btn" id="tl-now-btn">Maint.</button>
+                    <button type="button" class="pill-btn" data-shift="24">+1j</button>
+                </div>
+            </div>
+            <div class="tl-controls-row">
+                <button type="button" class="pill-btn" id="tl-play-btn" aria-pressed="false">▶</button>
+                <span id="tl-clock-label" class="tl-clock">--:--:--</span>
+                <select id="tl-speed-select" class="tl-select" aria-label="Vitesse"></select>
+                <input type="range" id="tl-scrubber" class="tl-scrubber" min="0" max="86399" step="1" aria-label="Curseur 24h">
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+    <script type="module">
+        import { AstroEngine } from "./js/astro-engine.js";
+        import { renderZodiacWheel } from "./js/zodiac-map-svg.js";
+        import { TimelineController, bindTimelineControls } from "./js/timeline.js";
+
+        const LAT = 49.23;
+        const LON = -0.18;
+
+        const ZODIAC_DATA = [
+            { id: "Aries",       name: "Bélier",     glyph: "♈", element: "feu",   lonStart: 0,   tropical: "21 mars – 19 avr.",   sidereal: "14 avr. – 14 mai" },
+            { id: "Taurus",      name: "Taureau",    glyph: "♉", element: "terre", lonStart: 30,  tropical: "20 avr. – 20 mai",    sidereal: "15 mai – 14 juin" },
+            { id: "Gemini",      name: "Gémeaux",    glyph: "♊", element: "air",   lonStart: 60,  tropical: "21 mai – 20 juin",    sidereal: "15 juin – 15 juil." },
+            { id: "Cancer",      name: "Cancer",     glyph: "♋", element: "eau",   lonStart: 90,  tropical: "21 juin – 22 juil.",  sidereal: "16 juil. – 15 août" },
+            { id: "Leo",         name: "Lion",       glyph: "♌", element: "feu",   lonStart: 120, tropical: "23 juil. – 22 août",  sidereal: "16 août – 15 sept." },
+            { id: "Virgo",       name: "Vierge",     glyph: "♍", element: "terre", lonStart: 150, tropical: "23 août – 22 sept.",  sidereal: "16 sept. – 15 oct." },
+            { id: "Libra",       name: "Balance",    glyph: "♎", element: "air",   lonStart: 180, tropical: "23 sept. – 22 oct.",  sidereal: "16 oct. – 15 nov." },
+            { id: "Scorpius",    name: "Scorpion",   glyph: "♏", element: "eau",   lonStart: 210, tropical: "23 oct. – 21 nov.",   sidereal: "16 nov. – 15 déc." },
+            { id: "Sagittarius", name: "Sagittaire", glyph: "♐", element: "feu",   lonStart: 240, tropical: "22 nov. – 21 déc.",   sidereal: "16 déc. – 14 jan." },
+            { id: "Capricornus", name: "Capricorne", glyph: "♑", element: "terre", lonStart: 270, tropical: "22 déc. – 19 jan.",   sidereal: "15 jan. – 12 fév." },
+            { id: "Aquarius",    name: "Verseau",    glyph: "♒", element: "air",   lonStart: 300, tropical: "20 jan. – 18 fév.",   sidereal: "13 fév. – 14 mars" },
+            { id: "Pisces",      name: "Poissons",   glyph: "♓", element: "eau",   lonStart: 330, tropical: "19 fév. – 20 mars",   sidereal: "15 mars – 13 avr." }
+        ];
+
+        const FRAGMENTS = {
+            conjunction: [
+                "Mise en lumière directe : l'énergie du jour converge sur votre secteur et amplifie vos initiatives.",
+                "Alignement fort : une clarté particulière vous aide à trancher et à agir sans détour."
+            ],
+            sextile: [
+                "Ouverture fluide : les échanges et les opportunités se débloquent naturellement par le dialogue.",
+                "Soutien discret : un ajustement simple peut produire un effet levier durable aujourd'hui."
+            ],
+            square: [
+                "Tension constructive : un léger frottement vous invite à revoir une priorité avant d'accélérer.",
+                "Défi d'équilibre : canalisez l'impatience en action concrète et mesurée."
+            ],
+            trine: [
+                "Harmonie naturelle : votre rythme s'accorde avec le climat du moment, idéal pour avancer.",
+                "Élan régulier : consolidez ce qui fonctionne déjà plutôt que de tout réinventer."
+            ],
+            opposition: [
+                "Effet miroir : l'autre ou le contexte vous reflète ce qui demande un rééquilibrage.",
+                "Point de bascule : prenez du recul entre intention personnelle et contrainte extérieure."
+            ],
+            neutral: [
+                "Transition calme : observez les signaux faibles avant d'engager un changement majeur.",
+                "Journée de veille : préparez le terrain et triez l'essentiel."
+            ]
+        };
+
+        let selectedSignId = "Virgo";
+        let lastBulletinText = "";
+        let constellationsKB = [];
+
+        const engine = new AstroEngine();
+        await engine.init();
+
+        try {
+            const cRes = await fetch("./data/kb/constellations.json");
+            if (cRes.ok) {
+                const cData = await cRes.json();
+                constellationsKB = Array.isArray(cData?.constellations) ? cData.constellations : [];
+            }
+        } catch {
+            constellationsKB = [];
+        }
+
+        function getConstellationMeta(signId) {
+            const c = constellationsKB.find(x => x.id === signId);
+            if (!c) return { starsText: "", count: 0 };
+            const topStars = (c.stars || []).slice(0, 2).map(s => s.name).join(", ");
+            return { starsText: topStars, count: (c.stars || []).length };
+        }
+
+        const pickerEl = document.getElementById("sign-picker");
+        pickerEl.innerHTML = ZODIAC_DATA.map(z => `
+            <button type="button" class="sign-btn ${z.id === selectedSignId ? "active" : ""}" data-sign-id="${z.id}">
+                ${z.glyph} ${z.name}
+            </button>
+        `).join("");
+
+        function hashSeed(str) {
+            let h = 2166136261;
+            for (let i = 0; i < str.length; i++) {
+                h ^= str.charCodeAt(i);
+                h = Math.imul(h, 16777619);
+            }
+            return Math.abs(h);
+        }
+
+        function angularDiff(a, b) {
+            const d = Math.abs((a - b + 360) % 360);
+            return d > 180 ? 360 - d : d;
+        }
+
+        function getAspectInfo(deg) {
+            if (deg <= 12) return { key: "conjunction", label: "Conjonction", angle: "0°" };
+            if (deg >= 52 && deg <= 68) return { key: "sextile", label: "Sextile", angle: "60°" };
+            if (deg >= 82 && deg <= 98) return { key: "square", label: "Carré", angle: "90°" };
+            if (deg >= 112 && deg <= 128) return { key: "trine", label: "Trigone", angle: "120°" };
+            if (deg >= 168) return { key: "opposition", label: "Opposition", angle: "180°" };
+            return { key: "neutral", label: "Transition", angle: `${Math.round(deg)}°` };
+        }
+
+        function renderNeedles(svg, snap, targetSign) {
+            if (!svg) return;
+            const NS = "http://www.w3.org/2000/svg";
+            const cx = 310, cy = 310;
+
+            svg.querySelector("#lab-needles-layer")?.remove();
+            const g = document.createElementNS(NS, "g");
+            g.setAttribute("id", "lab-needles-layer");
+            g.setAttribute("pointer-events", "none");
+
+            const useSidereal = engine.referentialMode === "sideral";
+            const sunLon = useSidereal
+                ? (snap.sun?.siderealLonDeg ?? ((snap.sun?.tropicalLonDeg ?? 0) - snap.ayanamsaDeg + 360) % 360)
+                : (snap.sun?.tropicalLonDeg ?? 0);
+            const moonLon = useSidereal
+                ? (snap.moon?.siderealLonDeg ?? ((snap.moon?.tropicalLonDeg ?? 0) - snap.ayanamsaDeg + 360) % 360)
+                : (snap.moon?.tropicalLonDeg ?? 0);
+            const signMidLon = targetSign.lonStart + 15;
+
+            const drawNeedle = (lon, r, color, dash, label) => {
+                const rad = ((lon - 90) * Math.PI) / 180;
+                const x2 = cx + Math.cos(rad) * r;
+                const y2 = cy + Math.sin(rad) * r;
+
+                const line = document.createElementNS(NS, "line");
+                line.setAttribute("x1", cx);
+                line.setAttribute("y1", cy);
+                line.setAttribute("x2", x2.toFixed(1));
+                line.setAttribute("y2", y2.toFixed(1));
+                line.setAttribute("stroke", color);
+                line.setAttribute("stroke-width", "2.4");
+                if (dash) line.setAttribute("stroke-dasharray", dash);
+                line.setAttribute("opacity", "0.92");
+                g.appendChild(line);
+
+                const dot = document.createElementNS(NS, "circle");
+                dot.setAttribute("cx", x2.toFixed(1));
+                dot.setAttribute("cy", y2.toFixed(1));
+                dot.setAttribute("r", "5.5");
+                dot.setAttribute("fill", color);
+                dot.setAttribute("stroke", "#0a0e17");
+                dot.setAttribute("stroke-width", "1.5");
+                g.appendChild(dot);
+
+                const txt = document.createElementNS(NS, "text");
+                txt.setAttribute("x", (cx + Math.cos(rad) * (r - 24)).toFixed(1));
+                txt.setAttribute("y", (cy + Math.sin(rad) * (r - 24)).toFixed(1));
+                txt.setAttribute("text-anchor", "middle");
+                txt.setAttribute("fill", "#f4f6f9");
+                txt.setAttribute("font-size", "11");
+                txt.setAttribute("font-weight", "700");
+                txt.setAttribute("paint-order", "stroke");
+                txt.setAttribute("stroke", "rgba(10,14,23,0.92)");
+                txt.setAttribute("stroke-width", "3.5");
+                txt.textContent = label;
+                g.appendChild(txt);
+            };
+
+            drawNeedle(signMidLon, 272, "#ff4d6d", "2 4", targetSign.glyph);
+            drawNeedle(sunLon, 250, "#ffd166", "6 4", "☀");
+            drawNeedle(moonLon, 212, "#90e0ef", "", "☾");
+
+            svg.appendChild(g);
+        }
+
+        function computePrediction(snap, currentDate, targetSign) {
+            const useSidereal = engine.referentialMode === "sideral";
+            const sunLon = useSidereal
+                ? (snap.sun?.siderealLonDeg ?? ((snap.sun?.tropicalLonDeg ?? 0) - snap.ayanamsaDeg + 360) % 360)
+                : (snap.sun?.tropicalLonDeg ?? 0);
+            const moonLon = useSidereal
+                ? (snap.moon?.siderealLonDeg ?? ((snap.moon?.tropicalLonDeg ?? 0) - snap.ayanamsaDeg + 360) % 360)
+                : (snap.moon?.tropicalLonDeg ?? 0);
+
+            const targetLon = targetSign.lonStart + 15;
+            const deltaSun = angularDiff(sunLon, targetLon);
+            const deltaMoon = angularDiff(moonLon, targetLon);
+            const aspect = getAspectInfo(deltaSun);
+
+            const dateKey = currentDate.toISOString().slice(0, 10);
+            const seed = hashSeed(`${dateKey}:${targetSign.id}:${engine.referentialMode}`);
+            const list = FRAGMENTS[aspect.key] || FRAGMENTS.neutral;
+            const baseMsg = list[seed % list.length];
+
+            const tidePct = Math.min(100, Math.round((snap.tidalIndex / 120) * 100));
+            const elan = Math.min(100, Math.max(20, Math.round(
+                (targetSign.element === "feu" || targetSign.element === "air" ? 68 : 48) + ((seed % 25) - 10)
+            )));
+            const ancrage = Math.min(100, Math.max(20, Math.round(
+                (targetSign.element === "terre" || targetSign.element === "eau" ? 70 : 46) + ((seed % 21) - 8)
+            )));
+
+            const moonSign = useSidereal ? snap.moon.siderealZodiac.signName : snap.moon.tropicalZodiac.signName;
+            const sunSign = useSidereal ? snap.sun.siderealZodiac.signName : snap.sun.tropicalZodiac.signName;
+
+            const message = `${baseMsg} Sous le climat du Soleil en ${sunSign} et une Lune en ${moonSign} (${snap.phaseName}, marée ${snap.tidalIndex}/120), privilégiez une action alignée avec votre élément (${targetSign.element}).`;
+
+            return {
+                dateKey,
+                aspect,
+                sunLon,
+                moonLon,
+                deltaSun,
+                deltaMoon,
+                sunSign,
+                moonSign,
+                message,
+                elan,
+                ancrage,
+                intensite: tidePct,
+                seed
+            };
+        }
+
+        function renderAllTwelveHoroscopes(snap, currentDate) {
+            const grid = document.getElementById("all-signs-grid");
+            const pairBadge = document.getElementById("active-horizon-pair");
+            if (!grid) return;
+
+            const useSidereal = engine.referentialMode === "sideral";
+            const sunSignName = useSidereal ? snap.sun.siderealZodiac.signName : snap.sun.tropicalZodiac.signName;
+            const moonSignName = useSidereal ? snap.moon.siderealZodiac.signName : snap.moon.tropicalZodiac.signName;
+
+            if (pairBadge) {
+                pairBadge.textContent = `☀ ${sunSignName} • ☾ ${moonSignName}`;
+            }
+
+            grid.innerHTML = ZODIAC_DATA.map(z => {
+                const p = computePrediction(snap, currentDate, z);
+                const dates = useSidereal ? z.sidereal : z.tropical;
+                const meta = getConstellationMeta(z.id);
+                const isSun = z.name === sunSignName;
+                const isMoon = z.name === moonSignName;
+                const isSel = z.id === selectedSignId;
+
+                const badges = [
+                    isSun ? "☀ Soleil" : "",
+                    isMoon ? "☾ Lune" : "",
+                    `${p.aspect.label} (${p.aspect.angle})`
+                ].filter(Boolean).join(" • ");
+
+                return `
+                    <article
+                        class="mini-horoscope-card ${isSel ? "is-selected" : ""} ${isSun ? "is-sun" : ""} ${isMoon ? "is-moon" : ""}"
+                        data-pick-sign="${z.id}"
+                    >
+                        <div class="mini-horoscope-head">
+                            <span>${z.glyph} Prédiction du ${z.name}</span>
+                            <span class="badge-mini" style="font-size:0.65rem; padding:2px 6px;">${p.aspect.angle}</span>
+                        </div>
+                        <div class="mini-horoscope-meta">
+                            ${dates} • ${badges}${meta.starsText ? ` • ★ ${meta.starsText}` : ""}
+                        </div>
+                        <p style="margin:0; opacity:0.9;">${p.message}</p>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function renderAll(currentDate) {
+            const snap = engine.computeSnapshot(currentDate, LAT, LON);
+            const targetSign = ZODIAC_DATA.find(z => z.id === selectedSignId) || ZODIAC_DATA[0];
+
+            const dateStr = currentDate.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+            const timeStr = currentDate.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+            document.getElementById("lab-date-label").textContent = `${dateStr} • ${timeStr} (Bavent)`;
+            document.getElementById("lab-ayanamsa").textContent = `Ayanamsa : ${snap.ayanamsaDeg.toFixed(2)}°`;
+            document.getElementById("lab-ref-badge").textContent = engine.referentialMode;
+
+            const svg = document.getElementById("cosmic-wheel-svg");
+            renderZodiacWheel(svg, snap, { referentialMode: engine.referentialMode });
+            renderNeedles(svg, snap, targetSign);
+
+            const pred = computePrediction(snap, currentDate, targetSign);
+            document.getElementById("pred-title").textContent = `${targetSign.glyph} Prédiction du ${targetSign.name}`;
+            document.getElementById("pred-aspect-badge").textContent = `${pred.aspect.label} (${pred.aspect.angle})`;
+            document.getElementById("pred-text").textContent = pred.message;
+
+            document.getElementById("g-elan-val").textContent = `${pred.elan}%`;
+            document.getElementById("g-elan-fill").style.width = `${pred.elan}%`;
+            document.getElementById("g-ancrage-val").textContent = `${pred.ancrage}%`;
+            document.getElementById("g-ancrage-fill").style.width = `${pred.ancrage}%`;
+            document.getElementById("g-intensite-val").textContent = `${pred.intensite}%`;
+            document.getElementById("g-intensite-fill").style.width = `${pred.intensite}%`;
+
+            document.getElementById("why-grid").innerHTML = `
+                <div class="why-cell"><small>Horizon solaire</small><strong>${pred.sunSign} (${pred.sunLon.toFixed(1)}°)</strong></div>
+                <div class="why-cell"><small>Horizon lunaire</small><strong>${pred.moonSign} (${pred.moonLon.toFixed(1)}°)</strong></div>
+                <div class="why-cell"><small>Écart Soleil ↔ ${targetSign.name}</small><strong>${pred.deltaSun.toFixed(1)}°</strong></div>
+                <div class="why-cell"><small>Écart Lune ↔ ${targetSign.name}</small><strong>${pred.deltaMoon.toFixed(1)}°</strong></div>
+                <div class="why-cell"><small>Phase / Marée</small><strong>${snap.phaseName} (${snap.tidalIndex}/120)</strong></div>
+                <div class="why-cell"><small>Seed déterministe</small><strong>#${pred.seed.toString(16).slice(0, 6)} (${pred.dateKey})</strong></div>
+            `;
+
+            document.getElementById("compare-tropical").textContent = `${targetSign.name} : ${targetSign.tropical} • Soleil en ${snap.sun.tropicalZodiac.signName}`;
+            document.getElementById("compare-sidereal").textContent = `${targetSign.name} : ${targetSign.sidereal} • Lune en ${snap.moon.siderealZodiac.signName}`;
+
+            lastBulletinText = `[AstroHub ${pred.dateKey}] ${targetSign.glyph} ${targetSign.name} (${pred.aspect.label})\n${pred.message}`;
+
+            renderAllTwelveHoroscopes(snap, currentDate);
+        }
+
+        const timeline = new TimelineController({
+            initialDate: new Date(),
+            speed: 1,
+            minIntervalMs: 500,
+            onTick: (date) => renderAll(date)
+        });
+
+        bindTimelineControls(timeline, {
+            play: "#tl-play-btn",
+            now: "#tl-now-btn",
+            speed: "#tl-speed-select",
+            clock: "#tl-clock-label",
+            scrubber: "#tl-scrubber"
+        });
+
+        pickerEl.addEventListener("click", (e) => {
+            const btn = e.target.closest(".sign-btn");
+            if (!btn) return;
+            selectedSignId = btn.dataset.signId;
+            pickerEl.querySelectorAll(".sign-btn").forEach(b => b.classList.toggle("active", b === btn));
+            timeline.emit(true);
+        });
+
+        document.getElementById("all-signs-grid")?.addEventListener("click", (e) => {
+            const card = e.target.closest("[data-pick-sign]");
+            if (!card) return;
+            selectedSignId = card.dataset.pickSign;
+            pickerEl.querySelectorAll(".sign-btn").forEach(b =>
+                b.classList.toggle("active", b.dataset.signId === selectedSignId)
+            );
+            timeline.emit(true);
+            document.getElementById("cosmic-wheel-svg")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+
+        document.querySelectorAll(".ref-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".ref-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                engine.referentialMode = btn.dataset.ref;
+                timeline.emit(true);
+            });
+        });
+
+        document.querySelectorAll("[data-shift]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                timeline.shiftSeconds(Number(btn.dataset.shift) * 3600);
+            });
+        });
+
+        document.getElementById("copy-bulletin-btn").addEventListener("click", async () => {
+            const btn = document.getElementById("copy-bulletin-btn");
+            try {
+                await navigator.clipboard.writeText(lastBulletinText);
+                btn.textContent = "Copié ✓";
+                setTimeout(() => { btn.textContent = "Copier le bulletin"; }, 1800);
+            } catch {
+                btn.textContent = "Échec copie";
+            }
+        });
+    </script>
+</body>
+</html>
