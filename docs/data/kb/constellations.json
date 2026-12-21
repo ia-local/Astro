@@ -1,0 +1,147 @@
+{
+  "constellations": [
+    {
+      "id": "Aries",
+      "name": "Bélier",
+      "element": "feu",
+      "stars": [
+        { "name": "Hamal", "x": 0.25, "y": 0.35, "mag": 2.0 },
+        { "name": "Sheratan", "x": 0.45, "y": 0.42, "mag": 2.6 },
+        { "name": "Mesarthim", "x": 0.62, "y": 0.55, "mag": 3.9 },
+        { "name": "41 Ari", "x": 0.78, "y": 0.30, "mag": 3.6 }
+      ],
+      "links": [[0, 1], [1, 2], [0, 3]]
+    },
+    {
+      "id": "Taurus",
+      "name": "Taureau",
+      "element": "terre",
+      "stars": [
+        { "name": "Aldébaran", "x": 0.45, "y": 0.50, "mag": 0.9 },
+        { "name": "Elnath", "x": 0.75, "y": 0.22, "mag": 1.6 },
+        { "name": "Zeta Tau", "x": 0.72, "y": 0.68, "mag": 3.0 },
+        { "name": "Hyades", "x": 0.35, "y": 0.45, "mag": 3.5 },
+        { "name": "Pléiades", "x": 0.18, "y": 0.30, "mag": 1.6 }
+      ],
+      "links": [[4, 3], [3, 0], [0, 1], [0, 2]]
+    },
+    {
+      "id": "Gemini",
+      "name": "Gémeaux",
+      "element": "air",
+      "stars": [
+        { "name": "Castor", "x": 0.30, "y": 0.25, "mag": 1.6 },
+        { "name": "Pollux", "x": 0.55, "y": 0.30, "mag": 1.1 },
+        { "name": "Alhena", "x": 0.58, "y": 0.75, "mag": 1.9 },
+        { "name": "Wasat", "x": 0.42, "y": 0.55, "mag": 3.5 }
+      ],
+      "links": [[0, 3], [3, 2], [1, 3], [0, 1]]
+    },
+    {
+      "id": "Cancer",
+      "name": "Cancer",
+      "element": "eau",
+      "stars": [
+        { "name": "Al Tarf", "x": 0.25, "y": 0.70, "mag": 3.5 },
+        { "name": "Asellus Borealis", "x": 0.48, "y": 0.35, "mag": 4.6 },
+        { "name": "Asellus Australis", "x": 0.52, "y": 0.52, "mag": 3.9 },
+        { "name": "Iota Cnc", "x": 0.70, "y": 0.22, "mag": 4.0 }
+      ],
+      "links": [[3, 1], [1, 2], [2, 0]]
+    },
+    {
+      "id": "Leo",
+      "name": "Lion",
+      "element": "feu",
+      "stars": [
+        { "name": "Régulus", "x": 0.28, "y": 0.65, "mag": 1.4 },
+        { "name": "Algieba", "x": 0.38, "y": 0.38, "mag": 2.0 },
+        { "name": "Zosma", "x": 0.62, "y": 0.36, "mag": 2.6 },
+        { "name": "Denebola", "x": 0.80, "y": 0.58, "mag": 2.1 }
+      ],
+      "links": [[0, 1], [1, 2], [2, 3], [0, 3]]
+    },
+    {
+      "id": "Virgo",
+      "name": "Vierge",
+      "element": "terre",
+      "stars": [
+        { "name": "Spica", "x": 0.68, "y": 0.72, "mag": 1.0 },
+        { "name": "Vindemiatrix", "x": 0.28, "y": 0.26, "mag": 2.8 },
+        { "name": "Porrima", "x": 0.45, "y": 0.50, "mag": 2.7 },
+        { "name": "Zavijava", "x": 0.24, "y": 0.60, "mag": 3.6 }
+      ],
+      "links": [[1, 2], [2, 0], [3, 2]]
+    },
+    {
+      "id": "Libra",
+      "name": "Balance",
+      "element": "air",
+      "stars": [
+        { "name": "Zubenelgenubi", "x": 0.32, "y": 0.62, "mag": 2.8 },
+        { "name": "Zubeneschamali", "x": 0.52, "y": 0.28, "mag": 2.6 },
+        { "name": "Brachium", "x": 0.72, "y": 0.65, "mag": 3.3 }
+      ],
+      "links": [[0, 1], [1, 2], [0, 2]]
+    },
+    {
+      "id": "Scorpius",
+      "name": "Scorpion",
+      "element": "eau",
+      "stars": [
+        { "name": "Antarès", "x": 0.35, "y": 0.36, "mag": 1.0 },
+        { "name": "Shaula", "x": 0.78, "y": 0.72, "mag": 1.6 },
+        { "name": "Dschubba", "x": 0.22, "y": 0.28, "mag": 2.3 },
+        { "name": "Sargas", "x": 0.62, "y": 0.76, "mag": 1.9 }
+      ],
+      "links": [[2, 0], [0, 3], [3, 1]]
+    },
+    {
+      "id": "Sagittarius",
+      "name": "Sagittaire",
+      "element": "feu",
+      "stars": [
+        { "name": "Kaus Australis", "x": 0.35, "y": 0.72, "mag": 1.8 },
+        { "name": "Nunki", "x": 0.68, "y": 0.48, "mag": 2.1 },
+        { "name": "Ascella", "x": 0.52, "y": 0.70, "mag": 2.6 },
+        { "name": "Kaus Borealis", "x": 0.42, "y": 0.30, "mag": 2.8 }
+      ],
+      "links": [[0, 2], [2, 1], [1, 3], [3, 0]]
+    },
+    {
+      "id": "Capricornus",
+      "name": "Capricorne",
+      "element": "terre",
+      "stars": [
+        { "name": "Algedi", "x": 0.22, "y": 0.32, "mag": 3.6 },
+        { "name": "Dabih", "x": 0.30, "y": 0.48, "mag": 3.1 },
+        { "name": "Nashira", "x": 0.65, "y": 0.58, "mag": 3.7 },
+        { "name": "Deneb Algedi", "x": 0.80, "y": 0.36, "mag": 2.9 }
+      ],
+      "links": [[0, 1], [1, 2], [2, 3], [3, 0]]
+    },
+    {
+      "id": "Aquarius",
+      "name": "Verseau",
+      "element": "air",
+      "stars": [
+        { "name": "Sadalmelik", "x": 0.50, "y": 0.30, "mag": 3.0 },
+        { "name": "Sadalsuud", "x": 0.28, "y": 0.38, "mag": 2.9 },
+        { "name": "Skat", "x": 0.72, "y": 0.72, "mag": 3.3 },
+        { "name": "Albali", "x": 0.22, "y": 0.62, "mag": 3.8 }
+      ],
+      "links": [[1, 0], [0, 2], [1, 3]]
+    },
+    {
+      "id": "Pisces",
+      "name": "Poissons",
+      "element": "eau",
+      "stars": [
+        { "name": "Alrescha", "x": 0.52, "y": 0.72, "mag": 3.8 },
+        { "name": "Fum al Samakah", "x": 0.26, "y": 0.35, "mag": 4.5 },
+        { "name": "Eta Psc", "x": 0.74, "y": 0.32, "mag": 3.6 }
+      ],
+      "links": [[1, 0], [0, 2]]
+    }
+  ]
+}

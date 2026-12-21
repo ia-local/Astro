@@ -8,6 +8,10 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="css/themes.css">
     <style>
+        /* Force le masquage HTML même si style.css applique display: grid */
+        [hidden] {
+            display: none !important;
+        }
         .kb-search {
             width: 100%;
             box-sizing: border-box;
@@ -74,13 +78,19 @@
 
         <header class="app-header">
             <h1>Base de Connaissances</h1>
-            <p id="current-date-display">Mécanique du système solaire &amp; Lexique</p>
+            <p id="current-date-display">Planètes, 5 Échelles, Constellations &amp; Lexique</p>
         </header>
 
         <!-- Onglets -->
         <div class="element-filters" role="tablist" aria-label="Sections de la base de connaissances">
             <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-tab="planets">
                 Planètes &amp; Marées
+            </button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-tab="scales">
+                5 Échelles
+            </button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-tab="constellations">
+                Constellations
             </button>
             <button type="button" class="filter-btn" role="tab" aria-selected="false" data-tab="glossary">
                 Lexique &amp; Aspects
@@ -92,12 +102,18 @@
             type="search"
             id="kb-search"
             class="kb-search"
-            placeholder="Rechercher (ex : Lune, marées, Mercure, trigone...)"
+            placeholder="Rechercher (ex : Lune, précession, Orion, trigone...)"
             aria-label="Rechercher dans la base de connaissances"
         >
 
         <!-- Contenu Planètes -->
         <section id="tab-planets" class="horoscope-grid" aria-label="Influence physique et symbolique des planètes"></section>
+
+        <!-- Contenu 5 Échelles -->
+        <section id="tab-scales" class="horoscope-grid" aria-label="Les 5 échelles de lecture" hidden></section>
+
+        <!-- Contenu Constellations -->
+        <section id="tab-constellations" class="horoscope-grid" aria-label="Constellations" hidden></section>
 
         <!-- Contenu Glossaire -->
         <section id="tab-glossary" class="horoscope-grid" aria-label="Glossaire astronomique et astrologique" hidden></section>
@@ -117,113 +133,243 @@
             tab: "planets",
             query: "",
             planets: [],
+            scales: [],
+            constellations: [],
             terms: []
         };
 
-        const planetsEl = document.getElementById("tab-planets");
-        const glossaryEl = document.getElementById("tab-glossary");
+        const sections = {
+            planets: document.getElementById("tab-planets"),
+            scales: document.getElementById("tab-scales"),
+            constellations: document.getElementById("tab-constellations"),
+            glossary: document.getElementById("tab-glossary")
+        };
         const emptyEl = document.getElementById("kb-empty");
         const searchEl = document.getElementById("kb-search");
+        const filterBar = document.querySelector(".element-filters");
 
-        function renderPlanets() {
-            const q = state.query.trim().toLowerCase();
+        function normalize(str = "") {
+            return String(str)
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+        }
+
+        function matchQ(blob, q) {
+            return !q || normalize(blob).includes(q);
+        }
+
+        function renderPlanets(q) {
             const filtered = state.planets.filter(p =>
-                !q ||
-                p.name.toLowerCase().includes(q) ||
-                p.physical.toLowerCase().includes(q) ||
-                p.symbolic.toLowerCase().includes(q) ||
-                (p.keywords || []).some(k => k.toLowerCase().includes(q))
+                matchQ(`${p.name} ${p.type || ""} ${p.element || ""} ${p.cycle || ""} ${p.physical || ""} ${p.symbolic || ""} ${(p.keywords || []).join(" ")}`, q)
             );
 
-            planetsEl.innerHTML = filtered.map(p => `
+            sections.planets.innerHTML = filtered.map(p => `
                 <article class="card">
                     <h3>${p.glyph || "✦"} ${p.name}</h3>
                     <div class="kb-meta">
-                        <span class="kb-pill">${p.type}</span>
-                        <span class="kb-pill">${p.element}</span>
-                        <span class="kb-pill">${p.cycle}</span>
+                        ${p.type ? `<span class="kb-pill">${p.type}</span>` : ""}
+                        ${p.element ? `<span class="kb-pill">${p.element}</span>` : ""}
+                        ${p.cycle ? `<span class="kb-pill">${p.cycle}</span>` : ""}
                     </div>
                     <div class="kb-split">
-                        <div class="kb-block">
-                            <strong>Physique (Astronomie)</strong>
-                            <p style="margin:0;">${p.physical}</p>
-                        </div>
-                        <div class="kb-block symbolic">
-                            <strong>Symbolique (Astrologie)</strong>
-                            <p style="margin:0;">${p.symbolic}</p>
-                        </div>
+                        ${p.physical ? `
+                            <div class="kb-block">
+                                <strong>Physique (Astronomie)</strong>
+                                <p style="margin:0;">${p.physical}</p>
+                            </div>
+                        ` : ""}
+                        ${p.symbolic ? `
+                            <div class="kb-block symbolic">
+                                <strong>Symbolique (Astrologie)</strong>
+                                <p style="margin:0;">${p.symbolic}</p>
+                            </div>
+                        ` : ""}
                     </div>
-                    <div class="kb-meta" style="margin-top:12px;">
-                        ${(p.keywords || []).map(k => `<span class="kb-pill">#${k}</span>`).join("")}
-                    </div>
+                    ${Array.isArray(p.keywords) && p.keywords.length ? `
+                        <div class="kb-meta" style="margin-top:12px;">
+                            ${p.keywords.map(k => `<span class="kb-pill">#${k}</span>`).join("")}
+                        </div>
+                    ` : ""}
                 </article>
             `).join("");
 
-            emptyEl.hidden = state.tab !== "planets" || filtered.length > 0;
+            return filtered.length;
         }
 
-        function renderGlossary() {
-            const q = state.query.trim().toLowerCase();
-            const filtered = state.terms.filter(t =>
-                !q ||
-                t.term.toLowerCase().includes(q) ||
-                t.category.toLowerCase().includes(q) ||
-                t.definition.toLowerCase().includes(q)
+        function renderScales(q) {
+            const filtered = state.scales.filter(s =>
+                matchQ(`${s.code || ""} ${s.name || ""} ${s.speed || ""} ${s.referential || ""} ${s.scope || ""} ${s.role || ""} ${(s.examples || []).join(" ")}`, q)
             );
 
-            glossaryEl.innerHTML = filtered.map(t => `
+            sections.scales.innerHTML = filtered.map(s => `
+                <article class="card" style="border-left: 4px solid ${s.color || "#4ea8de"};">
+                    <h3>${s.code ? `${s.code} — ` : ""}${s.name}</h3>
+                    <div class="kb-meta">
+                        ${s.speed ? `<span class="kb-pill">${s.speed}</span>` : ""}
+                        ${s.referential ? `<span class="kb-pill">${s.referential}</span>` : ""}
+                    </div>
+                    <div class="kb-split">
+                        ${s.scope ? `
+                            <div class="kb-block">
+                                <strong>Périmètre</strong>
+                                <p style="margin:0;">${s.scope}</p>
+                            </div>
+                        ` : ""}
+                        ${s.role ? `
+                            <div class="kb-block symbolic">
+                                <strong>Rôle dans AstroHub</strong>
+                                <p style="margin:0;">${s.role}</p>
+                            </div>
+                        ` : ""}
+                    </div>
+                    ${Array.isArray(s.examples) && s.examples.length ? `
+                        <div class="kb-meta" style="margin-top:12px;">
+                            ${s.examples.map(ex => `<span class="kb-pill">#${ex}</span>`).join("")}
+                        </div>
+                    ` : ""}
+                </article>
+            `).join("");
+
+            return filtered.length;
+        }
+
+const ELEMENT_COLORS = {
+    feu: "#ff4d6d",
+    terre: "#52b788",
+    air: "#4ea8de",
+    eau: "#7b2cbf"
+};
+
+function renderConstellations(q) {
+    const filtered = state.constellations.filter(c => {
+        const starsText = (c.stars || []).map(s => s.name).join(" ");
+        return matchQ(`${c.id || ""} ${c.name || ""} ${c.element || ""} ${starsText}`, q);
+    });
+
+    sections.constellations.innerHTML = filtered.map(c => {
+        const color = ELEMENT_COLORS[(c.element || "").toLowerCase()] || "#4ea8de";
+        const stars = c.stars || [];
+        const links = c.links || [];
+
+        const linesSvg = links.map(([a, b]) => {
+            const s1 = stars[a], s2 = stars[b];
+            if (!s1 || !s2) return "";
+            return `<line x1="${s1.x * 100}" y1="${s1.y * 100}" x2="${s2.x * 100}" y2="${s2.y * 100}" stroke="${color}" stroke-width="1.2" stroke-opacity="0.7"/>`;
+        }).join("");
+
+        const starsSvg = stars.map(s => {
+            const r = Math.max(1.6, 4.2 - (s.mag || 3) * 0.6);
+            return `<circle cx="${s.x * 100}" cy="${s.y * 100}" r="${r.toFixed(1)}" fill="#f4f6f9"><title>${s.name} (mag ${s.mag})</title></circle>`;
+        }).join("");
+
+        return `
+            <article class="card" style="border-left: 4px solid ${color};">
+                <h3>✨ ${c.name} <span style="font-size:0.75rem; opacity:0.65;">(${c.id})</span></h3>
+                <div class="kb-meta">
+                    ${c.element ? `<span class="kb-pill" style="border:1px solid ${color};">${c.element}</span>` : ""}
+                    <span class="kb-pill">${stars.length} étoiles</span>
+                </div>
+                <svg viewBox="0 0 100 100" style="width:100%; max-height:130px; background:rgba(10,14,23,0.65); border-radius:8px; margin:8px 0;" role="img" aria-label="Tracé de la constellation ${c.name}">
+                    ${linesSvg}
+                    ${starsSvg}
+                </svg>
+                <div class="kb-meta">
+                    ${stars.map(s => `<span class="kb-pill">★ ${s.name} (${s.mag})</span>`).join("")}
+                </div>
+            </article>
+        `;
+    }).join("");
+
+    return filtered.length;
+}
+
+
+        function renderGlossary(q) {
+            const filtered = state.terms.filter(t =>
+                matchQ(`${t.term || ""} ${t.category || ""} ${t.definition || ""}`, q)
+            );
+
+            sections.glossary.innerHTML = filtered.map(t => `
                 <article class="card">
-                    <span class="sign-badge">${t.category}</span>
+                    ${t.category ? `<span class="sign-badge">${t.category}</span>` : ""}
                     <h3>${t.term}</h3>
                     <p style="margin:0;">${t.definition}</p>
                 </article>
             `).join("");
 
-            emptyEl.hidden = state.tab !== "glossary" || filtered.length > 0;
+            return filtered.length;
         }
 
         function updateView() {
-            planetsEl.hidden = state.tab !== "planets";
-            glossaryEl.hidden = state.tab !== "glossary";
-            if (state.tab === "planets") renderPlanets();
-            else renderGlossary();
+            const q = normalize(state.query.trim());
+            Object.entries(sections).forEach(([key, el]) => {
+                if (el) el.hidden = key !== state.tab;
+            });
+
+            let count = 0;
+            if (state.tab === "planets") count = renderPlanets(q);
+            else if (state.tab === "scales") count = renderScales(q);
+            else if (state.tab === "constellations") count = renderConstellations(q);
+            else if (state.tab === "glossary") count = renderGlossary(q);
+
+            if (emptyEl) emptyEl.hidden = count > 0;
         }
 
-        async function initKB() {
+        async function safeFetchJSON(url, fallback) {
             try {
-                const [pRes, gRes] = await Promise.all([
-                    fetch("./data/kb/planets.json"),
-                    fetch("./data/kb/glossary.json")
-                ]);
-                if (!pRes.ok || !gRes.ok) throw new Error("Erreur de chargement JSON");
-                const pData = await pRes.json();
-                const gData = await gRes.json();
-                state.planets = pData.planets || [];
-                state.terms = gData.terms || [];
-                updateView();
+                const res = await fetch(url);
+                if (!res.ok) throw new Error(`HTTP ${res.status} sur ${url}`);
+                return await res.json();
             } catch (err) {
-                console.error(err);
-                planetsEl.innerHTML = `<div class="empty-state"><p>Impossible de charger <code>data/kb/planets.json</code> ou <code>glossary.json</code>.</p></div>`;
+                console.warn("Chargement échoué :", err.message);
+                return fallback;
             }
         }
 
-        document.querySelectorAll(".filter-btn").forEach(btn => {
-            btn.addEventListener("click", () => {
-                document.querySelectorAll(".filter-btn").forEach(b => {
+        async function initKB() {
+            const [pData, eData, cData, gData] = await Promise.all([
+                safeFetchJSON("./data/kb/planets.json", { planets: [] }),
+                safeFetchJSON("./data/kb/echelle.json", { scales: [] }),
+                safeFetchJSON("./data/kb/constellations.json", { constellations: [] }),
+                safeFetchJSON("./data/kb/glossary.json", { terms: [] })
+            ]);
+
+            state.planets = Array.isArray(pData) ? pData : (pData.planets || []);
+            state.scales = Array.isArray(eData) ? eData : (eData.scales || eData.echelles || []);
+            state.constellations = Array.isArray(cData) ? cData : (cData.constellations || []);
+            state.terms = Array.isArray(gData) ? gData : (gData.terms || gData.glossary || []);
+
+            updateView();
+        }
+
+        // Délégation d'événement fiable sur la barre d'onglets
+        if (filterBar) {
+            filterBar.addEventListener("click", (e) => {
+                const btn = e.target.closest(".filter-btn");
+                if (!btn) return;
+
+                const targetTab = btn.dataset.tab || btn.dataset.kbFilter;
+                if (!targetTab || !sections[targetTab]) return;
+
+                filterBar.querySelectorAll(".filter-btn").forEach(b => {
                     b.classList.remove("active");
                     b.setAttribute("aria-selected", "false");
                 });
                 btn.classList.add("active");
                 btn.setAttribute("aria-selected", "true");
-                state.tab = btn.dataset.tab;
+
+                state.tab = targetTab;
                 updateView();
             });
-        });
+        }
 
-        searchEl.addEventListener("input", (e) => {
-            state.query = e.target.value;
-            updateView();
-        });
+        if (searchEl) {
+            searchEl.addEventListener("input", (e) => {
+                state.query = e.target.value;
+                updateView();
+            });
+        }
 
         initKB();
     </script>

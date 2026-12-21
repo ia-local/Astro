@@ -14,9 +14,9 @@
         /* Layout Mobile-First */
         .map-app {
             width: 100%;
-            max-width: 960px;
+            max-width: 1040px;
             margin: 0 auto;
-            padding: 12px;
+            padding: 12px 12px 116px; /* Espace pour la barre sticky mobile */
             box-sizing: border-box;
         }
 
@@ -26,7 +26,7 @@
             justify-content: space-between;
             gap: 8px;
             flex-wrap: wrap;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .map-nav-links {
@@ -41,7 +41,7 @@
 
         .map-header h1 {
             margin: 0 0 4px;
-            font-size: 1.35rem;
+            font-size: 1.3rem;
         }
 
         .map-header p {
@@ -50,16 +50,86 @@
             color: var(--text-muted);
         }
 
-        /* Barre de contrôle tactile (référentiel + temps) */
-        .map-toolbar {
+        /* Grille Mobile-First : flux vertical naturel */
+        .map-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .side-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        @media (min-width: 860px) {
+            .map-app {
+                padding: 18px;
+            }
+            .map-layout {
+                display: grid;
+                grid-template-columns: 1.12fr 0.88fr;
+                align-items: start;
+                gap: 16px;
+            }
+            .dock-toolbar {
+                position: static !important;
+                border-radius: var(--border-radius) !important;
+                padding: 10px 12px !important;
+                box-shadow: none !important;
+                backdrop-filter: none !important;
+            }
+        }
+
+        /* Barre KPI compacte */
+        .kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        @media (min-width: 480px) {
+            .kpi-strip {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .kpi-mini {
+            background: rgba(10, 14, 23, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 9px 8px;
+            text-align: center;
+        }
+
+        .kpi-mini span {
+            display: block;
+            font-size: 0.68rem;
+            color: rgba(244, 246, 249, 0.62);
+        }
+
+        .kpi-mini strong {
+            font-size: 0.88rem;
+            color: var(--text-light);
+        }
+
+        /* Dock Timeline sticky en bas sur mobile (zone du pouce) */
+        .dock-toolbar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 50;
             display: flex;
             flex-direction: column;
             gap: 8px;
-            margin-bottom: 12px;
-            padding: 10px;
-            border-radius: var(--border-radius);
-            background: var(--glass-bg, rgba(20, 27, 45, 0.78));
-            border: 1px solid var(--glass-border, rgba(244, 246, 249, 0.12));
+            padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+            background: rgba(10, 14, 23, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(244, 246, 249, 0.14);
+            box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
         }
 
         .toolbar-row {
@@ -68,30 +138,83 @@
             align-items: center;
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
-            padding-bottom: 2px;
+            scrollbar-width: none;
         }
 
         .toolbar-row::-webkit-scrollbar {
             display: none;
         }
 
+        .tl-controls-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: nowrap;
+        }
+
+        .tl-scrubber-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .tl-clock {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-light);
+            background: rgba(20, 27, 45, 0.9);
+            padding: 6px 8px;
+            border-radius: 8px;
+            border: 1px solid rgba(78, 168, 222, 0.3);
+            min-width: 72px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .tl-select {
+            background: rgba(20, 27, 45, 0.9);
+            color: var(--text-light);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 999px;
+            padding: 0 10px;
+            min-height: 36px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .tl-scrubber {
+            flex: 1 1 auto;
+            width: 100%;
+            min-height: 32px;
+            accent-color: #4ea8de;
+            cursor: pointer;
+        }
+
         .pill-btn {
             flex: 0 0 auto;
-            padding: 8px 12px;
+            min-height: 36px;
+            padding: 0 12px;
             border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.06);
             color: var(--text-light);
             font-size: 0.8rem;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 6px;
-            transition: var(--transition);
+            touch-action: manipulation;
+            transition: background 0.18s ease, color 0.18s ease;
         }
 
-        .pill-btn.active {
+        .pill-btn.active,
+        .pill-btn[aria-pressed="true"] {
             background: var(--text-muted);
             color: var(--bg-dark);
             border-color: transparent;
@@ -104,29 +227,7 @@
             display: inline-block;
         }
 
-        /* Grille principale : 1 colonne mobile, 2 colonnes desktop */
-        .map-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 14px;
-        }
-
-        @media (min-width: 860px) {
-            .map-app {
-                padding: 18px;
-            }
-            .map-toolbar {
-                flex-direction: row;
-                justify-content: space-between;
-                align-items: center;
-            }
-            .map-grid {
-                grid-template-columns: 1.15fr 0.85fr;
-                align-items: start;
-            }
-        }
-
-        /* Conteneur SVG responsive */
+        /* Cartes SVG */
         .svg-card {
             padding: 12px;
         }
@@ -141,7 +242,7 @@
 
         .svg-card-head h2 {
             margin: 0;
-            font-size: 1rem;
+            font-size: 0.98rem;
         }
 
         .badge-mini {
@@ -154,6 +255,18 @@
             border: 1px solid rgba(78, 168, 222, 0.28);
         }
 
+        /* Roue + rail compact des 5 Échelles à droite */
+        .wheel-with-scales {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .wheel-stage {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
         #cosmic-wheel-svg,
         #solar-horizon-svg,
         #timeline-svg {
@@ -161,14 +274,13 @@
             height: auto;
             display: block;
             margin: 0 auto;
-        }
-
-        #cosmic-wheel-svg {
-            max-width: 540px;
             touch-action: manipulation;
         }
 
-        /* Filtrage fluide SVG */
+        #cosmic-wheel-svg {
+            max-width: 520px;
+        }
+
         #cosmic-wheel-svg .svg-dimmed {
             opacity: 0.15 !important;
             transition: opacity 0.25s ease;
@@ -180,30 +292,34 @@
             transition: opacity 0.25s ease, filter 0.25s ease;
         }
 
-        /* Liste compacte des 5 Échelles */
-        .scales-stack {
+        /* Petits boutons des 5 Échelles à droite de la carte SVG */
+        .scales-rail {
+            flex: 0 0 auto;
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            margin-top: 8px;
+            gap: 6px;
         }
 
         .scale-btn {
-            text-align: left;
-            width: 100%;
-            padding: 10px 12px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            min-width: 40px;
+            min-height: 36px;
+            padding: 0 8px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
             border-left: 3px solid var(--text-muted);
-            background: rgba(10, 14, 23, 0.6);
+            background: rgba(10, 14, 23, 0.72);
             color: var(--text-light);
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-align: center;
             cursor: pointer;
-            transition: background 0.2s ease, transform 0.2s ease;
+            touch-action: manipulation;
+            transition: background 0.18s ease, transform 0.18s ease;
         }
 
         .scale-btn.active {
-            background: rgba(78, 168, 222, 0.18);
-            transform: translateX(3px);
+            background: rgba(78, 168, 222, 0.28);
+            transform: translateX(-2px);
         }
 
         .scale-btn[data-scale="5"] { border-left-color: #4ea8de; }
@@ -211,52 +327,6 @@
         .scale-btn[data-scale="3"] { border-left-color: #c77dff; }
         .scale-btn[data-scale="2"] { border-left-color: #ee9b00; }
         .scale-btn[data-scale="1"] { border-left-color: #52b788; }
-
-        .scale-btn-top {
-            display: flex;
-            justify-content: space-between;
-            gap: 8px;
-            font-size: 0.84rem;
-            font-weight: 700;
-        }
-
-        .scale-btn-sub {
-            font-size: 0.76rem;
-            color: rgba(244, 246, 249, 0.7);
-            margin-top: 2px;
-        }
-
-        .side-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        /* Barre KPI compacte */
-        .kpi-strip {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
-        }
-
-        .kpi-mini {
-            background: rgba(10, 14, 23, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 10px;
-            padding: 10px;
-            text-align: center;
-        }
-
-        .kpi-mini span {
-            display: block;
-            font-size: 0.7rem;
-            color: rgba(244, 246, 249, 0.62);
-        }
-
-        .kpi-mini strong {
-            font-size: 0.92rem;
-            color: var(--text-light);
-        }
     </style>
 </head>
 <body data-theme="duo">
@@ -277,31 +347,42 @@
             <p id="map-date-label">Initialisation des éphémérides...</p>
         </header>
 
-        <!-- Contrôles rapides tactiles -->
-        <section class="map-toolbar" aria-label="Réglages rapides">
-            <div class="toolbar-row" role="group" aria-label="Référentiel">
-                <button type="button" class="pill-btn ref-btn active" data-ref="double">Double</button>
-                <button type="button" class="pill-btn ref-btn" data-ref="sideral">Sidéral</button>
-                <button type="button" class="pill-btn ref-btn" data-ref="tropical">Tropical</button>
+        <!-- Repères KPI immédiats -->
+        <section class="kpi-strip" style="margin-bottom:12px;" aria-label="Repères du moment">
+            <div class="kpi-mini">
+                <span>Phase lunaire</span>
+                <strong id="kpi-phase">--</strong>
             </div>
-            <div class="toolbar-row" role="group" aria-label="Décalage temporel">
-                <button type="button" class="pill-btn" data-shift="-24">-1j</button>
-                <button type="button" class="pill-btn" id="btn-now">Maintenant</button>
-                <button type="button" class="pill-btn" data-shift="24">+1j</button>
+            <div class="kpi-mini">
+                <span>Marée /120</span>
+                <strong id="kpi-tide" style="color:var(--activity-color);">--</strong>
+            </div>
+            <div class="kpi-mini">
+                <span>Soleil (T)</span>
+                <strong id="kpi-sun">--</strong>
+            </div>
+            <div class="kpi-mini">
+                <span>Lune (S)</span>
+                <strong id="kpi-moon">--</strong>
             </div>
         </section>
 
-        <div class="map-grid">
-            <!-- Colonne 1 : Roue des 5 Échelles + Filtres éléments -->
+        <div class="map-layout">
+            <!-- Colonne principale : Roue des 5 Échelles + petits boutons d'échelle à droite -->
             <article class="card svg-card">
                 <div class="svg-card-head">
                     <h2>Roue des 5 Échelles</h2>
                     <span id="gc-badge" class="badge-mini">GC : --</span>
                 </div>
 
-                <svg id="cosmic-wheel-svg" viewBox="0 0 620 620" role="img" aria-label="Cercle zodiacal des 5 échelles"></svg>
+                <div class="wheel-with-scales">
+                    <div class="wheel-stage">
+                        <svg id="cosmic-wheel-svg" viewBox="0 0 620 620" role="img" aria-label="Cercle zodiacal des 5 échelles"></svg>
+                    </div>
+                    <div id="scales-list" class="scales-rail" role="group" aria-label="Filtrer par échelle"></div>
+                </div>
 
-                <div class="toolbar-row" style="margin-top:10px; justify-content:flex-start;" role="group" aria-label="Filtrer par élément">
+                <div class="toolbar-row" style="margin-top:10px;" role="group" aria-label="Filtrer par élément">
                     <button type="button" class="pill-btn wheel-filter-btn active" data-filter="all">Tous</button>
                     <button type="button" class="pill-btn wheel-filter-btn" data-filter="feu"><i class="dot" style="background:#ff4d6d;"></i>Feu</button>
                     <button type="button" class="pill-btn wheel-filter-btn" data-filter="terre"><i class="dot" style="background:#52b788;"></i>Terre</button>
@@ -311,27 +392,8 @@
                 </div>
             </article>
 
-            <!-- Colonne 2 : KPIs, Horizon Solaire, Timeline & 5 Échelles -->
+            <!-- Colonne secondaire : Horizon & Timeline -->
             <div class="side-stack">
-                <section class="kpi-strip" aria-label="Repères du moment">
-                    <div class="kpi-mini">
-                        <span>Phase lunaire</span>
-                        <strong id="kpi-phase">--</strong>
-                    </div>
-                    <div class="kpi-mini">
-                        <span>Marée /120</span>
-                        <strong id="kpi-tide" style="color:var(--activity-color);">--</strong>
-                    </div>
-                    <div class="kpi-mini">
-                        <span>Soleil (T)</span>
-                        <strong id="kpi-sun">--</strong>
-                    </div>
-                    <div class="kpi-mini">
-                        <span>Lune (S)</span>
-                        <strong id="kpi-moon">--</strong>
-                    </div>
-                </section>
-
                 <article class="card svg-card">
                     <div class="svg-card-head">
                         <h2>🌅 Horizon Solaire &amp; Lunaire</h2>
@@ -345,15 +407,34 @@
                     </div>
                     <svg id="timeline-svg" viewBox="0 0 620 110" role="img" aria-label="Timeline des cycles"></svg>
                 </article>
-
-                <article class="card svg-card">
-                    <div class="svg-card-head">
-                        <h2>🔭 Filtrer par Échelle</h2>
-                    </div>
-                    <div id="scales-list" class="scales-stack"></div>
-                </article>
             </div>
         </div>
+
+        <!-- Dock tactile de la Timeline (sticky en bas sur mobile) -->
+        <section class="dock-toolbar" aria-label="Contrôles temporels et référentiel">
+            <div class="toolbar-row" style="justify-content:space-between;">
+                <div style="display:flex; gap:6px;" role="group" aria-label="Référentiel">
+                    <button type="button" class="pill-btn ref-btn active" data-ref="double">Double</button>
+                    <button type="button" class="pill-btn ref-btn" data-ref="sideral">Sidéral</button>
+                    <button type="button" class="pill-btn ref-btn" data-ref="tropical">Tropical</button>
+                </div>
+                <div style="display:flex; gap:6px;" role="group" aria-label="Décalage temporel">
+                    <button type="button" class="pill-btn" data-shift="-24">-1j</button>
+                    <button type="button" class="pill-btn" id="tl-now-btn">Maint.</button>
+                    <button type="button" class="pill-btn" data-shift="24">+1j</button>
+                </div>
+            </div>
+
+            <div class="tl-controls-row" role="group" aria-label="Lecture temporelle">
+                <button type="button" class="pill-btn" id="tl-play-btn" aria-pressed="false">▶</button>
+                <span id="tl-clock-label" class="tl-clock">--:--:--</span>
+                <select id="tl-speed-select" class="tl-select" aria-label="Vitesse de lecture"></select>
+            </div>
+
+            <div class="tl-scrubber-wrap">
+                <input type="range" id="tl-scrubber" class="tl-scrubber" min="0" max="86399" step="1" aria-label="Curseur 24 heures">
+            </div>
+        </section>
 
         <footer class="app-footer">
             <p>AstroHub — Cartographie Mobile-First (astronomy-engine • Sidéral &amp; Tropical)</p>
@@ -364,6 +445,25 @@
     <script type="module">
         import { AstroEngine, SCALES_INFO } from "./js/astro-engine.js";
         import { renderZodiacWheel, renderSolarHorizon, renderTimeline } from "./js/zodiac-map-svg.js";
+        import { TimelineController, bindTimelineControls } from "./js/timeline.js";
+
+        // Chargement non-bloquant des KB optionnelles
+        let planetsKB = {};
+        let constellations = [];
+        try {
+            const [pRes, cRes] = await Promise.all([
+                fetch("./data/kb/planets.json").then(r => r.ok ? r.json() : null),
+                fetch("./data/kb/constellations.json").then(r => r.ok ? r.json() : null)
+            ]);
+            if (Array.isArray(pRes?.planets)) {
+                planetsKB = Object.fromEntries(
+                    pRes.planets.map(p => [String(p.id || p.name).toLowerCase(), p])
+                );
+            }
+            constellations = cRes?.constellations || [];
+        } catch (err) {
+            console.warn("KB optionnelle non chargée :", err);
+        }
 
         const LAT = 49.23; // Bavent
         const LON = -0.18;
@@ -374,23 +474,22 @@
             { label: "Pleine Lune",   date: "1 fév.",  color: "#f4a261" }
         ];
 
-        let selectedDate = new Date();
         let activeElementFilter = "all";
         let activeScaleFilter = null;
 
         const engine = new AstroEngine();
         await engine.init();
 
-        // Construction des boutons des 5 Échelles
+        // Petits boutons compacts des 5 Échelles à droite de la roue SVG
         const scalesList = document.getElementById("scales-list");
         scalesList.innerHTML = SCALES_INFO.map(s => `
-            <button type="button" class="scale-btn" data-scale="${s.id}">
-                <div class="scale-btn-top">
-                    <span>${s.name}</span>
-                    <span style="font-size:0.72rem; color:var(--text-muted);">${s.speed}</span>
-                </div>
-                <div class="scale-btn-sub">${s.role}</div>
-            </button>
+            <button
+                type="button"
+                class="scale-btn"
+                data-scale="${s.id}"
+                title="${s.name} (${s.speed}) — ${s.role}"
+                aria-label="Échelle ${s.id} : ${s.name}"
+            >É${s.id}</button>
         `).join("");
 
         function applyFilters() {
@@ -418,11 +517,11 @@
             }
         }
 
-        function renderAll() {
-            const snap = engine.computeSnapshot(selectedDate, LAT, LON);
+        function renderAll(currentDate) {
+            const snap = engine.computeSnapshot(currentDate, LAT, LON);
 
-            const dateStr = selectedDate.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
-            const timeStr = selectedDate.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+            const dateStr = currentDate.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+            const timeStr = currentDate.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
             document.getElementById("map-date-label").textContent = `${dateStr} • ${timeStr} (Bavent)`;
             document.getElementById("ayanamsa-badge").textContent = `Ayanamsa : ${snap.ayanamsaDeg.toFixed(2)}°`;
             document.getElementById("gc-badge").textContent = `GC : ${snap.galacticCenterSidereal.toFixed(1)}° S`;
@@ -433,10 +532,31 @@
             document.getElementById("kpi-moon").textContent = snap.moon.siderealZodiac.signName;
 
             renderZodiacWheel(document.getElementById("cosmic-wheel-svg"), snap, { referentialMode: engine.referentialMode });
-            renderSolarHorizon(document.getElementById("solar-horizon-svg"), snap);
-            renderTimeline(document.getElementById("timeline-svg"), TIMELINE_EVENTS);
+            renderSolarHorizon(
+                document.getElementById("solar-horizon-svg"),
+                snap,
+                currentDate,
+                { planetsKB, constellations }
+            );
+            renderTimeline(document.getElementById("timeline-svg"), TIMELINE_EVENTS, currentDate);
             applyFilters();
         }
+
+        // Initialisation du contrôleur timeline.js (lecture seconde par seconde)
+        const timeline = new TimelineController({
+            initialDate: new Date(),
+            speed: 1,
+            minIntervalMs: 500,
+            onTick: (date) => renderAll(date)
+        });
+
+        bindTimelineControls(timeline, {
+            play: "#tl-play-btn",
+            now: "#tl-now-btn",
+            speed: "#tl-speed-select",
+            clock: "#tl-clock-label",
+            scrubber: "#tl-scrubber"
+        });
 
         // Filtres par élément
         document.querySelectorAll(".wheel-filter-btn").forEach(btn => {
@@ -471,24 +591,16 @@
                 document.querySelectorAll(".ref-btn").forEach(b => b.classList.remove("active"));
                 btn.classList.add("active");
                 engine.referentialMode = btn.dataset.ref;
-                renderAll();
+                timeline.emit(true);
             });
         });
 
-        // Temps
+        // Décalages rapides (-1j / +1j) via timeline.js
         document.querySelectorAll("[data-shift]").forEach(btn => {
             btn.addEventListener("click", () => {
-                selectedDate = new Date(selectedDate.getTime() + Number(btn.dataset.shift) * 3600 * 1000);
-                renderAll();
+                timeline.shiftSeconds(Number(btn.dataset.shift) * 3600);
             });
         });
-
-        document.getElementById("btn-now").addEventListener("click", () => {
-            selectedDate = new Date();
-            renderAll();
-        });
-
-        renderAll();
     </script>
 </body>
 </html>

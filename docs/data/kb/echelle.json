@@ -1,0 +1,66 @@
+{
+  "version": "1.0.0",
+  "description": "Les 5 échelles de lecture astronomique et astrologique d'AstroHub",
+  "scales": [
+    {
+      "id": 5,
+      "code": "É5",
+      "slug": "univers-cosmos",
+      "name": "Univers & Cosmos",
+      "color": "#4ea8de",
+      "speed": "~25 772 ans (Précession)",
+      "referential": "Cosmologique / Équatorial",
+      "scope": "L'espace-temps global, la voûte céleste profonde et le lent pivotement de l'axe terrestre (précession des équinoxes).",
+      "role": "Donne le cadre macroscopique et l'évolution lente du décalage (Ayanamsa) entre ciel observé et saisons.",
+      "examples": ["Précession des équinoxes", "Ayanamsa (~24,2°)", "Ères astrologiques"]
+    },
+    {
+      "id": 4,
+      "code": "É4",
+      "slug": "galactique",
+      "name": "Échelle Galactique",
+      "color": "#90e0ef",
+      "speed": "~225–250 Ma (Année galactique)",
+      "referential": "Voie Lactée / Centre Galactique (GC)",
+      "scope": "La position du Système solaire au sein de la Voie lactée et l'axe du Centre Galactique (Sagittaire).",
+      "role": "Sert de repère fixe à très long terme pour ancrer le zodiaque sidéral sur la structure réelle de notre galaxie.",
+      "examples": ["Centre Galactique (GC ~266°)", "Plan galactique", "Sagittarius A*"]
+    },
+    {
+      "id": 3,
+      "code": "É3",
+      "slug": "constellations",
+      "name": "Échelle des Constellations (Sidéral)",
+      "color": "#c77dff",
+      "speed": "1° / ~72 ans de dérive",
+      "referential": "Sidéral (Étoiles fixes / UAI)",
+      "scope": "Les 12 ensembles d'étoiles réels (et Ophiuchus) traversés visuellement par le Soleil, la Lune et les planètes.",
+      "role": "Permet d'observer la position astronomique réelle des astres devant la toile de fond étoilée.",
+      "examples": ["Bélier, Taureau, Gémeaux...", "Étoiles repères (Aldébaran, Spica, Antarès)", "Constellations UAI"]
+    },
+    {
+      "id": 2,
+      "code": "É2",
+      "slug": "systeme-solaire-lunaire",
+      "name": "Système Solaire & Lunaire",
+      "color": "#ee9b00",
+      "speed": "27,3j (Lune) à 248 ans (Pluton)",
+      "referential": "Écliptique / Héliocentrique & Géocentrique",
+      "scope": "La mécanique gravitationnelle et orbitale des planètes, du couple Terre-Lune, des phases et des marées.",
+      "role": "Rythme les cycles quotidiens, mensuels (lunaisons, marées /120) et planétaires visibles depuis la Terre.",
+      "examples": ["Phases lunaires", "Coefficient de marée", "Aspects planétaires (conjonction, trigone...)"]
+    },
+    {
+      "id": 1,
+      "code": "É1",
+      "slug": "tropical-saisons",
+      "name": "Échelle Tropicale (Saisons)",
+      "color": "#52b788",
+      "speed": "365,25 jours (1 an)",
+      "referential": "Tropical (Équinoxes & Solstices)",
+      "scope": "Le cycle annuel de l'inclinaison terrestre par rapport au Soleil, divisé en 12 secteurs égaux de 30° à partir du point vernal (0° Bélier).",
+      "role": "Relie directement les 12 signes astrologiques aux 4 saisons terrestres, à la durée du jour et au vivant (biodynamie).",
+      "examples": ["Équinoxe de printemps (21 mars)", "Solstice d'été (21 juin)", "12 signes tropicaux"]
+    }
+  ]
+}

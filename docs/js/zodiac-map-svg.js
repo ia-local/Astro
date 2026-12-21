@@ -147,30 +147,147 @@ export function renderZodiacWheel(svgEl, snap, options = {}) {
 /**
  * 2. HORIZON SOLAIRE (Courbe de hauteur Soleil & Lune sur la journée)
  */
-export function renderSolarHorizon(svgEl, snap) {
+export function renderSolarHorizon(svgEl, snap, currentDate = new Date(), options = {}) {
     if (!svgEl || !snap) return;
-    const w = 620, h = 180;
-    const horizonY = 120;
-    const sunAlt = snap.sun?.altitude ?? 0;
-    const moonAlt = snap.moon?.altitude ?? 0;
 
-    // Projection simplifiée de l'arc solaire (-90° à +90° -> X de 40 à 580)
-    const mapY = alt => horizonY - (alt / 90) * 90;
-    const sunY = Math.max(16, Math.min(h - 14, mapY(sunAlt)));
-    const moonY = Math.max(16, Math.min(h - 14, mapY(moonAlt)));
+    const W = 620;
+    const H = 180;
+    const padX = 28;
+    const horizonY = 122; // Ligne d'horizon (0°)
+    const maxAltPx = 90;  // Hauteur max au-dessus de l'horizon
 
-    svgEl.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    const planetsKB = options.planetsKB || {};
+    const constellations = options.constellations || [];
+
+    // 1. Calcul du temps exact (seconde par seconde depuis timeline.js)
+    const secsOfDay =
+        currentDate.getHours() * 3600 +
+        currentDate.getMinutes() * 60 +
+        currentDate.getSeconds();
+    const dayRatio = secsOfDay / 86400;
+    const cursorX = padX + dayRatio * (W - padX * 2);
+
+    // 2. Constellation active du Soleil (sidéral / UAI)
+    const sunConstId = snap.sun?.iauConstellation || "";
+    const activeConst = constellations.find(
+        c => c.id.toLowerCase() === sunConstId.toLowerCase() ||
+             c.name.toLowerCase() === (snap.sun?.siderealZodiac?.signName || "").toLowerCase()
+    ) || constellations[0];
+
+    let constellationLayer = "";
+    if (activeConst && Array.isArray(activeConst.stars)) {
+        const starPts = activeConst.stars.map(s => ({
+            ...s,
+            px: padX + s.x * (W - padX * 2),
+            py: 18 + s.y * (horizonY - 28)
+        }));
+
+        const lines = (activeConst.links || []).map(([a, b]) => {
+            const s1 = starPts[a];
+            const s2 = starPts[b];
+            if (!s1 || !s2) return "";
+            return `<line x1="${s1.px.toFixed(1)}" y1="${s1.py.toFixed(1)}" x2="${s2.px.toFixed(1)}" y2="${s2.py.toFixed(1)}" stroke="rgba(148,163,184,0.35)" stroke-width="1" stroke-dasharray="2 2"/>`;
+        }).join("");
+
+        const dots = starPts.map(s => {
+            const r = Math.max(1.4, 3.2 - (s.mag || 3) * 0.35);
+            return `
+                <circle cx="${s.px.toFixed(1)}" cy="${s.py.toFixed(1)}" r="${r.toFixed(1)}" fill="#e2e8f0" opacity="0.85"/>
+                <text x="${(s.px + 4).toFixed(1)}" y="${(s.py - 3).toFixed(1)}" fill="rgba(226,232,240,0.55)" font-size="8">${s.name}</text>
+            `;
+        }).join("");
+
+        constellationLayer = `
+            <g class="horizon-constellation" data-constellation="${activeConst.id}">
+                ${lines}
+                ${dots}
+                <text x="${W - padX}" y="18" fill="rgba(148,163,184,0.75)" font-size="9" text-anchor="end">
+                    Constellation : ${activeConst.name}
+                </text>
+            </g>
+        `;
+    }
+
+    // 3. Courbe solaire & courbe lunaire (24h)
+    const buildCurve = (phaseOffset, amplitude) => {
+        const pts = [];
+        for (let i = 0; i <= 48; i++) {
+            const t = i / 48;
+            const x = padX + t * (W - padX * 2);
+            const angle = (t - 0.5) * Math.PI * 2 + phaseOffset;
+            const y = horizonY - Math.cos(angle) * amplitude;
+            pts.push(`${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`);
+        }
+        return pts.join(" ");
+    };
+
+    const sunAlt = Math.max(-35, Math.min(85, snap.sun?.altitude ?? 0));
+    const moonAlt = Math.max(-35, Math.min(85, snap.moon?.altitude ?? 0));
+
+    const sunY = horizonY - (sunAlt / 90) * maxAltPx;
+    const moonY = horizonY - (moonAlt / 90) * maxAltPx;
+
+    // 4. Planètes visibles/actives issues de snap.bodies + planets.json
+    const planetMarkers = (snap.bodies || [])
+        .filter(b => b.key !== "Sun" && b.key !== "Moon")
+        .map(b => {
+            const azRatio = ((b.azimuth ?? 180) % 360) / 360;
+            const px = padX + azRatio * (W - padX * 2);
+            const py = horizonY - (Math.max(-25, Math.min(80, b.altitude ?? 0)) / 90) * maxAltPx;
+            const kbInfo = planetsKB[b.key.toLowerCase()];
+            const title = `${b.name} (${b.tropicalZodiac?.signName || ""}) — Alt ${b.altitude.toFixed(1)}°${kbInfo?.cycle ? ` • ${kbInfo.cycle}` : ""}`;
+            return `
+                <g class="horizon-planet" opacity="${b.altitude >= 0 ? "1" : "0.45"}">
+                    <title>${title}</title>
+                    <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4" fill="${b.color || "#94a3b8"}" stroke="#070b14" stroke-width="1"/>
+                    <text x="${px.toFixed(1)}" y="${(py - 7).toFixed(1)}" fill="${b.color || "#e2e8f0"}" font-size="9" text-anchor="middle">${b.symbol || b.name[0]}</text>
+                </g>
+            `;
+        }).join("");
+
+    // 5. Rendu complet du SVG
     svgEl.innerHTML = `
-        <rect x="0" y="0" width="${w}" height="${horizonY}" fill="rgba(78,168,222,0.06)"/>
-        <rect x="0" y="${horizonY}" width="${w}" height="${h - horizonY}" fill="rgba(10,14,23,0.45)"/>
-        <line x1="20" y1="${horizonY}" x2="${w - 20}" y2="${horizonY}" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" stroke-dasharray="4 4"/>
-        <path d="M 40 ${horizonY} Q ${w / 2} 10 ${w - 40} ${horizonY}" fill="none" stroke="rgba(255,209,102,0.45)" stroke-width="2"/>
-        <circle cx="310" cy="${sunY}" r="9" fill="#ffd166" />
-        <text x="310" y="${sunY - 14}" fill="#ffd166" font-size="11" font-weight="700" text-anchor="middle">☉ ${sunAlt.toFixed(1)}°</text>
-        <circle cx="430" cy="${moonY}" r="7" fill="#cbd5e1" />
-        <text x="430" y="${moonY - 12}" fill="#cbd5e1" font-size="10" font-weight="600" text-anchor="middle">☽ ${moonAlt.toFixed(1)}°</text>
-        <text x="30" y="${horizonY - 6}" fill="rgba(244,246,249,0.55)" font-size="10">Est</text>
-        <text x="${w - 30}" y="${horizonY - 6}" fill="rgba(244,246,249,0.55)" font-size="10" text-anchor="end">Ouest</text>
+        <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0b132b"/>
+                <stop offset="70%" stop-color="#1c2541"/>
+                <stop offset="100%" stop-color="#070b14"/>
+            </linearGradient>
+        </defs>
+
+        <!-- Fond voûte céleste -->
+        <rect x="0" y="0" width="${W}" height="${H}" rx="10" fill="url(#skyGrad)"/>
+
+        <!-- Constellation active -->
+        ${constellationLayer}
+
+        <!-- Courbes d'horizon solaire et lunaire -->
+        <path d="${buildCurve(0, 62)}" fill="none" stroke="rgba(255,209,102,0.45)" stroke-width="2"/>
+        <path d="${buildCurve(Math.PI * 0.65, 50)}" fill="none" stroke="rgba(144,224,239,0.38)" stroke-width="1.6" stroke-dasharray="4 3"/>
+
+        <!-- Ligne d'horizon (0°) -->
+        <line x1="${padX}" y1="${horizonY}" x2="${W - padX}" y2="${horizonY}" stroke="rgba(148,163,184,0.65)" stroke-width="1.2"/>
+        <text x="${padX}" y="${horizonY + 14}" fill="rgba(148,163,184,0.75)" font-size="9">00h</text>
+        <text x="${W / 2}" y="${horizonY + 14}" fill="rgba(148,163,184,0.75)" font-size="9" text-anchor="middle">12h (Midi)</text>
+        <text x="${W - padX}" y="${horizonY + 14}" fill="rgba(148,163,184,0.75)" font-size="9" text-anchor="end">24h</text>
+
+        <!-- Curseur vertical temps réel (timeline.js) -->
+        <line x1="${cursorX.toFixed(1)}" y1="12" x2="${cursorX.toFixed(1)}" y2="${H - 18}" stroke="rgba(78,168,222,0.65)" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+        <!-- Planètes issues de planets.json -->
+        ${planetMarkers}
+
+        <!-- Position du Soleil -->
+        <circle cx="${cursorX.toFixed(1)}" cy="${sunY.toFixed(1)}" r="7" fill="#ffd166" stroke="#fff" stroke-width="1.5"/>
+        <text x="${cursorX.toFixed(1)}" y="${(sunY - 11).toFixed(1)}" fill="#ffd166" font-size="9" font-weight="700" text-anchor="middle">☉ ${sunAlt.toFixed(0)}°</text>
+
+        <!-- Position de la Lune -->
+        <circle cx="${cursorX.toFixed(1)}" cy="${moonY.toFixed(1)}" r="5.5" fill="#90e0ef" stroke="#070b14" stroke-width="1.2"/>
+        <text x="${cursorX.toFixed(1)}" y="${(moonY + 15).toFixed(1)}" fill="#90e0ef" font-size="8.5" text-anchor="middle">☽ ${moonAlt.toFixed(0)}°</text>
+
+        <!-- Légende compacte -->
+        <text x="${padX}" y="18" fill="#ffd166" font-size="9">● Soleil</text>
+        <text x="${padX + 48}" y="18" fill="#90e0ef" font-size="9">● Lune</text>
     `;
 }
 

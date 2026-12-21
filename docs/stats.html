@@ -192,6 +192,18 @@
             <p>AstroHub — L'Ancre &amp; La Voile (GitHub Pages)</p>
         </footer>
     </main>
+<!-- Dans docs/kb.html -->
+<script type="module">
+    import { initKB } from "./js/kb.js";
+    initKB();
+</script>
+
+<!-- Dans docs/stats.html -->
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script type="module">
+    import { initStats } from "./js/stats.js";
+    initStats();
+</script>
 
     <script>
         async function countDates(configPath) {
