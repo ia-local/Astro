@@ -14,9 +14,9 @@
         /* Layout Mobile-First */
         .map-app {
             width: 100%;
-            max-width: 1040px;
+            max-width: 1080px;
             margin: 0 auto;
-            padding: 12px 12px 116px; /* Espace pour la barre sticky mobile */
+            padding: 12px 12px calc(130px + env(safe-area-inset-bottom));
             box-sizing: border-box;
         }
 
@@ -48,9 +48,10 @@
             margin: 0;
             font-size: 0.84rem;
             color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
         }
 
-        /* Grille Mobile-First : flux vertical naturel */
+        /* Grille Mobile-First */
         .map-layout {
             display: flex;
             flex-direction: column;
@@ -75,7 +76,9 @@
             }
             .dock-toolbar {
                 position: static !important;
+                margin-top: 12px;
                 border-radius: var(--border-radius) !important;
+                border: 1px solid rgba(244, 246, 249, 0.14);
                 padding: 10px 12px !important;
                 box-shadow: none !important;
                 backdrop-filter: none !important;
@@ -87,6 +90,7 @@
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 8px;
+            margin-bottom: 12px;
         }
 
         @media (min-width: 480px) {
@@ -112,119 +116,7 @@
         .kpi-mini strong {
             font-size: 0.88rem;
             color: var(--text-light);
-        }
-
-        /* Dock Timeline sticky en bas sur mobile (zone du pouce) */
-        .dock-toolbar {
-            position: fixed;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            z-index: 50;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-            background: rgba(10, 14, 23, 0.94);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-top: 1px solid rgba(244, 246, 249, 0.14);
-            box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
-        }
-
-        .toolbar-row {
-            display: flex;
-            gap: 6px;
-            align-items: center;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
-        }
-
-        .toolbar-row::-webkit-scrollbar {
-            display: none;
-        }
-
-        .tl-controls-row {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: nowrap;
-        }
-
-        .tl-scrubber-wrap {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            width: 100%;
-        }
-
-        .tl-clock {
-            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: var(--text-light);
-            background: rgba(20, 27, 45, 0.9);
-            padding: 6px 8px;
-            border-radius: 8px;
-            border: 1px solid rgba(78, 168, 222, 0.3);
-            min-width: 72px;
-            text-align: center;
-            flex-shrink: 0;
-        }
-
-        .tl-select {
-            background: rgba(20, 27, 45, 0.9);
-            color: var(--text-light);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-radius: 999px;
-            padding: 0 10px;
-            min-height: 36px;
-            font-size: 0.78rem;
-            font-weight: 600;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-
-        .tl-scrubber {
-            flex: 1 1 auto;
-            width: 100%;
-            min-height: 32px;
-            accent-color: #4ea8de;
-            cursor: pointer;
-        }
-
-        .pill-btn {
-            flex: 0 0 auto;
-            min-height: 36px;
-            padding: 0 12px;
-            border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            background: rgba(255, 255, 255, 0.06);
-            color: var(--text-light);
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            touch-action: manipulation;
-            transition: background 0.18s ease, color 0.18s ease;
-        }
-
-        .pill-btn.active,
-        .pill-btn[aria-pressed="true"] {
-            background: var(--text-muted);
-            color: var(--bg-dark);
-            border-color: transparent;
-        }
-
-        .dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            display: inline-block;
+            font-variant-numeric: tabular-nums;
         }
 
         /* Cartes SVG */
@@ -253,6 +145,7 @@
             background: rgba(78, 168, 222, 0.14);
             color: var(--text-muted);
             border: 1px solid rgba(78, 168, 222, 0.28);
+            font-variant-numeric: tabular-nums;
         }
 
         /* Roue + rail compact des 5 Échelles à droite */
@@ -327,6 +220,248 @@
         .scale-btn[data-scale="3"] { border-left-color: #c77dff; }
         .scale-btn[data-scale="2"] { border-left-color: #ee9b00; }
         .scale-btn[data-scale="1"] { border-left-color: #52b788; }
+
+        /* Inspecteur KB connecté sous la roue */
+        .kb-inspector {
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(10, 14, 23, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-left: 3px solid #4ea8de;
+            font-size: 0.8rem;
+            line-height: 1.45;
+        }
+
+        .kb-inspector h3 {
+            margin: 0 0 4px;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .kb-inspector p {
+            margin: 4px 0;
+            color: rgba(244, 246, 249, 0.84);
+        }
+
+        .kb-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 6px;
+        }
+
+        .kb-pill {
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-light);
+        }
+
+        /* Dates sous l'horizon solaire */
+        .horizon-dates-strip {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .horizon-date-pill {
+            background: rgba(10, 14, 23, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 6px 8px;
+            font-size: 0.74rem;
+            line-height: 1.3;
+        }
+
+        .horizon-date-pill span {
+            display: block;
+            color: rgba(244, 246, 249, 0.62);
+            font-size: 0.68rem;
+        }
+
+        .horizon-date-pill strong {
+            color: var(--text-light);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .zodiac-dates-details {
+            margin-top: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            background: rgba(10, 14, 23, 0.45);
+            padding: 6px 8px;
+        }
+
+        .zodiac-dates-details summary {
+            cursor: pointer;
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .zodiac-dates-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4px 8px;
+            margin-top: 8px;
+            font-size: 0.71rem;
+        }
+
+        .zodiac-date-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 4px;
+            padding: 3px 6px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .zodiac-date-row.is-active {
+            background: rgba(78, 168, 222, 0.22);
+            border: 1px solid rgba(78, 168, 222, 0.45);
+            font-weight: 700;
+        }
+
+        /* Dock Timeline sticky en bas sur mobile */
+        .dock-toolbar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+            background: rgba(10, 14, 23, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(244, 246, 249, 0.14);
+            box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        .toolbar-row {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .toolbar-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tl-controls-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: nowrap;
+        }
+
+        .tl-scrubber-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .tl-clock {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.82rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: var(--text-light);
+            background: rgba(20, 27, 45, 0.9);
+            padding: 6px 8px;
+            border-radius: 8px;
+            border: 1px solid rgba(78, 168, 222, 0.3);
+            min-width: 72px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .tl-select {
+            background: rgba(20, 27, 45, 0.9);
+            color: var(--text-light);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 999px;
+            padding: 0 10px;
+            min-height: 36px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .tl-scrubber {
+            flex: 1 1 auto;
+            width: 100%;
+            min-height: 32px;
+            accent-color: #4ea8de;
+            cursor: pointer;
+        }
+
+        .pill-btn {
+            flex: 0 0 auto;
+            min-height: 36px;
+            padding: 0 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-light);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            touch-action: manipulation;
+            transition: background 0.18s ease, color 0.18s ease;
+        }
+
+        .pill-btn.active,
+        .pill-btn[aria-pressed="true"] {
+            background: var(--text-muted);
+            color: var(--bg-dark);
+            border-color: transparent;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .planet-mini-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .planet-mini-card {
+            background: rgba(10, 14, 23, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 8px;
+            font-size: 0.75rem;
+        }
+
+        .planet-mini-card strong {
+            display: block;
+            font-size: 0.8rem;
+            margin-bottom: 2px;
+        }
     </style>
 </head>
 <body data-theme="duo">
@@ -343,12 +478,12 @@
         </nav>
 
         <header class="map-header">
-            <h1>Cartographie du Cercle Zodiacal</h1>
+            <h1>Cartographie du Cercle Zodiacal (5 Échelles)</h1>
             <p id="map-date-label">Initialisation des éphémérides...</p>
         </header>
 
         <!-- Repères KPI immédiats -->
-        <section class="kpi-strip" style="margin-bottom:12px;" aria-label="Repères du moment">
+        <section class="kpi-strip" aria-label="Repères du moment">
             <div class="kpi-mini">
                 <span>Phase lunaire</span>
                 <strong id="kpi-phase">--</strong>
@@ -368,10 +503,10 @@
         </section>
 
         <div class="map-layout">
-            <!-- Colonne principale : Roue des 5 Échelles + petits boutons d'échelle à droite -->
+            <!-- Colonne gauche : Roue des 5 Échelles + rail compact + inspecteur KB dynamique -->
             <article class="card svg-card">
                 <div class="svg-card-head">
-                    <h2>Roue des 5 Échelles</h2>
+                    <h2>Roue des 5 Échelles &amp; Constellations</h2>
                     <span id="gc-badge" class="badge-mini">GC : --</span>
                 </div>
 
@@ -390,15 +525,37 @@
                     <button type="button" class="pill-btn wheel-filter-btn" data-filter="eau"><i class="dot" style="background:#7b2cbf;"></i>Eau</button>
                     <button type="button" class="pill-btn wheel-filter-btn" data-filter="gc"><i class="dot" style="background:#b5179e;"></i>GC</button>
                 </div>
+
+                <!-- Fiche dynamique KB (Échelle, Constellation ou Élément sélectionné) -->
+                <div id="kb-inspector" class="kb-inspector" aria-live="polite">
+                    <h3><span>Sélectionnez une échelle (É5–É1) ou un élément</span></h3>
+                    <p>Toutes les données de <code>echelle.json</code>, <code>constellations.json</code> et <code>planets.json</code> sont connectées à cette carte.</p>
+                </div>
             </article>
 
-            <!-- Colonne secondaire : Horizon & Timeline -->
+            <!-- Colonne droite : Horizon Solaire & Lunaire + Dates + Timeline + Influences KB -->
             <div class="side-stack">
                 <article class="card svg-card">
                     <div class="svg-card-head">
                         <h2>🌅 Horizon Solaire &amp; Lunaire</h2>
                     </div>
                     <svg id="solar-horizon-svg" viewBox="0 0 620 180" role="img" aria-label="Horizon solaire"></svg>
+
+                    <div class="horizon-dates-strip" aria-label="Périodes des signes actifs">
+                        <div class="horizon-date-pill">
+                            <span>Soleil (Tropical)</span>
+                            <strong id="horizon-sun-dates">--</strong>
+                        </div>
+                        <div class="horizon-date-pill">
+                            <span>Lune (Sidéral)</span>
+                            <strong id="horizon-moon-dates">--</strong>
+                        </div>
+                    </div>
+
+                    <details class="zodiac-dates-details">
+                        <summary>📅 Dates début / fin des 12 signes &amp; constellations</summary>
+                        <div id="zodiac-dates-grid" class="zodiac-dates-grid"></div>
+                    </details>
                 </article>
 
                 <article class="card svg-card">
@@ -406,6 +563,13 @@
                         <h2>📅 Timeline des Cycles</h2>
                     </div>
                     <svg id="timeline-svg" viewBox="0 0 620 110" role="img" aria-label="Timeline des cycles"></svg>
+                </article>
+
+                <article class="card svg-card">
+                    <div class="svg-card-head">
+                        <h2>🪐 Influences Planétaires &amp; Lunaires (KB)</h2>
+                    </div>
+                    <div id="kb-planets-mini" class="planet-mini-grid"></div>
                 </article>
             </div>
         </div>
@@ -437,7 +601,7 @@
         </section>
 
         <footer class="app-footer">
-            <p>AstroHub — Cartographie Mobile-First (astronomy-engine • Sidéral &amp; Tropical)</p>
+            <p>AstroHub — Cartographie 5 Échelles &amp; KB (astronomy-engine • Sidéral &amp; Tropical)</p>
         </footer>
     </main>
 
@@ -447,23 +611,53 @@
         import { renderZodiacWheel, renderSolarHorizon, renderTimeline } from "./js/zodiac-map-svg.js";
         import { TimelineController, bindTimelineControls } from "./js/timeline.js";
 
-        // Chargement non-bloquant des KB optionnelles
-        let planetsKB = {};
-        let constellations = [];
-        try {
-            const [pRes, cRes] = await Promise.all([
-                fetch("./data/kb/planets.json").then(r => r.ok ? r.json() : null),
-                fetch("./data/kb/constellations.json").then(r => r.ok ? r.json() : null)
-            ]);
-            if (Array.isArray(pRes?.planets)) {
-                planetsKB = Object.fromEntries(
-                    pRes.planets.map(p => [String(p.id || p.name).toLowerCase(), p])
-                );
+        const ELEMENT_COLORS = {
+            feu: "#ff4d6d",
+            terre: "#52b788",
+            air: "#4ea8de",
+            eau: "#7b2cbf",
+            gc: "#b5179e"
+        };
+
+        const ZODIAC_RANGES = [
+            { name: "Bélier",     glyph: "♈", tropical: "21 mars – 19 avr.",   sidereal: "14 avr. – 14 mai" },
+            { name: "Taureau",    glyph: "♉", tropical: "20 avr. – 20 mai",    sidereal: "15 mai – 14 juin" },
+            { name: "Gémeaux",    glyph: "♊", tropical: "21 mai – 20 juin",    sidereal: "15 juin – 15 juil." },
+            { name: "Cancer",     glyph: "♋", tropical: "21 juin – 22 juil.",  sidereal: "16 juil. – 15 août" },
+            { name: "Lion",       glyph: "♌", tropical: "23 juil. – 22 août",  sidereal: "16 août – 15 sept." },
+            { name: "Vierge",     glyph: "♍", tropical: "23 août – 22 sept.",  sidereal: "16 sept. – 15 oct." },
+            { name: "Balance",    glyph: "♎", tropical: "23 sept. – 22 oct.",  sidereal: "16 oct. – 15 nov." },
+            { name: "Scorpion",   glyph: "♏", tropical: "23 oct. – 21 nov.",   sidereal: "16 nov. – 15 déc." },
+            { name: "Sagittaire", glyph: "♐", tropical: "22 nov. – 21 déc.",   sidereal: "16 déc. – 14 jan." },
+            { name: "Capricorne", glyph: "♑", tropical: "22 déc. – 19 jan.",   sidereal: "15 jan. – 12 fév." },
+            { name: "Verseau",    glyph: "♒", tropical: "20 jan. – 18 fév.",   sidereal: "13 fév. – 14 mars" },
+            { name: "Poissons",   glyph: "♓", tropical: "19 fév. – 20 mars",   sidereal: "15 mars – 13 avr." }
+        ];
+
+        // Chargement non-bloquant de TOUTE la base KB
+        async function safeJSON(url, fallback) {
+            try {
+                const res = await fetch(url);
+                return res.ok ? await res.json() : fallback;
+            } catch {
+                return fallback;
             }
-            constellations = cRes?.constellations || [];
-        } catch (err) {
-            console.warn("KB optionnelle non chargée :", err);
         }
+
+        const [pRes, cRes, eRes, gRes] = await Promise.all([
+            safeJSON("./data/kb/planets.json", { planets: [] }),
+            safeJSON("./data/kb/constellations.json", { constellations: [] }),
+            safeJSON("./data/kb/echelle.json", { scales: [] }),
+            safeJSON("./data/kb/glossary.json", { terms: [] })
+        ]);
+
+        const planetsList = Array.isArray(pRes?.planets) ? pRes.planets : [];
+        const planetsKB = Object.fromEntries(
+            planetsList.map(p => [String(p.id || p.name).toLowerCase(), p])
+        );
+        const constellations = Array.isArray(cRes?.constellations) ? cRes.constellations : [];
+        const scalesKB = Array.isArray(eRes?.scales) ? eRes.scales : [];
+        const glossaryKB = Array.isArray(gRes?.terms) ? gRes.terms : [];
 
         const LAT = 49.23; // Bavent
         const LON = -0.18;
@@ -480,6 +674,18 @@
         const engine = new AstroEngine();
         await engine.init();
 
+        // Affichage compact des influences planétaires & lunaires du KB
+        const planetsMiniEl = document.getElementById("kb-planets-mini");
+        if (planetsMiniEl && planetsList.length) {
+            planetsMiniEl.innerHTML = planetsList.slice(0, 8).map(p => `
+                <div class="planet-mini-card">
+                    <strong>${p.glyph || "✦"} ${p.name}</strong>
+                    <div style="color:var(--text-muted); font-size:0.68rem; margin-bottom:2px;">${p.cycle || ""}</div>
+                    <div style="opacity:0.85;">${(p.symbolic || p.physical || "").slice(0, 85)}${(p.symbolic || p.physical || "").length > 85 ? "…" : ""}</div>
+                </div>
+            `).join("");
+        }
+
         // Petits boutons compacts des 5 Échelles à droite de la roue SVG
         const scalesList = document.getElementById("scales-list");
         scalesList.innerHTML = SCALES_INFO.map(s => `
@@ -492,6 +698,199 @@
             >É${s.id}</button>
         `).join("");
 
+        function normalizeName(str = "") {
+            return str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        }
+
+        function updateInspector() {
+            const box = document.getElementById("kb-inspector");
+            if (!box) return;
+
+            if (activeScaleFilter) {
+                const kbScale = scalesKB.find(s => String(s.id) === String(activeScaleFilter));
+                const baseScale = SCALES_INFO.find(s => String(s.id) === String(activeScaleFilter));
+                const s = kbScale || baseScale;
+                if (s) {
+                    box.style.borderLeftColor = s.color || "#4ea8de";
+                    box.innerHTML = `
+                        <h3>
+                            <span>${s.code ? `${s.code} — ` : `É${s.id} — `}${s.name}</span>
+                            <span class="kb-pill">${s.speed || ""}</span>
+                        </h3>
+                        ${s.referential ? `<p><strong>Référentiel :</strong> ${s.referential}</p>` : ""}
+                        ${s.scope ? `<p><strong>Périmètre :</strong> ${s.scope}</p>` : ""}
+                        <p><strong>Rôle :</strong> ${s.role || ""}</p>
+                        ${Array.isArray(s.examples) && s.examples.length ? `
+                            <div class="kb-pills">${s.examples.map(ex => `<span class="kb-pill">#${ex}</span>`).join("")}</div>
+                        ` : ""}
+                    `;
+                    return;
+                }
+            }
+
+            if (activeElementFilter && activeElementFilter !== "all") {
+                const color = ELEMENT_COLORS[activeElementFilter] || "#4ea8de";
+                box.style.borderLeftColor = color;
+                if (activeElementFilter === "gc") {
+                    const gcTerm = glossaryKB.find(t => normalizeName(t.term).includes("galactique"));
+                    box.innerHTML = `
+                        <h3><span>Centre Galactique (GC)</span><span class="kb-pill">Repère É4</span></h3>
+                        <p>${gcTerm?.definition || "Point fixe du Sagittaire marquant la direction du centre de la Voie lactée."}</p>
+                    `;
+                } else {
+                    const matchingConst = constellations.filter(c => normalizeName(c.element) === activeElementFilter);
+                    box.innerHTML = `
+                        <h3><span>Constellations — ${activeElementFilter.toUpperCase()}</span><span class="kb-pill">${matchingConst.length}</span></h3>
+                        <div class="kb-pills">
+                            ${matchingConst.map(c => `<span class="kb-pill" style="border:1px solid ${color};">✨ ${c.name} (${(c.stars || []).length}★)</span>`).join("")}
+                        </div>
+                    `;
+                }
+                return;
+            }
+
+            box.style.borderLeftColor = "#4ea8de";
+            box.innerHTML = `
+                <h3><span>Vue globale des 5 Échelles</span><span class="kb-pill">${constellations.length} constellations • ${planetsList.length} astres</span></h3>
+                <p>Cliquez sur <strong>É5–É1</strong> à droite de la roue ou sur un filtre élément pour afficher la fiche KB correspondante.</p>
+            `;
+        }
+
+        function updateHorizonDates(snap) {
+            const sunSign = snap.sun.tropicalZodiac.signName;
+            const moonSign = snap.moon.siderealZodiac.signName;
+            const findRange = (n) => ZODIAC_RANGES.find(z => normalizeName(z.name) === normalizeName(n));
+
+            const sunRange = findRange(sunSign);
+            const moonRange = findRange(moonSign);
+            const sunEl = document.getElementById("horizon-sun-dates");
+            const moonEl = document.getElementById("horizon-moon-dates");
+            if (sunEl) sunEl.textContent = sunRange ? `${sunRange.glyph} ${sunRange.name} (${sunRange.tropical})` : sunSign;
+            if (moonEl) moonEl.textContent = moonRange ? `${moonRange.glyph} ${moonRange.name} (${moonRange.sidereal})` : moonSign;
+
+            const grid = document.getElementById("zodiac-dates-grid");
+            if (!grid) return;
+            const useSidereal = engine.referentialMode === "sideral";
+            grid.innerHTML = ZODIAC_RANGES.map(z => {
+                const active = z.name === sunSign || z.name === moonSign;
+                return `
+                    <div class="zodiac-date-row ${active ? "is-active" : ""}">
+                        <span>${z.glyph} ${z.name}</span>
+                        <span>${useSidereal ? z.sidereal : z.tropical}</span>
+                    </div>
+                `;
+            }).join("");
+        }
+        /**
+ * Trace une aiguille d'horizon solaire dynamique à l'intérieur de #cosmic-wheel-svg
+ * Synchronisée avec TimelineController (seconde par seconde, -1j/+1j, Double/Sidéral/Tropical)
+ */
+function renderSolarHorizonNeedle(svg, snap, currentDate) {
+    if (!svg || !snap) return;
+
+    const NS = "http://www.w3.org/2000/svg";
+    const cx = 310;
+    const cy = 310;
+    const outerR = 268; // Rayon de la pointe de l'aiguille (anneau des constellations/signes)
+    const innerR = 32;  // Départ près du centre
+
+    // Nettoyage de l'ancien calque sans toucher au reste du SVG
+    const oldLayer = svg.querySelector("#solar-horizon-needle-layer");
+    if (oldLayer) oldLayer.remove();
+
+    // Calcul de l'angle selon le référentiel actif
+    const useSidereal = engine.referentialMode === "sideral";
+    const lonDeg = useSidereal
+        ? (snap.sun?.siderealLonDeg ?? ((snap.sun?.tropicalLonDeg ?? 0) - (snap.ayanamsaDeg ?? 24.2) + 360) % 360)
+        : (snap.sun?.tropicalLonDeg ?? 0);
+
+    // Conversion angle écliptique -> coordonnées SVG (0° = haut / midi, sens horaire)
+    const rad = ((lonDeg - 90) * Math.PI) / 180;
+    const x1 = cx + Math.cos(rad) * innerR;
+    const y1 = cy + Math.sin(rad) * innerR;
+    const x2 = cx + Math.cos(rad) * outerR;
+    const y2 = cy + Math.sin(rad) * outerR;
+
+    // Recherche du signe & des dates de début / fin correspondantes
+    const signName = useSidereal
+        ? (snap.sun?.siderealZodiac?.signName || snap.sun?.tropicalZodiac?.signName || "")
+        : (snap.sun?.tropicalZodiac?.signName || "");
+    const range = ZODIAC_RANGES.find(z => normalizeName(z.name) === normalizeName(signName));
+    const dateRangeLabel = range
+        ? (useSidereal ? range.sidereal : range.tropical)
+        : "";
+
+    // Correspondance avec constellations.json
+    const matchedConst = constellations.find(c =>
+        normalizeName(c.name) === normalizeName(signName)
+    );
+    const needleColor = matchedConst
+        ? (ELEMENT_COLORS[normalizeName(matchedConst.element)] || "#ffd166")
+        : "#ffd166";
+
+    // Création du calque SVG
+    const g = document.createElementNS(NS, "g");
+    g.setAttribute("id", "solar-horizon-needle-layer");
+    g.setAttribute("pointer-events", "none");
+
+    // 1. Ligne d'horizon solaire (axe principal + ombre douce)
+    const line = document.createElementNS(NS, "line");
+    line.setAttribute("x1", x1.toFixed(1));
+    line.setAttribute("y1", y1.toFixed(1));
+    line.setAttribute("x2", x2.toFixed(1));
+    line.setAttribute("y2", y2.toFixed(1));
+    line.setAttribute("stroke", needleColor);
+    line.setAttribute("stroke-width", "2.4");
+    line.setAttribute("stroke-dasharray", "6 4");
+    line.setAttribute("stroke-linecap", "round");
+    line.setAttribute("opacity", "0.92");
+    g.appendChild(line);
+
+    // 2. Point solaire lumineux à l'extrémité
+    const halo = document.createElementNS(NS, "circle");
+    halo.setAttribute("cx", x2.toFixed(1));
+    halo.setAttribute("cy", y2.toFixed(1));
+    halo.setAttribute("r", "11");
+    halo.setAttribute("fill", needleColor);
+    halo.setAttribute("opacity", "0.22");
+    g.appendChild(halo);
+
+    const tip = document.createElementNS(NS, "circle");
+    tip.setAttribute("cx", x2.toFixed(1));
+    tip.setAttribute("cy", y2.toFixed(1));
+    tip.setAttribute("r", "5.5");
+    tip.setAttribute("fill", needleColor);
+    tip.setAttribute("stroke", "#0a0e17");
+    tip.setAttribute("stroke-width", "1.5");
+    g.appendChild(tip);
+
+    // 3. Pastille de texte (Signe / Constellation + dates début–fin)
+    const labelText = `☀ ${signName}${dateRangeLabel ? ` • ${dateRangeLabel}` : ""}`;
+    const labelX = cx + Math.cos(rad) * (outerR - 38);
+    const labelY = cy + Math.sin(rad) * (outerR - 38);
+
+    const text = document.createElementNS(NS, "text");
+    text.setAttribute("x", labelX.toFixed(1));
+    text.setAttribute("y", labelY.toFixed(1));
+    text.setAttribute("text-anchor", "middle");
+    text.setAttribute("dominant-baseline", "middle");
+    text.setAttribute("fill", "#f4f6f9");
+    text.setAttribute("font-size", "11");
+    text.setAttribute("font-weight", "700");
+    text.setAttribute("paint-order", "stroke");
+    text.setAttribute("stroke", "rgba(10, 14, 23, 0.92)");
+    text.setAttribute("stroke-width", "4");
+    text.textContent = labelText;
+    g.appendChild(text);
+
+    // 4. Info-bulle complète au survol
+    const title = document.createElementNS(NS, "title");
+    title.textContent = `Aiguille solaire — ${signName} (${dateRangeLabel}) • ${lonDeg.toFixed(1)}° ${useSidereal ? "Sidéral" : "Tropical"} • ${currentDate.toLocaleDateString("fr-FR")}`;
+    g.appendChild(title);
+
+    svg.appendChild(g);
+}
+
         function applyFilters() {
             const svg = document.getElementById("cosmic-wheel-svg");
             if (!svg) return;
@@ -499,8 +898,6 @@
             svg.querySelectorAll("[data-element], [data-scale], path, circle, line, text").forEach(el => {
                 el.classList.remove("svg-dimmed", "svg-highlighted");
             });
-
-            if (activeElementFilter === "all" && !activeScaleFilter) return;
 
             if (activeElementFilter !== "all") {
                 svg.querySelectorAll("[data-element]").forEach(el => {
@@ -515,6 +912,8 @@
                     g.classList.add(match ? "svg-highlighted" : "svg-dimmed");
                 });
             }
+
+            updateInspector();
         }
 
         function renderAll(currentDate) {
@@ -538,11 +937,16 @@
                 currentDate,
                 { planetsKB, constellations }
             );
+            renderSolarHorizonNeedle(
+    document.getElementById("cosmic-wheel-svg"),
+    snap,
+    currentDate
+);
             renderTimeline(document.getElementById("timeline-svg"), TIMELINE_EVENTS, currentDate);
+            updateHorizonDates(snap);
             applyFilters();
         }
 
-        // Initialisation du contrôleur timeline.js (lecture seconde par seconde)
         const timeline = new TimelineController({
             initialDate: new Date(),
             speed: 1,
@@ -558,7 +962,6 @@
             scrubber: "#tl-scrubber"
         });
 
-        // Filtres par élément
         document.querySelectorAll(".wheel-filter-btn").forEach(btn => {
             btn.addEventListener("click", () => {
                 document.querySelectorAll(".wheel-filter-btn").forEach(b => b.classList.remove("active"));
@@ -570,7 +973,6 @@
             });
         });
 
-        // Filtres par échelle
         scalesList.addEventListener("click", (e) => {
             const btn = e.target.closest(".scale-btn");
             if (!btn) return;
@@ -585,7 +987,6 @@
             applyFilters();
         });
 
-        // Référentiel
         document.querySelectorAll(".ref-btn").forEach(btn => {
             btn.addEventListener("click", () => {
                 document.querySelectorAll(".ref-btn").forEach(b => b.classList.remove("active"));
@@ -595,7 +996,6 @@
             });
         });
 
-        // Décalages rapides (-1j / +1j) via timeline.js
         document.querySelectorAll("[data-shift]").forEach(btn => {
             btn.addEventListener("click", () => {
                 timeline.shiftSeconds(Number(btn.dataset.shift) * 3600);
