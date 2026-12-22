@@ -336,7 +336,10 @@
                 <a href="kb.html" class="back-link">Savoirs</a>
                 <a href="stats.html" class="back-link">Stats</a>
             </div>
-            <span id="lab-ayanamsa" class="badge-mini">Ayanamsa : --</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <span id="lab-season-badge" class="badge-mini">Saison : É1</span>
+                <span id="lab-ayanamsa" class="badge-mini">Ayanamsa : --</span>
+            </div>
         </nav>
 
         <header class="lab-header">
@@ -358,6 +361,7 @@
                     <span class="legend-item"><i class="legend-swatch" style="background:#ffd166;"></i>Horizon Solaire</span>
                     <span class="legend-item"><i class="legend-swatch" style="background:#90e0ef;"></i>Horizon Lunaire</span>
                     <span class="legend-item"><i class="legend-swatch" style="background:#ff4d6d;"></i>Signe ciblé</span>
+                    <span class="legend-item"><i class="legend-swatch" style="background:#4ea8de;"></i>Arcs saisons (É1)</span>
                     <span class="legend-item" id="legend-sidereal"><i class="legend-swatch" style="background:#c77dff;"></i>Signes sidéraux (anneau extérieur)</span>
                 </div>
             </article>
@@ -433,6 +437,8 @@
                     <button type="button" class="pill-btn ref-btn active" data-ref="double">Double</button>
                     <button type="button" class="pill-btn ref-btn" data-ref="sideral">Sidéral</button>
                     <button type="button" class="pill-btn ref-btn" data-ref="tropical">Tropical</button>
+                    <select id="tl-season-select" class="tl-select" aria-label="Sauter vers une saison tropicale"></select>
+<select id="tl-constellation-select" class="tl-select" aria-label="Filtrer par constellation (Space/Time)"></select>
                 </div>
                 <div style="display:flex; gap:6px;">
                     <button type="button" class="pill-btn" data-shift="-24">-1j</button>
@@ -461,12 +467,10 @@ const CX = 310;
 const CY = 310;
 const NS = "http://www.w3.org/2000/svg";
 
-// Fuseau d'affichage et clé de jour : le "jour" du bulletin change à minuit LOCAL (et non à minuit UTC)
 const TZ = "Europe/Paris";
 const dayKeyFmt = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" });
-const localDayKey = (date) => dayKeyFmt.format(date); // AAAA-MM-JJ
+const localDayKey = (date) => dayKeyFmt.format(date);
 
-// Contrat avec astro-engine.js : snap.bodies[] (clé "Sun", "Moon"…) + alias snap.sun, snap.mercury…
 function bodyOf(snap, id) {
     const key = String(id).toLowerCase();
     return snap?.bodies?.find(b => b.key.toLowerCase() === key) ?? snap?.[key] ?? null;
@@ -483,16 +487,16 @@ function skyLons(snap, sidereal) {
 }
 const REF_LABELS = { double: "Double", sideral: "Sidéral", tropical: "Tropical" };
 
-// Rayons strictement hiérarchisés (zéro superposition)
 const R = {
-    E5_OUTER: 294,         // Cadre cosmique fixe + HORIZON ▲
-    E4_GALACTIC: 274,      // Anneau galactique + GC
-    ZODIAC_OUTER: 266,     // Bord extérieur des 12 signes
-    ZODIAC_INNER: 226,     // Bord intérieur des 12 signes
-    E3_CONST_OUTER: 218,   // Bord extérieur constellations.json
-    E3_CONST_INNER: 176,   // Bord intérieur constellations.json
-    E2_PLANETS: 146,       // Orbite des planètes (planets.json)
-    E1_CORE: 84            // Noyau central fixe (phase + date + marée)
+    E5_OUTER: 294,
+    E4_GALACTIC: 274,
+    ZODIAC_OUTER: 266,
+    ZODIAC_INNER: 226,
+    SEASON_RING_INNER: 220,
+    E3_CONST_OUTER: 218,
+    E3_CONST_INNER: 176,
+    E2_PLANETS: 146,
+    E1_CORE: 84
 };
 
 const ZODIAC_DATA = [
@@ -544,7 +548,7 @@ const FRAGMENTS = {
     ]
 };
 
-let selectedSignId = "Virgo";
+let selectedSignId = "Capricornus";
 let lastBulletinText = "";
 
 const engine = new AstroEngine();
@@ -556,14 +560,31 @@ try {
     throw err;
 }
 
-// Chargement unifié via loader.js (avec cache)
-const [constellationsData, planetsData, echelleData] = await Promise.all([
+const [constellationsData, planetsData, echelleData, saisonsData, moonOrbitData] = await Promise.all([
     loadJSON("./data/kb/constellations.json", { constellations: [] }),
     loadJSON("./data/kb/planets.json", { planets: [] }),
-    loadJSON("./data/kb/echelle.json", { scales: [] })
+    loadJSON("./data/kb/echelle.json", { scales: [] }),
+    loadJSON("./data/kb/saisons.json", { seasons: [], activeSeasonId: "hiver", currentEvent: null }),
+    loadJSON("./data/kb/moon-orbit.json", { phases: [] })
 ]);
 const constellationsKB = Array.isArray(constellationsData?.constellations) ? constellationsData.constellations : [];
 const planetsKB = Array.isArray(planetsData?.planets) ? planetsData.planets : [];
+const seasonsKB = Array.isArray(saisonsData?.seasons) ? saisonsData.seasons : [];
+const moonPhasesKB = Array.isArray(moonOrbitData?.phases) ? moonOrbitData.phases : [];
+
+function getActiveSeason(sunTropicalLonDeg) {
+    if (typeof sunTropicalLonDeg !== "number" || Number.isNaN(sunTropicalLonDeg)) {
+        return seasonsKB.find(s => s.id === saisonsData?.activeSeasonId) || null;
+    }
+    const lon = ((sunTropicalLonDeg % 360) + 360) % 360;
+    return (
+        seasonsKB.find(s => {
+            const start = Number(s.sunLonStart ?? 0);
+            const end = (start + 90) % 360;
+            return start < end ? (lon >= start && lon < end) : (lon >= start || lon < end);
+        }) || seasonsKB.find(s => s.id === saisonsData?.activeSeasonId) || null
+    );
+}
 
 function svgEl(tag, attrs = {}) {
     const el = document.createElementNS(NS, tag);
@@ -590,21 +611,19 @@ function projectStarInSector(star, sectorStartLon) {
     return polarToXY(r, lon);
 }
 
-/**
- * Rendu SVG concentrique sur (310, 310) — zéro superposition
- */
 function renderLabWheel(svg, snap, targetSign, currentDate) {
     if (!svg || !snap) return;
     svg.innerHTML = "";
 
-    const useSidereal = engine.referentialMode === "sideral"; // "double" = lecture tropicale + anneau sidéral
+    const useSidereal = engine.referentialMode === "sideral";
     const { sunLon, moonLon } = skyLons(snap, useSidereal);
+    const sunTropLon = lonOf(bodyOf(snap, "sun"), false);
+    const activeSeason = getActiveSeason(sunTropLon);
 
-    // Rotation unique pour aligner le signe cible en haut (HORIZON ▲)
     const targetMidLon = targetSign.lonStart + 15;
     const wheelRot = -targetMidLon;
 
-    // 1. Échelle É5 (Fixe — cadre cosmique + graduations)
+    // 1. Échelle É5
     const gE5 = svgEl("g", { id: "layer-scale-5" });
     gE5.appendChild(svgEl("circle", { cx: CX, cy: CY, r: R.E5_OUTER, fill: "rgba(10,14,23,0.7)", stroke: "rgba(78,168,222,0.35)", "stroke-width": 1.2 }));
     for (let deg = 0; deg < 360; deg += 30) {
@@ -617,7 +636,7 @@ function renderLabWheel(svg, snap, targetSign, currentDate) {
     gE5.appendChild(horizonTxt);
     svg.appendChild(gE5);
 
-    // 2. Groupe rotatif unique (É4 + 12 signes + É3 constellations + É2 planètes)
+    // 2. Groupe rotatif unique
     const gWheel = svgEl("g", {
         id: "lab-zodiac-wheel",
         transform: `rotate(${wheelRot.toFixed(2)} ${CX} ${CY})`
@@ -626,7 +645,6 @@ function renderLabWheel(svg, snap, targetSign, currentDate) {
     // É4 — Anneau galactique
     gWheel.appendChild(svgEl("circle", { cx: CX, cy: CY, r: R.E4_GALACTIC, fill: "none", stroke: "rgba(199,125,255,0.45)", "stroke-width": 1 }));
 
-    // Mode Double : anneau des 12 signes sidéraux (décalés de l'ayanamsa), lus avec la même aiguille
     if (engine.referentialMode === "double" && typeof snap.ayanamsaDeg === "number") {
         ZODIAC_DATA.forEach(z => {
             const start = z.lonStart + snap.ayanamsaDeg;
@@ -660,7 +678,6 @@ function renderLabWheel(svg, snap, targetSign, currentDate) {
             "stroke-width": isSel ? 1.8 : 0.8
         }));
 
-        // Glyphe du signe
         const gp = polarToXY((R.ZODIAC_INNER + R.ZODIAC_OUTER) / 2, z.lonStart + 15);
         const gt = svgEl("text", {
             x: gp.x.toFixed(1), y: gp.y.toFixed(1),
@@ -671,7 +688,6 @@ function renderLabWheel(svg, snap, targetSign, currentDate) {
         gt.textContent = z.glyph;
         gWheel.appendChild(gt);
 
-        // Constellations.json projetées dans le secteur de 30°
         const c = constellationsKB.find(x => x.id === z.id);
         if (c && Array.isArray(c.stars)) {
             const pts = c.stars.map(s => projectStarInSector(s, z.lonStart));
@@ -691,7 +707,34 @@ function renderLabWheel(svg, snap, targetSign, currentDate) {
         }
     });
 
-    // É2 — Orbite des planètes (planets.json + positions snap)
+    // Option A : Arcs des 4 saisons tropicales (saisons.json) + repères cardinaux 0°/90°/180°/270°
+    seasonsKB.forEach(season => {
+        const start = Number(season.sunLonStart ?? 0);
+        const isCurrent = activeSeason?.id === season.id;
+        const arc = svgEl("path", {
+            d: sectorPath(R.SEASON_RING_INNER, R.ZODIAC_INNER, start, start + 90),
+            fill: season.color || "#4ea8de",
+            "fill-opacity": isCurrent ? 0.88 : 0.24,
+            stroke: isCurrent ? "#ffffff" : "rgba(255,255,255,0.22)",
+            "stroke-width": isCurrent ? 1.4 : 0.6
+        });
+        const title = svgEl("title");
+        title.textContent = `${season.name} (${season.dateStart} – ${season.dateEnd}) · ${season.event} · 0° ${season.cardinalSign}`;
+        arc.appendChild(title);
+        gWheel.appendChild(arc);
+
+        const pIn = polarToXY(R.SEASON_RING_INNER - 4, start);
+        const pOut = polarToXY(R.ZODIAC_OUTER, start);
+        gWheel.appendChild(svgEl("line", {
+            x1: pIn.x.toFixed(1), y1: pIn.y.toFixed(1),
+            x2: pOut.x.toFixed(1), y2: pOut.y.toFixed(1),
+            stroke: isCurrent ? "#ffd166" : "rgba(255,255,255,0.35)",
+            "stroke-width": isCurrent ? 1.5 : 0.8,
+            "stroke-dasharray": "3 3"
+        }));
+    });
+
+    // É2 — Orbite des planètes
     gWheel.appendChild(svgEl("circle", { cx: CX, cy: CY, r: R.E2_PLANETS, fill: "none", stroke: "rgba(238,155,0,0.35)", "stroke-dasharray": "4 4", "stroke-width": 1 }));
     planetsKB.forEach(pInfo => {
         const body = bodyOf(snap, pInfo.id);
@@ -712,7 +755,7 @@ function renderLabWheel(svg, snap, targetSign, currentDate) {
 
     svg.appendChild(gWheel);
 
-    // 3. Aiguilles d'horizon (dans le repère fixe aligné sur wheelRot)
+    // 3. Aiguilles d'horizon
     const gNeedles = svgEl("g", { id: "lab-needles-layer", "pointer-events": "none" });
     const drawNeedle = (astroLon, r, color, dash) => {
         if (typeof astroLon !== "number") return;
@@ -733,9 +776,38 @@ function renderLabWheel(svg, snap, targetSign, currentDate) {
     drawNeedle(moonLon, R.E3_CONST_INNER, "#90e0ef", "");
     svg.appendChild(gNeedles);
 
-    // 4. É1 — Noyau central FIXE (hors du groupe rotatif, centré sur 310,310)
+    // 4. É1 — Noyau central fixe
+    // 4. É1 — Noyau central + Anneau de l'orbite lunaire (moon-orbit.json)
     const gCore = svgEl("g", { id: "layer-scale-1" });
-    gCore.appendChild(svgEl("circle", { cx: CX, cy: CY, r: R.E1_CORE, fill: "#0a0e17", stroke: "#52b788", "stroke-width": 1.5 }));
+    gCore.appendChild(svgEl("circle", { cx: CX, cy: CY, r: R.E1_CORE, fill: "#0a0e17", stroke: "none" }));
+
+    // Angle de phase synodique (0° = Nouvelle Lune, 180° = Pleine Lune)
+    const phaseAngle = (typeof sunLon === "number" && typeof moonLon === "number")
+        ? ((moonLon - sunLon + 360) % 360)
+        : 0;
+
+    moonPhasesKB.forEach(ph => {
+        const isCurrent = phaseAngle >= ph.angleStart && phaseAngle < ph.angleEnd;
+        const arc = svgEl("path", {
+            d: sectorPath(R.E1_CORE - 5, R.E1_CORE + 2, ph.angleStart, ph.angleEnd),
+            fill: ph.color || "#52b788",
+            "fill-opacity": isCurrent ? 0.95 : 0.25,
+            stroke: isCurrent ? "#ffffff" : "rgba(82,183,136,0.35)",
+            "stroke-width": isCurrent ? 1.4 : 0.6
+        });
+        const tip = svgEl("title");
+        tip.textContent = `${ph.glyph} ${ph.name} (${ph.illuminationPct}) · ${ph.tideRange}`;
+        arc.appendChild(tip);
+        gCore.appendChild(arc);
+    });
+
+    // Repère de position courante sur l'orbite lunaire
+    const markerPos = polarToXY(R.E1_CORE - 1.5, phaseAngle);
+    gCore.appendChild(svgEl("circle", {
+        cx: markerPos.x.toFixed(1), cy: markerPos.y.toFixed(1), r: 3.5,
+        fill: "#90e0ef", stroke: "#0a0e17", "stroke-width": 1
+    }));
+
     const tPhase = svgEl("text", { x: CX, y: CY - 14, "text-anchor": "middle", fill: "#90e0ef", "font-size": 10.5, "font-weight": 700 });
     tPhase.textContent = snap.phaseName || "Phase";
     const tDate = svgEl("text", { x: CX, y: CY + 4, "text-anchor": "middle", fill: "#f4f6f9", "font-size": 11.5, "font-weight": 700 });
@@ -744,6 +816,7 @@ function renderLabWheel(svg, snap, targetSign, currentDate) {
     tTide.textContent = `Marée ${snap.tidalIndex}/120`;
     gCore.append(tPhase, tDate, tTide);
     svg.appendChild(gCore);
+
 }
 
 function getConstellationMeta(signId) {
@@ -784,7 +857,7 @@ function getAspectInfo(deg) {
 }
 
 function computePrediction(snap, currentDate, targetSign) {
-    const useSidereal = engine.referentialMode === "sideral"; // "double" = lecture tropicale + anneau sidéral
+    const useSidereal = engine.referentialMode === "sideral";
     const { sunLon, moonLon } = skyLons(snap, useSidereal);
 
     const targetLon = targetSign.lonStart + 15;
@@ -855,7 +928,20 @@ function renderAll(currentDate) {
 
     const dateStr = currentDate.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: TZ });
     const timeStr = currentDate.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: TZ });
-    document.getElementById("lab-date-label").textContent = `${dateStr} • ${timeStr} (Bavent)`;
+    const sunTropLon = lonOf(bodyOf(snap, "sun"), false);
+    const activeSeason = getActiveSeason(sunTropLon);
+    const seasonTag = activeSeason
+        ? `${activeSeason.cardinalGlyph || ""} ${activeSeason.name} (${activeSeason.event})`
+        : (saisonsData?.currentEvent?.label || "Solstice d'hiver 2026");
+
+    document.getElementById("lab-date-label").textContent =
+        `${dateStr} • ${timeStr} (Bavent) • ${seasonTag}`;
+    const seasonBadge = document.getElementById("lab-season-badge");
+    if (seasonBadge) {
+        seasonBadge.textContent = activeSeason
+            ? `Saison : ${activeSeason.name} (${activeSeason.sunLonStart}°)`
+            : "Saison : É1";
+    }
     document.getElementById("lab-ayanamsa").textContent = `Ayanamsa : ${snap.ayanamsaDeg.toFixed(2)}°`;
     document.getElementById("lab-ref-badge").textContent = REF_LABELS[engine.referentialMode] || engine.referentialMode;
     const legendSid = document.getElementById("legend-sidereal");
@@ -895,7 +981,15 @@ const timeline = new TimelineController({
     initialDate: new Date(),
     speed: 1,
     minIntervalMs: 500,
-    onTick: (date) => renderAll(date)
+    onTick: (date) => renderAll(date),
+    onSpaceTimeSelect: ({ type, id }) => {
+        if (type === "constellation") {
+            selectedSignId = id;
+            pickerEl.querySelectorAll(".sign-btn").forEach(b => {
+                b.classList.toggle("active", b.dataset.signId === selectedSignId);
+            });
+        }
+    }
 });
 
 bindTimelineControls(timeline, {
@@ -903,8 +997,12 @@ bindTimelineControls(timeline, {
     now: "#tl-now-btn",
     speed: "#tl-speed-select",
     clock: "#tl-clock-label",
-    scrubber: "#tl-scrubber"
+    scrubber: "#tl-scrubber",
+    season: "#tl-season-select",
+    constellation: "#tl-constellation-select",
+    getMode: () => (engine.referentialMode === "sideral" ? "sideral" : "tropical")
 });
+
 
 pickerEl.addEventListener("click", (e) => {
     const btn = e.target.closest(".sign-btn");
@@ -946,7 +1044,6 @@ document.getElementById("copy-bulletin-btn").addEventListener("click", async () 
         btn.textContent = "Échec copie";
     }
 });
-
     </script>
 </body>
 </html>

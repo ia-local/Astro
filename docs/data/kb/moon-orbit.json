@@ -1,0 +1,96 @@
+{
+  "version": "1.0.0",
+  "scaleId": 1,
+  "scaleCode": "É1-LUNE",
+  "referential": "Cycle synodique lunaire (29,53 jours — Angle Soleil–Lune)",
+  "phases": [
+    {
+      "id": "nouvelle-lune",
+      "name": "Nouvelle Lune",
+      "glyph": "🌑",
+      "angleStart": 0,
+      "angleEnd": 45,
+      "illuminationPct": "0 %",
+      "tideRange": "Vives-eaux (90–120)",
+      "color": "#334155",
+      "summary": "Conjonction Soleil–Lune. Énergie d'impulsion, semences et lancement de cycle."
+    },
+    {
+      "id": "premier-croissant",
+      "name": "Premier Croissant",
+      "glyph": "🌒",
+      "angleStart": 45,
+      "angleEnd": 90,
+      "illuminationPct": "1–49 %",
+      "tideRange": "Transition descendante",
+      "color": "#38bdf8",
+      "summary": "Montée de la sève et intention claire. Idéal pour initier et structurer."
+    },
+    {
+      "id": "premier-quartier",
+      "name": "Premier Quartier",
+      "glyph": "🌓",
+      "angleStart": 90,
+      "angleEnd": 135,
+      "illuminationPct": "50 %",
+      "tideRange": "Mortes-eaux (20–50)",
+      "color": "#0ea5e9",
+      "summary": "Quadrature croissante : ajustements, passage à l'action et dépassement des freins."
+    },
+    {
+      "id": "gibbeuse-croissante",
+      "name": "Gibbeuse Croissante",
+      "glyph": "🌔",
+      "angleStart": 135,
+      "angleEnd": 180,
+      "illuminationPct": "51–99 %",
+      "tideRange": "Montée vers vives-eaux",
+      "color": "#52b788",
+      "summary": "Affinement et consolidation avant l'apogée de la Pleine Lune."
+    },
+    {
+      "id": "pleine-lune",
+      "name": "Pleine Lune",
+      "glyph": "🌕",
+      "angleStart": 180,
+      "angleEnd": 225,
+      "illuminationPct": "100 %",
+      "tideRange": "Vives-eaux (90–120)",
+      "color": "#ffd166",
+      "summary": "Opposition Soleil–Lune. Illumination maximale, récolte et mise en lumière."
+    },
+    {
+      "id": "gibbeuse-decroissante",
+      "name": "Gibbeuse Décroissante",
+      "glyph": "🌖",
+      "angleStart": 225,
+      "angleEnd": 270,
+      "illuminationPct": "99–51 %",
+      "tideRange": "Transition descendante",
+      "color": "#f4a261",
+      "summary": "Partage, transmission, tri des acquis et ralentissement progressif."
+    },
+    {
+      "id": "dernier-quartier",
+      "name": "Dernier Quartier",
+      "glyph": "🌗",
+      "angleStart": 270,
+      "angleEnd": 315,
+      "illuminationPct": "50 %",
+      "tideRange": "Mortes-eaux (20–50)",
+      "color": "#c77dff",
+      "summary": "Quadrature décroissante : lâcher-prise, clôture et bilan."
+    },
+    {
+      "id": "dernier-croissant",
+      "name": "Dernier Croissant",
+      "glyph": "🌘",
+      "angleStart": 315,
+      "angleEnd": 360,
+      "illuminationPct": "49–1 %",
+      "tideRange": "Montée vers vives-eaux",
+      "color": "#64748b",
+      "summary": "Repos, régénération et préparation du prochain cycle lunaire."
+    }
+  ]
+}

@@ -8,7 +8,6 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="css/themes.css">
     <style>
-        /* Force le masquage HTML même si style.css applique display: grid */
         [hidden] {
             display: none !important;
         }
@@ -39,6 +38,13 @@
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.08);
             color: var(--text-light);
+        }
+        .kb-meta-banner {
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(78, 168, 222, 0.35);
+            margin-bottom: 10px;
         }
         .kb-split {
             display: flex;
@@ -73,12 +79,12 @@
     <main class="app-container">
         <nav class="top-nav" aria-label="Navigation secondaire">
             <a href="index.html" class="back-link">← Hub AstroHub</a>
-            <a href="stats.html" class="back-link">Statistiques →</a>
+            <a href="observatoire-spatiale.html" class="back-link">Observatoire →</a>
         </nav>
 
         <header class="app-header">
             <h1>Base de Connaissances</h1>
-            <p id="current-date-display">Planètes, 5 Échelles, Constellations &amp; Lexique</p>
+            <p id="current-date-display">Planètes, 5 Échelles, Saisons (É1), Orbite Lune, Constellations &amp; Lexique</p>
         </header>
 
         <!-- Onglets -->
@@ -88,6 +94,12 @@
             </button>
             <button type="button" class="filter-btn" role="tab" aria-selected="false" data-tab="scales">
                 5 Échelles
+            </button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-tab="seasons">
+                Saisons (É1)
+            </button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-tab="moonOrbit">
+                Orbite Lune
             </button>
             <button type="button" class="filter-btn" role="tab" aria-selected="false" data-tab="constellations">
                 Constellations
@@ -102,23 +114,17 @@
             type="search"
             id="kb-search"
             class="kb-search"
-            placeholder="Rechercher (ex : Lune, précession, Orion, trigone...)"
+            placeholder="Rechercher (ex : Lune, solstice, Capricorne, gibbeuse, Hamal, trigone...)"
             aria-label="Rechercher dans la base de connaissances"
         >
 
-        <!-- Contenu Planètes -->
         <section id="tab-planets" class="horoscope-grid" aria-label="Influence physique et symbolique des planètes"></section>
-
-        <!-- Contenu 5 Échelles -->
         <section id="tab-scales" class="horoscope-grid" aria-label="Les 5 échelles de lecture" hidden></section>
-
-        <!-- Contenu Constellations -->
+        <section id="tab-seasons" class="horoscope-grid" aria-label="Saisons tropicales (É1)" hidden></section>
+        <section id="tab-moonOrbit" class="horoscope-grid" aria-label="Phases de l'orbite lunaire" hidden></section>
         <section id="tab-constellations" class="horoscope-grid" aria-label="Constellations" hidden></section>
-
-        <!-- Contenu Glossaire -->
         <section id="tab-glossary" class="horoscope-grid" aria-label="Glossaire astronomique et astrologique" hidden></section>
 
-        <!-- État vide -->
         <div id="kb-empty" class="empty-state" hidden>
             <p>Aucun résultat ne correspond à votre recherche.</p>
         </div>
@@ -134,6 +140,10 @@
             query: "",
             planets: [],
             scales: [],
+            seasons: [],
+            activeSeasonId: "hiver",
+            currentEvent: null,
+            moonPhases: [],
             constellations: [],
             terms: []
         };
@@ -141,12 +151,21 @@
         const sections = {
             planets: document.getElementById("tab-planets"),
             scales: document.getElementById("tab-scales"),
+            seasons: document.getElementById("tab-seasons"),
+            moonOrbit: document.getElementById("tab-moonOrbit"),
             constellations: document.getElementById("tab-constellations"),
             glossary: document.getElementById("tab-glossary")
         };
         const emptyEl = document.getElementById("kb-empty");
         const searchEl = document.getElementById("kb-search");
         const filterBar = document.querySelector(".element-filters");
+
+        const ELEMENT_COLORS = {
+            feu: "#ff4d6d",
+            terre: "#52b788",
+            air: "#4ea8de",
+            eau: "#7b2cbf"
+        };
 
         function normalize(str = "") {
             return String(str)
@@ -163,7 +182,6 @@
             const filtered = state.planets.filter(p =>
                 matchQ(`${p.name} ${p.type || ""} ${p.element || ""} ${p.cycle || ""} ${p.physical || ""} ${p.symbolic || ""} ${(p.keywords || []).join(" ")}`, q)
             );
-
             sections.planets.innerHTML = filtered.map(p => `
                 <article class="card">
                     <h3>${p.glyph || "✦"} ${p.name}</h3>
@@ -173,27 +191,12 @@
                         ${p.cycle ? `<span class="kb-pill">${p.cycle}</span>` : ""}
                     </div>
                     <div class="kb-split">
-                        ${p.physical ? `
-                            <div class="kb-block">
-                                <strong>Physique (Astronomie)</strong>
-                                <p style="margin:0;">${p.physical}</p>
-                            </div>
-                        ` : ""}
-                        ${p.symbolic ? `
-                            <div class="kb-block symbolic">
-                                <strong>Symbolique (Astrologie)</strong>
-                                <p style="margin:0;">${p.symbolic}</p>
-                            </div>
-                        ` : ""}
+                        ${p.physical ? `<div class="kb-block"><strong>Physique (Astronomie)</strong><p style="margin:0;">${p.physical}</p></div>` : ""}
+                        ${p.symbolic ? `<div class="kb-block symbolic"><strong>Symbolique (Astrologie)</strong><p style="margin:0;">${p.symbolic}</p></div>` : ""}
                     </div>
-                    ${Array.isArray(p.keywords) && p.keywords.length ? `
-                        <div class="kb-meta" style="margin-top:12px;">
-                            ${p.keywords.map(k => `<span class="kb-pill">#${k}</span>`).join("")}
-                        </div>
-                    ` : ""}
+                    ${Array.isArray(p.keywords) && p.keywords.length ? `<div class="kb-meta" style="margin-top:12px;">${p.keywords.map(k => `<span class="kb-pill">#${k}</span>`).join("")}</div>` : ""}
                 </article>
             `).join("");
-
             return filtered.length;
         }
 
@@ -201,7 +204,6 @@
             const filtered = state.scales.filter(s =>
                 matchQ(`${s.code || ""} ${s.name || ""} ${s.speed || ""} ${s.referential || ""} ${s.scope || ""} ${s.role || ""} ${(s.examples || []).join(" ")}`, q)
             );
-
             sections.scales.innerHTML = filtered.map(s => `
                 <article class="card" style="border-left: 4px solid ${s.color || "#4ea8de"};">
                     <h3>${s.code ? `${s.code} — ` : ""}${s.name}</h3>
@@ -210,86 +212,130 @@
                         ${s.referential ? `<span class="kb-pill">${s.referential}</span>` : ""}
                     </div>
                     <div class="kb-split">
-                        ${s.scope ? `
-                            <div class="kb-block">
-                                <strong>Périmètre</strong>
-                                <p style="margin:0;">${s.scope}</p>
-                            </div>
-                        ` : ""}
-                        ${s.role ? `
-                            <div class="kb-block symbolic">
-                                <strong>Rôle dans AstroHub</strong>
-                                <p style="margin:0;">${s.role}</p>
-                            </div>
-                        ` : ""}
+                        ${s.scope ? `<div class="kb-block"><strong>Périmètre</strong><p style="margin:0;">${s.scope}</p></div>` : ""}
+                        ${s.role ? `<div class="kb-block symbolic"><strong>Rôle dans AstroHub</strong><p style="margin:0;">${s.role}</p></div>` : ""}
                     </div>
-                    ${Array.isArray(s.examples) && s.examples.length ? `
-                        <div class="kb-meta" style="margin-top:12px;">
-                            ${s.examples.map(ex => `<span class="kb-pill">#${ex}</span>`).join("")}
-                        </div>
-                    ` : ""}
+                    ${Array.isArray(s.examples) && s.examples.length ? `<div class="kb-meta" style="margin-top:12px;">${s.examples.map(ex => `<span class="kb-pill">#${ex}</span>`).join("")}</div>` : ""}
                 </article>
             `).join("");
+            return filtered.length;
+        }
+
+        function renderSeasons(q) {
+            const filtered = state.seasons.filter(s =>
+                matchQ(`${s.name} ${s.event} ${s.cardinalSign} ${s.dateStart} ${s.dateEnd} ${(s.signs || []).join(" ")} ${s.summary} ${s.photoperiod}`, q)
+            );
+
+            const banner = state.currentEvent ? `
+                <div class="kb-meta-banner" style="grid-column: 1 / -1; border-left: 4px solid #4ea8de;">
+                    <strong>${state.currentEvent.sunTropicalGlyph || "♑"} ${state.currentEvent.label} (${state.currentEvent.date})</strong>
+                    <p style="margin:4px 0 0; font-size:0.84rem; opacity:0.9;">
+                        Soleil tropical à <strong>${state.currentEvent.sunTropicalLonDeg}° (${state.currentEvent.sunTropicalSign})</strong> — ${state.currentEvent.note || ""}
+                    </p>
+                </div>
+            ` : "";
+
+            sections.seasons.innerHTML = banner + filtered.map(s => {
+                const isCurrent = s.id === state.activeSeasonId;
+                return `
+                    <article class="card" style="border-left: 4px solid ${s.color || "#4ea8de"}; ${isCurrent ? "outline: 1px solid #ffd166;" : ""}">
+                        <h3>${s.cardinalGlyph || ""} ${s.name} ${isCurrent ? `<span class="kb-pill" style="color:#ffd166; border:1px solid #ffd166;">En cours</span>` : ""}</h3>
+                        <div class="kb-meta">
+                            <span class="kb-pill">${s.dateStart} – ${s.dateEnd}</span>
+                            <span class="kb-pill">${s.event}</span>
+                            <span class="kb-pill">0° ${s.cardinalSign} (${s.sunLonStart}°)</span>
+                        </div>
+                        <div class="kb-split">
+                            <div class="kb-block"><strong>Photopériode</strong><p style="margin:0;">${s.photoperiod}</p></div>
+                            <div class="kb-block symbolic"><strong>Repère É1</strong><p style="margin:0;">${s.summary}</p></div>
+                        </div>
+                        <div class="kb-meta" style="margin-top:12px;">
+                            ${(s.signs || []).map(sign => `<span class="kb-pill">${sign}</span>`).join("")}
+                        </div>
+                    </article>
+                `;
+            }).join("");
 
             return filtered.length;
         }
 
-const ELEMENT_COLORS = {
-    feu: "#ff4d6d",
-    terre: "#52b788",
-    air: "#4ea8de",
-    eau: "#7b2cbf"
-};
+        function renderMoonOrbit(q) {
+            const filtered = state.moonPhases.filter(ph =>
+                matchQ(`${ph.name} ${ph.illuminationPct || ""} ${ph.tideRange || ""} ${ph.summary || ""}`, q)
+            );
+            sections.moonOrbit.innerHTML = filtered.map(ph => `
+                <article class="card" style="border-left: 4px solid ${ph.color || "#52b788"};">
+                    <h3>${ph.glyph || "☾"} ${ph.name}</h3>
+                    <div class="kb-meta">
+                        <span class="kb-pill">${ph.angleStart}° – ${ph.angleEnd}°</span>
+                        <span class="kb-pill">Illumination : ${ph.illuminationPct || "—"}</span>
+                        <span class="kb-pill">${ph.tideRange || "—"}</span>
+                    </div>
+                    <div class="kb-split">
+                        <div class="kb-block symbolic"><strong>Cycle synodique</strong><p style="margin:0;">${ph.summary || ""}</p></div>
+                    </div>
+                </article>
+            `).join("");
+            return filtered.length;
+        }
 
-function renderConstellations(q) {
-    const filtered = state.constellations.filter(c => {
-        const starsText = (c.stars || []).map(s => s.name).join(" ");
-        return matchQ(`${c.id || ""} ${c.name || ""} ${c.element || ""} ${starsText}`, q);
-    });
+        function renderConstellations(q) {
+            const filtered = state.constellations.filter(c => {
+                const starsText = (c.stars || []).map(s => `${s.name} ${s.designation || ""} ${s.spectralType || ""}`).join(" ");
+                const dsoText = (c.deepSkyObjects || []).map(d => `${d.id} ${d.name}`).join(" ");
+                return matchQ(`${c.id || ""} ${c.name || ""} ${c.iauAbbreviation || ""} ${c.element || ""} ${starsText} ${dsoText}`, q);
+            });
 
-    sections.constellations.innerHTML = filtered.map(c => {
-        const color = ELEMENT_COLORS[(c.element || "").toLowerCase()] || "#4ea8de";
-        const stars = c.stars || [];
-        const links = c.links || [];
+            sections.constellations.innerHTML = filtered.map(c => {
+                const color = ELEMENT_COLORS[(c.element || "").toLowerCase()] || "#4ea8de";
+                const stars = c.stars || [];
+                const links = c.links || [];
+                const dso = c.deepSkyObjects || [];
 
-        const linesSvg = links.map(([a, b]) => {
-            const s1 = stars[a], s2 = stars[b];
-            if (!s1 || !s2) return "";
-            return `<line x1="${s1.x * 100}" y1="${s1.y * 100}" x2="${s2.x * 100}" y2="${s2.y * 100}" stroke="${color}" stroke-width="1.2" stroke-opacity="0.7"/>`;
-        }).join("");
+                const linesSvg = links.map(link => {
+                    const a = Array.isArray(link) ? link[0] : link.from;
+                    const b = Array.isArray(link) ? link[1] : link.to;
+                    const s1 = stars[a], s2 = stars[b];
+                    if (!s1 || !s2) return "";
+                    return `<line x1="${s1.x * 100}" y1="${s1.y * 100}" x2="${s2.x * 100}" y2="${s2.y * 100}" stroke="${color}" stroke-width="1.2" stroke-opacity="0.7"/>`;
+                }).join("");
 
-        const starsSvg = stars.map(s => {
-            const r = Math.max(1.6, 4.2 - (s.mag || 3) * 0.6);
-            return `<circle cx="${s.x * 100}" cy="${s.y * 100}" r="${r.toFixed(1)}" fill="#f4f6f9"><title>${s.name} (mag ${s.mag})</title></circle>`;
-        }).join("");
+                const starsSvg = stars.map(s => {
+                    const mag = typeof s.magnitudeV === "number" ? s.magnitudeV : (s.mag ?? 3.5);
+                    const r = Math.max(1.6, 4.2 - mag * 0.6);
+                    return `<circle cx="${s.x * 100}" cy="${s.y * 100}" r="${r.toFixed(1)}" fill="#f4f6f9"><title>${s.name} (mag ${mag})</title></circle>`;
+                }).join("");
 
-        return `
-            <article class="card" style="border-left: 4px solid ${color};">
-                <h3>✨ ${c.name} <span style="font-size:0.75rem; opacity:0.65;">(${c.id})</span></h3>
-                <div class="kb-meta">
-                    ${c.element ? `<span class="kb-pill" style="border:1px solid ${color};">${c.element}</span>` : ""}
-                    <span class="kb-pill">${stars.length} étoiles</span>
-                </div>
-                <svg viewBox="0 0 100 100" style="width:100%; max-height:130px; background:rgba(10,14,23,0.65); border-radius:8px; margin:8px 0;" role="img" aria-label="Tracé de la constellation ${c.name}">
-                    ${linesSvg}
-                    ${starsSvg}
-                </svg>
-                <div class="kb-meta">
-                    ${stars.map(s => `<span class="kb-pill">★ ${s.name} (${s.mag})</span>`).join("")}
-                </div>
-            </article>
-        `;
-    }).join("");
+                return `
+                    <article class="card" style="border-left: 4px solid ${color};">
+                        <h3>✨ ${c.name} <span style="font-size:0.75rem; opacity:0.65;">(${c.id})</span></h3>
+                        <div class="kb-meta">
+                            ${c.iauAbbreviation ? `<span class="kb-pill">${c.iauAbbreviation} · ${c.iauGenitive || ""}</span>` : ""}
+                            ${c.element ? `<span class="kb-pill" style="border:1px solid ${color};">${c.element}</span>` : ""}
+                            <span class="kb-pill">${stars.length} étoiles</span>
+                        </div>
+                        <svg viewBox="0 0 100 100" style="width:100%; max-height:130px; background:rgba(10,14,23,0.65); border-radius:8px; margin:8px 0;" role="img" aria-label="Tracé de la constellation ${c.name}">
+                            ${linesSvg}
+                            ${starsSvg}
+                        </svg>
+                        <div class="kb-meta">
+                            ${stars.map(s => {
+                                const mag = typeof s.magnitudeV === "number" ? s.magnitudeV : (s.mag ?? 3.5);
+                                return `<span class="kb-pill">★ ${s.name} (${mag})</span>`;
+                            }).join("")}
+                        </div>
+                        ${dso.length ? `<div class="kb-meta" style="margin-top:6px;">${dso.map(d => `<span class="kb-pill" style="color:#ffd166;">◈ ${d.id} · ${d.name}</span>`).join("")}</div>` : ""}
+                    </article>
+                `;
+            }).join("");
 
-    return filtered.length;
-}
-
+            return filtered.length;
+        }
 
         function renderGlossary(q) {
             const filtered = state.terms.filter(t =>
                 matchQ(`${t.term || ""} ${t.category || ""} ${t.definition || ""}`, q)
             );
-
             sections.glossary.innerHTML = filtered.map(t => `
                 <article class="card">
                     ${t.category ? `<span class="sign-badge">${t.category}</span>` : ""}
@@ -297,7 +343,6 @@ function renderConstellations(q) {
                     <p style="margin:0;">${t.definition}</p>
                 </article>
             `).join("");
-
             return filtered.length;
         }
 
@@ -310,6 +355,8 @@ function renderConstellations(q) {
             let count = 0;
             if (state.tab === "planets") count = renderPlanets(q);
             else if (state.tab === "scales") count = renderScales(q);
+            else if (state.tab === "seasons") count = renderSeasons(q);
+            else if (state.tab === "moonOrbit") count = renderMoonOrbit(q);
             else if (state.tab === "constellations") count = renderConstellations(q);
             else if (state.tab === "glossary") count = renderGlossary(q);
 
@@ -328,27 +375,31 @@ function renderConstellations(q) {
         }
 
         async function initKB() {
-            const [pData, eData, cData, gData] = await Promise.all([
+            const [pData, eData, sData, mData, cData, gData] = await Promise.all([
                 safeFetchJSON("./data/kb/planets.json", { planets: [] }),
                 safeFetchJSON("./data/kb/echelle.json", { scales: [] }),
+                safeFetchJSON("./data/kb/saisons.json", { seasons: [], activeSeasonId: "hiver", currentEvent: null }),
+                safeFetchJSON("./data/kb/moon-orbit.json", { phases: [] }),
                 safeFetchJSON("./data/kb/constellations.json", { constellations: [] }),
                 safeFetchJSON("./data/kb/glossary.json", { terms: [] })
             ]);
 
             state.planets = Array.isArray(pData) ? pData : (pData.planets || []);
             state.scales = Array.isArray(eData) ? eData : (eData.scales || eData.echelles || []);
+            state.seasons = Array.isArray(sData) ? sData : (sData.seasons || []);
+            state.activeSeasonId = sData?.activeSeasonId || "hiver";
+            state.currentEvent = sData?.currentEvent || null;
+            state.moonPhases = Array.isArray(mData) ? mData : (mData.phases || []);
             state.constellations = Array.isArray(cData) ? cData : (cData.constellations || []);
             state.terms = Array.isArray(gData) ? gData : (gData.terms || gData.glossary || []);
 
             updateView();
         }
 
-        // Délégation d'événement fiable sur la barre d'onglets
         if (filterBar) {
             filterBar.addEventListener("click", (e) => {
                 const btn = e.target.closest(".filter-btn");
                 if (!btn) return;
-
                 const targetTab = btn.dataset.tab || btn.dataset.kbFilter;
                 if (!targetTab || !sections[targetTab]) return;
 

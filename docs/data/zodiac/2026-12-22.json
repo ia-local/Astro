@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-22",
+  "formattedDate": "Mardi 22 Décembre 2026",
+  "signs": {
+    "belier": {
+      "imageUrl": "images/zodiac-belier-2026-12-22.png",
+      "transit": "Élan vif au lendemain du solstice d'hiver, invitant à cadrer l'impulsion.",
+      "love": "Franchise directe et désir d'échanges vivants sans détours.",
+      "projects": "Lancement rapide d'une initiative à condition de valider le périmètre.",
+      "activities": "Format court et dynamique : fractionné ou sprint maîtrisé.",
+      "intimacy": "Étincelle spontanée et complicité immédiate."
+    },
+    "taureau": {
+      "imageUrl": "images/zodiac-taureau-2026-12-22.png",
+      "transit": "Stabilité terrestre renforcée par la lumière montante de fin décembre.",
+      "love": "Besoin de gestes fiables, de constance et de silence apaisant.",
+      "projects": "Consolidation durable, budgétisation et sécurisation de l'existant.",
+      "activities": "Marche lente au grand air et travail de posture.",
+      "intimacy": "Chaleur tactile, confort et sécurité affective."
+    },
+    "gemeaux": {
+      "imageUrl": "images/zodiac-gemeaux-2026-12-22.png",
+      "transit": "Clarté mercurienne et agilité mentale au service d'une idée nette.",
+      "love": "Dialogue léger, humour et curiosité partagée.",
+      "projects": "Synthèse rapide, veille ciblée et structuration de notes.",
+      "activities": "Déplacements actifs et mobilité articulaire.",
+      "intimacy": "Jeu intellectuel et proximité sans lourdeur."
+    },
+    "cancer": {
+      "imageUrl": "images/zodiac-cancer-2026-12-22.png",
+      "transit": "Sensibilité protectrice et mémoire émotionnelle mises en relief.",
+      "love": "Écoute douce et besoin de réciprocité sincère.",
+      "projects": "Tri du cadre de travail et organisation des ressources.",
+      "activities": "Souplesse, respiration profonde ou récupération active.",
+      "intimacy": "Cocon rassurant et déconnexion progressive."
+    },
+    "lion": {
+      "imageUrl": "images/zodiac-lion-2026-12-22.png",
+      "transit": "Rayonnement sobre et assurance tranquille après le solstice.",
+      "love": "Générosité assumée et reconnaissance mutuelle.",
+      "projects": "Clarification du cap et mise en valeur d'un livrable clé.",
+      "activities": "Cardio rythmée avec temps de retour au calme.",
+      "intimacy": "Présence lumineuse et chaleur partagée."
+    },
+    "vierge": {
+      "imageUrl": "images/zodiac-vierge-2026-12-22.png",
+      "transit": "Précision analytique et sens du réel particulièrement affûtés.",
+      "love": "Attentions concrètes et parole tenue.",
+      "projects": "Architecture technique, revue de tests et réduction de dette.",
+      "activities": "Gainage profond, proprioception et régularité.",
+      "intimacy": "Calme réparateur et simplicité choisie."
+    },
+    "balance": {
+      "imageUrl": "images/zodiac-balance-2026-12-22.png",
+      "transit": "Recherche d'équilibre entre rythme intérieur et exigences extérieures.",
+      "love": "Compromis élégant et courtoisie vivante.",
+      "projects": "Arbitrage clair, harmonisation d'équipe et relecture.",
+      "activities": "Étirements fluides ou mouvement harmonieux.",
+      "intimacy": "Esthétique soignée et douceur réciproque."
+    },
+    "scorpion": {
+      "imageUrl": "images/zodiac-scorpion-2026-12-22.png",
+      "transit": "Profondeur stratégique et lecture fine des dynamiques cachées.",
+      "love": "Vérité sans détour et intensité maîtrisée.",
+      "projects": "Diagnostic de fond, sécurisation et tri radical.",
+      "activities": "Renforcement ciblé et décharge nerveuse propre.",
+      "intimacy": "Magnétisme calme et confiance profonde."
+    },
+    "sagittaire": {
+      "imageUrl": "images/zodiac-sagittaire-2026-12-22.png",
+      "transit": "Horizon élargi qui prolonge l'élan vers un cycle plus vaste.",
+      "love": "Optimisme mobile et goût de la découverte.",
+      "projects": "Cadrage stratégique, documentation et prospective.",
+      "activities": "Sortie longue en plein air ou randonnée vive.",
+      "intimacy": "Liberté assumée et complicité franche."
+    },
+    "capricorne": {
+      "imageUrl": "images/zodiac-capricorne-2026-12-22.png",
+      "transit": "Saison solaire active : gravité posée, endurance et responsabilité.",
+      "love": "Loyauté silencieuse et engagements tenus.",
+      "projects": "Structuration à long terme, jalons et gouvernance.",
+      "activities": "Endurance régulière et discipline posturale.",
+      "intimacy": "Sérénité dense et ancrage partagé."
+    },
+    "verseau": {
+      "imageUrl": "images/zodiac-verseau-2026-12-22.png",
+      "transit": "Intuition systémique et détachement lucide face au bruit ambiant.",
+      "love": "Amitié électrisante et respect des espaces individuels.",
+      "projects": "Prototypage, automatisation et échanges transverses.",
+      "activities": "Rythme libre et alternance focus/pause.",
+      "intimacy": "Échanges inspirants et respiration commune."
+    },
+    "poissons": {
+      "imageUrl": "images/zodiac-poissons-2026-12-22.png",
+      "transit": "Réceptivité poétique et perméabilité fine aux nuances du jour.",
+      "love": "Tendresse fluide et intuition partagée.",
+      "projects": "Création sensible, narration et affinage esthétique.",
+      "activities": "Mobilité douce et relâchement musculaire.",
+      "intimacy": "Rêverie partagée et apaisement nocturne."
+    }
+  }
+}

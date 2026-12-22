@@ -1,0 +1,78 @@
+{
+  "version": "1.0.0",
+  "scaleId": 1,
+  "scaleCode": "É1",
+  "updatedAt": "2026-12-21",
+  "referential": "Tropical (Saisons astronomiques — Hémisphère Nord)",
+  "activeSeasonId": "hiver",
+  "currentEvent": {
+    "date": "2026-12-21",
+    "label": "Solstice d'hiver 2026",
+    "sunTropicalLonDeg": 270,
+    "sunTropicalSign": "Capricorne",
+    "sunTropicalGlyph": "♑",
+    "note": "Jour le plus court et nuit la plus longue dans l'hémisphère Nord. Entrée tropicale du Soleil en Capricorne (0°), alors qu'en sidéral il transite le Sagittaire."
+  },
+  "seasons": [
+    {
+      "id": "printemps",
+      "name": "Printemps",
+      "event": "Équinoxe de printemps",
+      "dateStart": "20 mars",
+      "dateEnd": "20 juin",
+      "sunLonStart": 0,
+      "cardinalSign": "Bélier",
+      "cardinalGlyph": "♈",
+      "signs": ["Bélier", "Taureau", "Gémeaux"],
+      "elementDominant": "Feu / Terre / Air",
+      "color": "#52b788",
+      "photoperiod": "Égalité jour/nuit puis jours croissants",
+      "summary": "Reprise de la sève, impulsion cardinale du Bélier à 0° de longitude écliptique tropicale."
+    },
+    {
+      "id": "ete",
+      "name": "Été",
+      "event": "Solstice d'été",
+      "dateStart": "21 juin",
+      "dateEnd": "21 septembre",
+      "sunLonStart": 90,
+      "cardinalSign": "Cancer",
+      "cardinalGlyph": "♋",
+      "signs": ["Cancer", "Lion", "Vierge"],
+      "elementDominant": "Eau / Feu / Terre",
+      "color": "#ffd166",
+      "photoperiod": "Jour le plus long puis décroissance lente",
+      "summary": "Zénith solaire dans l'hémisphère Nord, maturité et rayonnement maximum."
+    },
+    {
+      "id": "automne",
+      "name": "Automne",
+      "event": "Équinoxe d'automne",
+      "dateStart": "22 septembre",
+      "dateEnd": "20 décembre",
+      "sunLonStart": 180,
+      "cardinalSign": "Balance",
+      "cardinalGlyph": "♎",
+      "signs": ["Balance", "Scorpion", "Sagittaire"],
+      "elementDominant": "Air / Eau / Feu",
+      "color": "#f4a261",
+      "photoperiod": "Égalité jour/nuit puis nuits croissantes",
+      "summary": "Phase de récolte, de tri et de recentrage intérieur vers la fin d'année."
+    },
+    {
+      "id": "hiver",
+      "name": "Hiver",
+      "event": "Solstice d'hiver",
+      "dateStart": "21 décembre",
+      "dateEnd": "19 mars",
+      "sunLonStart": 270,
+      "cardinalSign": "Capricorne",
+      "cardinalGlyph": "♑",
+      "signs": ["Capricorne", "Verseau", "Poissons"],
+      "elementDominant": "Terre / Air / Eau",
+      "color": "#4ea8de",
+      "photoperiod": "Jour le plus court (21 déc.) puis remontée progressive de la lumière",
+      "summary": "Point de bascule solaire à 270° : ancrage, structure (Capricorne) et retour progressif de la photopériode."
+    }
+  ]
+}

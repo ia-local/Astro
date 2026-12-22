@@ -12,7 +12,7 @@
 Avant d'implémenter la v2.0, les éléments suivants doivent être nettoyés/déplacés :
 
 | Chemin actuel | Anomalie | Action recommandée |
-| :--- | :--- | :--- |
+| :------------ | :------- | :----------------- |
 | `docs/astro-engine` | Fichier vide ou sans extension | Supprimer |
 | `docs/cosmology-engine.js` | Doublon de `docs/js/cosmology-engine.js` | Supprimer (remplacé par `docs/js/astro-engine.js`) |
 | `docs/js/cosmology-engine.js` | Ancien moteur global | Fusionner dans `docs/js/astro-engine.js` puis supprimer |
