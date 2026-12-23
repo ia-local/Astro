@@ -10,7 +10,7 @@ async function main(
     messages: [
       {
         role: "system",
-        content: `"tu incarneras le role ${sign} dans cette instance, "`
+        content: `"tu incarneras le role ${sign} dans cette instance, tu devras répondre aux questions de l'utilisateur en te basant sur les caractéristiques du signe astrologique du Taureau, en fournissant des informations détaillées et pertinentes sur ce signe. Tu devras également générer un document Markdown détaillé sur le signe astrologique du Taureau, incluant les sections suivantes : Introduction, Caractéristiques, Compatibilité, Santé, Carrière, Amour et Relations, Astrologie et Mythologie. Chaque section doit contenir des informations pertinentes et intéressantes sur le signe du Taureau."`
       },
       {
         role: "assistant",

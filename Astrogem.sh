@@ -140,7 +140,7 @@ case "$MODE" in
     print_line "PROFIL : MICKAEL (L'ANCRE)" "$FG_CYAN"
     print_line "NAISS. : 17/09/1987 21h10 | Cherbourg-Octeville" "$FG_MINT"
     print_line "SOLEIL : Vierge (Terre) | ASC : Taureau (Terre)" "$FG_MINT"
-    print_line "FICHIER: data-mickael/${DATE_KEY}.json" "$FG_SLATE"
+    print_line "FICHIER: docs/data-mickael/${DATE_KEY}.json" "$FG_SLATE"
     printf "${BG_TERM}${FG_MINT}%s${RESET}\n" "$SUB"
     print_line "FOCUS  : Ancrage, rigueur du code, stabilite." "$FG_CYAN"
     ;;
@@ -148,19 +148,19 @@ case "$MODE" in
     print_line "PROFIL : SANDRA (LA VOILE)" "$FG_CYAN"
     print_line "NAISS. : 27/03/1977 09h10 | Mantes-la-Jolie" "$FG_MINT"
     print_line "SOLEIL : Belier (Feu) | ASC : Gemeaux (Air)" "$FG_MINT"
-    print_line "FICHIER: data-sandra/${DATE_KEY}.json" "$FG_SLATE"
+    print_line "FICHIER: docs/data-sandra/${DATE_KEY}.json" "$FG_SLATE"
     printf "${BG_TERM}${FG_MINT}%s${RESET}\n" "$SUB"
     print_line "FOCUS  : Elan vital, creativite, fluidite." "$FG_CYAN"
     ;;
   couple)
     print_line "SYNASTRIE : LE DUO (L'ANCRE & LA VOILE)" "$FG_CYAN"
     print_line "PONT   : Passerelle de Mercure [ACTIVE]" "$FG_MINT"
-    print_line "FICHIER: data/${DATE_KEY}.json" "$FG_SLATE"
+    print_line "FICHIER: docs/data/${DATE_KEY}.json" "$FG_SLATE"
     printf "${BG_TERM}${FG_MINT}%s${RESET}\n" "$SUB"
     print_line "FOCUS  : Equilibre lenteur vs rapidite." "$FG_CYAN"
     ;;
   echelles)
-    print_line "5 ECHELLES COSMIQUES (data/kb/echelle.json)" "$FG_CYAN"
+    print_line "5 ECHELLES COSMIQUES (docs/data/kb/echelle.json)" "$FG_CYAN"
     printf "${BG_TERM}${FG_MINT}%s${RESET}\n" "$SUB"
     print_line "[E5] Univers & Cosmos" "$FG_MINT"
     print_line "[E4] Galactique (Centre Galactique GC)" "$FG_MINT"
@@ -172,14 +172,14 @@ case "$MODE" in
     SIGN_UP="$(echo "$SIGN" | tr '[:lower:]' '[:upper:]')"
     print_line "HOROSCOPE ZODIACAL : ${SIGN_UP}" "$FG_CYAN"
     print_line "DATE   : ${DATE_KEY} (Sideral Lahiri / Tropical)" "$FG_MINT"
-    print_line "CIBLE  : data/zodiac/${DATE_KEY}.json" "$FG_SLATE"
+    print_line "CIBLE  : docs/data/zodiac/${DATE_KEY}.json" "$FG_SLATE"
     printf "${BG_TERM}${FG_MINT}%s${RESET}\n" "$SUB"
     print_line "SECTIONS: Ciel | Amour | Projets | Sport | Intim." "$FG_MINT"
     ;;
 esac
 
 # Vérification rapide de la présence des fichiers JSON locaux
-if [[ -f "${ASTRO_DIR}/data/kb/echelle.json" ]]; then
+if [[ -f "${ASTRO_DIR}/docs/data/kb/echelle.json" ]]; then
   print_line "KB CHECK : echelle.json [OK]" "$FG_CYAN"
 else
   print_line "KB CHECK : echelle.json [OFFLINE / NON MONTE]" "$FG_SLATE"
