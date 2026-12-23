@@ -79,6 +79,127 @@
             gap: 8px;
             flex-wrap: wrap;
         }
+
+        /* --- Grilles visuelles & Pagination (Constellations & Zodiac) --- */
+        .kb-gallery-panel {
+            margin-bottom: 18px;
+        }
+        .kb-gallery-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .kb-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 12px;
+        }
+        .kb-tile {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: var(--text-light);
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--glass-bg, rgba(20, 27, 45, 0.78));
+            border: 1px solid var(--glass-border, rgba(244, 246, 249, 0.14));
+            cursor: pointer;
+            text-align: left;
+            padding: 0;
+            font: inherit;
+            transition: transform 0.18s ease, border-color 0.18s ease;
+        }
+        .kb-tile:hover,
+        .kb-tile.active {
+            transform: translateY(-2px);
+            border-color: var(--tile-accent, #ffd166);
+        }
+        .kb-tile.active {
+            box-shadow: 0 0 0 1px var(--tile-accent, #ffd166);
+        }
+        .kb-tile-media {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background: rgba(10, 14, 23, 0.85);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .kb-tile-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .kb-tile-media svg.const-mini-svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .kb-tile-emoji {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            background: rgba(10, 14, 23, 0.84);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(4px);
+        }
+        .kb-tile-body {
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .kb-tile-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .kb-tile-sub {
+            font-size: 0.78rem;
+            opacity: 0.75;
+        }
+        .kb-pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 14px 0 4px;
+        }
+        .kb-page-btn {
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(20, 27, 45, 0.78);
+            color: var(--text-light);
+            font-size: 0.84rem;
+            cursor: pointer;
+        }
+        .kb-page-btn.active {
+            border-color: #ffd166;
+            color: #ffd166;
+            font-weight: 600;
+        }
+        .kb-page-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        .kb-reset-btn {
+            padding: 5px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 209, 102, 0.45);
+            background: rgba(255, 209, 102, 0.1);
+            color: #ffd166;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
     </style>
 </head>
 <body data-theme="duo">
@@ -144,12 +265,33 @@
         <section aria-label="Phases de l'orbite lunaire">
             <div id="kb-moon-orbit-list" class="horoscope-grid"></div>
         </section>
+
+        <!-- Section Constellations avec grille SVG + pagination -->
         <section aria-label="Constellations">
+            <div id="const-gallery-panel" class="kb-gallery-panel" hidden>
+                <div class="kb-gallery-toolbar">
+                    <span style="font-size:0.85rem; opacity:0.8;">Cartographie des constellations — cliquez pour isoler une fiche</span>
+                    <button type="button" id="const-reset-btn" class="kb-reset-btn" hidden>← Afficher toutes les constellations</button>
+                </div>
+                <div id="const-gallery-grid" class="kb-gallery-grid"></div>
+                <nav id="const-pagination" class="kb-pagination" aria-label="Pagination des constellations"></nav>
+            </div>
             <div id="kb-constellations-list" class="horoscope-grid"></div>
         </section>
+
+        <!-- Section Zodiac & Horoscope avec grille image + pagination -->
         <section aria-label="Fiches complètes des 12 signes">
+            <div id="zodiac-gallery-panel" class="kb-gallery-panel" hidden>
+                <div class="kb-gallery-toolbar">
+                    <span style="font-size:0.85rem; opacity:0.8;">Signes du zodiaque — cliquez pour isoler la fiche</span>
+                    <button type="button" id="zodiac-reset-btn" class="kb-reset-btn" hidden>← Afficher tous les signes</button>
+                </div>
+                <div id="zodiac-gallery-grid" class="kb-gallery-grid"></div>
+                <nav id="zodiac-pagination" class="kb-pagination" aria-label="Pagination des signes du zodiaque"></nav>
+            </div>
             <div id="kb-horoscope-list" class="horoscope-grid"></div>
         </section>
+
         <section aria-label="Glossaire astronomique et astrologique">
             <div id="kb-glossary-list" class="horoscope-grid"></div>
         </section>
@@ -162,6 +304,436 @@
     <script type="module">
         import { initKB } from "./js/kb.js";
         initKB();
+
+        const ELEMENT_COLORS = {
+            feu: "#ff4d6d",
+            terre: "#52b788",
+            air: "#4ea8de",
+            eau: "#7b2cbf"
+        };
+
+        const SIGN_IMAGES = {
+            belier: "Aries.jpeg",
+            taureau: "Taurus.jpeg",
+            gemeaux: "Gemini.jpeg",
+            cancer: "Cancer.jpeg",
+            lion: "Leo.jpeg",
+            vierge: "Virgo.jpeg",
+            balance: "Libra.jpeg",
+            scorpion: "Scorpius.jpeg",
+            sagittaire: "Sagittarius.jpeg",
+            capricorne: "Capricornus.jpeg",
+            verseau: "Aquarius.jpeg",
+            poissons: "Pisces.jpeg"
+        };
+
+        const PER_PAGE = 6;
+        let activeTab = "all";
+
+        let allSigns = [];
+        let zodiacPage = 1;
+        let selectedSignKey = "";
+
+        let allConstellations = [];
+        let constPage = 1;
+        let selectedConstKey = "";
+
+        function esc(str = "") {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function normalize(str = "") {
+            return String(str)
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+        }
+
+        function getSearchQuery() {
+            return normalize(document.getElementById("kb-search")?.value || "").trim();
+        }
+
+        function getSignImageUrl(sign) {
+            const key = normalize(sign?.id || sign?.name || "");
+            const file = SIGN_IMAGES[key];
+            return file ? `./images/zodiac/${file}` : "";
+        }
+
+        /* --- Masquage / isolation strict par titre ou data-id (évite les faux positifs dans "Compatibilité") --- */
+        function applyCardsFilter(containerId, selectedKey, allowedNames = []) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const cards = Array.from(container.children);
+            if (!cards.length) return;
+
+            const sel = normalize(selectedKey);
+            const allowedSet = new Set(allowedNames.map(n => normalize(n)).filter(Boolean));
+
+            cards.forEach(card => {
+                const cardId = normalize(card.dataset?.id || card.id || "");
+                const heading = card.querySelector("h2, h3, h4, .kb-card-head");
+                const titleText = normalize(heading ? heading.textContent : (card.textContent || "").slice(0, 80));
+
+                if (sel) {
+                    const match = (cardId && cardId === sel) || titleText.includes(sel);
+                    card.style.display = match ? "" : "none";
+                } else if (allowedSet.size) {
+                    const match = Array.from(allowedSet).some(
+                        k => (cardId && cardId === k) || titleText.includes(k)
+                    );
+                    card.style.display = match ? "" : "none";
+                } else {
+                    card.style.display = "";
+                }
+            });
+        }
+
+
+        function resetCardsDisplay(containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            Array.from(container.children).forEach(card => {
+                card.style.display = "";
+            });
+        }
+
+        /* --- Miniature SVG générée depuis constellations.json --- */
+        function buildConstellationSvg(c, accent = "#4ea8de") {
+            // Si le JSON contient déjà un svg brut
+            if (typeof c.svg === "string" && c.svg.includes("<svg")) {
+                return c.svg;
+            }
+
+            const stars = Array.isArray(c.stars)
+                ? c.stars
+                : (Array.isArray(c.etoiles) ? c.etoiles : []);
+            const lines = Array.isArray(c.lines)
+                ? c.lines
+                : (Array.isArray(c.segments) ? c.segments : []);
+
+            const points = stars
+                .map((s, idx) => {
+                    const x = Number(s.x ?? s.ra ?? s.lon ?? NaN);
+                    const y = Number(s.y ?? s.dec ?? s.lat ?? NaN);
+                    if (Number.isNaN(x) || Number.isNaN(y)) return null;
+                    return { id: s.id ?? s.name ?? idx, x, y, r: Number(s.mag ? Math.max(1.2, 4.2 - s.mag * 0.45) : 2.3) };
+                })
+                .filter(Boolean);
+
+            if (!points.length) {
+                const glyph = esc(c.emoji || c.glyph || "✦");
+                return `<svg class="const-mini-svg" viewBox="0 0 160 90" aria-hidden="true">
+                    <defs>
+                        <radialGradient id="cg" cx="50%" cy="50%" r="55%">
+                            <stop offset="0%" stop-color="${esc(accent)}" stop-opacity="0.28"/>
+                            <stop offset="100%" stop-color="#0a0e17" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+                    <rect width="160" height="90" fill="url(#cg)"/>
+                    <circle cx="80" cy="45" r="28" fill="none" stroke="${esc(accent)}" stroke-opacity="0.28" stroke-dasharray="3 3"/>
+                    <text x="80" y="53" text-anchor="middle" fill="#ffd166" font-size="24">${glyph}</text>
+                </svg>`;
+            }
+
+            const xs = points.map(p => p.x);
+            const ys = points.map(p => p.y);
+            const minX = Math.min(...xs), maxX = Math.max(...xs);
+            const minY = Math.min(...ys), maxY = Math.max(...ys);
+            const spanX = maxX - minX || 1;
+            const spanY = maxY - minY || 1;
+
+            const pad = 16;
+            const w = 160, h = 90;
+            const scale = (p) => ({
+                x: pad + ((p.x - minX) / spanX) * (w - pad * 2),
+                y: pad + ((p.y - minY) / spanY) * (h - pad * 2),
+                r: p.r
+            });
+
+            const mapById = new Map();
+            const scaled = points.map(p => {
+                const sp = scale(p);
+                mapById.set(p.id, sp);
+                return sp;
+            });
+
+            let linesSvg = "";
+            if (lines.length) {
+                linesSvg = lines.map(seg => {
+                    const [a, b] = Array.isArray(seg) ? seg : [seg.from, seg.to];
+                    const p1 = mapById.get(a) ?? scaled[a];
+                    const p2 = mapById.get(b) ?? scaled[b];
+                    if (!p1 || !p2) return "";
+                    return `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${esc(accent)}" stroke-width="1.2" stroke-opacity="0.72"/>`;
+                }).join("");
+            } else if (scaled.length > 1) {
+                for (let i = 0; i < scaled.length - 1; i++) {
+                    linesSvg += `<line x1="${scaled[i].x.toFixed(1)}" y1="${scaled[i].y.toFixed(1)}" x2="${scaled[i + 1].x.toFixed(1)}" y2="${scaled[i + 1].y.toFixed(1)}" stroke="${esc(accent)}" stroke-width="1" stroke-opacity="0.55"/>`;
+                }
+            }
+
+            const starsSvg = scaled.map(p =>
+                `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(1)}" fill="#ffd166" />`
+            ).join("");
+
+            return `<svg class="const-mini-svg" viewBox="0 0 ${w} ${h}" aria-hidden="true">${linesSvg}${starsSvg}</svg>`;
+        }
+
+        function renderPagination(container, currentPage, totalPages) {
+            if (totalPages <= 1) {
+                container.innerHTML = "";
+                return;
+            }
+            const pagesHtml = Array.from({ length: totalPages }, (_, i) => {
+                const p = i + 1;
+                return `<button type="button" class="kb-page-btn ${p === currentPage ? "active" : ""}" data-page="${p}" ${p === currentPage ? 'aria-current="page"' : ""}>${p}</button>`;
+            }).join("");
+            container.innerHTML = `
+                <button type="button" class="kb-page-btn" data-page="${currentPage - 1}" ${currentPage <= 1 ? "disabled" : ""}>← Préc.</button>
+                ${pagesHtml}
+                <button type="button" class="kb-page-btn" data-page="${currentPage + 1}" ${currentPage >= totalPages ? "disabled" : ""}>Suiv. →</button>
+            `;
+        }
+
+        /* --- Rendu Constellations --- */
+        function getFilteredConstellations() {
+            const q = getSearchQuery();
+            if (!q) return allConstellations;
+            return allConstellations.filter(c => {
+                const hay = normalize([c.id, c.name, c.nom, c.latin, c.abbreviation, c.emoji, c.glyph, c.season, c.description].join(" "));
+                return hay.includes(q);
+            });
+        }
+
+        function renderConstGallery() {
+            const panel = document.getElementById("const-gallery-panel");
+            const grid = document.getElementById("const-gallery-grid");
+            const pager = document.getElementById("const-pagination");
+            const resetBtn = document.getElementById("const-reset-btn");
+            if (!panel || !grid || !pager) return;
+
+            if (activeTab !== "constellations") {
+                panel.hidden = true;
+                resetCardsDisplay("kb-constellations-list");
+                return;
+            }
+
+            panel.hidden = false;
+            const filtered = getFilteredConstellations();
+            const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+            if (constPage > totalPages) constPage = totalPages;
+
+            const start = (constPage - 1) * PER_PAGE;
+            const pageItems = filtered.slice(start, start + PER_PAGE);
+
+            if (resetBtn) resetBtn.hidden = !selectedConstKey;
+
+            if (!pageItems.length) {
+                grid.innerHTML = `<p style="opacity:0.75; grid-column:1 / -1;">Aucune constellation trouvée.</p>`;
+                pager.innerHTML = "";
+                applyCardsFilter("kb-constellations-list", "__none__");
+                return;
+            }
+
+            grid.innerHTML = pageItems.map(c => {
+                const label = c.name || c.nom || c.latin || c.id || "Constellation";
+                const sub = c.latin || c.abbreviation || c.season || "";
+                const emoji = c.emoji || c.glyph || "✦";
+                const key = c.id || label;
+                const isActive = selectedConstKey && normalize(selectedConstKey) === normalize(key);
+                const accent = c.color || "#4ea8de";
+                return `
+                    <button type="button" class="kb-tile ${isActive ? "active" : ""}" data-const-key="${esc(label)}" style="--tile-accent:${esc(accent)}; border-color:${esc(accent)}44;">
+                        <div class="kb-tile-media">
+                            ${buildConstellationSvg(c, accent)}
+                            <span class="kb-tile-emoji" aria-hidden="true">${esc(emoji)}</span>
+                        </div>
+                        <div class="kb-tile-body">
+                            <span class="kb-tile-name">${esc(label)}</span>
+                            <span class="kb-tile-sub">${esc(sub)}</span>
+                        </div>
+                    </button>
+                `;
+            }).join("");
+
+            renderPagination(pager, constPage, totalPages);
+
+            if (selectedConstKey) {
+                applyCardsFilter("kb-constellations-list", selectedConstKey);
+            } else {
+                const pageNames = pageItems.map(c => c.name || c.nom || c.latin || c.id);
+                applyCardsFilter("kb-constellations-list", "", pageNames);
+            }
+        }
+
+        /* --- Rendu Zodiac & Horoscope --- */
+        function getFilteredSigns() {
+            const q = getSearchQuery();
+            if (!q) return allSigns;
+            return allSigns.filter(s => {
+                const hay = normalize([s.id, s.name, s.title, s.element, s.dates, s.ruler, s.tagline].join(" "));
+                return hay.includes(q);
+            });
+        }
+
+        function renderZodiacGallery() {
+            const panel = document.getElementById("zodiac-gallery-panel");
+            const grid = document.getElementById("zodiac-gallery-grid");
+            const pager = document.getElementById("zodiac-pagination");
+            const resetBtn = document.getElementById("zodiac-reset-btn");
+            if (!panel || !grid || !pager) return;
+
+            if (activeTab !== "horoscope") {
+                panel.hidden = true;
+                resetCardsDisplay("kb-horoscope-list");
+                return;
+            }
+
+            panel.hidden = false;
+            const filtered = getFilteredSigns();
+            const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+            if (zodiacPage > totalPages) zodiacPage = totalPages;
+
+            const start = (zodiacPage - 1) * PER_PAGE;
+            const pageItems = filtered.slice(start, start + PER_PAGE);
+
+            if (resetBtn) resetBtn.hidden = !selectedSignKey;
+
+            if (!pageItems.length) {
+                grid.innerHTML = `<p style="opacity:0.75; grid-column:1 / -1;">Aucun signe ne correspond à votre recherche.</p>`;
+                pager.innerHTML = "";
+                applyCardsFilter("kb-horoscope-list", "__none__");
+                return;
+            }
+            grid.innerHTML = pageItems.map(s => {
+                const color = ELEMENT_COLORS[normalize(s.element || "")] || "#ffd166";
+                const imgUrl = getSignImageUrl(s);
+                const badge = s.emoji || s.glyph || "✦";
+                const isActive = selectedSignKey && normalize(selectedSignKey) === normalize(s.name);
+                return `
+                    <div class="kb-tile ${isActive ? "active" : ""}" data-sign-key="${esc(s.name)}" role="button" tabindex="0" style="--tile-accent:${color}; border-color:${color}44;">
+                        <div class="kb-tile-media">
+                            ${imgUrl ? `<img src="${esc(imgUrl)}" alt="Constellation ${esc(s.name)}" loading="lazy" onerror="this.hidden = true;">` : ""}
+                            <span class="kb-tile-emoji" aria-hidden="true">${esc(badge)}</span>
+                        </div>
+                        <div class="kb-tile-body">
+                            <span class="kb-tile-name">${esc(s.name)}</span>
+                            <span class="kb-tile-sub">${esc(s.dates || "")}</span>
+                            <a href="signe.html?id=${encodeURIComponent(s.id)}" style="margin-top:6px; font-size:0.78rem; color:${color}; text-decoration:none;" onclick="event.stopPropagation();">Voir la fiche complète →</a>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+            renderPagination(pager, zodiacPage, totalPages);
+
+            if (selectedSignKey) {
+                applyCardsFilter("kb-horoscope-list", selectedSignKey);
+            } else {
+                const pageNames = pageItems.map(s => s.name);
+                applyCardsFilter("kb-horoscope-list", "", pageNames);
+            }
+        }
+
+        function refreshGalleries() {
+            renderConstGallery();
+            renderZodiacGallery();
+        }
+
+        async function initGalleries() {
+            try {
+                const [signRes, constRes] = await Promise.all([
+                    fetch("./data/kb/signe.json"),
+                    fetch("./data/kb/constellations.json")
+                ]);
+                if (signRes.ok) {
+                    const signData = await signRes.json();
+                    allSigns = Array.isArray(signData) ? signData : (signData.signs || []);
+                }
+                if (constRes.ok) {
+                    const constData = await constRes.json();
+                    allConstellations = Array.isArray(constData)
+                        ? constData
+                        : (constData.constellations || constData.items || []);
+                }
+            } catch {
+                // Silent fallback if fetch fails
+            }
+
+            document.querySelectorAll(".filter-btn[data-tab]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    activeTab = btn.dataset.tab || "all";
+                    zodiacPage = 1;
+                    constPage = 1;
+                    selectedSignKey = "";
+                    selectedConstKey = "";
+                    requestAnimationFrame(refreshGalleries);
+                });
+            });
+
+            document.getElementById("kb-search")?.addEventListener("input", () => {
+                zodiacPage = 1;
+                constPage = 1;
+                selectedSignKey = "";
+                selectedConstKey = "";
+                requestAnimationFrame(refreshGalleries);
+            });
+
+            // Sélection / isolation Constellation
+            document.getElementById("const-gallery-grid")?.addEventListener("click", e => {
+                const btn = e.target.closest("[data-const-key]");
+                if (!btn) return;
+                const key = btn.dataset.constKey || "";
+                selectedConstKey = normalize(selectedConstKey) === normalize(key) ? "" : key;
+                renderConstGallery();
+            });
+            document.getElementById("const-reset-btn")?.addEventListener("click", () => {
+                selectedConstKey = "";
+                renderConstGallery();
+            });
+            document.getElementById("const-pagination")?.addEventListener("click", e => {
+                const btn = e.target.closest("button[data-page]");
+                if (!btn || btn.disabled) return;
+                const next = Number(btn.dataset.page);
+                if (!Number.isNaN(next)) {
+                    constPage = next;
+                    selectedConstKey = "";
+                    renderConstGallery();
+                }
+            });
+
+            // Sélection / isolation Zodiac
+            document.getElementById("zodiac-gallery-grid")?.addEventListener("click", e => {
+                const btn = e.target.closest("[data-sign-key]");
+                if (!btn) return;
+                const key = btn.dataset.signKey || "";
+                selectedSignKey = normalize(selectedSignKey) === normalize(key) ? "" : key;
+                renderZodiacGallery();
+            });
+            document.getElementById("zodiac-reset-btn")?.addEventListener("click", () => {
+                selectedSignKey = "";
+                renderZodiacGallery();
+            });
+            document.getElementById("zodiac-pagination")?.addEventListener("click", e => {
+                const btn = e.target.closest("button[data-page]");
+                if (!btn || btn.disabled) return;
+                const next = Number(btn.dataset.page);
+                if (!Number.isNaN(next)) {
+                    zodiacPage = next;
+                    selectedSignKey = "";
+                    renderZodiacGallery();
+                }
+            });
+
+            const currentActive = document.querySelector(".filter-btn.active[data-tab]");
+            activeTab = currentActive?.dataset.tab || "all";
+            refreshGalleries();
+        }
+
+        initGalleries();
     </script>
 </body>
 </html>
