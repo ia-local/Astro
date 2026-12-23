@@ -80,27 +80,29 @@
             flex-wrap: wrap;
         }
 
-        /* --- Grilles visuelles & Pagination (Constellations & Zodiac) --- */
+        /* --- Grilles Mobile-First (2 colonnes mobile, auto-fill desktop) --- */
         .kb-gallery-panel {
-            margin-bottom: 18px;
-        }
-        .kb-gallery-toolbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 10px;
+            margin-bottom: 16px;
         }
         .kb-gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-            gap: 12px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+        @media (min-width: 640px) {
+            .kb-gallery-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 12px;
+            }
+        }
+        @media (min-width: 960px) {
+            .kb-gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            }
         }
         .kb-tile {
             display: flex;
             flex-direction: column;
-            text-decoration: none;
             color: var(--text-light);
             border-radius: 12px;
             overflow: hidden;
@@ -110,19 +112,17 @@
             text-align: left;
             padding: 0;
             font: inherit;
-            transition: transform 0.18s ease, border-color 0.18s ease;
+            transition: transform 0.16s ease, border-color 0.16s ease;
         }
         .kb-tile:hover,
-        .kb-tile.active {
+        .kb-tile:focus-visible {
             transform: translateY(-2px);
             border-color: var(--tile-accent, #ffd166);
-        }
-        .kb-tile.active {
-            box-shadow: 0 0 0 1px var(--tile-accent, #ffd166);
+            outline: none;
         }
         .kb-tile-media {
             position: relative;
-            aspect-ratio: 16 / 9;
+            aspect-ratio: 16 / 10;
             background: rgba(10, 14, 23, 0.85);
             overflow: hidden;
             display: flex;
@@ -142,29 +142,31 @@
         }
         .kb-tile-emoji {
             position: absolute;
-            top: 8px;
-            left: 8px;
-            padding: 2px 8px;
+            top: 6px;
+            left: 6px;
+            padding: 2px 7px;
             border-radius: 999px;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             background: rgba(10, 14, 23, 0.84);
             border: 1px solid rgba(255, 255, 255, 0.18);
             backdrop-filter: blur(4px);
         }
         .kb-tile-body {
-            padding: 10px 12px;
+            padding: 8px 10px 10px;
             display: flex;
             flex-direction: column;
             gap: 2px;
         }
         .kb-tile-name {
             font-weight: 600;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
         }
         .kb-tile-sub {
-            font-size: 0.78rem;
+            font-size: 0.74rem;
             opacity: 0.75;
         }
+
+        /* Pagination */
         .kb-pagination {
             display: flex;
             justify-content: center;
@@ -191,14 +193,113 @@
             opacity: 0.4;
             cursor: not-allowed;
         }
-        .kb-reset-btn {
-            padding: 5px 12px;
-            border-radius: 999px;
-            border: 1px solid rgba(255, 209, 102, 0.45);
-            background: rgba(255, 209, 102, 0.1);
-            color: #ffd166;
-            font-size: 0.82rem;
+
+        /* --- Modale Mobile-First (Bottom-sheet sur mobile, centrée sur desktop) --- */
+        body.modal-open {
+            overflow: hidden;
+        }
+        .kb-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            background: rgba(4, 7, 15, 0.78);
+            backdrop-filter: blur(6px);
+            padding: 0;
+        }
+        @media (min-width: 720px) {
+            .kb-modal-backdrop {
+                align-items: center;
+                padding: 20px;
+            }
+        }
+        .kb-modal {
+            width: 100%;
+            max-width: 680px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            border-radius: 18px 18px 0 0;
+            background: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.55);
+            overflow: hidden;
+        }
+        @media (min-width: 720px) {
+            .kb-modal {
+                border-radius: 16px;
+                max-height: 86vh;
+            }
+        }
+        .kb-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(15, 23, 42, 0.96);
+        }
+        .kb-modal-title {
+            margin: 0;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .kb-modal-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-light);
+            font-size: 1.2rem;
+            line-height: 1;
             cursor: pointer;
+            flex-shrink: 0;
+        }
+        .kb-modal-body {
+            padding: 16px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .kb-modal-media {
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+            background: rgba(10, 14, 23, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .kb-modal-media img,
+        .kb-modal-media svg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .kb-modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 12px 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(10, 14, 23, 0.72);
+        }
+        .kb-modal-link {
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 209, 102, 0.14);
+            border: 1px solid #ffd166;
+            color: #ffd166;
+            font-size: 0.85rem;
+            font-weight: 600;
         }
     </style>
 </head>
@@ -266,26 +367,18 @@
             <div id="kb-moon-orbit-list" class="horoscope-grid"></div>
         </section>
 
-        <!-- Section Constellations avec grille SVG + pagination -->
+        <!-- Section Constellations : Grille SVG mobile-first + pagination -->
         <section aria-label="Constellations">
             <div id="const-gallery-panel" class="kb-gallery-panel" hidden>
-                <div class="kb-gallery-toolbar">
-                    <span style="font-size:0.85rem; opacity:0.8;">Cartographie des constellations — cliquez pour isoler une fiche</span>
-                    <button type="button" id="const-reset-btn" class="kb-reset-btn" hidden>← Afficher toutes les constellations</button>
-                </div>
                 <div id="const-gallery-grid" class="kb-gallery-grid"></div>
                 <nav id="const-pagination" class="kb-pagination" aria-label="Pagination des constellations"></nav>
             </div>
             <div id="kb-constellations-list" class="horoscope-grid"></div>
         </section>
 
-        <!-- Section Zodiac & Horoscope avec grille image + pagination -->
+        <!-- Section Zodiac & Horoscope : Grille image mobile-first + pagination -->
         <section aria-label="Fiches complètes des 12 signes">
             <div id="zodiac-gallery-panel" class="kb-gallery-panel" hidden>
-                <div class="kb-gallery-toolbar">
-                    <span style="font-size:0.85rem; opacity:0.8;">Signes du zodiaque — cliquez pour isoler la fiche</span>
-                    <button type="button" id="zodiac-reset-btn" class="kb-reset-btn" hidden>← Afficher tous les signes</button>
-                </div>
                 <div id="zodiac-gallery-grid" class="kb-gallery-grid"></div>
                 <nav id="zodiac-pagination" class="kb-pagination" aria-label="Pagination des signes du zodiaque"></nav>
             </div>
@@ -300,6 +393,18 @@
             <p>AstroHub — L'Ancre &amp; La Voile (GitHub Pages)</p>
         </footer>
     </main>
+
+    <!-- Modale mobile-first partagée pour Constellations et Zodiac -->
+    <div id="kb-modal-backdrop" class="kb-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="kb-modal-title">
+        <div class="kb-modal">
+            <div class="kb-modal-header">
+                <h2 id="kb-modal-title" class="kb-modal-title"></h2>
+                <button type="button" id="kb-modal-close" class="kb-modal-close" aria-label="Fermer la fiche">×</button>
+            </div>
+            <div id="kb-modal-body" class="kb-modal-body"></div>
+            <div id="kb-modal-footer" class="kb-modal-footer" hidden></div>
+        </div>
+    </div>
 
     <script type="module">
         import { initKB } from "./js/kb.js";
@@ -329,14 +434,10 @@
 
         const PER_PAGE = 6;
         let activeTab = "all";
-
         let allSigns = [];
         let zodiacPage = 1;
-        let selectedSignKey = "";
-
         let allConstellations = [];
         let constPage = 1;
-        let selectedConstKey = "";
 
         function esc(str = "") {
             return String(str)
@@ -363,51 +464,10 @@
             return file ? `./images/zodiac/${file}` : "";
         }
 
-        /* --- Masquage / isolation strict par titre ou data-id (évite les faux positifs dans "Compatibilité") --- */
-        function applyCardsFilter(containerId, selectedKey, allowedNames = []) {
-            const container = document.getElementById(containerId);
-            if (!container) return;
-            const cards = Array.from(container.children);
-            if (!cards.length) return;
-
-            const sel = normalize(selectedKey);
-            const allowedSet = new Set(allowedNames.map(n => normalize(n)).filter(Boolean));
-
-            cards.forEach(card => {
-                const cardId = normalize(card.dataset?.id || card.id || "");
-                const heading = card.querySelector("h2, h3, h4, .kb-card-head");
-                const titleText = normalize(heading ? heading.textContent : (card.textContent || "").slice(0, 80));
-
-                if (sel) {
-                    const match = (cardId && cardId === sel) || titleText.includes(sel);
-                    card.style.display = match ? "" : "none";
-                } else if (allowedSet.size) {
-                    const match = Array.from(allowedSet).some(
-                        k => (cardId && cardId === k) || titleText.includes(k)
-                    );
-                    card.style.display = match ? "" : "none";
-                } else {
-                    card.style.display = "";
-                }
-            });
-        }
-
-
-        function resetCardsDisplay(containerId) {
-            const container = document.getElementById(containerId);
-            if (!container) return;
-            Array.from(container.children).forEach(card => {
-                card.style.display = "";
-            });
-        }
-
-        /* --- Miniature SVG générée depuis constellations.json --- */
         function buildConstellationSvg(c, accent = "#4ea8de") {
-            // Si le JSON contient déjà un svg brut
             if (typeof c.svg === "string" && c.svg.includes("<svg")) {
                 return c.svg;
             }
-
             const stars = Array.isArray(c.stars)
                 ? c.stars
                 : (Array.isArray(c.etoiles) ? c.etoiles : []);
@@ -427,36 +487,25 @@
             if (!points.length) {
                 const glyph = esc(c.emoji || c.glyph || "✦");
                 return `<svg class="const-mini-svg" viewBox="0 0 160 90" aria-hidden="true">
-                    <defs>
-                        <radialGradient id="cg" cx="50%" cy="50%" r="55%">
-                            <stop offset="0%" stop-color="${esc(accent)}" stop-opacity="0.28"/>
-                            <stop offset="100%" stop-color="#0a0e17" stop-opacity="0"/>
-                        </radialGradient>
-                    </defs>
-                    <rect width="160" height="90" fill="url(#cg)"/>
-                    <circle cx="80" cy="45" r="28" fill="none" stroke="${esc(accent)}" stroke-opacity="0.28" stroke-dasharray="3 3"/>
+                    <rect width="160" height="90" fill="#0a0e17"/>
+                    <circle cx="80" cy="45" r="28" fill="none" stroke="${esc(accent)}" stroke-opacity="0.3" stroke-dasharray="3 3"/>
                     <text x="80" y="53" text-anchor="middle" fill="#ffd166" font-size="24">${glyph}</text>
                 </svg>`;
             }
 
-            const xs = points.map(p => p.x);
-            const ys = points.map(p => p.y);
+            const xs = points.map(p => p.x), ys = points.map(p => p.y);
             const minX = Math.min(...xs), maxX = Math.max(...xs);
             const minY = Math.min(...ys), maxY = Math.max(...ys);
-            const spanX = maxX - minX || 1;
-            const spanY = maxY - minY || 1;
-
-            const pad = 16;
-            const w = 160, h = 90;
-            const scale = (p) => ({
-                x: pad + ((p.x - minX) / spanX) * (w - pad * 2),
-                y: pad + ((p.y - minY) / spanY) * (h - pad * 2),
-                r: p.r
-            });
+            const spanX = maxX - minX || 1, spanY = maxY - minY || 1;
+            const pad = 16, w = 160, h = 90;
 
             const mapById = new Map();
             const scaled = points.map(p => {
-                const sp = scale(p);
+                const sp = {
+                    x: pad + ((p.x - minX) / spanX) * (w - pad * 2),
+                    y: pad + ((p.y - minY) / spanY) * (h - pad * 2),
+                    r: p.r
+                };
                 mapById.set(p.id, sp);
                 return sp;
             });
@@ -468,7 +517,7 @@
                     const p1 = mapById.get(a) ?? scaled[a];
                     const p2 = mapById.get(b) ?? scaled[b];
                     if (!p1 || !p2) return "";
-                    return `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${esc(accent)}" stroke-width="1.2" stroke-opacity="0.72"/>`;
+                    return `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${esc(accent)}" stroke-width="1.2" stroke-opacity="0.75"/>`;
                 }).join("");
             } else if (scaled.length > 1) {
                 for (let i = 0; i < scaled.length - 1; i++) {
@@ -481,6 +530,93 @@
             ).join("");
 
             return `<svg class="const-mini-svg" viewBox="0 0 ${w} ${h}" aria-hidden="true">${linesSvg}${starsSvg}</svg>`;
+        }
+
+        function listHtml(items) {
+            if (!Array.isArray(items) || !items.length) return "";
+            return `<ul style="margin:6px 0 0; padding-left:18px;">${items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>`;
+        }
+
+        /* --- Contrôle de la modale --- */
+        const backdrop = document.getElementById("kb-modal-backdrop");
+        const modalTitle = document.getElementById("kb-modal-title");
+        const modalBody = document.getElementById("kb-modal-body");
+        const modalFooter = document.getElementById("kb-modal-footer");
+
+        function openModal({ title, bodyHtml, footerHtml = "" }) {
+            modalTitle.innerHTML = title;
+            modalBody.innerHTML = bodyHtml;
+            if (footerHtml) {
+                modalFooter.innerHTML = footerHtml;
+                modalFooter.hidden = false;
+            } else {
+                modalFooter.innerHTML = "";
+                modalFooter.hidden = true;
+            }
+            backdrop.hidden = false;
+            document.body.classList.add("modal-open");
+            document.getElementById("kb-modal-close")?.focus();
+        }
+
+        function closeModal() {
+            backdrop.hidden = true;
+            document.body.classList.remove("modal-open");
+        }
+
+        document.getElementById("kb-modal-close")?.addEventListener("click", closeModal);
+        backdrop?.addEventListener("click", e => {
+            if (e.target === backdrop) closeModal();
+        });
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape" && !backdrop.hidden) closeModal();
+        });
+
+        function openConstModal(c) {
+            const label = c.name || c.nom || c.latin || c.id || "Constellation";
+            const emoji = c.emoji || c.glyph || "✦";
+            const accent = c.color || "#4ea8de";
+            openModal({
+                title: `<span aria-hidden="true">${esc(emoji)}</span> ${esc(label)}`,
+                bodyHtml: `
+                    <div class="kb-modal-media">${buildConstellationSvg(c, accent)}</div>
+                    <div class="kb-meta">
+                        ${c.latin ? `<span class="kb-pill">Latin : ${esc(c.latin)}</span>` : ""}
+                        ${c.abbreviation ? `<span class="kb-pill">IAU : ${esc(c.abbreviation)}</span>` : ""}
+                        ${c.season ? `<span class="kb-pill">Saison : ${esc(c.season)}</span>` : ""}
+                        ${c.brightestStar ? `<span class="kb-pill">Étoile α : ${esc(c.brightestStar)}</span>` : ""}
+                    </div>
+                    ${c.description ? `<div class="kb-block"><strong>Présentation</strong><p style="margin:0;">${esc(c.description)}</p></div>` : ""}
+                    ${c.mythology ? `<div class="kb-block symbolic"><strong>Mythologie</strong><p style="margin:0;">${esc(c.mythology)}</p></div>` : ""}
+                `
+            });
+        }
+
+        function openSignModal(s) {
+            const color = ELEMENT_COLORS[normalize(s.element || "")] || "#ffd166";
+            const imgUrl = getSignImageUrl(s);
+            const badge = s.emoji || s.glyph || "✦";
+            openModal({
+                title: `<span aria-hidden="true">${esc(badge)}</span> ${esc(s.title || s.name)}`,
+                bodyHtml: `
+                    ${imgUrl ? `<div class="kb-modal-media" style="border-color:${color}66;"><img src="${esc(imgUrl)}" alt="Constellation ${esc(s.name)}" onerror="this.closest('.kb-modal-media').hidden = true;"></div>` : ""}
+                    <div class="kb-meta">
+                        ${s.dates ? `<span class="kb-pill">${esc(s.dates)}</span>` : ""}
+                        ${s.element ? `<span class="kb-pill" style="border:1px solid ${color};">Élément : ${esc(s.element)}</span>` : ""}
+                        ${s.ruler ? `<span class="kb-pill">Planète : ${esc(s.ruler)}</span>` : ""}
+                        ${s.mode ? `<span class="kb-pill">Mode : ${esc(s.mode)}</span>` : ""}
+                    </div>
+                    ${s.tagline ? `<p style="margin:0; font-size:0.96rem; line-height:1.45;">${esc(s.tagline)}</p>` : ""}
+                    ${s.introduction?.text ? `<div class="kb-block"><strong>Introduction</strong><p style="margin:0;">${esc(s.introduction.text)}</p></div>` : ""}
+                    ${(s.caracteristiques?.forces?.length || s.caracteristiques?.faiblesses?.length) ? `
+                        <div class="kb-block symbolic">
+                            <strong>Forces &amp; Vigilances</strong>
+                            ${listHtml(s.caracteristiques?.forces)}
+                            ${listHtml(s.caracteristiques?.faiblesses)}
+                        </div>
+                    ` : ""}
+                `,
+                footerHtml: `<a class="kb-modal-link" href="signe.html?id=${encodeURIComponent(s.id)}">Ouvrir la fiche complète →</a>`
+            });
         }
 
         function renderPagination(container, currentPage, totalPages) {
@@ -499,7 +635,7 @@
             `;
         }
 
-        /* --- Rendu Constellations --- */
+        /* --- Rendu Constellations (grille + modale) --- */
         function getFilteredConstellations() {
             const q = getSearchQuery();
             if (!q) return allConstellations;
@@ -513,41 +649,38 @@
             const panel = document.getElementById("const-gallery-panel");
             const grid = document.getElementById("const-gallery-grid");
             const pager = document.getElementById("const-pagination");
-            const resetBtn = document.getElementById("const-reset-btn");
+            const listEl = document.getElementById("kb-constellations-list");
             if (!panel || !grid || !pager) return;
 
             if (activeTab !== "constellations") {
                 panel.hidden = true;
-                resetCardsDisplay("kb-constellations-list");
+                if (listEl) listEl.style.display = "";
                 return;
             }
 
             panel.hidden = false;
+            // En mode grille mobile-first, la liste détaillée est remplacée par la modale au clic
+            if (listEl) listEl.style.display = "none";
+
             const filtered = getFilteredConstellations();
             const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
             if (constPage > totalPages) constPage = totalPages;
-
             const start = (constPage - 1) * PER_PAGE;
             const pageItems = filtered.slice(start, start + PER_PAGE);
-
-            if (resetBtn) resetBtn.hidden = !selectedConstKey;
 
             if (!pageItems.length) {
                 grid.innerHTML = `<p style="opacity:0.75; grid-column:1 / -1;">Aucune constellation trouvée.</p>`;
                 pager.innerHTML = "";
-                applyCardsFilter("kb-constellations-list", "__none__");
                 return;
             }
 
-            grid.innerHTML = pageItems.map(c => {
+            grid.innerHTML = pageItems.map((c, idx) => {
                 const label = c.name || c.nom || c.latin || c.id || "Constellation";
                 const sub = c.latin || c.abbreviation || c.season || "";
                 const emoji = c.emoji || c.glyph || "✦";
-                const key = c.id || label;
-                const isActive = selectedConstKey && normalize(selectedConstKey) === normalize(key);
                 const accent = c.color || "#4ea8de";
                 return `
-                    <button type="button" class="kb-tile ${isActive ? "active" : ""}" data-const-key="${esc(label)}" style="--tile-accent:${esc(accent)}; border-color:${esc(accent)}44;">
+                    <button type="button" class="kb-tile" data-const-idx="${start + idx}" style="--tile-accent:${esc(accent)}; border-color:${esc(accent)}44;">
                         <div class="kb-tile-media">
                             ${buildConstellationSvg(c, accent)}
                             <span class="kb-tile-emoji" aria-hidden="true">${esc(emoji)}</span>
@@ -561,16 +694,9 @@
             }).join("");
 
             renderPagination(pager, constPage, totalPages);
-
-            if (selectedConstKey) {
-                applyCardsFilter("kb-constellations-list", selectedConstKey);
-            } else {
-                const pageNames = pageItems.map(c => c.name || c.nom || c.latin || c.id);
-                applyCardsFilter("kb-constellations-list", "", pageNames);
-            }
         }
 
-        /* --- Rendu Zodiac & Horoscope --- */
+        /* --- Rendu Zodiac & Horoscope (grille + modale) --- */
         function getFilteredSigns() {
             const q = getSearchQuery();
             if (!q) return allSigns;
@@ -584,38 +710,37 @@
             const panel = document.getElementById("zodiac-gallery-panel");
             const grid = document.getElementById("zodiac-gallery-grid");
             const pager = document.getElementById("zodiac-pagination");
-            const resetBtn = document.getElementById("zodiac-reset-btn");
+            const listEl = document.getElementById("kb-horoscope-list");
             if (!panel || !grid || !pager) return;
 
             if (activeTab !== "horoscope") {
                 panel.hidden = true;
-                resetCardsDisplay("kb-horoscope-list");
+                if (listEl) listEl.style.display = "";
                 return;
             }
 
             panel.hidden = false;
+            // En mode grille mobile-first, la liste détaillée est remplacée par la modale au clic
+            if (listEl) listEl.style.display = "none";
+
             const filtered = getFilteredSigns();
             const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
             if (zodiacPage > totalPages) zodiacPage = totalPages;
-
             const start = (zodiacPage - 1) * PER_PAGE;
             const pageItems = filtered.slice(start, start + PER_PAGE);
 
-            if (resetBtn) resetBtn.hidden = !selectedSignKey;
-
             if (!pageItems.length) {
-                grid.innerHTML = `<p style="opacity:0.75; grid-column:1 / -1;">Aucun signe ne correspond à votre recherche.</p>`;
+                grid.innerHTML = `<p style="opacity:0.75; grid-column:1 / -1;">Aucun signe trouvé.</p>`;
                 pager.innerHTML = "";
-                applyCardsFilter("kb-horoscope-list", "__none__");
                 return;
             }
-            grid.innerHTML = pageItems.map(s => {
+
+            grid.innerHTML = pageItems.map((s, idx) => {
                 const color = ELEMENT_COLORS[normalize(s.element || "")] || "#ffd166";
                 const imgUrl = getSignImageUrl(s);
                 const badge = s.emoji || s.glyph || "✦";
-                const isActive = selectedSignKey && normalize(selectedSignKey) === normalize(s.name);
                 return `
-                    <div class="kb-tile ${isActive ? "active" : ""}" data-sign-key="${esc(s.name)}" role="button" tabindex="0" style="--tile-accent:${color}; border-color:${color}44;">
+                    <button type="button" class="kb-tile" data-sign-idx="${start + idx}" style="--tile-accent:${color}; border-color:${color}44;">
                         <div class="kb-tile-media">
                             ${imgUrl ? `<img src="${esc(imgUrl)}" alt="Constellation ${esc(s.name)}" loading="lazy" onerror="this.hidden = true;">` : ""}
                             <span class="kb-tile-emoji" aria-hidden="true">${esc(badge)}</span>
@@ -623,19 +748,12 @@
                         <div class="kb-tile-body">
                             <span class="kb-tile-name">${esc(s.name)}</span>
                             <span class="kb-tile-sub">${esc(s.dates || "")}</span>
-                            <a href="signe.html?id=${encodeURIComponent(s.id)}" style="margin-top:6px; font-size:0.78rem; color:${color}; text-decoration:none;" onclick="event.stopPropagation();">Voir la fiche complète →</a>
                         </div>
-                    </div>
+                    </button>
                 `;
             }).join("");
-            renderPagination(pager, zodiacPage, totalPages);
 
-            if (selectedSignKey) {
-                applyCardsFilter("kb-horoscope-list", selectedSignKey);
-            } else {
-                const pageNames = pageItems.map(s => s.name);
-                applyCardsFilter("kb-horoscope-list", "", pageNames);
-            }
+            renderPagination(pager, zodiacPage, totalPages);
         }
 
         function refreshGalleries() {
@@ -660,7 +778,7 @@
                         : (constData.constellations || constData.items || []);
                 }
             } catch {
-                // Silent fallback if fetch fails
+                // Silent fallback
             }
 
             document.querySelectorAll(".filter-btn[data-tab]").forEach(btn => {
@@ -668,31 +786,22 @@
                     activeTab = btn.dataset.tab || "all";
                     zodiacPage = 1;
                     constPage = 1;
-                    selectedSignKey = "";
-                    selectedConstKey = "";
-                    requestAnimationFrame(refreshGalleries);
+                    closeModal();
+                    setTimeout(refreshGalleries, 0);
                 });
             });
 
             document.getElementById("kb-search")?.addEventListener("input", () => {
                 zodiacPage = 1;
                 constPage = 1;
-                selectedSignKey = "";
-                selectedConstKey = "";
-                requestAnimationFrame(refreshGalleries);
+                setTimeout(refreshGalleries, 0);
             });
 
-            // Sélection / isolation Constellation
             document.getElementById("const-gallery-grid")?.addEventListener("click", e => {
-                const btn = e.target.closest("[data-const-key]");
+                const btn = e.target.closest("[data-const-idx]");
                 if (!btn) return;
-                const key = btn.dataset.constKey || "";
-                selectedConstKey = normalize(selectedConstKey) === normalize(key) ? "" : key;
-                renderConstGallery();
-            });
-            document.getElementById("const-reset-btn")?.addEventListener("click", () => {
-                selectedConstKey = "";
-                renderConstGallery();
+                const item = getFilteredConstellations()[Number(btn.dataset.constIdx)];
+                if (item) openConstModal(item);
             });
             document.getElementById("const-pagination")?.addEventListener("click", e => {
                 const btn = e.target.closest("button[data-page]");
@@ -700,22 +809,15 @@
                 const next = Number(btn.dataset.page);
                 if (!Number.isNaN(next)) {
                     constPage = next;
-                    selectedConstKey = "";
                     renderConstGallery();
                 }
             });
 
-            // Sélection / isolation Zodiac
             document.getElementById("zodiac-gallery-grid")?.addEventListener("click", e => {
-                const btn = e.target.closest("[data-sign-key]");
+                const btn = e.target.closest("[data-sign-idx]");
                 if (!btn) return;
-                const key = btn.dataset.signKey || "";
-                selectedSignKey = normalize(selectedSignKey) === normalize(key) ? "" : key;
-                renderZodiacGallery();
-            });
-            document.getElementById("zodiac-reset-btn")?.addEventListener("click", () => {
-                selectedSignKey = "";
-                renderZodiacGallery();
+                const item = getFilteredSigns()[Number(btn.dataset.signIdx)];
+                if (item) openSignModal(item);
             });
             document.getElementById("zodiac-pagination")?.addEventListener("click", e => {
                 const btn = e.target.closest("button[data-page]");
@@ -723,7 +825,6 @@
                 const next = Number(btn.dataset.page);
                 if (!Number.isNaN(next)) {
                     zodiacPage = next;
-                    selectedSignKey = "";
                     renderZodiacGallery();
                 }
             });
