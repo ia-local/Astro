@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche Signe — AstroHub</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <style>
+        [hidden] { display: none !important; }
+        .sign-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 12px 0 18px;
+        }
+        .sign-nav a {
+            text-decoration: none;
+            font-size: 0.82rem;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.07);
+            color: var(--text-light);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .sign-nav a.active {
+            border-color: #ffd166;
+            color: #ffd166;
+            font-weight: 600;
+        }
+        .sign-hero {
+            padding: 18px;
+            border-radius: var(--border-radius);
+            background: var(--glass-bg, rgba(20, 27, 45, 0.78));
+            border: 1px solid var(--glass-border, rgba(244, 246, 249, 0.14));
+            margin-bottom: 16px;
+        }
+        .kb-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 8px 0 12px;
+        }
+        .kb-pill {
+            font-size: 0.78rem;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-light);
+        }
+        .section-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px;
+        }
+        .kb-block {
+            padding: 14px;
+            border-radius: 10px;
+            background: rgba(10, 14, 23, 0.58);
+            border-left: 3px solid var(--text-muted);
+        }
+        .kb-block.symbolic {
+            border-left-color: var(--activity-color);
+        }
+        .kb-block h2 {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin: 0 0 8px;
+            color: var(--text-muted);
+        }
+        .kb-block.symbolic h2 {
+            color: var(--activity-color);
+        }
+        .kb-block ul {
+            margin: 6px 0 0;
+            padding-left: 18px;
+        }
+        blockquote {
+            margin: 10px 0 0;
+            padding-left: 12px;
+            border-left: 3px solid #ffd166;
+            font-style: italic;
+            opacity: 0.92;
+        }
+    </style>
+</head>
+<body data-theme="duo">
+
+    <main class="app-container">
+        <nav class="top-nav" aria-label="Navigation secondaire">
+            <a href="kb.html" class="back-link">← Base de Connaissances</a>
+            <a href="laboratory.html" class="back-link">Laboratoire →</a>
+        </nav>
+
+        <nav id="sign-switcher" class="sign-nav" aria-label="Choisir un signe"></nav>
+
+        <div id="sign-content">
+            <p style="opacity:0.75;">Chargement de la fiche astrologique...</p>
+        </div>
+
+        <footer class="app-footer">
+            <p>AstroHub — L'Ancre &amp; La Voile (GitHub Pages)</p>
+        </footer>
+    </main>
+
+    <script type="module">
+        const ELEMENT_COLORS = {
+            feu: "#ff4d6d",
+            terre: "#52b788",
+            air: "#4ea8de",
+            eau: "#7b2cbf"
+        };
+
+        function esc(str = "") {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function listHtml(items) {
+            if (!Array.isArray(items) || !items.length) return "";
+            return `<ul>${items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>`;
+        }
+
+        async function loadSignPage() {
+            const params = new URLSearchParams(window.location.search);
+            const requestedId = (params.get("id") || "belier").toLowerCase();
+
+            const res = await fetch("./data/kb/signe.json");
+            if (!res.ok) throw new Error(`HTTP ${res.status} sur ./data/kb/signe.json`);
+            const data = await res.json();
+            const signs = Array.isArray(data) ? data : (data.signs || []);
+
+            const switcher = document.getElementById("sign-switcher");
+            switcher.innerHTML = signs.map(s => `
+                <a href="signe.html?id=${encodeURIComponent(s.id)}" class="${s.id === requestedId ? "active" : ""}">
+                    ${esc(s.glyph || "")} ${esc(s.name)}
+                </a>
+            `).join("");
+
+            const sign = signs.find(s => s.id === requestedId) || signs[0];
+            if (!sign) {
+                document.getElementById("sign-content").innerHTML = `<p>Signe introuvable dans signe.json.</p>`;
+                return;
+            }
+
+            const color = ELEMENT_COLORS[(sign.element || "").toLowerCase()] || "#4ea8de";
+            document.title = `${sign.name} — AstroHub`;
+
+            const affinites = sign.compatibilite?.affinites || [];
+            const defis = sign.compatibilite?.defis || [];
+
+            document.getElementById("sign-content").innerHTML = `
+                <header class="sign-hero" style="border-left: 5px solid ${color};">
+                    <h1 style="margin:0 0 8px;">${esc(sign.emoji || sign.glyph || "✦")} ${esc(sign.title || sign.name)}</h1>
+                    <div class="kb-meta">
+                        <span class="kb-pill">${esc(sign.dates || "")}</span>
+                        <span class="kb-pill" style="border:1px solid ${color};">Élément : ${esc(sign.element || "")}</span>
+                        <span class="kb-pill">Planète : ${esc(sign.ruler || "")}</span>
+                        <span class="kb-pill">Mode : ${esc(sign.mode || "")}</span>
+                    </div>
+                    <p style="margin:0; font-size:1.02rem; line-height:1.5;">${esc(sign.tagline || "")}</p>
+                </header>
+
+                <section class="section-grid">
+                    <article class="kb-block">
+                        <h2>Introduction</h2>
+                        <p style="margin:0;">${esc(sign.introduction?.text || "")}</p>
+                        ${sign.introduction?.quote ? `<blockquote>« ${esc(sign.introduction.quote)} »</blockquote>` : ""}
+                    </article>
+
+                    <article class="kb-block symbolic">
+                        <h2>Caractéristiques</h2>
+                        <p style="margin:0 0 4px;"><strong>⚡ Forces</strong></p>
+                        ${listHtml(sign.caracteristiques?.forces)}
+                        <p style="margin:10px 0 4px;"><strong>⚠️ Faiblesses</strong></p>
+                        ${listHtml(sign.caracteristiques?.faiblesses)}
+                    </article>
+
+                    <article class="kb-block">
+                        <h2>Compatibilité</h2>
+                        <p style="margin:0 0 8px;">${esc(sign.compatibilite?.summary || "")}</p>
+                        ${affinites.length ? `<div class="kb-meta">${affinites.map(a => `<span class="kb-pill">✓ ${esc(a.sign)} (${esc(a.type)}) — ${esc(a.note)}</span>`).join("")}</div>` : ""}
+                        ${defis.length ? `<div class="kb-meta">${defis.map(d => `<span class="kb-pill" style="border:1px solid rgba(255,77,109,0.5);">⚠ ${esc(d.sign)} — ${esc(d.note)}</span>`).join("")}</div>` : ""}
+                    </article>
+
+                    <article class="kb-block">
+                        <h2>Santé &amp; Énergie</h2>
+                        <p style="margin:0 0 4px;"><strong>Zone sensible :</strong> ${esc(sign.sante?.zoneVulnerable || "")}</p>
+                        <p style="margin:0 0 4px;"><strong>Rythme :</strong> ${esc(sign.sante?.rythme || "")}</p>
+                        ${listHtml(sign.sante?.bienEtre)}
+                        ${sign.sante?.conseil ? `<blockquote>${esc(sign.sante.conseil)}</blockquote>` : ""}
+                    </article>
+
+                    <article class="kb-block">
+                        <h2>Carrière</h2>
+                        <div class="kb-meta">
+                            ${(sign.carriere?.ideaux || []).map(m => `<span class="kb-pill">🎯 ${esc(m)}</span>`).join("")}
+                        </div>
+                        ${listHtml(sign.carriere?.style)}
+                        ${sign.carriere?.strategie ? `<p style="margin:8px 0 0; font-style:italic;">Stratégie : ${esc(sign.carriere.strategie)}</p>` : ""}
+                    </article>
+
+                    <article class="kb-block symbolic">
+                        <h2>Amour &amp; Relations</h2>
+                        ${listHtml(sign.amour?.points)}
+                        <p style="margin:10px 0 4px;"><strong>💘 Conseils pour durer</strong></p>
+                        ${listHtml(sign.amour?.conseils)}
+                    </article>
+
+                    <article class="kb-block" style="grid-column: 1 / -1;">
+                        <h2>Astrologie &amp; Mythologie</h2>
+                        <p style="margin:0 0 6px;"><strong>Mythe :</strong> ${esc(sign.mythologie?.mythe || "")}</p>
+                        <p style="margin:0 0 6px;"><strong>Légende :</strong> ${esc(sign.mythologie?.legende || "")}</p>
+                        <p style="margin:0 0 6px;"><strong>Planète :</strong> ${esc(sign.mythologie?.planete || "")}</p>
+                        ${sign.mythologie?.enseignement ? `<blockquote>« ${esc(sign.mythologie.enseignement)} »</blockquote>` : ""}
+                    </article>
+                </section>
+
+                ${sign.conclusion ? `<p style="margin:18px 0 0; padding:14px; border-radius:10px; background:rgba(255,255,255,0.05); font-weight:500;">${esc(sign.conclusion)}</p>` : ""}
+            `;
+        }
+
+        loadSignPage().catch(err => {
+            document.getElementById("sign-content").innerHTML = `<p style="color:#ff4d6d;">Erreur : ${esc(err.message)}</p>`;
+        });
+    </script>
+</body>
+</html>

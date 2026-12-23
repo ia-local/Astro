@@ -1,0 +1,1074 @@
+{
+  "version": "1.0.0",
+  "description": "Base de connaissances détaillée des 12 signes du zodiaque pour AstroHub",
+  "signs": [
+    {
+      "id": "belier",
+      "key": "Aries",
+      "name": "Bélier",
+      "title": "LE BÉLIER : LE PIONNIER DU ZODIAQUE",
+      "emoji": "🔥",
+      "glyph": "♈",
+      "element": "Feu",
+      "ruler": "Mars",
+      "mode": "Cardinal",
+      "dates": "21 Mars – 19 Avril",
+      "tagline": "Bienvenue dans l'arène ! Le Bélier n'est pas là pour faire de la figuration. C'est l'étincelle qui met le monde en mouvement, le premier signe du zodiaque, et l'incarnation pure de l'action, du courage et de la liberté.",
+      "introduction": {
+        "text": "Le Bélier, c'est le coup de tonnerre au printemps. C'est le moment où la nature se réveille avec violence et joie après l'hiver. En tant que signe Cardinal, le Bélier est un initiateur. Il ne suit pas le troupeau ; il trace la voie. Gouverné par Mars, la planète de la guerre, de l'effort et de la passion, il possède une énergie cinétique immédiate.",
+        "quote": "La vie est trop courte pour attendre que les circonstances soient parfaites. On crée le chaos pour y trouver sa place."
+      },
+      "caracteristiques": {
+        "forces": [
+          "L'Énergie Inépuisable : Un moteur qui tourne à plein régime avec une endurance physique et mentale surprenante au démarrage.",
+          "Le Courage : Il affronte les obstacles de front et chevauche sa peur.",
+          "L'Honnêteté Radicale : Direct, parfois brutal, mais jamais faux.",
+          "L'Optimisme : Même dans la tempête, il cherche la sortie."
+        ],
+        "faiblesses": [
+          "L'Impatience : Attendre est un supplice ; il veut des résultats maintenant.",
+          "L'Agressivité : Sous stress, il peut devenir colérique et impulsif.",
+          "L'Égoïsme : Focalisé sur son objectif, il peut négliger les ressentis autour de lui.",
+          "L'Ennui : Les tâches répétitives le tuent à petit feu."
+        ]
+      },
+      "compatibilite": {
+        "summary": "Le Bélier cherche des partenaires capables de suivre son rythme ou de le défier. Il déteste la stagnation.",
+        "affinites": [
+          { "sign": "Lion", "type": "Feu", "note": "Une alliance de rois : duo charismatique et puissant." },
+          { "sign": "Sagittaire", "type": "Feu", "note": "L'aventure sans fin : la vision rencontre l'action." },
+          { "sign": "Gémeaux", "type": "Air", "note": "Un duo électrique : l'idée rencontre l'exécution." },
+          { "sign": "Balance", "type": "Air", "note": "Un équilibre fascinant entre douceur et impulsion." }
+        ],
+        "defis": [
+          { "sign": "Taureau", "note": "Feu contre Terre : un combat d'attrition entre élan et stabilité." },
+          { "sign": "Cancer", "note": "Le Bélier bouscule la coquille sensible du Cancer." }
+        ]
+      },
+      "sante": {
+        "zoneVulnerable": "La tête, les yeux, les muscles et les tendons.",
+        "rythme": "Éviter l'hyperactivité chronique ; son moteur haute performance peut surchauffer.",
+        "bienEtre": [
+          "Sport intense : course, combat, escalade, CrossFit.",
+          "Gestion du stress : méditation courte ou natation.",
+          "Alimentation : protéines de qualité, fruits rouges et bonne hydratation."
+        ],
+        "conseil": "Ne jamais ignorer les douleurs à la tête ou les tensions musculaires."
+      },
+      "carriere": {
+        "ideaux": [
+          "Entrepreneurs & Chefs d'entreprise",
+          "Militaire & Police",
+          "Sport de haut niveau",
+          "Chirurgien / Médecin d'urgence",
+          "Journalisme d'investigation"
+        ],
+        "style": [
+          "Le défi comme carburant",
+          "L'indépendance (allergique au micro-management)",
+          "La compétition saine"
+        ],
+        "strategie": "Ne le bloquez jamais avec des procédures interminables."
+      },
+      "amour": {
+        "points": [
+          "La passion avant tout : il s'éprend vite et fort.",
+          "L'indépendance : même en couple, il a besoin d'espace.",
+          "La directivité : spontané, physique et peu timide.",
+          "Le conflit : il préfère régler les comptes frontalement et passer à autre chose."
+        ],
+        "conseils": [
+          "Affrontez ses idées, pas sa personne.",
+          "Proposez des défis et projets communs.",
+          "Ne le laissez pas attendre trop longtemps pour une réponse."
+        ]
+      },
+      "mythologie": {
+        "mythe": "Premier signe du zodiaque, il marque le début du cycle annuel, le retour du soleil et la renaissance.",
+        "legende": "La Toison d'Or : le bélier ailé qui aida Jason et les Argonautes symbolise le sacrifice, le courage et la conquête de l'impossible.",
+        "planete": "Mars, dieu de la guerre et de la vitalité, lui confère la dualité entre destruction et création.",
+        "enseignement": "Pour commencer, il faut oser avancer même si l'on ne voit pas le chemin."
+      },
+      "conclusion": "Le Bélier est le moteur du zodiaque. Sans lui, rien ne bouge. Respectez son feu, canalisez son énergie, et vous aurez un allié capable de déplacer des montagnes."
+    },
+    {
+      "id": "taureau",
+      "key": "Taurus",
+      "name": "Taureau",
+      "title": "LE TAUREAU : LE BÂTISSEUR DU ZODIAQUE",
+      "emoji": "🌿",
+      "glyph": "♉",
+      "element": "Terre",
+      "ruler": "Vénus",
+      "mode": "Fixe",
+      "dates": "20 Avril – 20 Mai",
+      "tagline": "Solide comme le roc, fidèle à la terre et épicurien dans l'âme. Le Taureau transforme les idées en réalisations durables et rappelle que la vraie force réside dans la constance.",
+      "introduction": {
+        "text": "Au cœur du printemps, lorsque la nature s'enracine et fleurit, le Taureau incarne la stabilité et la matière. Signe Fixe gouverné par Vénus, il aime ce qui est beau, concret, fiable et sensoriel.",
+        "quote": "Ce qui est bâti lentement avec soin traverse les tempêtes sans trembler."
+      },
+      "caracteristiques": {
+        "forces": [
+          "La Fiabilité : Quand il s'engage, il va jusqu'au bout.",
+          "La Patience : Capable d'efforts longs et réguliers.",
+          "Le Sens Pratique : Il trouve des solutions concrètes et viables.",
+          "La Sensualité : Il sait savourer le présent."
+        ],
+        "faiblesses": [
+          "L'Entêtement : Une fois sa décision prise, il est difficile de le faire changer d'avis.",
+          "La Possessivité : Il s'attache fortement aux êtres et aux acquis.",
+          "La Lenteur : Les changements brusques le déstabilisent.",
+          "Le Confort Excessif : Risque de stagnation par goût de la sécurité."
+        ]
+      },
+      "compatibilite": {
+        "summary": "Le Taureau recherche la loyauté, la douceur et une sécurité affective tangible.",
+        "affinites": [
+          { "sign": "Vierge", "type": "Terre", "note": "Un duo méthodique et rassurant qui construit sur du solide." },
+          { "sign": "Capricorne", "type": "Terre", "note": "Ambition partagée et respect mutuel." },
+          { "sign": "Cancer", "type": "Eau", "note": "Un cocon chaleureux, loyal et protecteur." },
+          { "sign": "Poissons", "type": "Eau", "note": "La Terre ancre la rêverie des Poissons avec tendresse." }
+        ],
+        "defis": [
+          { "sign": "Verseau", "note": "Le besoin de stabilité du Taureau heurte la soif de liberté du Verseau." },
+          { "sign": "Lion", "note": "Deux signes fixes qui refusent de céder du terrain." }
+        ]
+      },
+      "sante": {
+        "zoneVulnerable": "La gorge, le cou, la thyroïde et la nuque.",
+        "rythme": "Régulier et apaisé ; il a besoin de sommeil et de temps de récupération.",
+        "bienEtre": [
+          "Marche en nature, jardinage, musculation douce ou yoga.",
+          "Soins vocaux et chaleur au niveau du cou.",
+          "Alimentation saine, équilibrée et savoureuse."
+        ],
+        "conseil": "Bouger un peu chaque jour évite que le confort ne devienne inertie."
+      },
+      "carriere": {
+        "ideaux": [
+          "Architecte / Artisan / BTP",
+          "Agriculture / Horticulture / Paysagisme",
+          "Finance / Gestion de patrimoine",
+          "Gastronomie / Œnologie",
+          "Design & Métiers d'art"
+        ],
+        "style": [
+          "Méthode et persévérance",
+          "Besoin de stabilité et de résultats tangibles",
+          "Sens aigu de la qualité"
+        ],
+        "strategie": "Laissez-lui le temps de poser les fondations : il livrera un travail indestructible."
+      },
+      "amour": {
+        "points": [
+          "La loyauté absolue : il aime dans la durée.",
+          "La sensualité : le toucher et les attentions concrètes comptent plus que les discours.",
+          "La protection : il veille sur son foyer avec constance.",
+          "La jalousie possible s'il sent sa sécurité menacée."
+        ],
+        "conseils": [
+          "Soyez cohérent entre vos paroles et vos actes.",
+          "Privilégiez les moments de qualité à deux.",
+          "Évitez les ultimatums brusques."
+        ]
+      },
+      "mythologie": {
+        "mythe": "Symbole universel de fertilité, de force tranquille et de prospérité agricole.",
+        "legende": "Lié au mythe d'Europe et de Zeus métamorphosé en taureau blanc, ainsi qu'au Taureau céleste d'Aldébaran.",
+        "planete": "Vénus, déesse de la beauté et de l'abondance, nourrit son goût pour l'harmonie matérielle.",
+        "enseignement": "La patience et la constance finissent toujours par porter leurs fruits."
+      },
+      "conclusion": "Le Taureau est la fondation du zodiaque. Il rappelle que l'on peut rêver grand tout en gardant les pieds fermement posés sur terre."
+    },
+    {
+      "id": "gemeaux",
+      "key": "Gemini",
+      "name": "Gémeaux",
+      "title": "LES GÉMEAUX : LES MESSAGERS DU ZODIAQUE",
+      "emoji": "💨",
+      "glyph": "♊",
+      "element": "Air",
+      "ruler": "Mercure",
+      "mode": "Mutable",
+      "dates": "21 Mai – 20 Juin",
+      "tagline": "Vif, curieux, insaisissable et toujours connecté aux idées neuves. Les Gémeaux incarnent le mouvement de la pensée, la parole agile et l'art de relier les mondes.",
+      "introduction": {
+        "text": "Juste avant le solstice d'été, l'air se réchauffe et tout s'anime. Signe Mutable gouverné par Mercure, les Gémeaux sont les explorateurs intellectuels du zodiaque : ils observent, questionnent, synthétisent et transmettent.",
+        "quote": "Chaque conversation est une porte ouverte vers un nouvel univers."
+      },
+      "caracteristiques": {
+        "forces": [
+          "L'Agilité Mentale : Compréhension rapide et pensée transversale.",
+          "La Communication : Aisance orale et écrite, humour vif.",
+          "L'Adaptabilité : À l'aise dans presque tous les environnements.",
+          "La Curiosité : Soif constante d'apprendre et de découvrir."
+        ],
+        "faiblesses": [
+          "La Dispersion : Difficile de rester concentré sur une seule tâche.",
+          "L'Inconstance : Ses envies évoluent aussi vite que ses idées.",
+          "La Nervosité : Un mental qui ne s'éteint jamais vraiment.",
+          "La Superficialité potentielle : Préfère parfois survoler que creuser."
+        ]
+      },
+      "compatibilite": {
+        "summary": "Les Gémeaux ont besoin d'un partenaire stimulant intellectuellement qui respecte leur liberté.",
+        "affinites": [
+          { "sign": "Balance", "type": "Air", "note": "Complicité fluide, échanges brillants et élégance." },
+          { "sign": "Verseau", "type": "Air", "note": "Vision partagée, amitié amoureuse et originalité." },
+          { "sign": "Bélier", "type": "Feu", "note": "Dynamisme immédiat entre idées et passage à l'action." },
+          { "sign": "Lion", "type": "Feu", "note": "Un duo solaire, créatif et plein d'humour." }
+        ],
+        "defis": [
+          { "sign": "Vierge", "note": "Mercure les relie, mais la rigueur de la Vierge peut brider la spontanéité." },
+          { "sign": "Poissons", "note": "Logique rapide contre intuition diffuse." }
+        ]
+      },
+      "sante": {
+        "zoneVulnerable": "Les poumons, les bronches, les bras, les mains et le système nerveux.",
+        "rythme": "Alterner stimulation et vraies coupures numériques pour reposer l'esprit.",
+        "bienEtre": [
+          "Sports rapides et ludiques : tennis, vélo, marche rythmée.",
+          "Exercices de respiration pour calmer le mental.",
+          "Sommeil régulier loin des écrans."
+        ],
+        "conseil": "Écrire ses idées libère la surcharge mentale."
+      },
+      "carriere": {
+        "ideaux": [
+          "Journaliste / Rédacteur / Auteur",
+          "Développeur / Architecte logiciel",
+          "Enseignant / Formateur",
+          "Communicant / Commercial / Médiateur",
+          "Consultant polyvalent"
+        ],
+        "style": [
+          "Multitâche et rapide",
+          "Besoin de variété et d'échanges",
+          "Excellent pour créer des ponts entre équipes"
+        ],
+        "strategie": "Fixez-lui des jalons courts pour canaliser son génie créatif."
+      },
+      "amour": {
+        "points": [
+          "L'esprit avant tout : la séduction passe par les mots.",
+          "La légèreté : l'humour est essentiel.",
+          "Le besoin d'air : il étouffe dans la routine stricte.",
+          "La curiosité : il aime découvrir sans cesse de nouvelles facettes chez l'autre."
+        ],
+        "conseils": [
+          "Entretenez le dialogue et la surprise.",
+          "Laissez-lui de l'autonomie sociale.",
+          "Acceptez ses changements d'humeur rapides."
+        ]
+      },
+      "mythologie": {
+        "mythe": "Les jumeaux incarnent la dualité humaine : l'ombre et la lumière, le visible et l'invisible.",
+        "legende": "Castor et Pollux (les Dioscures), unis par une fraternité indéfectible jusque dans les étoiles.",
+        "planete": "Mercure, messager des dieux, lui offre vitesse, éloquence et ingéniosité.",
+        "enseignement": "Comprendre l'autre commence par écouter ses mots et saisir son point de vue."
+      },
+      "conclusion": "Les Gémeaux sont le souffle qui fait circuler les idées. Sans eux, la pensée resterait figée."
+    },
+    {
+      "id": "cancer",
+      "key": "Cancer",
+      "name": "Cancer",
+      "title": "LE CANCER : LE GARDIEN DU FOYER",
+      "emoji": "🌊",
+      "glyph": "♋",
+      "element": "Eau",
+      "ruler": "Lune",
+      "mode": "Cardinal",
+      "dates": "21 Juin – 22 Juillet",
+      "tagline": "Sensible, intuitif et profondément protecteur. Le Cancer porte la mémoire des émotions et transforme les liens humains en refuge chaleureux.",
+      "introduction": {
+        "text": "Au solstice d'été, lorsque la lumière atteint son apogée, le Cancer ouvre le cycle de l'intériorité. Signe Cardinal d'Eau gouverné par la Lune, il agit par intuition, fidélité et soin.",
+        "quote": "On ne voit bien qu'avec le cœur : la vraie sécurité naît du lien."
+      },
+      "caracteristiques": {
+        "forces": [
+          "L'Empathie : Une capacité rare à ressentir les besoins d'autrui.",
+          "La Loyauté : Protecteur farouche de ceux qu'il aime.",
+          "La Mémoire : Attentif aux détails, aux histoires et aux racines.",
+          "La Créativité : Imaginaire riche et sensible."
+        ],
+        "faiblesses": [
+          "L'Hypersensibilité : Prend facilement les remarques à cœur.",
+          "La Rancune : Il n'oublie pas vite les blessures.",
+          "Le Repli : Se réfugie dans sa carapace en cas de conflit.",
+          "La Nostalgie : Peut rester accroché au passé."
+        ]
+      },
+      "compatibilite": {
+        "summary": "Le Cancer cherche la tendresse, la confiance absolue et un foyer apaisant.",
+        "affinites": [
+          { "sign": "Scorpion", "type": "Eau", "note": "Profondeur émotionnelle et lien instinctif." },
+          { "sign": "Poissons", "type": "Eau", "note": "Douceur, compréhension muette et poésie." },
+          { "sign": "Taureau", "type": "Terre", "note": "Stabilité rassurante et sens du foyer." },
+          { "sign": "Vierge", "type": "Terre", "note": "Attention mutuelle et soutien concret." }
+        ],
+        "defis": [
+          { "sign": "Bélier", "note": "La franchise abrupte du Bélier peut blesser le Cancer." },
+          { "sign": "Balance", "note": "Besoins émotionnels intérieurs contre vie sociale extérieure." }
+        ]
+      },
+      "sante": {
+        "zoneVulnerable": "L'estomac, la digestion et le système émotionnel.",
+        "rythme": "Suivre les cycles naturels et respecter ses besoins de repos.",
+        "bienEtre": [
+          "Natation, marche au bord de l'eau, étirements doux.",
+          "Cuisine maison chaleureuse et hydratation régulière.",
+          "Rituels apaisants le soir."
+        ],
+        "conseil": "Accueillir ses émotions sans les garder enfouies soulage aussi le corps."
+      },
+      "carriere": {
+        "ideaux": [
+          "Métiers du soin et de l'accompagnement",
+          "Éducation / Petite enfance",
+          "Histoire / Patrimoine / Muséographie",
+          "Restauration / Hôtellerie",
+          "Architecture d'intérieur / Art"
+        ],
+        "style": [
+          "Esprit d'équipe protecteur",
+          "Sens aigu du service et de l'écoute",
+          "Créativité nourrie par le sens"
+        ],
+        "strategie": "Offrez-lui un climat de confiance pour révéler tout son potentiel."
+      },
+      "amour": {
+        "points": [
+          "Tendresse et dévouement sincère.",
+          "Besoin de sécurité avant de se livrer pleinement.",
+          "Attachement profond à la famille et aux souvenirs.",
+          "Intuition fine sur l'état d'esprit du partenaire."
+        ],
+        "conseils": [
+          "Rassurez par des preuves régulières.",
+          "Évitez l'ironie blessante.",
+          "Respectez ses besoins de calme."
+        ]
+      },
+      "mythologie": {
+        "mythe": "Lié aux marées, au cycle lunaire et à la matrice originelle.",
+        "legende": "Le crabe envoyé par Héra face à Héraclès, récompensé par sa place parmi les étoiles pour sa loyauté.",
+        "planete": "La Lune gouverne ses marées intérieures et sa réceptivité.",
+        "enseignement": "Prendre soin des autres n'empêche pas de poser ses propres limites."
+      },
+      "conclusion": "Le Cancer est le cœur battant du zodiaque. Il rappelle que la vraie force sait aussi être douce."
+    },
+    {
+      "id": "lion",
+      "key": "Leo",
+      "name": "Lion",
+      "title": "LE LION : LE SOUVERAIN DU ZODIAQUE",
+      "emoji": "☀️",
+      "glyph": "♌",
+      "element": "Feu",
+      "ruler": "Soleil",
+      "mode": "Fixe",
+      "dates": "23 Juillet – 22 Août",
+      "tagline": "Lumineux, généreux et magnétique. Le Lion rayonne naturellement, inspire confiance et transforme chaque projet en une œuvre assumée.",
+      "introduction": {
+        "text": "Au cœur de l'été, le Soleil brille à son zénith. Signe Fixe de Feu, le Lion incarne la créativité, la noblesse de cœur et l'affirmation de soi.",
+        "quote": "Briller ne consiste pas à éteindre les autres, mais à éclairer la pièce."
+      },
+      "caracteristiques": {
+        "forces": [
+          "La Générosité : Il donne largement à ceux qu'il estime.",
+          "Le Charisme : Présence naturelle qui rassemble.",
+          "La Loyauté : Fidèle et protecteur envers son clan.",
+          "La Créativité : Sens de la mise en scène et de l'excellence."
+        ],
+        "faiblesses": [
+          "L'Orgueil : Supporte mal la critique publique.",
+          "Le Besoin de Reconnaissance : Attend d'être valorisé.",
+          "La Rigidité : Difficile de revenir sur une position affirmée.",
+          "L'Autoritarisme : Peut vouloir tout diriger."
+        ]
+      },
+      "compatibilite": {
+        "summary": "Le Lion aime les relations passionnées, loyales et admiratives.",
+        "affinites": [
+          { "sign": "Bélier", "type": "Feu", "note": "Un couple flamboyant et moteur." },
+          { "sign": "Sagittaire", "type": "Feu", "note": "Aventure, rire et grands projets." },
+          { "sign": "Gémeaux", "type": "Air", "note": "Complicité pétillante et inventive." },
+          { "sign": "Balance", "type": "Air", "note": "Élégance partagée et harmonie." }
+        ],
+        "defis": [
+          { "sign": "Scorpion", "note": "Deux volontés puissantes qui s'affrontent facilement." },
+          { "sign": "Taureau", "note": "Entêtement partagé et rythmes différents." }
+        ]
+      },
+      "sante": {
+        "zoneVulnerable": "Le cœur, la circulation sanguine et le dos.",
+        "rythme": "Veiller à l'équilibre entre effort intense et fierté de se reposer.",
+        "bienEtre": [
+          "Cardio, danse, sport collectif ou renforcement dorsal.",
+          "Lumière naturelle quotidienne.",
+          "Moments de détente loin de la performance."
+        ],
+        "conseil": "Écouter son dos et son cœur avant de dépasser la mesure."
+      },
+      "carriere": {
+        "ideaux": [
+          "Direction / Management / Leadership",
+          "Arts de la scène / Cinéma / Musique",
+          "Direction artistique / Création",
+          "Événementiel / Communication",
+          "Entrepreneuriat"
+        ],
+        "style": [
+          "Vision globale et fédératrice",
+          "Goût du défi et de la qualité",
+          "Sens de l'exemple"
+        ],
+        "strategie": "Confiez-lui des responsabilités visibles : il se dépassera."
+      },
+      "amour": {
+        "points": [
+          "Amour généreux, démonstratif et loyal.",
+          "Recherche de fierté mutuelle.",
+          "Sens de la fête et des attentions marquantes.",
+          "Protecteur envers l'être aimé."
+        ],
+        "conseils": [
+          "Exprimez votre reconnaissance sincère.",
+          "Ne le rabaissez jamais en public.",
+          "Entretenez la flamme par des projets inspirants."
+        ]
+      },
+      "mythologie": {
+        "mythe": "Symbole solaire de souveraineté, de courage et de chaleur vitale.",
+        "legende": "Le Lion de Némée, premier travail d'Héraclès, symbole de maîtrise de la force brute.",
+        "planete": "Le Soleil lui donne sa vitalité, sa clarté et son rayonnement.",
+        "enseignement": "La vraie grandeur naît de la bienveillance et de l'humilité."
+      },
+      "conclusion": "Le Lion est la flamme qui réchauffe le zodiaque. Il rappelle que l'on a le droit de vivre pleinement."
+    },
+    {
+      "id": "vierge",
+      "key": "Virgo",
+      "name": "Vierge",
+      "title": "LA VIERGE : L'ARCHITECTE DU ZODIAQUE",
+      "emoji": "🌾",
+      "glyph": "♍",
+      "element": "Terre",
+      "ruler": "Mercure",
+      "mode": "Mutable",
+      "dates": "23 Août – 22 Septembre",
+      "tagline": "Précise, lucide et profondément utile. La Vierge voit le détail qui fait la différence et transforme le chaos en système clair et durable.",
+      "introduction": {
+        "text": "À la fin de l'été, l'heure est aux récoltes et au tri. Signe Mutable de Terre gouverné par Mercure, la Vierge analyse, organise, perfectionne et veille à l'efficacité du réel.",
+        "quote": "L'excellence n'est pas un coup d'éclat, c'est une suite de détails justes."
+      },
+      "caracteristiques": {
+        "forces": [
+          "La Rigueur : Organisation impeccable et fiabilité constante.",
+          "L'Esprit d'Analyse : Repère immédiatement les erreurs et leviers.",
+          "L'Humilité Utile : Agit pour résoudre, pas pour briller.",
+          "Le Sens du Service : Toujours prête à aider concrètement."
+        ],
+        "faiblesses": [
+          "Le Perfectionnisme : Risque de blocage par excès d'exigence.",
+          "L'Autocritique : Souvent trop dure envers elle-même.",
+          "L'Anxiété : Anticipe tous les scénarios négatifs.",
+          "La Froideur apparente : Pudeur dans l'expression des émotions."
+        ]
+      },
+      "compatibilite": {
+        "summary": "La Vierge apprécie la sincérité, la cohérence et les relations calmes mais profondes.",
+        "affinites": [
+          { "sign": "Taureau", "type": "Terre", "note": "Harmonie naturelle, stabilité et projets concrets." },
+          { "sign": "Capricorne", "type": "Terre", "note": "Rigueur partagée et construction solide." },
+          { "sign": "Cancer", "type": "Eau", "note": "Tendresse discrète et soutien réciproque." },
+          { "sign": "Scorpion", "type": "Eau", "note": "Lucidité commune et profondeur d'analyse." }
+        ],
+        "defis": [
+          { "sign": "Sagittaire", "note": "Détail précis contre vue d'ensemble improvisée." },
+          { "sign": "Gémeaux", "note": "Mercure partagé, mais ordre contre dispersion." }
+        ]
+      },
+      "sante": {
+        "zoneVulnerable": "Le système digestif, les intestins et la charge mentale.",
+        "rythme": "Des routines saines mais souples pour éviter le surmenage perfectionniste.",
+        "bienEtre": [
+          "Marche régulière, gainage, yoga ou callisthénie.",
+          "Alimentation simple, fraîche et digeste.",
+          "Temps de déconnexion sans liste de tâches."
+        ],
+        "conseil": "Fait et imparfait vaut mieux que parfait et jamais fini."
+      },
+      "carriere": {
+        "ideaux": [
+          "Ingénieur / Développeur / Data",
+          "Santé / Pharmacie / Recherche",
+          "Audit / Comptabilité / Qualité",
+          "Agronomie / Horticulture / Artisanat précis",
+          "Rédaction technique / Documentation"
+        ],
+        "style": [
+          "Méthode, clarté et tests rigoureux",
+          "Excellente résolution de problèmes",
+          "Fiabilité absolue sur la durée"
+        ],
+        "strategie": "Donnez-lui un problème complexe à structurer : elle le rendra limpide."
+      },
+      "amour": {
+        "points": [
+          "Preuves d'amour concrètes et quotidiennes.",
+          "Loyauté et écoute attentive.",
+          "Pudeur au début, grande fidélité ensuite.",
+          "Besoin de confiance pour baisser la garde."
+        ],
+        "conseils": [
+          "Respectez son besoin d'ordre et de clarté.",
+          "Valorisez ses efforts discrets.",
+          "Invite-la à lâcher prise avec douceur."
+        ]
+      },
+      "mythologie": {
+        "mythe": "Liée à la moisson, à la pureté du geste et au cycle fertile de la Terre.",
+        "legende": "Astrée, déesse de la justice, ou Déméter, gardienne des récoltes et des saisons.",
+        "planete": "Mercure lui confère son acuité analytique et son sens de la structure.",
+        "enseignement": "Améliorer le monde commence par prendre soin des choses simples."
+      },
+      "conclusion": "La Vierge est la clé de voûte discrète du zodiaque. Elle rend les rêves fonctionnels."
+    },
+    {
+      "id": "balance",
+      "key": "Libra",
+      "name": "Balance",
+      "title": "LA BALANCE : L'DIPLOMATE DU ZODIAQUE",
+      "emoji": "⚖️",
+      "glyph": "♎",
+      "element": "Air",
+      "ruler": "Vénus",
+      "mode": "Cardinal",
+      "dates": "23 Septembre – 22 Octobre",
+      "tagline": "Élégante, juste et médiatrice. La Balance cherche l'harmonie dans les idées, les formes et les relations humaines.",
+      "introduction": {
+        "text": "À l'équinoxe d'automne, le jour et la nuit s'équilibrent parfaitement. Signe Cardinal d'Air gouverné par Vénus, la Balance incarne la rencontre de l'autre, l'esthétique et la justice.",
+        "quote": "L'harmonie n'est pas l'absence de contraste, mais son juste équilibre."
+      },
+      "caracteristiques": {
+        "forces": [
+          "La Diplomatie : Sait apaiser les tensions avec tact.",
+          "Le Sens de la Justice : Pèse toujours le pour et le contre.",
+          "L'Esthétique : Goût sûr pour la beauté et la mesure.",
+          "La Sociabilité : Crée facilement du lien."
+        ],
+        "faiblesses": [
+          "L'Indécision : Hésite trop longtemps avant de trancher.",
+          "L'Évitement du Conflit : Peut taire ses besoins pour garder la paix.",
+          "La Dépendance au Regard d'Autrui.",
+          "La Procrastination esthétique."
+        ]
+      },
+      "compatibilite": {
+        "summary": "La Balance s'épanouit dans un duo équilibré, courtois et stimulant.",
+        "affinites": [
+          { "sign": "Gémeaux", "type": "Air", "note": "Échanges fluides et joie de vivre." },
+          { "sign": "Verseau", "type": "Air", "note": "Idéaux communs et respect de la liberté." },
+          { "sign": "Lion", "type": "Feu", "note": "Alliance lumineuse et élégante." },
+          { "sign": "Sagittaire", "type": "Feu", "note": "Optimisme partagé et ouverture d'esprit." }
+        ],
+        "defis": [
+          { "sign": "Capricorne", "note": "Souplesse sociale contre rigueur austère." },
+          { "sign": "Cancer", "note": "Équilibre rationnel contre marées émotionnelles." }
+        ]
+      },
+      "sante": {
+        "zoneVulnerable": "Les reins, le bas du dos et l'équilibre nerveux.",
+        "rythme": "Maintenir un cadre harmonieux et s'hydrater suffisamment.",
+        "bienEtre": [
+          "Danse, pilates, étirements ou tennis en double.",
+          "Espaces calmes et esthétiques.",
+          "Bonne hydratation."
+        ],
+        "conseil": "Oser dire non préserve votre véritable paix intérieure."
+      },
+      "carriere": {
+        "ideaux": [
+          "Droit / Médiation / Diplomatie",
+          "Design / Architecture / Mode",
+          "Relations publiques / RH",
+          "Direction artistique / Culture",
+          "Conseil et négociation"
+        ],
+        "style": [
+          "Collaboratif et fédérateur",
+          "Sens de l'équité",
+          "Excellente présentation"
+        ],
+        "strategie": "Donnez-lui un cadre clair pour décider sans hésiter."
+      },
+      "amour": {
+        "points": [
+          "Romantisme raffiné et écoute.",
+          "Recherche d'un véritable partenariat.",
+          "Horreur de la vulgarité et de la brutalité.",
+          "Grand charme naturel."
+        ],
+        "conseils": [
+          "Exprimez clairement vos désirs.",
+          "Ne fuyez pas les désaccords nécessaires.",
+          "Soignez la complicité au quotidien."
+        ]
+      },
+      "mythologie": {
+        "mythe": "Symbole de la mesure cosmique et de l'équinoxe.",
+        "legende": "La balance de Thémis, déesse de la Justice divine, pesant les actes humains.",
+        "planete": "Vénus lui offre la grâce, la sociabilité et l'amour du beau.",
+        "enseignement": "La vraie paix commence par l'honnêteté envers soi-même."
+      },
+      "conclusion": "La Balance rappelle que nous avançons plus loin et plus justement ensemble."
+    },
+    {
+      "id": "scorpion",
+      "key": "Scorpius",
+      "name": "Scorpion",
+      "title": "LE SCORPION : L'ALCHIMISTE DU ZODIAQUE",
+      "emoji": "🦂",
+      "glyph": "♏",
+      "element": "Eau",
+      "ruler": "Pluton / Mars",
+      "mode": "Fixe",
+      "dates": "23 Octobre – 21 Novembre",
+      "tagline": "Lucide, intense et résilient. Le Scorpion ne se contente pas des apparences : il descend au fond des choses pour en faire surgir la vérité.",
+      "introduction": {
+        "text": "Au cœur de l'automne, la nature se dépouille pour préparer sa renaissance. Signe Fixe d'Eau gouverné par Pluton et Mars, le Scorpion incarne la métamorphose, la profondeur et la puissance intérieure.",
+        "quote": "Ce qui ne se cache pas finit toujours par se transformer."
+      },
+      "caracteristiques": {
+        "forces": [
+          "La Lucidité : Détecte instantanément les non-dits.",
+          "La Résilience : Renait toujours plus fort des épreuves.",
+          "La Loyauté Intense : Allié indéfectible.",
+          "La Concentration : Capable d'aller au bout d'une enquête complexe."
+        ],
+        "faiblesses": [
+          "La Méfiance : Accorde rarement sa confiance d'emblée.",
+          "La Rancune : Garde longtemps en mémoire les trahisons.",
+          "Le Contrôle : Difficulté à lâcher prise.",
+          "L'Intensité excessive : Tout ou rien."
+        ]
+      },
+      "compatibilite": {
+        "summary": "Le Scorpion veut des liens vrais, magnétiques et sans masque.",
+        "affinites": [
+          { "sign": "Cancer", "type": "Eau", "note": "Compréhension instinctive et fidélité profonde." },
+          { "sign": "Poissons", "type": "Eau", "note": "Fusion intuitive et intensité douce." },
+          { "sign": "Vierge", "type": "Terre", "note": "Rigueur analytique et lucidité partagée." },
+          { "sign": "Capricorne", "type": "Terre", "note": "Force tranquille et ambition stratégique." }
+        ],
+        "defis": [
+          { "sign": "Lion", "note": "Choc d'orgueil et luttes de pouvoir." },
+          { "sign": "Verseau", "note": "Besoin de fusion contre détachement mental." }
+        ]
+      },
+      "sante": {
+        "zoneVulnerable": "Le système reproducteur, les organes d'élimination et la tension nerveuse.",
+        "rythme": "Alterner immersion intense et vraie décompression régénérante.",
+        "bienEtre": [
+          "Sports d'endurance ou d'intensité : boxe, natation, musculation.",
+          "Temps de solitude régénérateur.",
+          "Hydratation et élimination des toxines."
+        ],
+        "conseil": "Lâcher ce que vous ne contrôlez pas libère une énergie immense."
+      },
+      "carriere": {
+        "ideaux": [
+          "Recherche / Enquête / Cybersécurité",
+          "Psychologie / Thérapie / Médecine",
+          "Finance stratégique / Gestion de crise",
+          "Chirurgie / Sciences forensiques",
+          "Transformation d'organisation"
+        ],
+        "style": [
+          "Stratège et discret",
+          "Persévérant face aux crises",
+          "Allergique à la superficialité"
+        ],
+        "strategie": "Donnez-lui un défi jugé impossible : il trouvera la faille et la solution."
+      },
+      "amour": {
+        "points": [
+          "Passion entière et magnétique.",
+          "Fidélité absolue une fois la confiance acquise.",
+          "Besoin de vérité et de profondeur.",
+          "Grande intensité intime."
+        ],
+        "conseils": [
+          "Soyez toujours franc et transparent.",
+          "Ne jouez jamais avec sa confiance.",
+          "Respectez son besoin de mystère et d'espace."
+        ]
+      },
+      "mythologie": {
+        "mythe": "Symbole de mue, de mort symbolique et de régénération.",
+        "legende": "Le scorpion envoyé face à Orion, immortalisé dans le ciel à l'opposé du chasseur.",
+        "planete": "Pluton et Mars lui confèrent courage, magnétisme et capacité de transformation.",
+        "enseignement": "Affronter l'ombre est le seul chemin vers une lumière authentique."
+      },
+      "conclusion": "Le Scorpion est la force de régénération du zodiaque. Il transforme les épreuves en sagesse."
+    },
+    {
+      "id": "sagittaire",
+      "key": "Sagittarius",
+      "name": "Sagittaire",
+      "title": "LE SAGITTAIRE : L'EXPLORATEUR DU ZODIAQUE",
+      "emoji": "🏹",
+      "glyph": "♐",
+      "element": "Feu",
+      "ruler": "Jupiter",
+      "mode": "Mutable",
+      "dates": "22 Novembre – 21 Décembre",
+      "tagline": "Libre, optimiste et tourné vers l'horizon. Le Sagittaire tire sa flèche vers l'inconnu pour élargir les frontières du savoir et de l'expérience.",
+      "introduction": {
+        "text": "Juste avant l'hiver, le Sagittaire garde la flamme vivante en regardant loin devant. Signe Mutable de Feu gouverné par Jupiter, il incarne la quête de sens, le voyage et la confiance en la vie.",
+        "quote": "L'horizon n'est pas une limite, c'est une invitation à marcher plus loin."
+      },
+      "caracteristiques": {
+        "forces": [
+          "L'Optimisme : Croit profondément aux possibilités.",
+          "L'Ouverture d'Esprit : Curieux des cultures et des idées.",
+          "La Franchise : Dit la vérité avec enthousiasme.",
+          "La Vision : Sait prendre de la hauteur."
+        ],
+        "faiblesses": [
+          "L'Exagération : Voit parfois trop grand trop vite.",
+          "L'Impatience face aux détails.",
+          "La Maladresse : Franchise parfois sans filtre.",
+          "La Peur de l'Enfermement : Fuit les contraintes rigides."
+        ]
+      },
+      "compatibilite": {
+        "summary": "Le Sagittaire cherche un compagnon de route curieux, franc et indépendant.",
+        "affinites": [
+          { "sign": "Bélier", "type": "Feu", "note": "Aventure pure et rythme dynamique." },
+          { "sign": "Lion", "type": "Feu", "note": "Enthousiasme partagé et générosité." },
+          { "sign": "Verseau", "type": "Air", "note": "Liberté mutuelle et vision d'avenir." },
+          { "sign": "Balance", "type": "Air", "note": "Légèreté, culture et convivialité." }
+        ],
+        "defis": [
+          { "sign": "Vierge", "note": "Grand horizon contre précision minutieuse." },
+          { "sign": "Poissons", "note": "Clarté franche contre subtilité implicite." }
+        ]
+      },
+      "sante": {
+        "zoneVulnerable": "Les hanches, les cuisses, le foie et le nerf sciatique.",
+        "rythme": "Avoir besoin de mouvement et de grand air pour rester aligné.",
+        "bienEtre": [
+          "Randonnée, course, vélo, sports de plein air.",
+          "Modération alimentaire pour soulager le foie.",
+          "Étirements réguliers des hanches."
+        ],
+        "conseil": "Visez loin, mais n'oubliez pas de regarder où vous posez le pied."
+      },
+      "carriere": {
+        "ideaux": [
+          "Enseignement supérieur / Philosophie / Recherche",
+          "Voyage / Tourisme / International",
+          "Édition / Conférence / Formation",
+          "Stratégie / Prospective",
+          "Sport / Coaching"
+        ],
+        "style": [
+          "Fédérateur et inspirant",
+          "Motivé par le sens et la découverte",
+          "Allergique à la routine étriquée"
+        ],
+        "strategie": "Laissez-lui un objectif ambitieux et une grande liberté de méthode."
+      },
+      "amour": {
+        "points": [
+          "Amour joyeux, libre et aventureux.",
+          "Franchise et humour.",
+          "Besoin de partager des projets et des voyages.",
+          "Rejette la jalousie étouffante."
+        ],
+        "conseils": [
+          "Laissez-lui respirer sa liberté.",
+          "Apprenez et explorez ensemble.",
+          "Gardez le dialogue direct et léger."
+        ]
+      },
+      "mythologie": {
+        "mythe": "Le centaure archer, pont entre l'instinct terrestre et l'esprit céleste.",
+        "legende": "Chiron, le centaure sage, maître des héros et des arts de la guérison.",
+        "planete": "Jupiter lui apporte ampleur, chance, pédagogie et élan.",
+        "enseignement": "Le plus beau voyage est celui qui élargit notre regard."
+      },
+      "conclusion": "Le Sagittaire est le phare du zodiaque. Il rappelle qu'il reste toujours de nouveaux horizons à découvrir."
+    },
+    {
+      "id": "capricorne",
+      "key": "Capricornus",
+      "name": "Capricorne",
+      "title": "LE CAPRICORNE : LE SOMMET DU ZODIAQUE",
+      "emoji": "🏔️",
+      "glyph": "♑",
+      "element": "Terre",
+      "ruler": "Saturne",
+      "mode": "Cardinal",
+      "dates": "22 Décembre – 19 Janvier",
+      "tagline": "Sobriété, endurance et maîtrise. Le Capricorne gravit la montagne pas à pas, guidé par la discipline et une vision à long terme.",
+      "introduction": {
+        "text": "Au solstice d'hiver, quand la nuit est la plus longue, le Capricorne incarne la résistance et la promesse du retour de la lumière. Signe Cardinal de Terre gouverné par Saturne, il construit des œuvres durables.",
+        "quote": "Le temps ne détruit pas ce qui est bâti avec patience et intégrité."
+      },
+      "caracteristiques": {
+        "forces": [
+          "La Discipline : Capable d'une constance exemplaire.",
+          "La Responsabilité : Assume ses choix et protège son équipe.",
+          "La Lucidité : Garde la tête froide dans l'adversité.",
+          "L'Ambition Mesurée : Vise haut sans raccourci douteux."
+        ],
+        "faiblesses": [
+          "La Sévérité : Exigeant envers lui-même et parfois envers les autres.",
+          "Le Pessimisme prudent : Voit d'abord les risques.",
+          "La Réserve émotionnelle : Pudeur qui peut sembler distante.",
+          "Le Surinvestissement au travail."
+        ]
+      },
+      "compatibilite": {
+        "summary": "Le Capricorne recherche la loyauté, la maturité et une alliance solide.",
+        "affinites": [
+          { "sign": "Taureau", "type": "Terre", "note": "Confiance totale et construction durable." },
+          { "sign": "Vierge", "type": "Terre", "note": "Efficacité commune et respect mutuel." },
+          { "sign": "Scorpion", "type": "Eau", "note": "Profondeur stratégique et loyauté." },
+          { "sign": "Poissons", "type": "Eau", "note": "La douceur des Poissons adoucit la rigueur." }
+        ],
+        "defis": [
+          { "sign": "Bélier", "note": "Précipitation contre planification." },
+          { "sign": "Balance", "note": "Sobriété contre mondanité." }
+        ]
+      },
+      "sante": {
+        "zoneVulnerable": "Les genoux, les articulations, les os et la peau.",
+        "rythme": "Programmer le repos avec la même rigueur que le travail.",
+        "bienEtre": [
+          "Marche en relief, renforcement articulaire, étirements.",
+          "Apports minéraux et hydratation.",
+          "Exposition à la lumière hivernale."
+        ],
+        "conseil": "Se reposer fait partie de la stratégie de long terme."
+      },
+      "carriere": {
+        "ideaux": [
+          "Direction générale / Gouvernance",
+          "Ingénierie / Architecture / Infrastructure",
+          "Finance / Droit / Administration",
+          "Sciences / Recherche fondamentale",
+          "Gestion de projets complexes"
+        ],
+        "style": [
+          "Structuré, fiable et endurant",
+          "Vision à plusieurs années",
+          "Respect naturel des faits"
+        ],
+        "strategie": "Confiez-lui le cap : il mènera le navire à bon port."
+      },
+      "amour": {
+        "points": [
+          "Engagement sérieux et durable.",
+          "Tendresse discrète mais profondément sincère.",
+          "Humour sec et complice en confiance.",
+          "Protège l'avenir du couple."
+        ],
+        "conseils": [
+          "Montrez votre fiabilité dans le temps.",
+          "Laissez-le venir à son rythme.",
+          "Créez des parenthèses de légèreté."
+        ]
+      },
+      "mythologie": {
+        "mythe": "La chèvre-poisson qui relie les profondeurs marines aux plus hauts sommets.",
+        "legende": "Amalthée, nourrice de Zeus, ou le dieu Pan se transformant pour survivre.",
+        "planete": "Saturne lui enseigne le temps long, la structure et la sagesse.",
+        "enseignement": "Ce qui dure exige du temps, de la constance et de l'humilité."
+      },
+      "conclusion": "Le Capricorne est l'ossature du zodiaque. Il transforme le temps en allié."
+    },
+    {
+      "id": "verseau",
+      "key": "Aquarius",
+      "name": "Verseau",
+      "title": "LE VERSEAU : LE VISIONNAIRE DU ZODIAQUE",
+      "emoji": "⚡",
+      "glyph": "♒",
+      "element": "Air",
+      "ruler": "Uranus / Saturne",
+      "mode": "Fixe",
+      "dates": "20 Janvier – 18 Février",
+      "tagline": "Original, libre et tourné vers le collectif. Le Verseau imagine déjà le monde de demain et casse les codes pour libérer de nouveaux possibles.",
+      "introduction": {
+        "text": "Au cœur de l'hiver, l'esprit s'élève et anticipe. Signe Fixe d'Air gouverné par Uranus et Saturne, le Verseau incarne l'innovation, l'amitié universelle et l'indépendance d'esprit.",
+        "quote": "Le futur appartient à ceux qui osent penser en dehors de la grille."
+      },
+      "caracteristiques": {
+        "forces": [
+          "L'Inventivité : Idées avant-gardistes et originales.",
+          "L'Esprit Collectif : Sens de l'égalité et du réseau.",
+          "L'Indépendance : Penser par soi-même avant tout.",
+          "Le Recul Lucide : Garde son calme face au drame."
+        ],
+        "faiblesses": [
+          "Le Détachement : Peut paraître distant ou froid.",
+          "L'Esprit de Contradiction : Rejette les règles par principe.",
+          "L'Imprévisibilité : Change de direction brusquement.",
+          "L'Utopie déconnectée du quotidien."
+        ]
+      },
+      "compatibilite": {
+        "summary": "Le Verseau cherche une alliance libre, intelligente et fondée sur l'amitié.",
+        "affinites": [
+          { "sign": "Gémeaux", "type": "Air", "note": "Complicité mentale hors normes." },
+          { "sign": "Balance", "type": "Air", "note": "Harmonie sociale et idéaux partagés." },
+          { "sign": "Sagittaire", "type": "Feu", "note": "Soif de liberté et exploration." },
+          { "sign": "Bélier", "type": "Feu", "note": "Audace commune pour bousculer l'ordre établi." }
+        ],
+        "defis": [
+          { "sign": "Taureau", "note": "Innovation contre préservation des acquis." },
+          { "sign": "Scorpion", "note": "Distance mentale contre intensité fusionnelle." }
+        ]
+      },
+      "sante": {
+        "zoneVulnerable": "Les chevilles, les mollets, la circulation veineuse et le système nerveux.",
+        "rythme": "Alterner travail créatif et pauses régulières loin des écrans.",
+        "bienEtre": [
+          "Sports libres ou collectifs, marche active.",
+          "Repos nerveux et respiration.",
+          "Éviter la sédentarité prolongée."
+        ],
+        "conseil": "Revenir au corps ancre la fulgurance de vos idées."
+      },
+      "carriere": {
+        "ideaux": [
+          "Technologie / IA / Innovation",
+          "Sciences / Astronomie / Recherche",
+          "Réseaux / Communautés / Open-source",
+          "Humanitaire / Transition écologique",
+          "Design prospectif"
+        ],
+        "style": [
+          "Vision systémique et collaborative",
+          "Créateur de nouveaux modèles",
+          "Allergique à la hiérarchie rigide"
+        ],
+        "strategie": "Donnez-lui de l'autonomie et un défi d'avenir."
+      },
+      "amour": {
+        "points": [
+          "L'amitié est le socle du couple.",
+          "Respect absolu de l'individualité.",
+          "Originalité et complicité d'esprit.",
+          "Fidélité à ses valeurs."
+        ],
+        "conseils": [
+          "Évitez la possessivité.",
+          "Partagez des idées et des causes.",
+          "Acceptez son besoin d'espace solitaire."
+        ]
+      },
+      "mythologie": {
+        "mythe": "Le porteur d'eau qui verse la connaissance sur l'humanité.",
+        "legende": "Ganymède, choisi pour servir le nectar de l'immortalité aux dieux.",
+        "planete": "Uranus apporte la fulgurance et Saturne la structure de pensée.",
+        "enseignement": "La vraie liberté consiste à aider chacun à devenir soi-même."
+      },
+      "conclusion": "Le Verseau est l'étincelle du futur. Il rappelle que les règles peuvent toujours être réinventées."
+    },
+    {
+      "id": "poissons",
+      "key": "Pisces",
+      "name": "Poissons",
+      "title": "LES POISSONS : LES RÊVEURS DU ZODIAQUE",
+      "emoji": "🌌",
+      "glyph": "♓",
+      "element": "Eau",
+      "ruler": "Neptune / Jupiter",
+      "mode": "Mutable",
+      "dates": "19 Février – 20 Mars",
+      "tagline": "Intuitifs, poétiques et infiniment réceptifs. Les Poissons ferment le cycle zodiacal en reliant la matière à l'invisible.",
+      "introduction": {
+        "text": "Juste avant le renouveau du printemps, tout se dissout pour renaître. Signe Mutable d'Eau gouverné par Neptune et Jupiter, les Poissons incarnent la compassion, l'art et la sagesse intuitive.",
+        "quote": "Là où la logique s'arrête, l'intuition ouvre un passage."
+      },
+      "caracteristiques": {
+        "forces": [
+          "L'Intuition : Perçoit l'invisible avec justesse.",
+          "La Compassion : Cœur ouvert et bienveillant.",
+          "La Créativité : Sensibilité artistique et musicale naturelle.",
+          "La Souplesse : S'adapte aux courants de la vie."
+        ],
+        "faiblesses": [
+          "La Fuite : Peut se réfugier dans le rêve face au réel.",
+          "La Porosité : Absorbe les émotions des autres.",
+          "Le Flou : Difficulté à poser des limites nettes.",
+          "L'Indécision face aux contraintes matérielles."
+        ]
+      },
+      "compatibilite": {
+        "summary": "Les Poissons recherchent une connexion douce, profonde et bienveillante.",
+        "affinites": [
+          { "sign": "Cancer", "type": "Eau", "note": "Douceur partagée et lien protecteur." },
+          { "sign": "Scorpion", "type": "Eau", "note": "Intensité intuitive et compréhension profonde." },
+          { "sign": "Taureau", "type": "Terre", "note": "Ancrage rassurant et sensualité." },
+          { "sign": "Capricorne", "type": "Terre", "note": "Équilibre entre rêve et structure." }
+        ],
+        "defis": [
+          { "sign": "Gémeaux", "note": "Perception diffuse contre esprit purement analytique." },
+          { "sign": "Sagittaire", "note": "Sensibilité implicite contre franchise directe." }
+        ]
+      },
+      "sante": {
+        "zoneVulnerable": "Les pieds, le système immunitaire et le sommeil.",
+        "rythme": "Préserver des sas de silence et un sommeil réparateur.",
+        "bienEtre": [
+          "Natation, marche douce, yoga, musique relaxante.",
+          "Soin des pieds et hydratation.",
+          "Protection face aux environnements toxiques."
+        ],
+        "conseil": "Se créer des repères concrets protège votre sensibilité."
+      },
+      "carriere": {
+        "ideaux": [
+          "Musique / Cinéma / Arts visuels",
+          "Soin / Accompagnement / Humanitaire",
+          "Écriture / Poésie / Narration",
+          "Recherche intuitive / Psychologie",
+          "Métiers liés à la mer et à la nature"
+        ],
+        "style": [
+          "Créatif, empathique et inspiré",
+          "Travaille mieux dans un climat humain",
+          "Vision globale et synthétique"
+        ],
+        "strategie": "Donnez-lui un cadre bienveillant mais structuré pour concrétiser ses visions."
+      },
+      "amour": {
+        "points": [
+          "Tendresse, écoute et poésie.",
+          "Grand idéalisme amoureux.",
+          "Capacité à pardonner et à comprendre.",
+          "Lien profond presque télépathique."
+        ],
+        "conseils": [
+          "Gardez les pieds sur terre dans les choix pratiques.",
+          "Exprimez clairement vos limites.",
+          "Entretenez un climat de douceur et de confiance."
+        ]
+      },
+      "mythologie": {
+        "mythe": "Deux poissons reliés par un ruban d'étoiles, nageant vers l'infini.",
+        "legende": "Aphrodite et Éros transformés en poissons pour échapper à Typhon.",
+        "planete": "Neptune et Jupiter leur offrent inspiration, foi et empathie universelle.",
+        "enseignement": "Tout ce qui vit est relié dans une même grande eau."
+      },
+      "conclusion": "Les Poissons sont l'âme du zodiaque. Ils préparent le silence fertile d'où renaîtra le printemps."
+    }
+  ]
+}

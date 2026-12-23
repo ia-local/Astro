@@ -1,8 +1,8 @@
 /**
- * kb.js — Base de Connaissances interactive pour AstroHub v2.1 (@astrogem)
+ * kb.js — Base de Connaissances interactive pour AstroHub v2.2 (@astrogem)
  * Inclut : 5 Échelles (echelle.json), Saisons tropicales (saisons.json),
  * Orbite lunaire (moon-orbit.json), Planètes (planets.json),
- * Constellations (v2.0.0 + v1), 12 Signes, Lexique & Vivant.
+ * Constellations (v2.0.0 + v1), 12 Signes détaillés (signe.json), Lexique & Vivant.
  * Dépendance : ./loader.js
  */
 
@@ -31,7 +31,7 @@ const ELEMENT_COLORS = {
 };
 
 const DEFAULT_STATE = {
-    category: "all", // all | scales | seasons | moonOrbit | planets | constellations | zodiac | glossary | vivant
+    category: "all", // all | scales | seasons | moonOrbit | planets | constellations | zodiac | horoscope | glossary | vivant
     query: "",
     scales: [],
     seasons: [],
@@ -40,6 +40,7 @@ const DEFAULT_STATE = {
     moonPhases: [],
     planets: [],
     constellations: [],
+    signs: [],
     glossary: [],
     vivant: null
 };
@@ -62,6 +63,11 @@ function escapeHtml(value = "") {
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+}
+
+function renderList(items) {
+    if (!Array.isArray(items) || !items.length) return "";
+    return `<ul style="margin:4px 0 0; padding-left:18px;">${items.map(i => `<li>${escapeHtml(i)}</li>`).join("")}</ul>`;
 }
 
 function renderScalesSection(container, scales, query) {
@@ -270,7 +276,7 @@ function renderConstellationsSection(container, constellations, query) {
 function renderZodiacSection(container, signs, query) {
     if (!container) return 0;
     const filtered = signs.filter(s =>
-        matchesQuery(`${s.name} ${s.element} ${s.modality} ${s.ruler} ${s.dateStart} ${s.dateEnd} ${s.summary}`, query)
+        matchesQuery(`${s.name} ${s.element} ${s.modality || s.mode || ""} ${s.ruler} ${s.dateStart || s.dates || ""} ${s.dateEnd || ""} ${s.summary || s.tagline || ""}`, query)
     );
 
     if (filtered.length === 0) {
@@ -281,17 +287,119 @@ function renderZodiacSection(container, signs, query) {
     container.innerHTML = filtered.map(s => `
         <article class="card kb-card" data-zodiac-id="${escapeHtml(s.id)}">
             <div class="kb-card-head">
-                <h3><span class="kb-glyph">${escapeHtml(s.glyph)}</span> ${escapeHtml(s.name)}</h3>
-                <span class="badge-pill">${escapeHtml(s.dateStart)} – ${escapeHtml(s.dateEnd)}</span>
+                <h3><span class="kb-glyph">${escapeHtml(s.glyph || "✦")}</span> ${escapeHtml(s.name)}</h3>
+                <span class="badge-pill">${escapeHtml(s.dates || `${s.dateStart || ""} – ${s.dateEnd || ""}`)}</span>
             </div>
             <div class="kb-meta">
-                <span class="kb-pill">Élément : ${escapeHtml(s.element)}</span>
-                <span class="kb-pill">Modalité : ${escapeHtml(s.modality)}</span>
-                <span class="kb-pill">Maître : ${escapeHtml(s.ruler)}</span>
+                <span class="kb-pill">Élément : ${escapeHtml(s.element || "—")}</span>
+                <span class="kb-pill">Mode : ${escapeHtml(s.mode || s.modality || "—")}</span>
+                <span class="kb-pill">Maître : ${escapeHtml(s.ruler || "—")}</span>
             </div>
-            <p style="margin:6px 0 0;">${escapeHtml(s.summary)}</p>
+            <p style="margin:6px 0 0;">${escapeHtml(s.tagline || s.summary || "")}</p>
         </article>
     `).join("");
+
+    return filtered.length;
+}
+
+function renderHoroscopeSection(container, signs, query) {
+    if (!container) return 0;
+    const filtered = signs.filter(s =>
+        matchesQuery(JSON.stringify(s), query)
+    );
+
+    if (filtered.length === 0) {
+        container.innerHTML = `<p class="kb-empty">Aucun signe ne correspond à votre recherche.</p>`;
+        return 0;
+    }
+
+    container.innerHTML = filtered.map(s => {
+        const color = ELEMENT_COLORS[normalizeText(s.element)] || "#4ea8de";
+        const introText = typeof s.introduction === "object" ? s.introduction?.text : s.introduction;
+        const introQuote = typeof s.introduction === "object" ? s.introduction?.quote : null;
+        const forces = s.caracteristiques?.forces || [];
+        const faiblesses = s.caracteristiques?.faiblesses || [];
+        const affinites = s.compatibilite?.affinites || [];
+        const defis = s.compatibilite?.defis || [];
+
+        return `
+            <article class="card kb-card" style="border-left: 4px solid ${color};" data-sign-id="${escapeHtml(s.id)}">
+                <div class="kb-card-head">
+                    <h3>${escapeHtml(s.emoji || s.glyph || "✦")} ${escapeHtml(s.title || s.name)}</h3>
+                    <span class="badge-pill">${escapeHtml(s.glyph || "")} ${escapeHtml(s.key || s.id)}</span>
+                </div>
+                <div class="kb-meta">
+                    ${s.dates ? `<span class="kb-pill">${escapeHtml(s.dates)}</span>` : ""}
+                    ${s.element ? `<span class="kb-pill" style="border:1px solid ${color};">${escapeHtml(s.element)}</span>` : ""}
+                    ${s.ruler ? `<span class="kb-pill">${escapeHtml(s.ruler)}</span>` : ""}
+                    ${s.mode ? `<span class="kb-pill">${escapeHtml(s.mode)}</span>` : ""}
+                </div>
+                ${s.tagline ? `<p style="margin:6px 0 10px; opacity:0.95;">${escapeHtml(s.tagline)}</p>` : ""}
+
+                <div class="kb-split">
+                    ${introText ? `
+                        <div class="kb-block">
+                            <strong>Introduction</strong>
+                            <p style="margin:0;">${escapeHtml(introText)}</p>${introQuote ? `<blockquote style="margin:8px 0 0; padding-left:10px; border-left:2px solid ${color}; font-style:italic; opacity:0.9;">« ${escapeHtml(introQuote)} »</blockquote>` : ""}
+                        </div>
+                    ` : ""}
+
+                    ${(forces.length || faiblesses.length) ? `
+                        <div class="kb-block symbolic">
+                            <strong>Caractéristiques</strong>
+                            ${forces.length ? `<div style="margin-bottom:6px;"><em>⚡ Forces</em>${renderList(forces)}</div>` : ""}
+                            ${faiblesses.length ? `<div><em>⚠️ Faiblesses</em>${renderList(faiblesses)}</div>` : ""}
+                        </div>
+                    ` : ""}
+
+                    ${s.compatibilite ? `
+                        <div class="kb-block">
+                            <strong>Compatibilité</strong>
+                            ${s.compatibilite.summary ? `<p style="margin:0 0 6px;">${escapeHtml(s.compatibilite.summary)}</p>` : ""}
+                            ${affinites.length ? `<div class="kb-meta">${affinites.map(a => `<span class="kb-pill" style="border:1px solid ${ELEMENT_COLORS[normalizeText(a.type)] || "#52b788"};">✓ ${escapeHtml(a.sign)} (${escapeHtml(a.type)}) —${escapeHtml(a.note)}</span>`).join("")}</div>` : ""}
+                            ${defis.length ? `<div class="kb-meta" style="margin-top:4px;">${defis.map(d => `<span class="kb-pill" style="border:1px solid rgba(255,77,109,0.5);">⚠ ${escapeHtml(d.sign)} —${escapeHtml(d.note)}</span>`).join("")}</div>` : ""}
+                        </div>
+                    ` : ""}
+
+                    ${s.sante ? `
+                        <div class="kb-block">
+                            <strong>Santé &amp; Énergie</strong>
+                            ${s.sante.zoneVulnerable ? `<p style="margin:0 0 4px;"><b>Zone sensible :</b> ${escapeHtml(s.sante.zoneVulnerable)}</p>` : ""}
+                            ${s.sante.rythme ? `<p style="margin:0 0 4px;"><b>Rythme :</b> ${escapeHtml(s.sante.rythme)}</p>` : ""}
+                            ${renderList(s.sante.bienEtre)}${s.sante.conseil ? `<p style="margin:6px 0 0; font-style:italic; opacity:0.9;">💡 ${escapeHtml(s.sante.conseil)}</p>` : ""}
+                        </div>
+                    ` : ""}
+
+                    ${s.carriere ? `
+                        <div class="kb-block">
+                            <strong>Carrière</strong>
+                            ${s.carriere.ideaux?.length ? `<div class="kb-meta">${s.carriere.ideaux.map(m => `<span class="kb-pill">🎯 ${escapeHtml(m)}</span>`).join("")}</div>` : ""}
+                            ${renderList(s.carriere.style)}${s.carriere.strategie ? `<p style="margin:6px 0 0; font-style:italic; opacity:0.9;">Stratégie : ${escapeHtml(s.carriere.strategie)}</p>` : ""}
+                        </div>
+                    ` : ""}
+
+                    ${s.amour ? `
+                        <div class="kb-block symbolic">
+                            <strong>Amour &amp; Relations</strong>
+                            ${renderList(s.amour.points)}${s.amour.conseils?.length ? `<p style="margin:6px 0 2px;"><b>💘 Conseils pour durer :</b></p>${renderList(s.amour.conseils)}` : ""}
+                        </div>
+                    ` : ""}
+
+                    ${s.mythologie ? `
+                        <div class="kb-block">
+                            <strong>Astrologie &amp; Mythologie</strong>
+                            ${s.mythologie.mythe ? `<p style="margin:0 0 4px;"><b>Mythe :</b> ${escapeHtml(s.mythologie.mythe)}</p>` : ""}
+                            ${s.mythologie.legende ? `<p style="margin:0 0 4px;"><b>Légende :</b> ${escapeHtml(s.mythologie.legende)}</p>` : ""}
+                            ${s.mythologie.planete ? `<p style="margin:0 0 4px;"><b>Influence planétaire :</b> ${escapeHtml(s.mythologie.planete)}</p>` : ""}
+                            ${s.mythologie.enseignement ? `<p style="margin:6px 0 0; font-style:italic; color:#ffd166;">« ${escapeHtml(s.mythologie.enseignement)} »</p>` : ""}
+                        </div>
+                    ` : ""}
+                </div>
+
+                ${s.conclusion ? `<p style="margin:10px 0 0; font-weight:500; opacity:0.92;">${escapeHtml(s.conclusion)}</p>` : ""}
+            </article>
+        `;
+    }).join("");
 
     return filtered.length;
 }
@@ -358,18 +466,29 @@ export async function initKB(selectors = {}) {
     const planetsContainer = document.querySelector(selectors.planets || "#kb-planets-list");
     const constellationsContainer = document.querySelector(selectors.constellations || "#kb-constellations-list");
     const zodiacContainer = document.querySelector(selectors.zodiac || "#kb-zodiac-list");
+    const horoscopeContainer = document.querySelector(selectors.horoscope || "#kb-horoscope-list");
     const glossaryContainer = document.querySelector(selectors.glossary || "#kb-glossary-list");
     const vivantContainer = document.querySelector(selectors.vivant || "#kb-vivant-list");
     const searchInput = document.querySelector(selectors.search || "#kb-search");
     const countBadge = document.querySelector(selectors.count || "#kb-count-badge");
     const filterBar = document.querySelector(selectors.filterBar || ".element-filters");
 
-    const [scalesRes, seasonsRes, moonOrbitRes, planetsRes, constellationsRes, glossaryRes, vivantRes] = await Promise.all([
+    const [
+        scalesRes,
+        seasonsRes,
+        moonOrbitRes,
+        planetsRes,
+        constellationsRes,
+        signsRes,
+        glossaryRes,
+        vivantRes
+    ] = await Promise.all([
         loadJSON("./data/kb/echelle.json", { scales: [] }),
         loadJSON("./data/kb/saisons.json", { seasons: [], activeSeasonId: "hiver", currentEvent: null }),
         loadJSON("./data/kb/moon-orbit.json", { phases: [] }),
         loadPlanetsKB(),
         loadJSON("./data/kb/constellations.json", { constellations: [] }),
+        loadJSON("./data/kb/signe.json", { signs: [] }),
         loadGlossaryKB(),
         loadJSON("./vivant-data.json", null)
     ]);
@@ -381,6 +500,7 @@ export async function initKB(selectors = {}) {
     state.moonPhases = Array.isArray(moonOrbitRes) ? moonOrbitRes : (moonOrbitRes?.phases || []);
     state.planets = planetsRes?.list || [];
     state.constellations = Array.isArray(constellationsRes) ? constellationsRes : (constellationsRes?.constellations || []);
+    state.signs = Array.isArray(signsRes) ? signsRes : (signsRes?.signs || []);
     state.glossary = glossaryRes?.terms || glossaryRes?.glossary || [];
     state.vivant = vivantRes;
 
@@ -394,6 +514,7 @@ export async function initKB(selectors = {}) {
         const showPlanets = state.category === "all" || state.category === "planets";
         const showConstellations = state.category === "all" || state.category === "constellations";
         const showZodiac = state.category === "all" || state.category === "zodiac";
+        const showHoroscope = state.category === "all" || state.category === "horoscope";
         const showGlossary = state.category === "all" || state.category === "glossary";
         const showVivant = state.category === "all" || state.category === "vivant";
 
@@ -419,7 +540,11 @@ export async function initKB(selectors = {}) {
         }
         if (zodiacContainer) {
             zodiacContainer.closest("section")?.toggleAttribute("hidden", !showZodiac);
-            if (showZodiac) total += renderZodiacSection(zodiacContainer, ZODIAC_SIGNS_KB, q);
+            if (showZodiac) total += renderZodiacSection(zodiacContainer, state.signs.length ? state.signs : ZODIAC_SIGNS_KB, q);
+        }
+        if (horoscopeContainer) {
+            horoscopeContainer.closest("section")?.toggleAttribute("hidden", !showHoroscope);
+            if (showHoroscope) total += renderHoroscopeSection(horoscopeContainer, state.signs, q);
         }
         if (glossaryContainer) {
             glossaryContainer.closest("section")?.toggleAttribute("hidden", !showGlossary);
