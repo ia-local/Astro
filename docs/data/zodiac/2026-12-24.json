@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-24",
+  "formattedDate": "Jeudi 24 Décembre 2026",
+  "imageUrl": "images/zodiac-2026-12-24.png",
+  "globalTransit": "Soleil en début de Capricorne et Pleine Lune sur l'axe Gémeaux-Sagittaire : une météo astrale idéale pour marier structure hivernale, clarté d'esprit et chaleur des échanges en cette veille de Noël.",
+  "signs": {
+    "belier": {
+      "name": "Bélier",
+      "element": "Feu",
+      "imageUrl": "images/belier-2026-12-24.png",
+      "transit": "La Pleine Lune en axe Gémeaux-Sagittaire stimule votre vivacité d'esprit et votre envie d'avancer vite, tandis que le Soleil en Capricorne vous invite à canaliser cette étincelle vers du concret.",
+      "love": "Vos mots font mouche et réchauffent l'atmosphère. Privilégiez la spontanéité et l'humour pour désamorcer les petits imprévus de dernière minute.",
+      "projects": "Une intuition brillante mérite d'être notée avant la coupure des fêtes. Ne forcez pas le rythme : préparez plutôt votre prochain lancement.",
+      "activities": "Une marche rapide au grand air ou quelques exercices dynamiques suffiront à évacuer le trop-plein d'énergie avant la soirée.",
+      "intimacy": "Place à la chaleur, au jeu et à la franchise. Un moment complice sans détour vous ressource pleinement."
+    },
+    "taureau": {
+      "name": "Taureau",
+      "element": "Terre",
+      "imageUrl": "images/taureau-2026-12-24.png",
+      "transit": "Le trigone du Soleil en Capricorne renforce votre stabilité naturelle et vous offre un ancrage rassurant au milieu de l'agitation festive.",
+      "love": "Votre présence calme apaise tout votre entourage. Les gestes d'attention simples et concrets parlent aujourd'hui bien plus fort que les longs discours.",
+      "projects": "Excellente journée pour boucler vos dernières tâches avec soin et ranger proprement ce qui doit l'être avant 2027.",
+      "activities": "Optez pour un effort doux et ancré : étirements profonds, marche tranquille ou respiration lente pour détendre la nuque.",
+      "intimacy": "Sensualité lente, confort et douceur tactile : vous avez besoin de vous sentir en sécurité et de savourer l'instant présent."
+    },
+    "gemeaux": {
+      "name": "Gémeaux",
+      "element": "Air",
+      "imageUrl": "images/gemeaux-2026-12-24.png",
+      "transit": "Éclairé par la Pleine Lune, votre esprit pétille de curiosité et d'envie de connexion. Mercure fluidifie vos paroles et multiplie les clins d'œil synchronistiques.",
+      "love": "Vous êtes l'étincelle qui anime les conversations de cette veille de fête. Veillez simplement à laisser autant de place à l'écoute qu'au récit.",
+      "projects": "Les échanges informels peuvent vous apporter une idée inattendue ou un contact précieux pour vos projets à venir.",
+      "activities": "Aérez-vous l'esprit par une balade rythmée ou un moment de mobilité légère pour décharger la tension mentale.",
+      "intimacy": "L'érotisme passe d'abord par le verbe, la complicité intellectuelle et le rire partagé."
+    },
+    "cancer": {
+      "name": "Cancer",
+      "element": "Eau",
+      "imageUrl": "images/cancer-2026-12-24.png",
+      "transit": "Le Soleil en Capricorne vous fait face et met en lumière l'équilibre entre vos besoins intimes et les attentes de vos proches.",
+      "love": "Votre sensibilité est à fleur de peau : entourez-vous de personnes fiables qui respectent votre bulle émotionnelle et votre besoin de tendresse.",
+      "projects": "Faites le tri entre ce qui est réellement urgent et ce qui peut attendre janvier. Préservez votre énergie.",
+      "activities": "Une pause de détente au calme, quelques respirations abdominales et une hydratation soignée vous feront le plus grand bien.",
+      "intimacy": "Besoin d'un cocon chaleureux et rassurant où la tendresse prime sur la performance."
+    },
+    "lion": {
+      "name": "Lion",
+      "element": "Feu",
+      "imageUrl": "images/lion-2026-12-24.png",
+      "transit": "L'axe lunaire Gémeaux-Sagittaire ravive votre rayonnement naturel et votre générosité, soutenu par une belle lucidité pratique apportée par le Capricorne.",
+      "love": "Vous savez créer de la magie autour de vous. Un compliment sincère ou une attention lumineuse renforce vos liens.",
+      "projects": "Faites le bilan de vos réussites récentes avec fierté : cette clarté vous donne de l'élan pour la nouvelle année.",
+      "activities": "Mobilisez votre posture et votre souffle avec une séance courte mais tonique qui vous laisse plein d'allant.",
+      "intimacy": "Passion, regard franc et chaleur assumée : vous recherchez une connexion vibrante et authentique."
+    },
+    "vierge": {
+      "name": "Vierge",
+      "element": "Terre",
+      "imageUrl": "images/vierge-2026-12-24.png",
+      "transit": "Le trigone solaire en Capricorne épouse votre sens de la précision et de la sobriété, tandis que la Pleine Lune vous invite à lâcher le perfectionnisme excessif.",
+      "love": "Montrez votre affection sans chercher à tout contrôler : la bienveillance imparfaite crée les plus beaux souvenirs.",
+      "projects": "Idéal pour consolider une structure existante, vérifier un dernier détail technique et fermer l'atelier l'esprit léger.",
+      "activities": "Gainage, posture ou marche régulière en extérieur : la constance physique calme votre mental analytique.",
+      "intimacy": "Une intimité calme, attentive aux détails et aux rythmes lents vous permet de décrocher complètement."
+    },
+    "balance": {
+      "name": "Balance",
+      "element": "Air",
+      "imageUrl": "images/balance-2026-12-24.png",
+      "transit": "La Pleine Lune en signe d'Air soutient votre goût pour l'harmonie, les belles paroles et l'équilibre des échanges.",
+      "love": "Vous excellez dans l'art de réunir les points de vue et d'adoucir les angles. Profitez-en pour cultiver la douceur dans votre couple ou en famille.",
+      "projects": "Misez sur la collaboration et le dialogue : une idée partagée aujourd'hui gagnera en élégance et en portée.",
+      "activities": "Des étirements fluides ou une balade esthétique vous aident à retrouver votre centre.",
+      "intimacy": "Ambiance soignée, gestes délicats et écoute mutuelle composent votre recette idéale de ressourcement."
+    },
+    "scorpion": {
+      "name": "Scorpion",
+      "element": "Eau",
+      "imageUrl": "images/scorpion-2026-12-24.png",
+      "transit": "Le Soleil en Capricorne affine votre lucidité et votre pouvoir de concentration, vous aidant à aller directement à l'essentiel.",
+      "love": "La profondeur prime sur le superficiel : une conversation vraie en tête-à-tête vaut aujourd'hui bien plus que le tumulte d'une grande assemblée.",
+      "projects": "Votre flair stratégique repère ce qui échappe aux autres. Gardez vos cartes près de vous et observez avant d'agir.",
+      "activities": "Un effort bref mais intense ou une respiration profonde pour libérer les tensions accumulées.",
+      "intimacy": "Magnétisme intense et fusion silencieuse : l'authenticité totale est votre meilleur refuge."
+    },
+    "sagittaire": {
+      "name": "Sagittaire",
+      "element": "Feu",
+      "imageUrl": "images/sagittaire-2026-12-24.png",
+      "transit": "La Pleine Lune sur votre axe réveille votre soif d'horizon, de rires et de sens, tandis que le Capricorne vous aide à garder les pieds sur terre.",
+      "love": "Votre optimisme est contagieux. Partagez vos envies d'ailleurs et vos anecdotes avec légèreté.",
+      "projects": "Ne vous dispersez pas dans dix directions : choisissez la piste la plus prometteuse et donnez-lui un cadre réaliste.",
+      "activities": "Sortez prendre l'air dès que possible : votre corps réclame de l'espace et du mouvement.",
+      "intimacy": "Complicité libre, joyeuse et sans contrainte pour terminer la journée sur une note lumineuse."
+    },
+    "capricorne": {
+      "name": "Capricorne",
+      "element": "Terre",
+      "imageUrl": "images/capricorne-2026-12-24.png",
+      "transit": "Le Soleil dans vos premiers degrés vous redonne un plein d'énergie, de clarté et d'autorité tranquille.",
+      "love": "Autorisez-vous à baisser la garde et à recevoir autant que vous donnez. Votre chaleur discrète touche profondément vos proches.",
+      "projects": "Vous tenez la barre avec maîtrise : posez vos intentions structurantes pour le nouveau cycle qui s'ouvre.",
+      "activities": "Un entraînement sobre et efficace, suivi d'un vrai temps de récupération sans culpabilité.",
+      "intimacy": "Présence entière, lenteur assumée et confiance solide pour un ressourcement durable."
+    },
+    "verseau": {
+      "name": "Verseau",
+      "element": "Air",
+      "imageUrl": "images/verseau-2026-12-24.png",
+      "transit": "La Pleine Lune stimule votre créativité originale et vos amitiés, tandis que le Soleil en Capricorne vous invite à une petite pause d'introspection.",
+      "love": "L'affinité d'esprit reste votre moteur : privilégiez les échanges sincères qui respectent votre liberté d'être.",
+      "projects": "Notez vos idées avant-gardistes au calme : elles mûriront parfaitement pendant cette trêve hivernale.",
+      "activities": "Alternance entre une marche oxygénante et un temps déconnecté loin des écrans.",
+      "intimacy": "Tendresse inattendue et complicité hors des sentiers battus vous font le plus grand bien."
+    },
+    "poissons": {
+      "name": "Poissons",
+      "element": "Eau",
+      "imageUrl": "images/poissons-2026-12-24.png",
+      "transit": "Le Soleil en Capricorne soutient vos rêves en leur offrant une structure douce, tandis que la Pleine Lune amplifie votre imagination.",
+      "love": "Votre empathie crée une bulle de bienveillance autour de vous. Pensez simplement à préserver vos propres limites énergétiques.",
+      "projects": "Faites confiance à votre intuition pour sentir les bonnes alliances et laisser filer ce qui n'est plus aligné.",
+      "activities": "Musique apaisante, étirements lents ou marche près de l'eau pour recharger vos batteries.",
+      "intimacy": "Douceur poétique, regards profonds et abandon serein au cœur de votre refuge."
+    }
+  }
+}
