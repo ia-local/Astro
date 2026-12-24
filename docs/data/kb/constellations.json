@@ -17,15 +17,96 @@
       "description": "Constellation discrète mais majeure du zodiaque, qui abritait le point vernal il y a plus de 2 000 ans.",
       "mythology": "Associée au Bélier à la Toison d'or qui sauva Phrixos et Hellé dans la mythologie grecque.",
       "stars": [
-        { "name": "Hamal", "designation": "α Ari", "x": 0.25, "y": 0.35, "mag": 2.0, "magnitudeV": 2.01, "spectralType": "K2III", "ra": "02h 07m 10s", "dec": "+23° 27′ 45″", "distanceLy": 65.8 },
-        { "name": "Sheratan", "designation": "β Ari", "x": 0.45, "y": 0.42, "mag": 2.6, "magnitudeV": 2.64, "spectralType": "A5V", "ra": "01h 54m 38s", "dec": "+20° 48′ 29″", "distanceLy": 59.6 },
-        { "name": "Mesarthim", "designation": "γ Ari", "x": 0.62, "y": 0.55, "mag": 3.9, "magnitudeV": 3.88, "spectralType": "A1p Si", "ra": "01h 53m 31s", "dec": "+19° 17′ 38″", "distanceLy": 164 },
-        { "name": "41 Ari", "designation": "c Ari (Bharani)", "x": 0.78, "y": 0.30, "mag": 3.6, "magnitudeV": 3.61, "spectralType": "B8Vn", "ra": "02h 49m 59s", "dec": "+27° 15′ 38″", "distanceLy": 166 }
+        {
+          "name": "Hamal",
+          "designation": "α Ari",
+          "x": 0.768,
+          "y": 0.497,
+          "mag": 2.0,
+          "magnitudeV": 2.01,
+          "spectralType": "K2III",
+          "ra": "02h 07m 10s",
+          "dec": "+23° 27′ 45″",
+          "distanceLy": 65.8
+        },
+        {
+          "name": "Sheratan",
+          "designation": "β Ari",
+          "x": 0.905,
+          "y": 0.612,
+          "mag": 2.6,
+          "magnitudeV": 2.64,
+          "spectralType": "A5V",
+          "ra": "01h 54m 38s",
+          "dec": "+20° 48′ 29″",
+          "distanceLy": 59.6
+        },
+        {
+          "name": "Mesarthim",
+          "designation": "γ Ari",
+          "x": 0.92,
+          "y": 0.681,
+          "mag": 3.9,
+          "magnitudeV": 3.88,
+          "spectralType": "A1p Si",
+          "ra": "01h 53m 31s",
+          "dec": "+19° 17′ 38″",
+          "distanceLy": 164
+        },
+        {
+          "name": "41 Ari",
+          "designation": "c Ari (Bharani)",
+          "x": 0.331,
+          "y": 0.319,
+          "mag": 3.6,
+          "magnitudeV": 3.61,
+          "spectralType": "B8Vn",
+          "ra": "02h 49m 59s",
+          "dec": "+27° 15′ 38″",
+          "distanceLy": 166
+        },
+        {
+          "name": "Botein",
+          "designation": "δ Ari",
+          "x": 0.08,
+          "y": 0.649,
+          "mag": 4.3,
+          "magnitudeV": 4.35,
+          "spectralType": "K2IIIvar",
+          "ra": "03h 11m 38s",
+          "dec": "+19° 43′ 36″",
+          "distanceLy": 169.7
+        }
       ],
-      "links": [[0, 1], [1, 2], [0, 3]],
+      "links": [
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
       "deepSkyObjects": [
-        { "id": "NGC 772", "name": "Galaxie spirale NGC 772", "catalog": "NGC" },
-        { "id": "NGC 1156", "name": "Galaxie irrégulière NGC 1156", "catalog": "NGC" }
+        {
+          "id": "NGC 772",
+          "name": "Galaxie spirale NGC 772",
+          "catalog": "NGC"
+        },
+        {
+          "id": "NGC 1156",
+          "name": "Galaxie irrégulière NGC 1156",
+          "catalog": "NGC"
+        }
       ]
     },
     {
@@ -43,16 +124,192 @@
       "description": "Constellation hivernale remarquable, facilement repérable grâce au V des Hyades, à l'œil rouge d'Aldébaran et à l'amas des Pléiades.",
       "mythology": "Représente la métamorphose de Zeus en taureau blanc pour enlever Europe en Crète.",
       "stars": [
-        { "name": "Aldébaran", "designation": "α Tau", "x": 0.45, "y": 0.50, "mag": 0.9, "magnitudeV": 0.86, "spectralType": "K5III", "ra": "04h 35m 55s", "dec": "+16° 30′ 33″", "distanceLy": 65.3 },
-        { "name": "Elnath", "designation": "β Tau", "x": 0.75, "y": 0.22, "mag": 1.6, "magnitudeV": 1.65, "spectralType": "B7III", "ra": "05h 26m 18s", "dec": "+28° 36′ 27″", "distanceLy": 134 },
-        { "name": "Zeta Tau", "designation": "ζ Tau (Tianguan)", "x": 0.72, "y": 0.68, "mag": 3.0, "magnitudeV": 2.97, "spectralType": "B4IIIpe", "ra": "05h 37m 39s", "dec": "+21° 08′ 33″", "distanceLy": 440 },
-        { "name": "Hyades", "designation": "γ Tau (Prima Hyadum)", "x": 0.35, "y": 0.45, "mag": 3.5, "magnitudeV": 3.65, "spectralType": "K0III", "ra": "04h 19m 48s", "dec": "+15° 37′ 40″", "distanceLy": 154 },
-        { "name": "Pléiades", "designation": "η Tau (Alcyone / M45)", "x": 0.18, "y": 0.30, "mag": 1.6, "magnitudeV": 2.87, "spectralType": "B7IIIe", "ra": "03h 47m 29s", "dec": "+24° 06′ 18″", "distanceLy": 444 }
+        {
+          "name": "Aldébaran",
+          "designation": "α Tau",
+          "x": 0.462,
+          "y": 0.576,
+          "mag": 0.9,
+          "magnitudeV": 0.86,
+          "spectralType": "K5III",
+          "ra": "04h 35m 55s",
+          "dec": "+16° 30′ 33″",
+          "distanceLy": 65.3
+        },
+        {
+          "name": "Elnath",
+          "designation": "β Tau",
+          "x": 0.172,
+          "y": 0.237,
+          "mag": 1.6,
+          "magnitudeV": 1.65,
+          "spectralType": "B7III",
+          "ra": "05h 26m 18s",
+          "dec": "+28° 36′ 27″",
+          "distanceLy": 134
+        },
+        {
+          "name": "Zeta Tau",
+          "designation": "ζ Tau (Tianguan)",
+          "x": 0.08,
+          "y": 0.429,
+          "mag": 3.0,
+          "magnitudeV": 2.97,
+          "spectralType": "B4IIIpe",
+          "ra": "05h 37m 39s",
+          "dec": "+21° 08′ 33″",
+          "distanceLy": 440
+        },
+        {
+          "name": "Hyades",
+          "designation": "γ Tau (Prima Hyadum)",
+          "x": 0.561,
+          "y": 0.6,
+          "mag": 3.5,
+          "magnitudeV": 3.65,
+          "spectralType": "K0III",
+          "ra": "04h 19m 48s",
+          "dec": "+15° 37′ 40″",
+          "distanceLy": 154
+        },
+        {
+          "name": "Pléiades",
+          "designation": "η Tau (Alcyone / M45)",
+          "x": 0.752,
+          "y": 0.376,
+          "mag": 1.6,
+          "magnitudeV": 2.87,
+          "spectralType": "B7IIIe",
+          "ra": "03h 47m 29s",
+          "dec": "+24° 06′ 18″",
+          "distanceLy": 444
+        },
+        {
+          "name": "Ain",
+          "designation": "ε Tau",
+          "x": 0.508,
+          "y": 0.508,
+          "mag": 3.5,
+          "magnitudeV": 3.53,
+          "spectralType": "K0III",
+          "ra": "04h 28m 37s",
+          "dec": "+19° 10′ 50″",
+          "distanceLy": 146.7
+        },
+        {
+          "name": "Secunda Hyadum",
+          "designation": "δ Tau",
+          "x": 0.542,
+          "y": 0.551,
+          "mag": 3.8,
+          "magnitudeV": 3.77,
+          "spectralType": "G8III",
+          "ra": "04h 22m 56s",
+          "dec": "+17° 32′ 33″",
+          "distanceLy": 155.6
+        },
+        {
+          "name": "Chamukuy",
+          "designation": "θ Tau",
+          "x": 0.507,
+          "y": 0.593,
+          "mag": 3.4,
+          "magnitudeV": 3.4,
+          "spectralType": "A7III",
+          "ra": "04h 28m 40s",
+          "dec": "+15° 52′ 15″",
+          "distanceLy": 150.4
+        },
+        {
+          "name": "λ Tau",
+          "designation": "λ Tau",
+          "x": 0.682,
+          "y": 0.679,
+          "mag": 3.4,
+          "magnitudeV": 3.41,
+          "spectralType": "B3V + A",
+          "ra": "04h 00m 41s",
+          "dec": "+12° 29′ 25″",
+          "distanceLy": 483.9
+        },
+        {
+          "name": "ξ Tau",
+          "designation": "ξ Tau",
+          "x": 0.903,
+          "y": 0.745,
+          "mag": 3.7,
+          "magnitudeV": 3.73,
+          "spectralType": "B9Vn",
+          "ra": "03h 27m 10s",
+          "dec": "+09° 43′ 58″",
+          "distanceLy": 209.1
+        },
+        {
+          "name": "ο Tau",
+          "designation": "ο Tau",
+          "x": 0.92,
+          "y": 0.763,
+          "mag": 3.6,
+          "magnitudeV": 3.61,
+          "spectralType": "G8III",
+          "ra": "03h 24m 49s",
+          "dec": "+09° 01′ 44″",
+          "distanceLy": 291.0
+        }
       ],
-      "links": [[4, 3], [3, 0], [0, 1], [0, 2]],
+      "links": [
+        [
+          1,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          4,
+          8
+        ]
+      ],
       "deepSkyObjects": [
-        { "id": "M1", "name": "Nébuleuse du Crabe", "catalog": "Messier" },
-        { "id": "M45", "name": "Amas ouvert des Pléiades", "catalog": "Messier" }
+        {
+          "id": "M1",
+          "name": "Nébuleuse du Crabe",
+          "catalog": "Messier"
+        },
+        {
+          "id": "M45",
+          "name": "Amas ouvert des Pléiades",
+          "catalog": "Messier"
+        }
       ]
     },
     {
@@ -70,15 +327,212 @@
       "description": "Constellation du ciel d'hiver formée de deux files d'étoiles parallèles couronnées par le duo brillant Castor et Pollux.",
       "mythology": "Symbolise les frères jumeaux Dioscures, Castor le mortel et Pollux l'immortel, inséparables dans le ciel.",
       "stars": [
-        { "name": "Castor", "designation": "α Gem", "x": 0.30, "y": 0.25, "mag": 1.6, "magnitudeV": 1.58, "spectralType": "A1V", "ra": "07h 34m 36s", "dec": "+31° 53′ 18″", "distanceLy": 51.0 },
-        { "name": "Pollux", "designation": "β Gem", "x": 0.55, "y": 0.30, "mag": 1.1, "magnitudeV": 1.14, "spectralType": "K0III", "ra": "07h 45m 19s", "dec": "+28° 01′ 34″", "distanceLy": 33.8 },
-        { "name": "Alhena", "designation": "γ Gem", "x": 0.58, "y": 0.75, "mag": 1.9, "magnitudeV": 1.93, "spectralType": "A1IV", "ra": "06h 37m 43s", "dec": "+16° 23′ 57″", "distanceLy": 109 },
-        { "name": "Wasat", "designation": "δ Gem", "x": 0.42, "y": 0.55, "mag": 3.5, "magnitudeV": 3.53, "spectralType": "F0IV", "ra": "07h 20m 07s", "dec": "+21° 58′ 56″", "distanceLy": 60.5 }
+        {
+          "name": "Castor",
+          "designation": "α Gem",
+          "x": 0.189,
+          "y": 0.108,
+          "mag": 1.6,
+          "magnitudeV": 1.58,
+          "spectralType": "A1V",
+          "ra": "07h 34m 36s",
+          "dec": "+31° 53′ 18″",
+          "distanceLy": 51.0
+        },
+        {
+          "name": "Pollux",
+          "designation": "β Gem",
+          "x": 0.083,
+          "y": 0.26,
+          "mag": 1.1,
+          "magnitudeV": 1.14,
+          "spectralType": "K0III",
+          "ra": "07h 45m 19s",
+          "dec": "+28° 01′ 34″",
+          "distanceLy": 33.8
+        },
+        {
+          "name": "Alhena",
+          "designation": "γ Gem",
+          "x": 0.713,
+          "y": 0.745,
+          "mag": 1.9,
+          "magnitudeV": 1.93,
+          "spectralType": "A1IV",
+          "ra": "06h 37m 43s",
+          "dec": "+16° 23′ 57″",
+          "distanceLy": 109
+        },
+        {
+          "name": "Wasat",
+          "designation": "δ Gem",
+          "x": 0.304,
+          "y": 0.52,
+          "mag": 3.5,
+          "magnitudeV": 3.53,
+          "spectralType": "F0IV",
+          "ra": "07h 20m 07s",
+          "dec": "+21° 58′ 56″",
+          "distanceLy": 60.5
+        },
+        {
+          "name": "τ Gem",
+          "designation": "τ Gem",
+          "x": 0.393,
+          "y": 0.185,
+          "mag": 4.4,
+          "magnitudeV": 4.41,
+          "spectralType": "K2III",
+          "ra": "07h 11m 08s",
+          "dec": "+30° 14′ 43″",
+          "distanceLy": 321.0
+        },
+        {
+          "name": "Mebsuta",
+          "designation": "ε Gem",
+          "x": 0.64,
+          "y": 0.391,
+          "mag": 3.1,
+          "magnitudeV": 3.06,
+          "spectralType": "A3mA6-A9",
+          "ra": "06h 43m 56s",
+          "dec": "+25° 07′ 52″",
+          "distanceLy": 845.0
+        },
+        {
+          "name": "Tejat",
+          "designation": "μ Gem",
+          "x": 0.842,
+          "y": 0.488,
+          "mag": 2.9,
+          "magnitudeV": 2.87,
+          "spectralType": "M3IIIvar",
+          "ra": "06h 22m 58s",
+          "dec": "+22° 30′ 49″",
+          "distanceLy": 231.6
+        },
+        {
+          "name": "Propus",
+          "designation": "η Gem",
+          "x": 0.92,
+          "y": 0.482,
+          "mag": 3.3,
+          "magnitudeV": 3.31,
+          "spectralType": "M3III",
+          "ra": "06h 14m 53s",
+          "dec": "+22° 30′ 24″",
+          "distanceLy": 384.6
+        },
+        {
+          "name": "Mekbuda",
+          "designation": "ζ Gem",
+          "x": 0.455,
+          "y": 0.579,
+          "mag": 4.0,
+          "magnitudeV": 4.01,
+          "spectralType": "G3Ibv SB",
+          "ra": "07h 04m 07s",
+          "dec": "+20° 34′ 13″",
+          "distanceLy": 1376.2
+        },
+        {
+          "name": "λ Gem",
+          "designation": "λ Gem",
+          "x": 0.318,
+          "y": 0.742,
+          "mag": 3.6,
+          "magnitudeV": 3.58,
+          "spectralType": "A3V...",
+          "ra": "07h 18m 06s",
+          "dec": "+16° 32′ 25″",
+          "distanceLy": 100.9
+        },
+        {
+          "name": "Alzirr",
+          "designation": "ξ Gem",
+          "x": 0.643,
+          "y": 0.892,
+          "mag": 3.4,
+          "magnitudeV": 3.35,
+          "spectralType": "F5IV",
+          "ra": "06h 45m 17s",
+          "dec": "+12° 53′ 44″",
+          "distanceLy": 58.7
+        },
+        {
+          "name": "κ Gem",
+          "designation": "κ Gem",
+          "x": 0.08,
+          "y": 0.41,
+          "mag": 3.6,
+          "magnitudeV": 3.57,
+          "spectralType": "G8III",
+          "ra": "07h 44m 27s",
+          "dec": "+24° 23′ 53″",
+          "distanceLy": 141.4
+        }
       ],
-      "links": [[0, 3], [3, 2], [1, 3], [0, 1]],
+      "links": [
+        [
+          0,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          4,
+          1
+        ]
+      ],
       "deepSkyObjects": [
-        { "id": "M35", "name": "Amas ouvert M35", "catalog": "Messier" },
-        { "id": "NGC 2392", "name": "Nébuleuse du Clown (Esquimau)", "catalog": "NGC" }
+        {
+          "id": "M35",
+          "name": "Amas ouvert M35",
+          "catalog": "Messier"
+        },
+        {
+          "id": "NGC 2392",
+          "name": "Nébuleuse du Clown (Esquimau)",
+          "catalog": "NGC"
+        }
       ]
     },
     {
@@ -96,15 +550,96 @@
       "description": "La moins brillante des constellations du zodiaque, célèbre pour son superbe amas ouvert de la Crèche (M44).",
       "mythology": "Représente le crabe géant envoyé par Héra pour distraire Héraclès lors de son combat contre l'Hydre de Lerne.",
       "stars": [
-        { "name": "Al Tarf", "designation": "β Cnc", "x": 0.25, "y": 0.70, "mag": 3.5, "magnitudeV": 3.53, "spectralType": "K4III", "ra": "08h 16m 31s", "dec": "+09° 11′ 08″", "distanceLy": 290 },
-        { "name": "Asellus Borealis", "designation": "γ Cnc", "x": 0.48, "y": 0.35, "mag": 4.6, "magnitudeV": 4.66, "spectralType": "A1IV", "ra": "08h 43m 17s", "dec": "+21° 28′ 07″", "distanceLy": 158 },
-        { "name": "Asellus Australis", "designation": "δ Cnc", "x": 0.52, "y": 0.52, "mag": 3.9, "magnitudeV": 3.94, "spectralType": "K0III", "ra": "08h 44m 41s", "dec": "+18° 09′ 16″", "distanceLy": 131 },
-        { "name": "Iota Cnc", "designation": "ι Cnc", "x": 0.70, "y": 0.22, "mag": 4.0, "magnitudeV": 4.02, "spectralType": "G8II", "ra": "08h 46m 42s", "dec": "+28° 45′ 36″", "distanceLy": 298 }
+        {
+          "name": "Al Tarf",
+          "designation": "β Cnc",
+          "x": 0.723,
+          "y": 0.92,
+          "mag": 3.5,
+          "magnitudeV": 3.53,
+          "spectralType": "K4III",
+          "ra": "08h 16m 31s",
+          "dec": "+09° 11′ 08″",
+          "distanceLy": 290
+        },
+        {
+          "name": "Asellus Borealis",
+          "designation": "γ Cnc",
+          "x": 0.438,
+          "y": 0.396,
+          "mag": 4.6,
+          "magnitudeV": 4.66,
+          "spectralType": "A1IV",
+          "ra": "08h 43m 17s",
+          "dec": "+21° 28′ 07″",
+          "distanceLy": 158
+        },
+        {
+          "name": "Asellus Australis",
+          "designation": "δ Cnc",
+          "x": 0.423,
+          "y": 0.537,
+          "mag": 3.9,
+          "magnitudeV": 3.94,
+          "spectralType": "K0III",
+          "ra": "08h 44m 41s",
+          "dec": "+18° 09′ 16″",
+          "distanceLy": 131
+        },
+        {
+          "name": "Iota Cnc",
+          "designation": "ι Cnc",
+          "x": 0.406,
+          "y": 0.08,
+          "mag": 4.0,
+          "magnitudeV": 4.02,
+          "spectralType": "G8II",
+          "ra": "08h 46m 42s",
+          "dec": "+28° 45′ 36″",
+          "distanceLy": 298
+        },
+        {
+          "name": "Acubens",
+          "designation": "α Cnc",
+          "x": 0.277,
+          "y": 0.805,
+          "mag": 4.3,
+          "magnitudeV": 4.26,
+          "spectralType": "A5m",
+          "ra": "08h 58m 29s",
+          "dec": "+11° 51′ 28″",
+          "distanceLy": 188.3
+        }
       ],
-      "links": [[3, 1], [1, 2], [2, 0]],
+      "links": [
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          0
+        ]
+      ],
       "deepSkyObjects": [
-        { "id": "M44", "name": "Amas de la Crèche (Praesepe)", "catalog": "Messier" },
-        { "id": "M67", "name": "Amas ouvert M67", "catalog": "Messier" }
+        {
+          "id": "M44",
+          "name": "Amas de la Crèche (Praesepe)",
+          "catalog": "Messier"
+        },
+        {
+          "id": "M67",
+          "name": "Amas ouvert M67",
+          "catalog": "Messier"
+        }
       ]
     },
     {
@@ -122,15 +657,168 @@
       "description": "Constellation emblématique du printemps dont la tête dessine une faucille reconnaissable et qui abrite le Triplet du Lion.",
       "mythology": "Évoque le Lion de Némée à la peau invulnérable, premier des douze travaux d'Héraclès.",
       "stars": [
-        { "name": "Régulus", "designation": "α Leo", "x": 0.28, "y": 0.65, "mag": 1.4, "magnitudeV": 1.35, "spectralType": "B8IVn", "ra": "10h 08m 22s", "dec": "+11° 58′ 02″", "distanceLy": 79.3 },
-        { "name": "Algieba", "designation": "γ Leo", "x": 0.38, "y": 0.38, "mag": 2.0, "magnitudeV": 2.01, "spectralType": "K1III", "ra": "10h 19m 58s", "dec": "+19° 50′ 30″", "distanceLy": 130 },
-        { "name": "Zosma", "designation": "δ Leo", "x": 0.62, "y": 0.36, "mag": 2.6, "magnitudeV": 2.56, "spectralType": "A4V", "ra": "11h 14m 06s", "dec": "+20° 31′ 25″", "distanceLy": 58.4 },
-        { "name": "Denebola", "designation": "β Leo", "x": 0.80, "y": 0.58, "mag": 2.1, "magnitudeV": 2.14, "spectralType": "A3V", "ra": "11h 49m 04s", "dec": "+14° 34′ 19″", "distanceLy": 35.9 }
+        {
+          "name": "Régulus",
+          "designation": "α Leo",
+          "x": 0.784,
+          "y": 0.701,
+          "mag": 1.4,
+          "magnitudeV": 1.35,
+          "spectralType": "B8IVn",
+          "ra": "10h 08m 22s",
+          "dec": "+11° 58′ 02″",
+          "distanceLy": 79.3
+        },
+        {
+          "name": "Algieba",
+          "designation": "γ Leo",
+          "x": 0.7,
+          "y": 0.481,
+          "mag": 2.0,
+          "magnitudeV": 2.01,
+          "spectralType": "K1III",
+          "ra": "10h 19m 58s",
+          "dec": "+19° 50′ 30″",
+          "distanceLy": 130
+        },
+        {
+          "name": "Zosma",
+          "designation": "δ Leo",
+          "x": 0.342,
+          "y": 0.454,
+          "mag": 2.6,
+          "magnitudeV": 2.56,
+          "spectralType": "A4V",
+          "ra": "11h 14m 06s",
+          "dec": "+20° 31′ 25″",
+          "distanceLy": 58.4
+        },
+        {
+          "name": "Denebola",
+          "designation": "β Leo",
+          "x": 0.08,
+          "y": 0.606,
+          "mag": 2.1,
+          "magnitudeV": 2.14,
+          "spectralType": "A3V",
+          "ra": "11h 49m 04s",
+          "dec": "+14° 34′ 19″",
+          "distanceLy": 35.9
+        },
+        {
+          "name": "η Leo",
+          "designation": "η Leo",
+          "x": 0.787,
+          "y": 0.565,
+          "mag": 3.5,
+          "magnitudeV": 3.48,
+          "spectralType": "A0Ib",
+          "ra": "10h 07m 20s",
+          "dec": "+16° 45′ 46″",
+          "distanceLy": 1269.1
+        },
+        {
+          "name": "Adhafera",
+          "designation": "ζ Leo",
+          "x": 0.719,
+          "y": 0.38,
+          "mag": 3.4,
+          "magnitudeV": 3.43,
+          "spectralType": "F0III",
+          "ra": "10h 16m 41s",
+          "dec": "+23° 25′ 02″",
+          "distanceLy": 274.1
+        },
+        {
+          "name": "Rasalas",
+          "designation": "μ Leo",
+          "x": 0.871,
+          "y": 0.299,
+          "mag": 3.9,
+          "magnitudeV": 3.88,
+          "spectralType": "K0III",
+          "ra": "09h 52m 46s",
+          "dec": "+26° 00′ 25″",
+          "distanceLy": 124.1
+        },
+        {
+          "name": "Ras Elased Australis",
+          "designation": "ε Leo",
+          "x": 0.92,
+          "y": 0.359,
+          "mag": 3.0,
+          "magnitudeV": 2.97,
+          "spectralType": "G0II",
+          "ra": "09h 45m 51s",
+          "dec": "+23° 46′ 27″",
+          "distanceLy": 246.7
+        },
+        {
+          "name": "Chertan",
+          "designation": "θ Leo",
+          "x": 0.333,
+          "y": 0.598,
+          "mag": 3.3,
+          "magnitudeV": 3.33,
+          "spectralType": "A2V",
+          "ra": "11h 14m 14s",
+          "dec": "+15° 25′ 46″",
+          "distanceLy": 165.1
+        }
       ],
-      "links": [[0, 1], [1, 2], [2, 3], [0, 3]],
+      "links": [
+        [
+          0,
+          4
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          2,
+          8
+        ]
+      ],
       "deepSkyObjects": [
-        { "id": "M65", "name": "Galaxie spirale M65 (Triplet du Lion)", "catalog": "Messier" },
-        { "id": "M66", "name": "Galaxie spirale M66 (Triplet du Lion)", "catalog": "Messier" }
+        {
+          "id": "M65",
+          "name": "Galaxie spirale M65 (Triplet du Lion)",
+          "catalog": "Messier"
+        },
+        {
+          "id": "M66",
+          "name": "Galaxie spirale M66 (Triplet du Lion)",
+          "catalog": "Messier"
+        }
       ]
     },
     {
@@ -148,15 +836,196 @@
       "description": "Deuxième plus grande constellation du ciel, dominée par l'étoile bleutée Spica et célèbre pour son immense amas de galaxies.",
       "mythology": "Souvent identifiée à Déméter, déesse des moissons et de l'agriculture, tenant un épi de blé (Spica).",
       "stars": [
-        { "name": "Spica", "designation": "α Vir", "x": 0.68, "y": 0.72, "mag": 1.0, "magnitudeV": 0.97, "spectralType": "B1III-IV", "ra": "13h 25m 12s", "dec": "-11° 09′ 41″", "distanceLy": 250 },
-        { "name": "Vindemiatrix", "designation": "ε Vir", "x": 0.28, "y": 0.26, "mag": 2.8, "magnitudeV": 2.85, "spectralType": "G8III", "ra": "13h 02m 11s", "dec": "+10° 57′ 33″", "distanceLy": 110 },
-        { "name": "Porrima", "designation": "γ Vir", "x": 0.45, "y": 0.50, "mag": 2.7, "magnitudeV": 2.74, "spectralType": "F0V", "ra": "12h 41m 40s", "dec": "-01° 26′ 58″", "distanceLy": 38.1 },
-        { "name": "Zavijava", "designation": "β Vir", "x": 0.24, "y": 0.60, "mag": 3.6, "magnitudeV": 3.61, "spectralType": "F9V", "ra": "11h 50m 42s", "dec": "+01° 45′ 53″", "distanceLy": 35.6 }
+        {
+          "name": "Spica",
+          "designation": "α Vir",
+          "x": 0.459,
+          "y": 0.702,
+          "mag": 1.0,
+          "magnitudeV": 0.97,
+          "spectralType": "B1III-IV",
+          "ra": "13h 25m 12s",
+          "dec": "-11° 09′ 41″",
+          "distanceLy": 250
+        },
+        {
+          "name": "Vindemiatrix",
+          "designation": "ε Vir",
+          "x": 0.562,
+          "y": 0.298,
+          "mag": 2.8,
+          "magnitudeV": 2.85,
+          "spectralType": "G8III",
+          "ra": "13h 02m 11s",
+          "dec": "+10° 57′ 33″",
+          "distanceLy": 110
+        },
+        {
+          "name": "Porrima",
+          "designation": "γ Vir",
+          "x": 0.655,
+          "y": 0.524,
+          "mag": 2.7,
+          "magnitudeV": 2.74,
+          "spectralType": "F0V",
+          "ra": "12h 41m 40s",
+          "dec": "-01° 26′ 58″",
+          "distanceLy": 38.1
+        },
+        {
+          "name": "Zavijava",
+          "designation": "β Vir",
+          "x": 0.895,
+          "y": 0.465,
+          "mag": 3.6,
+          "magnitudeV": 3.61,
+          "spectralType": "F9V",
+          "ra": "11h 50m 42s",
+          "dec": "+01° 45′ 53″",
+          "distanceLy": 35.6
+        },
+        {
+          "name": "ν Vir",
+          "designation": "ν Vir",
+          "x": 0.92,
+          "y": 0.373,
+          "mag": 4.0,
+          "magnitudeV": 4.04,
+          "spectralType": "M0III",
+          "ra": "11h 45m 52s",
+          "dec": "+06° 31′ 46″",
+          "distanceLy": 293.8
+        },
+        {
+          "name": "Zaniah",
+          "designation": "η Vir",
+          "x": 0.755,
+          "y": 0.51,
+          "mag": 3.9,
+          "magnitudeV": 3.89,
+          "spectralType": "A2IV",
+          "ra": "12h 19m 54s",
+          "dec": "-00° 40′ 00″",
+          "distanceLy": 265.4
+        },
+        {
+          "name": "Minelauva",
+          "designation": "δ Vir",
+          "x": 0.592,
+          "y": 0.437,
+          "mag": 3.4,
+          "magnitudeV": 3.39,
+          "spectralType": "M3III",
+          "ra": "12h 55m 36s",
+          "dec": "+03° 23′ 51″",
+          "distanceLy": 198.4
+        },
+        {
+          "name": "θ Vir",
+          "designation": "θ Vir",
+          "x": 0.528,
+          "y": 0.598,
+          "mag": 4.4,
+          "magnitudeV": 4.38,
+          "spectralType": "A1V",
+          "ra": "13h 09m 57s",
+          "dec": "-05° 32′ 20″",
+          "distanceLy": 315.7
+        },
+        {
+          "name": "Heze",
+          "designation": "ζ Vir",
+          "x": 0.416,
+          "y": 0.509,
+          "mag": 3.4,
+          "magnitudeV": 3.38,
+          "spectralType": "A3V",
+          "ra": "13h 34m 42s",
+          "dec": "-00° 35′ 45″",
+          "distanceLy": 74.1
+        },
+        {
+          "name": "Syrma",
+          "designation": "ι Vir",
+          "x": 0.22,
+          "y": 0.612,
+          "mag": 4.1,
+          "magnitudeV": 4.07,
+          "spectralType": "F7V",
+          "ra": "14h 16m 01s",
+          "dec": "-06° 00′ 02″",
+          "distanceLy": 72.5
+        },
+        {
+          "name": "μ Vir",
+          "designation": "μ Vir",
+          "x": 0.08,
+          "y": 0.61,
+          "mag": 3.9,
+          "magnitudeV": 3.87,
+          "spectralType": "F2III",
+          "ra": "14h 43m 04s",
+          "dec": "-05° 39′ 30″",
+          "distanceLy": 59.6
+        }
       ],
-      "links": [[1, 2], [2, 0], [3, 2]],
+      "links": [
+        [
+          4,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ]
+      ],
       "deepSkyObjects": [
-        { "id": "M87", "name": "Galaxie elliptique géante Virgo A (M87)", "catalog": "Messier" },
-        { "id": "M104", "name": "Galaxie du Sombrero", "catalog": "Messier" }
+        {
+          "id": "M87",
+          "name": "Galaxie elliptique géante Virgo A (M87)",
+          "catalog": "Messier"
+        },
+        {
+          "id": "M104",
+          "name": "Galaxie du Sombrero",
+          "catalog": "Messier"
+        }
       ]
     },
     {
@@ -174,13 +1043,111 @@
       "description": "Seule constellation zodiacale représentant un objet inanimé, placée entre la Vierge et le Scorpion.",
       "mythology": "Autrefois considérée comme les pinces du Scorpion, elle incarne ensuite la balance de la justice de Thémis.",
       "stars": [
-        { "name": "Zubenelgenubi", "designation": "α Lib", "x": 0.32, "y": 0.62, "mag": 2.8, "magnitudeV": 2.75, "spectralType": "A3IV", "ra": "14h 50m 53s", "dec": "-16° 02′ 30″", "distanceLy": 75.8 },
-        { "name": "Zubeneschamali", "designation": "β Lib", "x": 0.52, "y": 0.28, "mag": 2.6, "magnitudeV": 2.61, "spectralType": "B8V", "ra": "15h 17m 00s", "dec": "-09° 22′ 58″", "distanceLy": 185 },
-        { "name": "Brachium", "designation": "σ Lib", "x": 0.72, "y": 0.65, "mag": 3.3, "magnitudeV": 3.29, "spectralType": "M3III", "ra": "15h 04m 04s", "dec": "-25° 16′ 55″", "distanceLy": 288 }
+        {
+          "name": "Zubenelgenubi",
+          "designation": "α Lib",
+          "x": 0.726,
+          "y": 0.361,
+          "mag": 2.8,
+          "magnitudeV": 2.75,
+          "spectralType": "A3IV",
+          "ra": "14h 50m 53s",
+          "dec": "-16° 02′ 30″",
+          "distanceLy": 75.8
+        },
+        {
+          "name": "Zubeneschamali",
+          "designation": "β Lib",
+          "x": 0.471,
+          "y": 0.08,
+          "mag": 2.6,
+          "magnitudeV": 2.61,
+          "spectralType": "B8V",
+          "ra": "15h 17m 00s",
+          "dec": "-09° 22′ 58″",
+          "distanceLy": 185
+        },
+        {
+          "name": "Brachium",
+          "designation": "σ Lib",
+          "x": 0.587,
+          "y": 0.734,
+          "mag": 3.3,
+          "magnitudeV": 3.29,
+          "spectralType": "M3III",
+          "ra": "15h 04m 04s",
+          "dec": "-25° 16′ 55″",
+          "distanceLy": 288
+        },
+        {
+          "name": "Zubenelhakrabi",
+          "designation": "γ Lib",
+          "x": 0.287,
+          "y": 0.306,
+          "mag": 3.9,
+          "magnitudeV": 3.91,
+          "spectralType": "K0III",
+          "ra": "15h 35m 32s",
+          "dec": "-14° 47′ 22″",
+          "distanceLy": 163.2
+        },
+        {
+          "name": "υ Lib",
+          "designation": "υ Lib",
+          "x": 0.286,
+          "y": 0.851,
+          "mag": 3.6,
+          "magnitudeV": 3.6,
+          "spectralType": "K3III",
+          "ra": "15h 37m 01s",
+          "dec": "-28° 08′ 06″",
+          "distanceLy": 223.7
+        },
+        {
+          "name": "τ Lib",
+          "designation": "τ Lib",
+          "x": 0.274,
+          "y": 0.92,
+          "mag": 3.7,
+          "magnitudeV": 3.66,
+          "spectralType": "B2.5V",
+          "ra": "15h 38m 39s",
+          "dec": "-29° 46′ 40″",
+          "distanceLy": 366.9
+        }
       ],
-      "links": [[0, 1], [1, 2], [0, 2]],
+      "links": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ]
+      ],
       "deepSkyObjects": [
-        { "id": "NGC 5897", "name": "Amas globulaire NGC 5897", "catalog": "NGC" }
+        {
+          "id": "NGC 5897",
+          "name": "Amas globulaire NGC 5897",
+          "catalog": "NGC"
+        }
       ]
     },
     {
@@ -198,15 +1165,256 @@
       "description": "Magnifique constellation estivale au cœur de la Voie lactée, dominée par la supergéante rouge Antarès.",
       "mythology": "Le scorpion envoyé par Artémis ou Gaïa pour terrasser le chasseur géant Orion, placé à l'opposé dans le ciel.",
       "stars": [
-        { "name": "Antarès", "designation": "α Sco", "x": 0.35, "y": 0.36, "mag": 1.0, "magnitudeV": 0.96, "spectralType": "M1.5Iab", "ra": "16h 29m 24s", "dec": "-26° 25′ 55″", "distanceLy": 550 },
-        { "name": "Shaula", "designation": "λ Sco", "x": 0.78, "y": 0.72, "mag": 1.6, "magnitudeV": 1.63, "spectralType": "B1.5IV", "ra": "17h 33m 37s", "dec": "-37° 06′ 14″", "distanceLy": 570 },
-        { "name": "Dschubba", "designation": "δ Sco", "x": 0.22, "y": 0.28, "mag": 2.3, "magnitudeV": 2.32, "spectralType": "B0.3IV", "ra": "16h 00m 20s", "dec": "-22° 37′ 18″", "distanceLy": 440 },
-        { "name": "Sargas", "designation": "θ Sco", "x": 0.62, "y": 0.76, "mag": 1.9, "magnitudeV": 1.87, "spectralType": "F1II", "ra": "17h 37m 19s", "dec": "-42° 59′ 52″", "distanceLy": 300 }
+        {
+          "name": "Antarès",
+          "designation": "α Sco",
+          "x": 0.654,
+          "y": 0.313,
+          "mag": 1.0,
+          "magnitudeV": 0.96,
+          "spectralType": "M1.5Iab",
+          "ra": "16h 29m 24s",
+          "dec": "-26° 25′ 55″",
+          "distanceLy": 550
+        },
+        {
+          "name": "Shaula",
+          "designation": "λ Sco",
+          "x": 0.178,
+          "y": 0.705,
+          "mag": 1.6,
+          "magnitudeV": 1.63,
+          "spectralType": "B1.5IV",
+          "ra": "17h 33m 37s",
+          "dec": "-37° 06′ 14″",
+          "distanceLy": 570
+        },
+        {
+          "name": "Dschubba",
+          "designation": "δ Sco",
+          "x": 0.908,
+          "y": 0.19,
+          "mag": 2.3,
+          "magnitudeV": 2.32,
+          "spectralType": "B0.3IV",
+          "ra": "16h 00m 20s",
+          "dec": "-22° 37′ 18″",
+          "distanceLy": 440
+        },
+        {
+          "name": "Sargas",
+          "designation": "θ Sco",
+          "x": 0.176,
+          "y": 0.92,
+          "mag": 1.9,
+          "magnitudeV": 1.87,
+          "spectralType": "F1II",
+          "ra": "17h 37m 19s",
+          "dec": "-42° 59′ 52″",
+          "distanceLy": 300
+        },
+        {
+          "name": "Acrab",
+          "designation": "β Sco",
+          "x": 0.876,
+          "y": 0.08,
+          "mag": 2.6,
+          "magnitudeV": 2.56,
+          "spectralType": "B0.5V",
+          "ra": "16h 05m 26s",
+          "dec": "-19° 48′ 20″",
+          "distanceLy": 404.2
+        },
+        {
+          "name": "Fang",
+          "designation": "π Sco",
+          "x": 0.904,
+          "y": 0.319,
+          "mag": 2.9,
+          "magnitudeV": 2.89,
+          "spectralType": "B1V + B2V",
+          "ra": "15h 58m 51s",
+          "dec": "-26° 06′ 51″",
+          "distanceLy": 585.6
+        },
+        {
+          "name": "Alniyat",
+          "designation": "σ Sco",
+          "x": 0.722,
+          "y": 0.286,
+          "mag": 2.9,
+          "magnitudeV": 2.9,
+          "spectralType": "B1III",
+          "ra": "16h 21m 11s",
+          "dec": "-25° 35′ 34″",
+          "distanceLy": 696.9
+        },
+        {
+          "name": "Paikauhale",
+          "designation": "τ Sco",
+          "x": 0.599,
+          "y": 0.375,
+          "mag": 2.8,
+          "magnitudeV": 2.82,
+          "spectralType": "B0V",
+          "ra": "16h 35m 53s",
+          "dec": "-28° 12′ 58″",
+          "distanceLy": 474.1
+        },
+        {
+          "name": "Larawag",
+          "designation": "ε Sco",
+          "x": 0.487,
+          "y": 0.589,
+          "mag": 2.3,
+          "magnitudeV": 2.29,
+          "spectralType": "K2IIIb",
+          "ra": "16h 50m 10s",
+          "dec": "-34° 17′ 36″",
+          "distanceLy": 63.7
+        },
+        {
+          "name": "Xamidimura",
+          "designation": "μ Sco",
+          "x": 0.475,
+          "y": 0.722,
+          "mag": 3.0,
+          "magnitudeV": 3.0,
+          "spectralType": "B1.5IV + B",
+          "ra": "16h 51m 52s",
+          "dec": "-38° 02′ 51″",
+          "distanceLy": 501.0
+        },
+        {
+          "name": "ζ Sco",
+          "designation": "ζ Sco",
+          "x": 0.457,
+          "y": 0.876,
+          "mag": 3.6,
+          "magnitudeV": 3.62,
+          "spectralType": "K4III",
+          "ra": "16h 54m 35s",
+          "dec": "-42° 21′ 41″",
+          "distanceLy": 132.3
+        },
+        {
+          "name": "η Sco",
+          "designation": "η Sco",
+          "x": 0.342,
+          "y": 0.912,
+          "mag": 3.3,
+          "magnitudeV": 3.32,
+          "spectralType": "F3p",
+          "ra": "17h 12m 09s",
+          "dec": "-43° 14′ 21″",
+          "distanceLy": 73.5
+        },
+        {
+          "name": "ι Sco",
+          "designation": "ι Sco",
+          "x": 0.092,
+          "y": 0.826,
+          "mag": 3.0,
+          "magnitudeV": 2.99,
+          "spectralType": "F3Ia",
+          "ra": "17h 47m 35s",
+          "dec": "-40° 07′ 37″",
+          "distanceLy": 1929.9
+        },
+        {
+          "name": "κ Sco",
+          "designation": "κ Sco",
+          "x": 0.123,
+          "y": 0.782,
+          "mag": 2.4,
+          "magnitudeV": 2.39,
+          "spectralType": "B1.5III",
+          "ra": "17h 42m 29s",
+          "dec": "-39° 01′ 48″",
+          "distanceLy": 483.2
+        },
+        {
+          "name": "Lesath",
+          "designation": "υ Sco",
+          "x": 0.199,
+          "y": 0.709,
+          "mag": 2.7,
+          "magnitudeV": 2.7,
+          "spectralType": "B2IV",
+          "ra": "17h 30m 46s",
+          "dec": "-37° 17′ 45″",
+          "distanceLy": 576.2
+        }
       ],
-      "links": [[2, 0], [0, 3], [3, 1]],
+      "links": [
+        [
+          4,
+          2
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          1,
+          14
+        ]
+      ],
       "deepSkyObjects": [
-        { "id": "M4", "name": "Amas globulaire M4", "catalog": "Messier" },
-        { "id": "M7", "name": "Amas de Ptolémée", "catalog": "Messier" }
+        {
+          "id": "M4",
+          "name": "Amas globulaire M4",
+          "catalog": "Messier"
+        },
+        {
+          "id": "M7",
+          "name": "Amas de Ptolémée",
+          "catalog": "Messier"
+        }
       ]
     },
     {
@@ -224,15 +1432,191 @@
       "description": "Constellation contenant l'astérisme de la Théière et pointant directement vers le centre galactique de la Voie lactée.",
       "mythology": "Représente généralement le sage centaure Chiron, archer et mentor des héros grecs.",
       "stars": [
-        { "name": "Kaus Australis", "designation": "ε Sgr", "x": 0.35, "y": 0.72, "mag": 1.8, "magnitudeV": 1.85, "spectralType": "B9.5III", "ra": "18h 24m 10s", "dec": "-34° 23′ 05″", "distanceLy": 143 },
-        { "name": "Nunki", "designation": "σ Sgr", "x": 0.68, "y": 0.48, "mag": 2.1, "magnitudeV": 2.05, "spectralType": "B2.5V", "ra": "18h 55m 16s", "dec": "-26° 17′ 48″", "distanceLy": 228 },
-        { "name": "Ascella", "designation": "ζ Sgr", "x": 0.52, "y": 0.70, "mag": 2.6, "magnitudeV": 2.60, "spectralType": "A2.5Va", "ra": "19h 02m 37s", "dec": "-29° 52′ 48″", "distanceLy": 88.2 },
-        { "name": "Kaus Borealis", "designation": "λ Sgr", "x": 0.42, "y": 0.30, "mag": 2.8, "magnitudeV": 2.82, "spectralType": "K1IIIb", "ra": "18h 27m 58s", "dec": "-25° 25′ 18″", "distanceLy": 78.2 }
+        {
+          "name": "Kaus Australis",
+          "designation": "ε Sgr",
+          "x": 0.641,
+          "y": 0.789,
+          "mag": 1.8,
+          "magnitudeV": 1.85,
+          "spectralType": "B9.5III",
+          "ra": "18h 24m 10s",
+          "dec": "-34° 23′ 05″",
+          "distanceLy": 143
+        },
+        {
+          "name": "Nunki",
+          "designation": "σ Sgr",
+          "x": 0.279,
+          "y": 0.362,
+          "mag": 2.1,
+          "magnitudeV": 2.05,
+          "spectralType": "B2.5V",
+          "ra": "18h 55m 16s",
+          "dec": "-26° 17′ 48″",
+          "distanceLy": 228
+        },
+        {
+          "name": "Ascella",
+          "designation": "ζ Sgr",
+          "x": 0.202,
+          "y": 0.558,
+          "mag": 2.6,
+          "magnitudeV": 2.6,
+          "spectralType": "A2.5Va",
+          "ra": "19h 02m 37s",
+          "dec": "-29° 52′ 48″",
+          "distanceLy": 88.2
+        },
+        {
+          "name": "Kaus Borealis",
+          "designation": "λ Sgr",
+          "x": 0.605,
+          "y": 0.311,
+          "mag": 2.8,
+          "magnitudeV": 2.82,
+          "spectralType": "K1IIIb",
+          "ra": "18h 27m 58s",
+          "dec": "-25° 25′ 18″",
+          "distanceLy": 78.2
+        },
+        {
+          "name": "Alnasl",
+          "designation": "γ Sgr",
+          "x": 0.857,
+          "y": 0.587,
+          "mag": 3.0,
+          "magnitudeV": 2.98,
+          "spectralType": "K0III",
+          "ra": "18h 05m 48s",
+          "dec": "-30° 25′ 27″",
+          "distanceLy": 96.9
+        },
+        {
+          "name": "τ Sgr",
+          "designation": "τ Sgr",
+          "x": 0.143,
+          "y": 0.443,
+          "mag": 3.3,
+          "magnitudeV": 3.32,
+          "spectralType": "K1/K2III",
+          "ra": "19h 06m 56s",
+          "dec": "-27° 40′ 14″",
+          "distanceLy": 121.6
+        },
+        {
+          "name": "φ Sgr",
+          "designation": "φ Sgr",
+          "x": 0.394,
+          "y": 0.395,
+          "mag": 3.2,
+          "magnitudeV": 3.17,
+          "spectralType": "B8.5III",
+          "ra": "18h 45m 39s",
+          "dec": "-26° 59′ 27″",
+          "distanceLy": 239.3
+        },
+        {
+          "name": "Kaus Media",
+          "designation": "δ Sgr",
+          "x": 0.683,
+          "y": 0.547,
+          "mag": 2.7,
+          "magnitudeV": 2.72,
+          "spectralType": "K3III",
+          "ra": "18h 21m 00s",
+          "dec": "-29° 49′ 41″",
+          "distanceLy": 347.7
+        },
+        {
+          "name": "Polis",
+          "designation": "μ Sgr",
+          "x": 0.787,
+          "y": 0.08,
+          "mag": 3.8,
+          "magnitudeV": 3.84,
+          "spectralType": "B2III:",
+          "ra": "18h 13m 46s",
+          "dec": "-21° 03′ 32″"
+        },
+        {
+          "name": "η Sgr",
+          "designation": "η Sgr",
+          "x": 0.709,
+          "y": 0.92,
+          "mag": 3.1,
+          "magnitudeV": 3.1,
+          "spectralType": "M2III",
+          "ra": "18h 17m 38s",
+          "dec": "-36° 45′ 42″",
+          "distanceLy": 145.9
+        }
       ],
-      "links": [[0, 2], [2, 1], [1, 3], [3, 0]],
+      "links": [
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          0,
+          9
+        ]
+      ],
       "deepSkyObjects": [
-        { "id": "M8", "name": "Nébuleuse de la Lagune", "catalog": "Messier" },
-        { "id": "M20", "name": "Nébuleuse Trifide", "catalog": "Messier" }
+        {
+          "id": "M8",
+          "name": "Nébuleuse de la Lagune",
+          "catalog": "Messier"
+        },
+        {
+          "id": "M20",
+          "name": "Nébuleuse Trifide",
+          "catalog": "Messier"
+        }
       ]
     },
     {
@@ -250,14 +1634,159 @@
       "description": "Constellation triangulaire discrète de l'hémisphère sud céleste, associée au solstice d'hiver dans l'Antiquité.",
       "mythology": "Symbolise le dieu Pan ou la chèvre Amalthée sous forme de créature mi-chèvre, mi-poisson.",
       "stars": [
-        { "name": "Algedi", "designation": "α2 Cap", "x": 0.22, "y": 0.32, "mag": 3.6, "magnitudeV": 3.58, "spectralType": "G8IIIb", "ra": "20h 18m 03s", "dec": "-12° 32′ 41″", "distanceLy": 106 },
-        { "name": "Dabih", "designation": "β Cap", "x": 0.30, "y": 0.48, "mag": 3.1, "magnitudeV": 3.05, "spectralType": "K0II-III", "ra": "20h 21m 01s", "dec": "-14° 46′ 53″", "distanceLy": 328 },
-        { "name": "Nashira", "designation": "γ Cap", "x": 0.65, "y": 0.58, "mag": 3.7, "magnitudeV": 3.69, "spectralType": "A7III", "ra": "21h 40m 05s", "dec": "-16° 39′ 44″", "distanceLy": 139 },
-        { "name": "Deneb Algedi", "designation": "δ Cap", "x": 0.80, "y": 0.36, "mag": 2.9, "magnitudeV": 2.85, "spectralType": "A7III", "ra": "21h 47m 02s", "dec": "-16° 07′ 38″", "distanceLy": 38.7 }
+        {
+          "name": "Algedi",
+          "designation": "α2 Cap",
+          "x": 0.92,
+          "y": 0.227,
+          "mag": 3.6,
+          "magnitudeV": 3.58,
+          "spectralType": "G8IIIb",
+          "ra": "20h 18m 03s",
+          "dec": "-12° 32′ 41″",
+          "distanceLy": 106
+        },
+        {
+          "name": "Dabih",
+          "designation": "β Cap",
+          "x": 0.886,
+          "y": 0.313,
+          "mag": 3.1,
+          "magnitudeV": 3.05,
+          "spectralType": "K0II-III",
+          "ra": "20h 21m 01s",
+          "dec": "-14° 46′ 53″",
+          "distanceLy": 328
+        },
+        {
+          "name": "Nashira",
+          "designation": "γ Cap",
+          "x": 0.147,
+          "y": 0.383,
+          "mag": 3.7,
+          "magnitudeV": 3.69,
+          "spectralType": "A7III",
+          "ra": "21h 40m 05s",
+          "dec": "-16° 39′ 44″",
+          "distanceLy": 139
+        },
+        {
+          "name": "Deneb Algedi",
+          "designation": "δ Cap",
+          "x": 0.08,
+          "y": 0.366,
+          "mag": 2.9,
+          "magnitudeV": 2.85,
+          "spectralType": "A7III",
+          "ra": "21h 47m 02s",
+          "dec": "-16° 07′ 38″",
+          "distanceLy": 38.7
+        },
+        {
+          "name": "ψ Cap",
+          "designation": "ψ Cap",
+          "x": 0.638,
+          "y": 0.71,
+          "mag": 4.1,
+          "magnitudeV": 4.13,
+          "spectralType": "F5V",
+          "ra": "20h 46m 06s",
+          "dec": "-25° 16′ 15″",
+          "distanceLy": 47.9
+        },
+        {
+          "name": "ω Cap",
+          "designation": "ω Cap",
+          "x": 0.587,
+          "y": 0.773,
+          "mag": 4.1,
+          "magnitudeV": 4.12,
+          "spectralType": "K4III",
+          "ra": "20h 51m 49s",
+          "dec": "-26° 55′ 09″",
+          "distanceLy": 842.8
+        },
+        {
+          "name": "ζ Cap",
+          "designation": "ζ Cap",
+          "x": 0.279,
+          "y": 0.601,
+          "mag": 3.8,
+          "magnitudeV": 3.77,
+          "spectralType": "G4Ibp...",
+          "ra": "21h 26m 40s",
+          "dec": "-22° 24′ 41″",
+          "distanceLy": 385.5
+        },
+        {
+          "name": "ι Cap",
+          "designation": "ι Cap",
+          "x": 0.313,
+          "y": 0.385,
+          "mag": 4.3,
+          "magnitudeV": 4.28,
+          "spectralType": "G8III",
+          "ra": "21h 22m 15s",
+          "dec": "-16° 50′ 04″",
+          "distanceLy": 196.7
+        },
+        {
+          "name": "θ Cap",
+          "designation": "θ Cap",
+          "x": 0.463,
+          "y": 0.398,
+          "mag": 4.1,
+          "magnitudeV": 4.08,
+          "spectralType": "A1V",
+          "ra": "21h 05m 57s",
+          "dec": "-17° 13′ 58″",
+          "distanceLy": 162.2
+        }
       ],
-      "links": [[0, 1], [1, 2], [2, 3], [3, 0]],
+      "links": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          0
+        ]
+      ],
       "deepSkyObjects": [
-        { "id": "M30", "name": "Amas globulaire M30", "catalog": "Messier" }
+        {
+          "id": "M30",
+          "name": "Amas globulaire M30",
+          "catalog": "Messier"
+        }
       ]
     },
     {
@@ -275,15 +1804,192 @@
       "description": "Vaste constellation automnale riche en étoiles doubles et en nébuleuses planétaires spectaculaires.",
       "mythology": "Représente Ganymède, le jeune échanson des dieux, versant l'eau céleste depuis son amphore.",
       "stars": [
-        { "name": "Sadalmelik", "designation": "α Aqr", "x": 0.50, "y": 0.30, "mag": 3.0, "magnitudeV": 2.95, "spectralType": "G2Ib", "ra": "22h 05m 47s", "dec": "-00° 19′ 11″", "distanceLy": 524 },
-        { "name": "Sadalsuud", "designation": "β Aqr", "x": 0.28, "y": 0.38, "mag": 2.9, "magnitudeV": 2.90, "spectralType": "G0Ib", "ra": "21h 31m 34s", "dec": "-05° 34′ 16″", "distanceLy": 537 },
-        { "name": "Skat", "designation": "δ Aqr", "x": 0.72, "y": 0.72, "mag": 3.3, "magnitudeV": 3.27, "spectralType": "A3V", "ra": "22h 54m 39s", "dec": "-15° 49′ 15″", "distanceLy": 160 },
-        { "name": "Albali", "designation": "ε Aqr", "x": 0.22, "y": 0.62, "mag": 3.8, "magnitudeV": 3.77, "spectralType": "A1V", "ra": "20h 47m 41s", "dec": "-09° 29′ 45″", "distanceLy": 230 }
+        {
+          "name": "Sadalmelik",
+          "designation": "α Aqr",
+          "x": 0.392,
+          "y": 0.318,
+          "mag": 3.0,
+          "magnitudeV": 2.95,
+          "spectralType": "G2Ib",
+          "ra": "22h 05m 47s",
+          "dec": "-00° 19′ 11″",
+          "distanceLy": 524
+        },
+        {
+          "name": "Sadalsuud",
+          "designation": "β Aqr",
+          "x": 0.616,
+          "y": 0.457,
+          "mag": 2.9,
+          "magnitudeV": 2.9,
+          "spectralType": "G0Ib",
+          "ra": "21h 31m 34s",
+          "dec": "-05° 34′ 16″",
+          "distanceLy": 537
+        },
+        {
+          "name": "Skat",
+          "designation": "δ Aqr",
+          "x": 0.08,
+          "y": 0.727,
+          "mag": 3.3,
+          "magnitudeV": 3.27,
+          "spectralType": "A3V",
+          "ra": "22h 54m 39s",
+          "dec": "-15° 49′ 15″",
+          "distanceLy": 160
+        },
+        {
+          "name": "Albali",
+          "designation": "ε Aqr",
+          "x": 0.92,
+          "y": 0.575,
+          "mag": 3.8,
+          "magnitudeV": 3.77,
+          "spectralType": "A1V",
+          "ra": "20h 47m 41s",
+          "dec": "-09° 29′ 45″",
+          "distanceLy": 230
+        },
+        {
+          "name": "Sadachbia",
+          "designation": "γ Aqr",
+          "x": 0.29,
+          "y": 0.346,
+          "mag": 3.9,
+          "magnitudeV": 3.86,
+          "spectralType": "A0V",
+          "ra": "22h 21m 39s",
+          "dec": "-01° 23′ 14″",
+          "distanceLy": 163.7
+        },
+        {
+          "name": "ζ Aqr",
+          "designation": "ζ Aqr",
+          "x": 0.243,
+          "y": 0.31,
+          "mag": 3.6,
+          "magnitudeV": 3.65,
+          "spectralType": "F3III-IV",
+          "ra": "22h 28m 50s",
+          "dec": "-00° 01′ 12″",
+          "distanceLy": 91.9
+        },
+        {
+          "name": "η Aqr",
+          "designation": "η Aqr",
+          "x": 0.2,
+          "y": 0.312,
+          "mag": 4.0,
+          "magnitudeV": 4.04,
+          "spectralType": "B9IV-Vn",
+          "ra": "22h 35m 21s",
+          "dec": "-00° 07′ 03″",
+          "distanceLy": 167.9
+        },
+        {
+          "name": "π Aqr",
+          "designation": "π Aqr",
+          "x": 0.266,
+          "y": 0.273,
+          "mag": 4.8,
+          "magnitudeV": 4.8,
+          "spectralType": "B1Ve",
+          "ra": "22h 25m 17s",
+          "dec": "+01° 22′ 39″",
+          "distanceLy": 782.1
+        },
+        {
+          "name": "Ancha",
+          "designation": "θ Aqr",
+          "x": 0.321,
+          "y": 0.511,
+          "mag": 4.2,
+          "magnitudeV": 4.17,
+          "spectralType": "G8III-IV",
+          "ra": "22h 16m 50s",
+          "dec": "-07° 47′ 00″",
+          "distanceLy": 187.4
+        },
+        {
+          "name": "λ Aqr",
+          "designation": "λ Aqr",
+          "x": 0.09,
+          "y": 0.508,
+          "mag": 3.7,
+          "magnitudeV": 3.73,
+          "spectralType": "M2IIIvar",
+          "ra": "22h 52m 37s",
+          "dec": "-07° 34′ 47″",
+          "distanceLy": 385.1
+        },
+        {
+          "name": "τ Aqr",
+          "designation": "τ Aqr",
+          "x": 0.112,
+          "y": 0.666,
+          "mag": 4.0,
+          "magnitudeV": 4.05,
+          "spectralType": "K5III",
+          "ra": "22h 49m 36s",
+          "dec": "-13° 35′ 33″",
+          "distanceLy": 317.6
+        }
       ],
-      "links": [[1, 0], [0, 2], [1, 3]],
+      "links": [
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          2
+        ]
+      ],
       "deepSkyObjects": [
-        { "id": "NGC 7293", "name": "Nébuleuse de l'Hélice", "catalog": "NGC" },
-        { "id": "M2", "name": "Amas globulaire M2", "catalog": "Messier" }
+        {
+          "id": "NGC 7293",
+          "name": "Nébuleuse de l'Hélice",
+          "catalog": "NGC"
+        },
+        {
+          "id": "M2",
+          "name": "Amas globulaire M2",
+          "catalog": "Messier"
+        }
       ]
     },
     {
@@ -301,13 +2007,255 @@
       "description": "Grande constellation peu lumineuse en forme de V, abritant aujourd'hui le point vernal (équinoxe de printemps).",
       "mythology": "Évoque Aphrodite et Éros transformés en poissons liés par un ruban pour échapper au monstre Typhon.",
       "stars": [
-        { "name": "Alrescha", "designation": "α Psc", "x": 0.52, "y": 0.72, "mag": 3.8, "magnitudeV": 3.82, "spectralType": "A0p", "ra": "02h 02m 03s", "dec": "+02° 45′ 50″", "distanceLy": 150 },
-        { "name": "Fum al Samakah", "designation": "β Psc", "x": 0.26, "y": 0.35, "mag": 4.5, "magnitudeV": 4.49, "spectralType": "B6Ve", "ra": "23h 03m 46s", "dec": "+03° 49′ 12″", "distanceLy": 410 },
-        { "name": "Eta Psc", "designation": "η Psc (Alpherg)", "x": 0.74, "y": 0.32, "mag": 3.6, "magnitudeV": 3.62, "spectralType": "G7IIIa", "ra": "01h 31m 29s", "dec": "+15° 20′ 45″", "distanceLy": 294 }
+        {
+          "name": "Alrescha",
+          "designation": "α Psc",
+          "x": 0.08,
+          "y": 0.601,
+          "mag": 3.8,
+          "magnitudeV": 3.82,
+          "spectralType": "A0p",
+          "ra": "02h 02m 03s",
+          "dec": "+02° 45′ 50″",
+          "distanceLy": 150
+        },
+        {
+          "name": "Fum al Samakah",
+          "designation": "β Psc",
+          "x": 0.92,
+          "y": 0.58,
+          "mag": 4.5,
+          "magnitudeV": 4.49,
+          "spectralType": "B6Ve",
+          "ra": "23h 03m 46s",
+          "dec": "+03° 49′ 12″",
+          "distanceLy": 410
+        },
+        {
+          "name": "Eta Psc",
+          "designation": "η Psc (Alpherg)",
+          "x": 0.239,
+          "y": 0.369,
+          "mag": 3.6,
+          "magnitudeV": 3.62,
+          "spectralType": "G7IIIa",
+          "ra": "01h 31m 29s",
+          "dec": "+15° 20′ 45″",
+          "distanceLy": 294
+        },
+        {
+          "name": "γ Psc",
+          "designation": "γ Psc",
+          "x": 0.853,
+          "y": 0.592,
+          "mag": 3.7,
+          "magnitudeV": 3.7,
+          "spectralType": "G7III",
+          "ra": "23h 17m 10s",
+          "dec": "+03° 16′ 56″",
+          "distanceLy": 138.0
+        },
+        {
+          "name": "κ Psc",
+          "designation": "κ Psc",
+          "x": 0.806,
+          "y": 0.631,
+          "mag": 5.0,
+          "magnitudeV": 4.95,
+          "spectralType": "A0p",
+          "ra": "23h 26m 56s",
+          "dec": "+01° 15′ 20″",
+          "distanceLy": 153.5
+        },
+        {
+          "name": "λ Psc",
+          "designation": "λ Psc",
+          "x": 0.733,
+          "y": 0.622,
+          "mag": 4.5,
+          "magnitudeV": 4.49,
+          "spectralType": "A7V",
+          "ra": "23h 42m 03s",
+          "dec": "+01° 46′ 48″",
+          "distanceLy": 106.6
+        },
+        {
+          "name": "ι Psc",
+          "designation": "ι Psc",
+          "x": 0.741,
+          "y": 0.551,
+          "mag": 4.1,
+          "magnitudeV": 4.13,
+          "spectralType": "F7V",
+          "ra": "23h 39m 57s",
+          "dec": "+05° 37′ 35″",
+          "distanceLy": 44.7
+        },
+        {
+          "name": "θ Psc",
+          "designation": "θ Psc",
+          "x": 0.798,
+          "y": 0.535,
+          "mag": 4.3,
+          "magnitudeV": 4.27,
+          "spectralType": "K1III",
+          "ra": "23h 27m 58s",
+          "dec": "+06° 22′ 44″",
+          "distanceLy": 148.5
+        },
+        {
+          "name": "ω Psc",
+          "designation": "ω Psc",
+          "x": 0.651,
+          "y": 0.53,
+          "mag": 4.0,
+          "magnitudeV": 4.03,
+          "spectralType": "F4IV",
+          "ra": "23h 59m 19s",
+          "dec": "+06° 51′ 48″",
+          "distanceLy": 104.3
+        },
+        {
+          "name": "δ Psc",
+          "designation": "δ Psc",
+          "x": 0.431,
+          "y": 0.518,
+          "mag": 4.4,
+          "magnitudeV": 4.44,
+          "spectralType": "K5III",
+          "ra": "00h 48m 41s",
+          "dec": "+07° 35′ 06″",
+          "distanceLy": 311.2
+        },
+        {
+          "name": "ε Psc",
+          "designation": "ε Psc",
+          "x": 0.367,
+          "y": 0.512,
+          "mag": 4.3,
+          "magnitudeV": 4.27,
+          "spectralType": "K0III",
+          "ra": "01h 02m 57s",
+          "dec": "+07° 53′ 24″",
+          "distanceLy": 181.8
+        },
+        {
+          "name": "Revati",
+          "designation": "ζ Psc",
+          "x": 0.318,
+          "y": 0.516,
+          "mag": 5.2,
+          "magnitudeV": 5.21,
+          "spectralType": "A7IV",
+          "ra": "01h 13m 44s",
+          "dec": "+07° 34′ 31″",
+          "distanceLy": 173.9
+        },
+        {
+          "name": "μ Psc",
+          "designation": "μ Psc",
+          "x": 0.24,
+          "y": 0.541,
+          "mag": 4.8,
+          "magnitudeV": 4.84,
+          "spectralType": "K4III",
+          "ra": "01h 30m 11s",
+          "dec": "+06° 08′ 38″",
+          "distanceLy": 304.0
+        },
+        {
+          "name": "ν Psc",
+          "designation": "ν Psc",
+          "x": 0.186,
+          "y": 0.551,
+          "mag": 4.5,
+          "magnitudeV": 4.45,
+          "spectralType": "K3III",
+          "ra": "01h 41m 26s",
+          "dec": "+05° 29′ 15″",
+          "distanceLy": 363.2
+        },
+        {
+          "name": "Torcular",
+          "designation": "ο Psc",
+          "x": 0.169,
+          "y": 0.482,
+          "mag": 4.3,
+          "magnitudeV": 4.26,
+          "spectralType": "K0III",
+          "ra": "01h 45m 24s",
+          "dec": "+09° 09′ 28″",
+          "distanceLy": 279.5
+        }
       ],
-      "links": [[1, 0], [0, 2]],
+      "links": [
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          0
+        ],
+        [
+          0,
+          14
+        ],
+        [
+          14,
+          2
+        ]
+      ],
       "deepSkyObjects": [
-        { "id": "M74", "name": "Galaxie du Fantôme (M74)", "catalog": "Messier" }
+        {
+          "id": "M74",
+          "name": "Galaxie du Fantôme (M74)",
+          "catalog": "Messier"
+        }
       ]
     }
   ]
