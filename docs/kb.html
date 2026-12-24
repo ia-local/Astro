@@ -39,6 +39,11 @@
             background: rgba(255, 255, 255, 0.08);
             color: var(--text-light);
         }
+        .kb-pill-dso {
+            border: 1px solid rgba(255, 209, 102, 0.45);
+            color: #ffd166;
+            background: rgba(255, 209, 102, 0.08);
+        }
         .kb-meta-banner {
             padding: 12px 14px;
             border-radius: 10px;
@@ -78,6 +83,39 @@
             align-items: center;
             gap: 8px;
             flex-wrap: wrap;
+        }
+
+        /* --- Table des étoiles dans la modale --- */
+        .kb-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-top: 6px;
+        }
+        .kb-stars-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.78rem;
+            text-align: left;
+            white-space: nowrap;
+        }
+        .kb-stars-table th,
+        .kb-stars-table td {
+            padding: 6px 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .kb-stars-table th {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            opacity: 0.7;
+        }
+        .kb-stars-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        .kb-stars-table .star-name {
+            font-weight: 600;
+            color: #ffd166;
         }
 
         /* --- Grilles Mobile-First (2 colonnes mobile, auto-fill desktop) --- */
@@ -471,16 +509,19 @@
             const stars = Array.isArray(c.stars)
                 ? c.stars
                 : (Array.isArray(c.etoiles) ? c.etoiles : []);
-            const lines = Array.isArray(c.lines)
-                ? c.lines
-                : (Array.isArray(c.segments) ? c.segments : []);
+            const lines = Array.isArray(c.links)
+                ? c.links
+                : (Array.isArray(c.lines)
+                    ? c.lines
+                    : (Array.isArray(c.segments) ? c.segments : []));
 
             const points = stars
                 .map((s, idx) => {
                     const x = Number(s.x ?? s.ra ?? s.lon ?? NaN);
                     const y = Number(s.y ?? s.dec ?? s.lat ?? NaN);
                     if (Number.isNaN(x) || Number.isNaN(y)) return null;
-                    return { id: s.id ?? s.name ?? idx, x, y, r: Number(s.mag ? Math.max(1.2, 4.2 - s.mag * 0.45) : 2.3) };
+                    const mag = typeof s.magnitudeV === "number" ? s.magnitudeV : (s.mag ?? 3.5);
+                    return { id: s.id ?? s.name ?? idx, name: s.name || "", mag, x, y, r: Number(Math.max(1.4, 4.3 - mag * 0.48)) };
                 })
                 .filter(Boolean);
 
@@ -504,7 +545,9 @@
                 const sp = {
                     x: pad + ((p.x - minX) / spanX) * (w - pad * 2),
                     y: pad + ((p.y - minY) / spanY) * (h - pad * 2),
-                    r: p.r
+                    r: p.r,
+                    name: p.name,
+                    mag: p.mag
                 };
                 mapById.set(p.id, sp);
                 return sp;
@@ -514,8 +557,8 @@
             if (lines.length) {
                 linesSvg = lines.map(seg => {
                     const [a, b] = Array.isArray(seg) ? seg : [seg.from, seg.to];
-                    const p1 = mapById.get(a) ?? scaled[a];
-                    const p2 = mapById.get(b) ?? scaled[b];
+                    const p1 = scaled[a] ?? mapById.get(a);
+                    const p2 = scaled[b] ?? mapById.get(b);
                     if (!p1 || !p2) return "";
                     return `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${esc(accent)}" stroke-width="1.2" stroke-opacity="0.75"/>`;
                 }).join("");
@@ -526,7 +569,7 @@
             }
 
             const starsSvg = scaled.map(p =>
-                `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(1)}" fill="#ffd166" />`
+                `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(1)}" fill="#ffd166"><title>${esc(p.name)} (mag ${p.mag})</title></circle>`
             ).join("");
 
             return `<svg class="const-mini-svg" viewBox="0 0 ${w} ${h}" aria-hidden="true">${linesSvg}${starsSvg}</svg>`;
@@ -574,18 +617,72 @@
         function openConstModal(c) {
             const label = c.name || c.nom || c.latin || c.id || "Constellation";
             const emoji = c.emoji || c.glyph || "✦";
-            const accent = c.color || "#4ea8de";
+            const accent = c.color || ELEMENT_COLORS[normalize(c.element || "")] || "#4ea8de";
+            const stars = Array.isArray(c.stars) ? c.stars : [];
+            const dso = Array.isArray(c.deepSkyObjects) ? c.deepSkyObjects : [];
+
+            const starsTableHtml = stars.length ? `
+                <div class="kb-block">
+                    <strong>Étoiles principales (${stars.length}) — Époque J2000</strong>
+                    <div class="kb-table-wrap">
+                        <table class="kb-stars-table">
+                            <thead>
+                                <tr>
+                                    <th>Étoile</th>
+                                    <th>Désig.</th>
+                                    <th>Mag V</th>
+                                    <th>Spectre</th>
+                                    <th>AD (RA)</th>
+                                    <th>Déc.</th>
+                                    <th>Dist. (a.l.)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${stars.map(s => {
+                                    const mag = typeof s.magnitudeV === "number" ? s.magnitudeV.toFixed(2) : (s.mag ?? "—");
+                                    const dist = typeof s.distanceLy === "number" ? `${s.distanceLy}` : "—";
+                                    return `
+                                        <tr>
+                                            <td class="star-name">★ ${esc(s.name || "—")}</td>
+                                            <td>${esc(s.designation || "—")}</td>
+                                            <td>${esc(mag)}</td>
+                                            <td>${esc(s.spectralType || "—")}</td>
+                                            <td>${esc(s.ra || "—")}</td>
+                                            <td>${esc(s.dec || "—")}</td>
+                                            <td>${esc(dist)}</td>
+                                        </tr>
+                                    `;
+                                }).join("")}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            ` : "";
+
+            const dsoHtml = dso.length ? `
+                <div class="kb-block">
+                    <strong>Objets du ciel profond (${dso.length})</strong>
+                    <div class="kb-meta" style="margin:6px 0 0;">
+                        ${dso.map(d => `<span class="kb-pill kb-pill-dso">◈ ${esc(d.id)} · ${esc(d.name)}${d.catalog ? ` (${esc(d.catalog)})` : ""}</span>`).join("")}
+                    </div>
+                </div>
+            ` : "";
+
             openModal({
                 title: `<span aria-hidden="true">${esc(emoji)}</span> ${esc(label)}`,
                 bodyHtml: `
                     <div class="kb-modal-media">${buildConstellationSvg(c, accent)}</div>
                     <div class="kb-meta">
                         ${c.latin ? `<span class="kb-pill">Latin : ${esc(c.latin)}</span>` : ""}
-                        ${c.abbreviation ? `<span class="kb-pill">IAU : ${esc(c.abbreviation)}</span>` : ""}
+                        ${(c.iauAbbreviation || c.abbreviation) ? `<span class="kb-pill">IAU : ${esc(c.iauAbbreviation || c.abbreviation)}</span>` : ""}
+                        ${c.iauGenitive ? `<span class="kb-pill">Génitif : ${esc(c.iauGenitive)}</span>` : ""}
+                        ${c.element ? `<span class="kb-pill" style="border:1px solid ${esc(accent)};">Élément : ${esc(c.element)}</span>` : ""}
                         ${c.season ? `<span class="kb-pill">Saison : ${esc(c.season)}</span>` : ""}
                         ${c.brightestStar ? `<span class="kb-pill">Étoile α : ${esc(c.brightestStar)}</span>` : ""}
                     </div>
                     ${c.description ? `<div class="kb-block"><strong>Présentation</strong><p style="margin:0;">${esc(c.description)}</p></div>` : ""}
+                    ${starsTableHtml}
+                    ${dsoHtml}
                     ${c.mythology ? `<div class="kb-block symbolic"><strong>Mythologie</strong><p style="margin:0;">${esc(c.mythology)}</p></div>` : ""}
                 `
             });
@@ -640,7 +737,9 @@
             const q = getSearchQuery();
             if (!q) return allConstellations;
             return allConstellations.filter(c => {
-                const hay = normalize([c.id, c.name, c.nom, c.latin, c.abbreviation, c.emoji, c.glyph, c.season, c.description].join(" "));
+                const starsText = (c.stars || []).map(s => `${s.name || ""} ${s.designation || ""} ${s.spectralType || ""}`).join(" ");
+                const dsoText = (c.deepSkyObjects || []).map(d => `${d.id || ""} ${d.name || ""}`).join(" ");
+                const hay = normalize([c.id, c.name, c.nom, c.latin, c.iauAbbreviation, c.abbreviation, c.emoji, c.glyph, c.season, c.description, starsText, dsoText].join(" "));
                 return hay.includes(q);
             });
         }
@@ -659,7 +758,6 @@
             }
 
             panel.hidden = false;
-            // En mode grille mobile-first, la liste détaillée est remplacée par la modale au clic
             if (listEl) listEl.style.display = "none";
 
             const filtered = getFilteredConstellations();
@@ -676,9 +774,9 @@
 
             grid.innerHTML = pageItems.map((c, idx) => {
                 const label = c.name || c.nom || c.latin || c.id || "Constellation";
-                const sub = c.latin || c.abbreviation || c.season || "";
+                const sub = `${c.iauAbbreviation || c.abbreviation || c.latin || ""}${c.season ? ` · ${c.season}` : ""}`;
                 const emoji = c.emoji || c.glyph || "✦";
-                const accent = c.color || "#4ea8de";
+                const accent = c.color || ELEMENT_COLORS[normalize(c.element || "")] || "#4ea8de";
                 return `
                     <button type="button" class="kb-tile" data-const-idx="${start + idx}" style="--tile-accent:${esc(accent)}; border-color:${esc(accent)}44;">
                         <div class="kb-tile-media">
@@ -720,7 +818,6 @@
             }
 
             panel.hidden = false;
-            // En mode grille mobile-first, la liste détaillée est remplacée par la modale au clic
             if (listEl) listEl.style.display = "none";
 
             const filtered = getFilteredSigns();

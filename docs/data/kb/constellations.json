@@ -1,147 +1,314 @@
 {
+  "version": "2.0.0",
+  "epoch": "J2000",
   "constellations": [
     {
       "id": "Aries",
       "name": "Bélier",
+      "latin": "Aries",
+      "iauAbbreviation": "Ari",
+      "abbreviation": "Ari",
+      "iauGenitive": "Arietis",
       "element": "feu",
+      "emoji": "♈",
+      "color": "#ff4d6d",
+      "season": "Automne / Hiver",
+      "brightestStar": "Hamal (α Ari)",
+      "description": "Constellation discrète mais majeure du zodiaque, qui abritait le point vernal il y a plus de 2 000 ans.",
+      "mythology": "Associée au Bélier à la Toison d'or qui sauva Phrixos et Hellé dans la mythologie grecque.",
       "stars": [
-        { "name": "Hamal", "x": 0.25, "y": 0.35, "mag": 2.0 },
-        { "name": "Sheratan", "x": 0.45, "y": 0.42, "mag": 2.6 },
-        { "name": "Mesarthim", "x": 0.62, "y": 0.55, "mag": 3.9 },
-        { "name": "41 Ari", "x": 0.78, "y": 0.30, "mag": 3.6 }
+        { "name": "Hamal", "designation": "α Ari", "x": 0.25, "y": 0.35, "mag": 2.0, "magnitudeV": 2.01, "spectralType": "K2III", "ra": "02h 07m 10s", "dec": "+23° 27′ 45″", "distanceLy": 65.8 },
+        { "name": "Sheratan", "designation": "β Ari", "x": 0.45, "y": 0.42, "mag": 2.6, "magnitudeV": 2.64, "spectralType": "A5V", "ra": "01h 54m 38s", "dec": "+20° 48′ 29″", "distanceLy": 59.6 },
+        { "name": "Mesarthim", "designation": "γ Ari", "x": 0.62, "y": 0.55, "mag": 3.9, "magnitudeV": 3.88, "spectralType": "A1p Si", "ra": "01h 53m 31s", "dec": "+19° 17′ 38″", "distanceLy": 164 },
+        { "name": "41 Ari", "designation": "c Ari (Bharani)", "x": 0.78, "y": 0.30, "mag": 3.6, "magnitudeV": 3.61, "spectralType": "B8Vn", "ra": "02h 49m 59s", "dec": "+27° 15′ 38″", "distanceLy": 166 }
       ],
-      "links": [[0, 1], [1, 2], [0, 3]]
+      "links": [[0, 1], [1, 2], [0, 3]],
+      "deepSkyObjects": [
+        { "id": "NGC 772", "name": "Galaxie spirale NGC 772", "catalog": "NGC" },
+        { "id": "NGC 1156", "name": "Galaxie irrégulière NGC 1156", "catalog": "NGC" }
+      ]
     },
     {
       "id": "Taurus",
       "name": "Taureau",
+      "latin": "Taurus",
+      "iauAbbreviation": "Tau",
+      "abbreviation": "Tau",
+      "iauGenitive": "Tauri",
       "element": "terre",
+      "emoji": "♉",
+      "color": "#52b788",
+      "season": "Hiver",
+      "brightestStar": "Aldébaran (α Tau)",
+      "description": "Constellation hivernale remarquable, facilement repérable grâce au V des Hyades, à l'œil rouge d'Aldébaran et à l'amas des Pléiades.",
+      "mythology": "Représente la métamorphose de Zeus en taureau blanc pour enlever Europe en Crète.",
       "stars": [
-        { "name": "Aldébaran", "x": 0.45, "y": 0.50, "mag": 0.9 },
-        { "name": "Elnath", "x": 0.75, "y": 0.22, "mag": 1.6 },
-        { "name": "Zeta Tau", "x": 0.72, "y": 0.68, "mag": 3.0 },
-        { "name": "Hyades", "x": 0.35, "y": 0.45, "mag": 3.5 },
-        { "name": "Pléiades", "x": 0.18, "y": 0.30, "mag": 1.6 }
+        { "name": "Aldébaran", "designation": "α Tau", "x": 0.45, "y": 0.50, "mag": 0.9, "magnitudeV": 0.86, "spectralType": "K5III", "ra": "04h 35m 55s", "dec": "+16° 30′ 33″", "distanceLy": 65.3 },
+        { "name": "Elnath", "designation": "β Tau", "x": 0.75, "y": 0.22, "mag": 1.6, "magnitudeV": 1.65, "spectralType": "B7III", "ra": "05h 26m 18s", "dec": "+28° 36′ 27″", "distanceLy": 134 },
+        { "name": "Zeta Tau", "designation": "ζ Tau (Tianguan)", "x": 0.72, "y": 0.68, "mag": 3.0, "magnitudeV": 2.97, "spectralType": "B4IIIpe", "ra": "05h 37m 39s", "dec": "+21° 08′ 33″", "distanceLy": 440 },
+        { "name": "Hyades", "designation": "γ Tau (Prima Hyadum)", "x": 0.35, "y": 0.45, "mag": 3.5, "magnitudeV": 3.65, "spectralType": "K0III", "ra": "04h 19m 48s", "dec": "+15° 37′ 40″", "distanceLy": 154 },
+        { "name": "Pléiades", "designation": "η Tau (Alcyone / M45)", "x": 0.18, "y": 0.30, "mag": 1.6, "magnitudeV": 2.87, "spectralType": "B7IIIe", "ra": "03h 47m 29s", "dec": "+24° 06′ 18″", "distanceLy": 444 }
       ],
-      "links": [[4, 3], [3, 0], [0, 1], [0, 2]]
+      "links": [[4, 3], [3, 0], [0, 1], [0, 2]],
+      "deepSkyObjects": [
+        { "id": "M1", "name": "Nébuleuse du Crabe", "catalog": "Messier" },
+        { "id": "M45", "name": "Amas ouvert des Pléiades", "catalog": "Messier" }
+      ]
     },
     {
       "id": "Gemini",
       "name": "Gémeaux",
+      "latin": "Gemini",
+      "iauAbbreviation": "Gem",
+      "abbreviation": "Gem",
+      "iauGenitive": "Geminorum",
       "element": "air",
+      "emoji": "♊",
+      "color": "#4ea8de",
+      "season": "Hiver",
+      "brightestStar": "Pollux (β Gem)",
+      "description": "Constellation du ciel d'hiver formée de deux files d'étoiles parallèles couronnées par le duo brillant Castor et Pollux.",
+      "mythology": "Symbolise les frères jumeaux Dioscures, Castor le mortel et Pollux l'immortel, inséparables dans le ciel.",
       "stars": [
-        { "name": "Castor", "x": 0.30, "y": 0.25, "mag": 1.6 },
-        { "name": "Pollux", "x": 0.55, "y": 0.30, "mag": 1.1 },
-        { "name": "Alhena", "x": 0.58, "y": 0.75, "mag": 1.9 },
-        { "name": "Wasat", "x": 0.42, "y": 0.55, "mag": 3.5 }
+        { "name": "Castor", "designation": "α Gem", "x": 0.30, "y": 0.25, "mag": 1.6, "magnitudeV": 1.58, "spectralType": "A1V", "ra": "07h 34m 36s", "dec": "+31° 53′ 18″", "distanceLy": 51.0 },
+        { "name": "Pollux", "designation": "β Gem", "x": 0.55, "y": 0.30, "mag": 1.1, "magnitudeV": 1.14, "spectralType": "K0III", "ra": "07h 45m 19s", "dec": "+28° 01′ 34″", "distanceLy": 33.8 },
+        { "name": "Alhena", "designation": "γ Gem", "x": 0.58, "y": 0.75, "mag": 1.9, "magnitudeV": 1.93, "spectralType": "A1IV", "ra": "06h 37m 43s", "dec": "+16° 23′ 57″", "distanceLy": 109 },
+        { "name": "Wasat", "designation": "δ Gem", "x": 0.42, "y": 0.55, "mag": 3.5, "magnitudeV": 3.53, "spectralType": "F0IV", "ra": "07h 20m 07s", "dec": "+21° 58′ 56″", "distanceLy": 60.5 }
       ],
-      "links": [[0, 3], [3, 2], [1, 3], [0, 1]]
+      "links": [[0, 3], [3, 2], [1, 3], [0, 1]],
+      "deepSkyObjects": [
+        { "id": "M35", "name": "Amas ouvert M35", "catalog": "Messier" },
+        { "id": "NGC 2392", "name": "Nébuleuse du Clown (Esquimau)", "catalog": "NGC" }
+      ]
     },
     {
       "id": "Cancer",
       "name": "Cancer",
+      "latin": "Cancer",
+      "iauAbbreviation": "Cnc",
+      "abbreviation": "Cnc",
+      "iauGenitive": "Cancri",
       "element": "eau",
+      "emoji": "♋",
+      "color": "#7b2cbf",
+      "season": "Hiver / Printemps",
+      "brightestStar": "Al Tarf (β Cnc)",
+      "description": "La moins brillante des constellations du zodiaque, célèbre pour son superbe amas ouvert de la Crèche (M44).",
+      "mythology": "Représente le crabe géant envoyé par Héra pour distraire Héraclès lors de son combat contre l'Hydre de Lerne.",
       "stars": [
-        { "name": "Al Tarf", "x": 0.25, "y": 0.70, "mag": 3.5 },
-        { "name": "Asellus Borealis", "x": 0.48, "y": 0.35, "mag": 4.6 },
-        { "name": "Asellus Australis", "x": 0.52, "y": 0.52, "mag": 3.9 },
-        { "name": "Iota Cnc", "x": 0.70, "y": 0.22, "mag": 4.0 }
+        { "name": "Al Tarf", "designation": "β Cnc", "x": 0.25, "y": 0.70, "mag": 3.5, "magnitudeV": 3.53, "spectralType": "K4III", "ra": "08h 16m 31s", "dec": "+09° 11′ 08″", "distanceLy": 290 },
+        { "name": "Asellus Borealis", "designation": "γ Cnc", "x": 0.48, "y": 0.35, "mag": 4.6, "magnitudeV": 4.66, "spectralType": "A1IV", "ra": "08h 43m 17s", "dec": "+21° 28′ 07″", "distanceLy": 158 },
+        { "name": "Asellus Australis", "designation": "δ Cnc", "x": 0.52, "y": 0.52, "mag": 3.9, "magnitudeV": 3.94, "spectralType": "K0III", "ra": "08h 44m 41s", "dec": "+18° 09′ 16″", "distanceLy": 131 },
+        { "name": "Iota Cnc", "designation": "ι Cnc", "x": 0.70, "y": 0.22, "mag": 4.0, "magnitudeV": 4.02, "spectralType": "G8II", "ra": "08h 46m 42s", "dec": "+28° 45′ 36″", "distanceLy": 298 }
       ],
-      "links": [[3, 1], [1, 2], [2, 0]]
+      "links": [[3, 1], [1, 2], [2, 0]],
+      "deepSkyObjects": [
+        { "id": "M44", "name": "Amas de la Crèche (Praesepe)", "catalog": "Messier" },
+        { "id": "M67", "name": "Amas ouvert M67", "catalog": "Messier" }
+      ]
     },
     {
       "id": "Leo",
       "name": "Lion",
+      "latin": "Leo",
+      "iauAbbreviation": "Leo",
+      "abbreviation": "Leo",
+      "iauGenitive": "Leonis",
       "element": "feu",
+      "emoji": "♌",
+      "color": "#ff4d6d",
+      "season": "Printemps",
+      "brightestStar": "Régulus (α Leo)",
+      "description": "Constellation emblématique du printemps dont la tête dessine une faucille reconnaissable et qui abrite le Triplet du Lion.",
+      "mythology": "Évoque le Lion de Némée à la peau invulnérable, premier des douze travaux d'Héraclès.",
       "stars": [
-        { "name": "Régulus", "x": 0.28, "y": 0.65, "mag": 1.4 },
-        { "name": "Algieba", "x": 0.38, "y": 0.38, "mag": 2.0 },
-        { "name": "Zosma", "x": 0.62, "y": 0.36, "mag": 2.6 },
-        { "name": "Denebola", "x": 0.80, "y": 0.58, "mag": 2.1 }
+        { "name": "Régulus", "designation": "α Leo", "x": 0.28, "y": 0.65, "mag": 1.4, "magnitudeV": 1.35, "spectralType": "B8IVn", "ra": "10h 08m 22s", "dec": "+11° 58′ 02″", "distanceLy": 79.3 },
+        { "name": "Algieba", "designation": "γ Leo", "x": 0.38, "y": 0.38, "mag": 2.0, "magnitudeV": 2.01, "spectralType": "K1III", "ra": "10h 19m 58s", "dec": "+19° 50′ 30″", "distanceLy": 130 },
+        { "name": "Zosma", "designation": "δ Leo", "x": 0.62, "y": 0.36, "mag": 2.6, "magnitudeV": 2.56, "spectralType": "A4V", "ra": "11h 14m 06s", "dec": "+20° 31′ 25″", "distanceLy": 58.4 },
+        { "name": "Denebola", "designation": "β Leo", "x": 0.80, "y": 0.58, "mag": 2.1, "magnitudeV": 2.14, "spectralType": "A3V", "ra": "11h 49m 04s", "dec": "+14° 34′ 19″", "distanceLy": 35.9 }
       ],
-      "links": [[0, 1], [1, 2], [2, 3], [0, 3]]
+      "links": [[0, 1], [1, 2], [2, 3], [0, 3]],
+      "deepSkyObjects": [
+        { "id": "M65", "name": "Galaxie spirale M65 (Triplet du Lion)", "catalog": "Messier" },
+        { "id": "M66", "name": "Galaxie spirale M66 (Triplet du Lion)", "catalog": "Messier" }
+      ]
     },
     {
       "id": "Virgo",
       "name": "Vierge",
+      "latin": "Virgo",
+      "iauAbbreviation": "Vir",
+      "abbreviation": "Vir",
+      "iauGenitive": "Virginis",
       "element": "terre",
+      "emoji": "♍",
+      "color": "#52b788",
+      "season": "Printemps",
+      "brightestStar": "Spica (α Vir)",
+      "description": "Deuxième plus grande constellation du ciel, dominée par l'étoile bleutée Spica et célèbre pour son immense amas de galaxies.",
+      "mythology": "Souvent identifiée à Déméter, déesse des moissons et de l'agriculture, tenant un épi de blé (Spica).",
       "stars": [
-        { "name": "Spica", "x": 0.68, "y": 0.72, "mag": 1.0 },
-        { "name": "Vindemiatrix", "x": 0.28, "y": 0.26, "mag": 2.8 },
-        { "name": "Porrima", "x": 0.45, "y": 0.50, "mag": 2.7 },
-        { "name": "Zavijava", "x": 0.24, "y": 0.60, "mag": 3.6 }
+        { "name": "Spica", "designation": "α Vir", "x": 0.68, "y": 0.72, "mag": 1.0, "magnitudeV": 0.97, "spectralType": "B1III-IV", "ra": "13h 25m 12s", "dec": "-11° 09′ 41″", "distanceLy": 250 },
+        { "name": "Vindemiatrix", "designation": "ε Vir", "x": 0.28, "y": 0.26, "mag": 2.8, "magnitudeV": 2.85, "spectralType": "G8III", "ra": "13h 02m 11s", "dec": "+10° 57′ 33″", "distanceLy": 110 },
+        { "name": "Porrima", "designation": "γ Vir", "x": 0.45, "y": 0.50, "mag": 2.7, "magnitudeV": 2.74, "spectralType": "F0V", "ra": "12h 41m 40s", "dec": "-01° 26′ 58″", "distanceLy": 38.1 },
+        { "name": "Zavijava", "designation": "β Vir", "x": 0.24, "y": 0.60, "mag": 3.6, "magnitudeV": 3.61, "spectralType": "F9V", "ra": "11h 50m 42s", "dec": "+01° 45′ 53″", "distanceLy": 35.6 }
       ],
-      "links": [[1, 2], [2, 0], [3, 2]]
+      "links": [[1, 2], [2, 0], [3, 2]],
+      "deepSkyObjects": [
+        { "id": "M87", "name": "Galaxie elliptique géante Virgo A (M87)", "catalog": "Messier" },
+        { "id": "M104", "name": "Galaxie du Sombrero", "catalog": "Messier" }
+      ]
     },
     {
       "id": "Libra",
       "name": "Balance",
+      "latin": "Libra",
+      "iauAbbreviation": "Lib",
+      "abbreviation": "Lib",
+      "iauGenitive": "Librae",
       "element": "air",
+      "emoji": "♎",
+      "color": "#4ea8de",
+      "season": "Printemps / Été",
+      "brightestStar": "Zubeneschamali (β Lib)",
+      "description": "Seule constellation zodiacale représentant un objet inanimé, placée entre la Vierge et le Scorpion.",
+      "mythology": "Autrefois considérée comme les pinces du Scorpion, elle incarne ensuite la balance de la justice de Thémis.",
       "stars": [
-        { "name": "Zubenelgenubi", "x": 0.32, "y": 0.62, "mag": 2.8 },
-        { "name": "Zubeneschamali", "x": 0.52, "y": 0.28, "mag": 2.6 },
-        { "name": "Brachium", "x": 0.72, "y": 0.65, "mag": 3.3 }
+        { "name": "Zubenelgenubi", "designation": "α Lib", "x": 0.32, "y": 0.62, "mag": 2.8, "magnitudeV": 2.75, "spectralType": "A3IV", "ra": "14h 50m 53s", "dec": "-16° 02′ 30″", "distanceLy": 75.8 },
+        { "name": "Zubeneschamali", "designation": "β Lib", "x": 0.52, "y": 0.28, "mag": 2.6, "magnitudeV": 2.61, "spectralType": "B8V", "ra": "15h 17m 00s", "dec": "-09° 22′ 58″", "distanceLy": 185 },
+        { "name": "Brachium", "designation": "σ Lib", "x": 0.72, "y": 0.65, "mag": 3.3, "magnitudeV": 3.29, "spectralType": "M3III", "ra": "15h 04m 04s", "dec": "-25° 16′ 55″", "distanceLy": 288 }
       ],
-      "links": [[0, 1], [1, 2], [0, 2]]
+      "links": [[0, 1], [1, 2], [0, 2]],
+      "deepSkyObjects": [
+        { "id": "NGC 5897", "name": "Amas globulaire NGC 5897", "catalog": "NGC" }
+      ]
     },
     {
       "id": "Scorpius",
       "name": "Scorpion",
+      "latin": "Scorpius",
+      "iauAbbreviation": "Sco",
+      "abbreviation": "Sco",
+      "iauGenitive": "Scorpii",
       "element": "eau",
+      "emoji": "♏",
+      "color": "#7b2cbf",
+      "season": "Été",
+      "brightestStar": "Antarès (α Sco)",
+      "description": "Magnifique constellation estivale au cœur de la Voie lactée, dominée par la supergéante rouge Antarès.",
+      "mythology": "Le scorpion envoyé par Artémis ou Gaïa pour terrasser le chasseur géant Orion, placé à l'opposé dans le ciel.",
       "stars": [
-        { "name": "Antarès", "x": 0.35, "y": 0.36, "mag": 1.0 },
-        { "name": "Shaula", "x": 0.78, "y": 0.72, "mag": 1.6 },
-        { "name": "Dschubba", "x": 0.22, "y": 0.28, "mag": 2.3 },
-        { "name": "Sargas", "x": 0.62, "y": 0.76, "mag": 1.9 }
+        { "name": "Antarès", "designation": "α Sco", "x": 0.35, "y": 0.36, "mag": 1.0, "magnitudeV": 0.96, "spectralType": "M1.5Iab", "ra": "16h 29m 24s", "dec": "-26° 25′ 55″", "distanceLy": 550 },
+        { "name": "Shaula", "designation": "λ Sco", "x": 0.78, "y": 0.72, "mag": 1.6, "magnitudeV": 1.63, "spectralType": "B1.5IV", "ra": "17h 33m 37s", "dec": "-37° 06′ 14″", "distanceLy": 570 },
+        { "name": "Dschubba", "designation": "δ Sco", "x": 0.22, "y": 0.28, "mag": 2.3, "magnitudeV": 2.32, "spectralType": "B0.3IV", "ra": "16h 00m 20s", "dec": "-22° 37′ 18″", "distanceLy": 440 },
+        { "name": "Sargas", "designation": "θ Sco", "x": 0.62, "y": 0.76, "mag": 1.9, "magnitudeV": 1.87, "spectralType": "F1II", "ra": "17h 37m 19s", "dec": "-42° 59′ 52″", "distanceLy": 300 }
       ],
-      "links": [[2, 0], [0, 3], [3, 1]]
+      "links": [[2, 0], [0, 3], [3, 1]],
+      "deepSkyObjects": [
+        { "id": "M4", "name": "Amas globulaire M4", "catalog": "Messier" },
+        { "id": "M7", "name": "Amas de Ptolémée", "catalog": "Messier" }
+      ]
     },
     {
       "id": "Sagittarius",
       "name": "Sagittaire",
+      "latin": "Sagittarius",
+      "iauAbbreviation": "Sgr",
+      "abbreviation": "Sgr",
+      "iauGenitive": "Sagittarii",
       "element": "feu",
+      "emoji": "♐",
+      "color": "#ff4d6d",
+      "season": "Été",
+      "brightestStar": "Kaus Australis (ε Sgr)",
+      "description": "Constellation contenant l'astérisme de la Théière et pointant directement vers le centre galactique de la Voie lactée.",
+      "mythology": "Représente généralement le sage centaure Chiron, archer et mentor des héros grecs.",
       "stars": [
-        { "name": "Kaus Australis", "x": 0.35, "y": 0.72, "mag": 1.8 },
-        { "name": "Nunki", "x": 0.68, "y": 0.48, "mag": 2.1 },
-        { "name": "Ascella", "x": 0.52, "y": 0.70, "mag": 2.6 },
-        { "name": "Kaus Borealis", "x": 0.42, "y": 0.30, "mag": 2.8 }
+        { "name": "Kaus Australis", "designation": "ε Sgr", "x": 0.35, "y": 0.72, "mag": 1.8, "magnitudeV": 1.85, "spectralType": "B9.5III", "ra": "18h 24m 10s", "dec": "-34° 23′ 05″", "distanceLy": 143 },
+        { "name": "Nunki", "designation": "σ Sgr", "x": 0.68, "y": 0.48, "mag": 2.1, "magnitudeV": 2.05, "spectralType": "B2.5V", "ra": "18h 55m 16s", "dec": "-26° 17′ 48″", "distanceLy": 228 },
+        { "name": "Ascella", "designation": "ζ Sgr", "x": 0.52, "y": 0.70, "mag": 2.6, "magnitudeV": 2.60, "spectralType": "A2.5Va", "ra": "19h 02m 37s", "dec": "-29° 52′ 48″", "distanceLy": 88.2 },
+        { "name": "Kaus Borealis", "designation": "λ Sgr", "x": 0.42, "y": 0.30, "mag": 2.8, "magnitudeV": 2.82, "spectralType": "K1IIIb", "ra": "18h 27m 58s", "dec": "-25° 25′ 18″", "distanceLy": 78.2 }
       ],
-      "links": [[0, 2], [2, 1], [1, 3], [3, 0]]
+      "links": [[0, 2], [2, 1], [1, 3], [3, 0]],
+      "deepSkyObjects": [
+        { "id": "M8", "name": "Nébuleuse de la Lagune", "catalog": "Messier" },
+        { "id": "M20", "name": "Nébuleuse Trifide", "catalog": "Messier" }
+      ]
     },
     {
       "id": "Capricornus",
       "name": "Capricorne",
+      "latin": "Capricornus",
+      "iauAbbreviation": "Cap",
+      "abbreviation": "Cap",
+      "iauGenitive": "Capricorni",
       "element": "terre",
+      "emoji": "♑",
+      "color": "#52b788",
+      "season": "Automne",
+      "brightestStar": "Deneb Algedi (δ Cap)",
+      "description": "Constellation triangulaire discrète de l'hémisphère sud céleste, associée au solstice d'hiver dans l'Antiquité.",
+      "mythology": "Symbolise le dieu Pan ou la chèvre Amalthée sous forme de créature mi-chèvre, mi-poisson.",
       "stars": [
-        { "name": "Algedi", "x": 0.22, "y": 0.32, "mag": 3.6 },
-        { "name": "Dabih", "x": 0.30, "y": 0.48, "mag": 3.1 },
-        { "name": "Nashira", "x": 0.65, "y": 0.58, "mag": 3.7 },
-        { "name": "Deneb Algedi", "x": 0.80, "y": 0.36, "mag": 2.9 }
+        { "name": "Algedi", "designation": "α2 Cap", "x": 0.22, "y": 0.32, "mag": 3.6, "magnitudeV": 3.58, "spectralType": "G8IIIb", "ra": "20h 18m 03s", "dec": "-12° 32′ 41″", "distanceLy": 106 },
+        { "name": "Dabih", "designation": "β Cap", "x": 0.30, "y": 0.48, "mag": 3.1, "magnitudeV": 3.05, "spectralType": "K0II-III", "ra": "20h 21m 01s", "dec": "-14° 46′ 53″", "distanceLy": 328 },
+        { "name": "Nashira", "designation": "γ Cap", "x": 0.65, "y": 0.58, "mag": 3.7, "magnitudeV": 3.69, "spectralType": "A7III", "ra": "21h 40m 05s", "dec": "-16° 39′ 44″", "distanceLy": 139 },
+        { "name": "Deneb Algedi", "designation": "δ Cap", "x": 0.80, "y": 0.36, "mag": 2.9, "magnitudeV": 2.85, "spectralType": "A7III", "ra": "21h 47m 02s", "dec": "-16° 07′ 38″", "distanceLy": 38.7 }
       ],
-      "links": [[0, 1], [1, 2], [2, 3], [3, 0]]
+      "links": [[0, 1], [1, 2], [2, 3], [3, 0]],
+      "deepSkyObjects": [
+        { "id": "M30", "name": "Amas globulaire M30", "catalog": "Messier" }
+      ]
     },
     {
       "id": "Aquarius",
       "name": "Verseau",
+      "latin": "Aquarius",
+      "iauAbbreviation": "Aqr",
+      "abbreviation": "Aqr",
+      "iauGenitive": "Aquarii",
       "element": "air",
+      "emoji": "♒",
+      "color": "#4ea8de",
+      "season": "Automne",
+      "brightestStar": "Sadalsuud (β Aqr)",
+      "description": "Vaste constellation automnale riche en étoiles doubles et en nébuleuses planétaires spectaculaires.",
+      "mythology": "Représente Ganymède, le jeune échanson des dieux, versant l'eau céleste depuis son amphore.",
       "stars": [
-        { "name": "Sadalmelik", "x": 0.50, "y": 0.30, "mag": 3.0 },
-        { "name": "Sadalsuud", "x": 0.28, "y": 0.38, "mag": 2.9 },
-        { "name": "Skat", "x": 0.72, "y": 0.72, "mag": 3.3 },
-        { "name": "Albali", "x": 0.22, "y": 0.62, "mag": 3.8 }
+        { "name": "Sadalmelik", "designation": "α Aqr", "x": 0.50, "y": 0.30, "mag": 3.0, "magnitudeV": 2.95, "spectralType": "G2Ib", "ra": "22h 05m 47s", "dec": "-00° 19′ 11″", "distanceLy": 524 },
+        { "name": "Sadalsuud", "designation": "β Aqr", "x": 0.28, "y": 0.38, "mag": 2.9, "magnitudeV": 2.90, "spectralType": "G0Ib", "ra": "21h 31m 34s", "dec": "-05° 34′ 16″", "distanceLy": 537 },
+        { "name": "Skat", "designation": "δ Aqr", "x": 0.72, "y": 0.72, "mag": 3.3, "magnitudeV": 3.27, "spectralType": "A3V", "ra": "22h 54m 39s", "dec": "-15° 49′ 15″", "distanceLy": 160 },
+        { "name": "Albali", "designation": "ε Aqr", "x": 0.22, "y": 0.62, "mag": 3.8, "magnitudeV": 3.77, "spectralType": "A1V", "ra": "20h 47m 41s", "dec": "-09° 29′ 45″", "distanceLy": 230 }
       ],
-      "links": [[1, 0], [0, 2], [1, 3]]
+      "links": [[1, 0], [0, 2], [1, 3]],
+      "deepSkyObjects": [
+        { "id": "NGC 7293", "name": "Nébuleuse de l'Hélice", "catalog": "NGC" },
+        { "id": "M2", "name": "Amas globulaire M2", "catalog": "Messier" }
+      ]
     },
     {
       "id": "Pisces",
       "name": "Poissons",
+      "latin": "Pisces",
+      "iauAbbreviation": "Psc",
+      "abbreviation": "Psc",
+      "iauGenitive": "Piscium",
       "element": "eau",
+      "emoji": "♓",
+      "color": "#7b2cbf",
+      "season": "Automne",
+      "brightestStar": "Alpherg (η Psc)",
+      "description": "Grande constellation peu lumineuse en forme de V, abritant aujourd'hui le point vernal (équinoxe de printemps).",
+      "mythology": "Évoque Aphrodite et Éros transformés en poissons liés par un ruban pour échapper au monstre Typhon.",
       "stars": [
-        { "name": "Alrescha", "x": 0.52, "y": 0.72, "mag": 3.8 },
-        { "name": "Fum al Samakah", "x": 0.26, "y": 0.35, "mag": 4.5 },
-        { "name": "Eta Psc", "x": 0.74, "y": 0.32, "mag": 3.6 }
+        { "name": "Alrescha", "designation": "α Psc", "x": 0.52, "y": 0.72, "mag": 3.8, "magnitudeV": 3.82, "spectralType": "A0p", "ra": "02h 02m 03s", "dec": "+02° 45′ 50″", "distanceLy": 150 },
+        { "name": "Fum al Samakah", "designation": "β Psc", "x": 0.26, "y": 0.35, "mag": 4.5, "magnitudeV": 4.49, "spectralType": "B6Ve", "ra": "23h 03m 46s", "dec": "+03° 49′ 12″", "distanceLy": 410 },
+        { "name": "Eta Psc", "designation": "η Psc (Alpherg)", "x": 0.74, "y": 0.32, "mag": 3.6, "magnitudeV": 3.62, "spectralType": "G7IIIa", "ra": "01h 31m 29s", "dec": "+15° 20′ 45″", "distanceLy": 294 }
       ],
-      "links": [[1, 0], [0, 2]]
+      "links": [[1, 0], [0, 2]],
+      "deepSkyObjects": [
+        { "id": "M74", "name": "Galaxie du Fantôme (M74)", "catalog": "Messier" }
+      ]
     }
   ]
-} 
+}
