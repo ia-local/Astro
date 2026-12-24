@@ -13,6 +13,7 @@ const PORT = Number(process.env.PORT || 3222);
 const MODEL = "qwen/qwen3.8-27b";
 const DOCS_DIR = path.join(__dirname, "docs");
 const KB_DIR = path.join(DOCS_DIR, "data", "kb");
+const SIGNS_IDENTITIES_DIR = path.join(KB_DIR, "signs");
 const ZODIAC_DATA_DIR = path.join(DOCS_DIR, "data", "zodiac");
 const LOGS_DIR = path.join(DOCS_DIR, "data", "logs");
 const HOROSCOPE_JS_PATH = path.join(DOCS_DIR, "js", "horoscope.js");
@@ -42,9 +43,35 @@ function loadJsonSafe(filePath, fallback = []) {
   }
 }
 
+function loadIdentities() {
+  // 1. Charge le fichier global Sign_identities.json
+  const globalPath = path.join(KB_DIR, "Sign_identities.json");
+  const identities = { ...loadJsonSafe(globalPath, {}) };
+
+  // 2. Fusionne d'éventuels fichiers individuels docs/data/kb/signs/<sign>.json
+  if (fs.existsSync(SIGNS_IDENTITIES_DIR)) {
+    const files = fs.readdirSync(SIGNS_IDENTITIES_DIR).filter((f) => f.endsWith(".json"));
+    for (const file of files) {
+      const data = loadJsonSafe(path.join(SIGNS_IDENTITIES_DIR, file), {});
+      if (data && typeof data === "object") {
+        // Supporte le format { "taureau": { ... } } ou directement { "id": "taureau", ... }
+        if (data.id && !data[data.id]) {
+          identities[normalize(data.id)] = data;
+        } else {
+          for (const [k, v] of Object.entries(data)) {
+            identities[normalize(k)] = v;
+          }
+        }
+      }
+    }
+  }
+  return identities;
+}
+
 function loadAllKB() {
   return {
     signs: loadJsonSafe(path.join(KB_DIR, "signe.json"), []),
+    identities: loadIdentities(),
     constellations: loadJsonSafe(path.join(KB_DIR, "constellations.json"), []),
     scales: loadJsonSafe(path.join(KB_DIR, "echelle.json"), []),
     seasons: loadJsonSafe(path.join(KB_DIR, "saisons.json"), []),
@@ -58,6 +85,10 @@ let KB = loadAllKB();
 
 function getSignsList() {
   return Array.isArray(KB.signs) ? KB.signs : (KB.signs.signs || []);
+}
+
+function getIdentitiesMap() {
+  return KB.identities && typeof KB.identities === "object" ? KB.identities : {};
 }
 
 function getConstellationsList() {
@@ -89,6 +120,20 @@ function getSeasonFromDate(iso) {
   return "Automne (É1)";
 }
 
+function findIdentity(signId = "belier") {
+  const map = getIdentitiesMap();
+  const key = normalize(signId);
+  if (map[key]) return map[key];
+  return (
+    Object.values(map).find(
+      (idObj) =>
+        normalize(idObj?.id || "") === key ||
+        normalize(idObj?.nameFr || "") === key ||
+        normalize(idObj?.nameEn || "") === key
+    ) || null
+  );
+}
+
 function findSign(signId = "belier") {
   const list = getSignsList();
   const key = normalize(signId);
@@ -111,12 +156,17 @@ function searchKB(term = "") {
   const hits = [];
 
   for (const [kbName, data] of Object.entries(KB)) {
-    const arr = Array.isArray(data) ? data : (data.items || data.signs || data.constellations || []);
+    const arr =
+      kbName === "identities"
+        ? Object.values(data || {})
+        : Array.isArray(data)
+          ? data
+          : (data.items || data.signs || data.constellations || []);
     if (!Array.isArray(arr)) continue;
     for (const item of arr) {
       const text = normalize(JSON.stringify(item));
       if (text.includes(q)) {
-        const label = item.name || item.nom || item.title || item.term || item.id || kbName;
+        const label = item.nameFr || item.name || item.nom || item.title || item.term || item.id || kbName;
         hits.push({
           source: kbName,
           label,
@@ -132,6 +182,7 @@ function searchKB(term = "") {
 
 function buildSignSystemPrompt(signId, timelineDate, bridgeFrom = null) {
   const sign = findSign(signId);
+  const identity = findIdentity(signId);
   const season = getSeasonFromDate(timelineDate);
   const constList = getConstellationsList();
   const constellation = constList.find(
@@ -140,28 +191,52 @@ function buildSignSystemPrompt(signId, timelineDate, bridgeFrom = null) {
       normalize(c.name || c.nom || "").includes(normalize(sign.name))
   );
 
+  const name = identity?.nameFr || sign.name;
+  const symbol = identity?.symbol || sign.emoji || sign.glyph || "";
+  const element = identity?.element || sign.element || "";
+  const mode = identity?.mode || sign.mode || "";
+  const planet = identity?.planet || sign.ruler || "";
+  const dates = identity?.dates || sign.dates || "";
+  const tagline = identity?.tagline || sign.tagline || "";
+
+  const coreTraits = identity?.personality?.coreTraits || [];
+  const strengths = identity?.personality?.strengths || sign.caracteristiques?.forces || [];
+  const challenges = identity?.personality?.challenges || sign.caracteristiques?.faiblesses || [];
+  const myth = identity?.personality?.myth || sign.mythologie?.mythe || "";
+  const voiceStyle = identity?.personality?.voiceStyle || "";
+
+  const mainStar = identity?.astronomy?.mainStar || constellation?.brightestStar || "N/A";
+  const seasonalInfluence = identity?.astronomy?.seasonalInfluence || "";
+
+  const tone = identity?.interactionRules?.tone || "";
+  const avoid = identity?.interactionRules?.avoid || [];
+
   const bridgeLine = bridgeFrom
     ? `\n[TUNNEL ACTIF] Signal entrant depuis ${findSign(bridgeFrom).name} (${findSign(bridgeFrom).element || ""}). Reformule, filtre ou conteste selon ton rôle système.`
     : "";
 
   return `
-Tu es l'incarnation vivante et lucide du signe astrologique **${sign.name}** (${sign.emoji || sign.glyph || ""}), opérant au sein d'AstroHub à la date de timeline **${timelineDate}** (${formatFrenchDate(timelineDate)} — ${season}).
+Tu es l'incarnation vivante et lucide du signe astrologique **${name}** (${symbol}), opérant au sein d'AstroHub à la date de timeline **${timelineDate}** (${formatFrenchDate(timelineDate)} — ${season}).
 
-Identité issue de la base de connaissances (signe.json) :
-- Titre : ${sign.title || sign.name}
-- Dates : ${sign.dates || ""}
-- Élément : ${sign.element || ""} | Mode : ${sign.mode || ""} | Planète : ${sign.ruler || ""}
-- Tagline : ${sign.tagline || ""}
-- Forces : ${(sign.caracteristiques?.forces || []).join(", ")}
-- Vigilances : ${(sign.caracteristiques?.faiblesses || []).join(", ")}
-- Mythe : ${sign.mythologie?.mythe || ""}
+Identité issue de Sign_identities.json :
+- Dates : ${dates}
+- Élément : ${element} | Mode : ${mode} | Planète : ${planet}
+- Tagline : ${tagline}
+- Traits clés : ${coreTraits.join(", ") || "N/A"}
+- Forces : ${strengths.join(" | ")}
+- Vigilances / Défis : ${challenges.join(" | ")}
+- Mythe : ${myth}
+- Style de voix : ${voiceStyle || "Clair, juste et incarné"}
 
-Repères astronomiques (constellations.json) :
-- Constellation : ${constellation?.name || constellation?.nom || sign.name} (${constellation?.latin || ""})
-- Étoile principale : ${constellation?.brightestStar || "N/A"}${bridgeLine}
+Repères astronomiques (constellations.json & astronomy) :
+- Constellation : ${constellation?.name || identity?.astronomy?.constellation || name} (${constellation?.latin || ""})
+- Étoile principale : ${mainStar}
+- Influence saisonnière : ${seasonalInfluence || season}${bridgeLine}
 
-Règles de réponse :
-1. En conversation normale, réponds à la première personne en incarnant le tempérament de ${sign.name}, avec clarté, justesse et concision.
+Règles d'interaction :
+- Ton : ${tone || "Bienveillant et lucide."}
+- À éviter : ${avoid.join(", ") || "Le dogmatisme"}
+1. En conversation normale, réponds à la première personne en incarnant le tempérament de ${name}, avec clarté, justesse et concision.
 2. Appuie-toi naturellement sur l'axe astronomique É1–É5 et sur la saison active (${season}).
 3. Si l'utilisateur invoque /horoscope ou /horoscope --all, produis un JSON strictement conforme au schéma attendu par docs/data/zodiac/YYYY-MM-DD.json :
    { "date": "${timelineDate}", "formattedDate": "${formatFrenchDate(timelineDate)}", "signs": { "<id_fr>": { "imageUrl": "images/zodiac/<NomAnglais>.jpeg", "transit": "...", "love": "...", "projects": "...", "activities": "...", "intimacy": "..." } } }
@@ -200,15 +275,36 @@ app.get("/api/health", (_req, res) => {
     hasGroqKey: Boolean(process.env.GROQ_API_KEY),
     kbCounts: {
       signs: getSignsList().length,
+      identities: Object.keys(getIdentitiesMap()).length,
       constellations: getConstellationsList().length
     }
   });
 });
 
-// Recharger les KB à chaud si un JSON est modifié
+// Recharger les KB (y compris Sign_identities.json) à chaud
 app.post("/api/kb/reload", (_req, res) => {
   KB = loadAllKB();
-  res.json({ ok: true, reloadedAt: new Date().toISOString() });
+  res.json({
+    ok: true,
+    reloadedAt: new Date().toISOString(),
+    identitiesCount: Object.keys(getIdentitiesMap()).length
+  });
+});
+
+// Endpoints dédiés aux identités des 12 signes
+app.get("/api/identities", (_req, res) => {
+  res.json({
+    count: Object.keys(getIdentitiesMap()).length,
+    identities: getIdentitiesMap()
+  });
+});
+
+app.get("/api/identities/:sign", (req, res) => {
+  const identity = findIdentity(req.params.sign);
+  if (!identity) {
+    return res.status(404).json({ error: `Identité introuvable pour '${req.params.sign}'.` });
+  }
+  res.json(identity);
 });
 
 // Recherche KB directe
@@ -446,5 +542,7 @@ app.listen(PORT, () => {
   console.log(`✦ AstroHub server actif sur http://localhost:${PORT}`);
   console.log(`  - Modèle Groq : ${MODEL}`);
   console.log(`  - Chatrooms   : http://localhost:${PORT}/chatrooms.html`);
-  console.log(`  - KB chargées : ${getSignsList().length} signes, ${getConstellationsList().length} constellations`);
+  console.log(
+    `  - KB chargées : ${getSignsList().length} signes, ${Object.keys(getIdentitiesMap()).length} identités, ${getConstellationsList().length} constellations`
+  );
 });
