@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-25",
+  "formattedDate": "Vendredi 25 Décembre 2026",
+  "signs": {
+    "belier": {
+      "imageUrl": "images/belier-2026-12-25.png",
+      "transit": "Le Soleil en Capricorne temporise légèrement ton feu naturel pour t'offrir plus de hauteur et de recul.",
+      "love": "Ta spontanéité réchauffe la table des fêtes ; laisse place à l'écoute pour un équilibre parfait.",
+      "projects": "Une intuition vive traverse ton esprit au détour d'une discussion : garde-la au chaud pour janvier.",
+      "activities": "Une marche tonique au grand air t'aidera à canaliser ton trop-plein d'énergie.",
+      "intimacy": "Retrouve la douceur d'un moment calme et complice une fois l'agitation retombée."
+    },
+    "taureau": {
+      "imageUrl": "images/taureau-2026-12-25.png",
+      "transit": "Belle harmonie de Terre entre le Soleil en Capricorne et ton signe : tu es pleinement dans ton élément.",
+      "love": "Ta présence rassurante et généreuse fait des merveilles auprès de tes proches.",
+      "projects": "L'esprit serein, tu poses mentalement des jalons solides et réalistes pour 2027.",
+      "activities": "Savoure un bon repas, une balade tranquille en nature ou le simple plaisir de ne rien brusquer.",
+      "intimacy": "Sensualité enveloppante et confort absolu au coin du feu ou sous le plaid."
+    },
+    "gemeaux": {
+      "imageUrl": "images/gemeaux-2026-12-25.png",
+      "transit": "Mercure favorise la fluidité de tes échanges et aiguise ta curiosité naturelle en ce jour festif.",
+      "love": "Ton humour et ta légèreté créent des ponts entre toutes les générations présentes.",
+      "projects": "Des idées originales fusent ; note les meilleures sans chercher à tout planifier dès aujourd'hui.",
+      "activities": "Un jeu de société, une conversation passionnante ou une courte sortie stimulera ton mental.",
+      "intimacy": "Offre à ton esprit une vraie pause loin des écrans pour mieux te recentrer."
+    },
+    "cancer": {
+      "imageUrl": "images/cancer-2026-12-25.png",
+      "transit": "Face à toi en Capricorne, le Soleil éclaire tes liens affectifs et renforce ton besoin de cocon.",
+      "love": "Une journée taillée sur mesure pour l'émotion sincère, la tendresse et les souvenirs partagés.",
+      "projects": "Laisse les dossiers de côté : ta vraie priorité du jour est l'harmonie de ton entourage.",
+      "activities": "Une activité douce à la maison, la cuisine ou un moment de musique apaisante te combleront.",
+      "intimacy": "La complicité profonde et les gestes tendres rechargent pleinement ton cœur."
+    },
+    "lion": {
+      "imageUrl": "images/lion-2026-12-25.png",
+      "transit": "L'énergie hivernale t'invite à briller avec justesse, chaleur et bienveillance plutôt qu'en force.",
+      "love": "Ta générosité naturelle illumine la journée et attire des marques d'affection authentiques.",
+      "projects": "Tu ressens l'élan de préparer une belle année ; laisse mûrir tes envies avec confiance.",
+      "activities": "Partage une activité ludique ou festive qui met tout le monde en joie.",
+      "intimacy": "Un moment privilégié à deux ou en paix avec toi-même t'apportera une grande douceur."
+    },
+    "vierge": {
+      "imageUrl": "images/zodiac/Virgo.jpeg",
+      "transit": "Mars te pousse à l’action, mais ne cède pas à la précipitation. L’hiver (É1) est le temps de la préparation. Utilise cette énergie pour finaliser les détails de tes projets 2027, sans briser la tranquillité actuelle. La clarté de ton esprit est ta meilleure arme.",
+      "love": "Ton analyse est précieuse, mais laisse place à l’impulsion. Si un Bélier (ou une personne vive) est dans ta vie, ne prends pas son énergie pour du chaos. Sois direct dans tes sentiments : la transparence brute est ce qui compte le plus pour toi, et c’est ce qu’il faut offrir en retour pour créer une alliance solide.",
+      "projects": "Fixe tes jalons maintenant. Ne cherche pas la perfection aveugle, cherche l’efficacité. Un tableau de bord simple vaut mieux qu’une liste interminable. Accepte l’aide des autres, même si leur méthode diffère de la tienne, pour garantir la pérennité de tes initiatives.",
+      "activities": "Priorise la récupération active. Le stress s’accumule dans tes épaules et ta mâchoire. Intègre une routine de respiration ou d’étirements avant que la fatigue ne t’immobilise. Ce n’est pas de la paresse, c’est de la maintenance de ton moteur mental.",
+      "intimacy": "Ta valeur ne réside pas dans le succès immédiat, mais dans ta capacité à persévérer. Tiens un journal de tes impulsions et de leurs résultats pour mieux comprendre tes schémas. La confiance se construit dans la constance des actes, pas dans la vitesse de la conquête. Sois patient avec toi-même."
+    },
+    "balance": {
+      "imageUrl": "images/balance-2026-12-25.png",
+      "transit": "Tu recherches l'harmonie et la beauté dans chaque détail de ce vendredi de Noël.",
+      "love": "Diplomate et chaleureuse, tu sais apaiser les petites tensions et créer une ambiance élégante.",
+      "projects": "Accorde-toi une trêve bien méritée : l'équilibre passe aussi par le lâcher-prise.",
+      "activities": "Profite d'une balade esthétique, de musique ou d'un moment convivial autour d'une belle table.",
+      "intimacy": "Privilégie la douceur, les mots choisis et une ambiance apaisante en soirée."
+    },
+    "scorpion": {
+      "imageUrl": "images/scorpion-2026-12-25.png",
+      "transit": "Le Soleil en Capricorne s'accorde avec ta profondeur et renforce ton intuition du jour.",
+      "love": "Tu privilégies les échanges vrais et les regards complices aux bavardages superficiels.",
+      "projects": "En coulisses, tu pressens déjà la direction juste pour tes prochains défis.",
+      "activities": "Une promenade silencieuse ou un temps de recul loin du bruit te régénère instantanément.",
+      "intimacy": "Intensité calme et connexion profonde au rendez-vous dans l'intimité du soir."
+    },
+    "sagittaire": {
+      "imageUrl": "images/sagittaire-2026-12-25.png",
+      "transit": "Après ta saison solaire, l'atmosphère en Capricorne te permet de redescendre en douceur sur Terre.",
+      "love": "Ton optimisme et ton rire communicatif font de toi un moteur joyeux pour cette journée.",
+      "projects": "Des envies d'horizon et d'aventure germent : laisse-les s'affiner tranquillement.",
+      "activities": "Bouge dès que tu en as l'occasion : une sortie dynamique ou un jeu en plein air t'enchantera.",
+      "intimacy": "Trouve un juste équilibre entre fête et repos réparateur pour bien finir l'année."
+    },
+    "capricorne": {
+      "imageUrl": "images/capricorne-2026-12-25.png",
+      "transit": "Le Soleil brille dans ton signe ! Tu es au centre du jeu cosmique avec une belle aura de sérénité.",
+      "love": "Ouvre ton cœur en toute simplicité : tes proches ont besoin de ta chaleur authentique.",
+      "projects": "Ta lucidité et ta vision à long terme sont intactes, même au cœur des festivités.",
+      "activities": "Une sortie hivernale ou un moment structurant mais paisible te ressource profondément.",
+      "intimacy": "Relâche enfin le contrôle pour savourer pleinement la tendresse et le repos."
+    },
+    "verseau": {
+      "imageUrl": "images/verseau-2026-12-25.png",
+      "transit": "Une journée d'introspection douce qui prépare le renouveau de ton esprit inventif.",
+      "love": "Tes petites touches d'originalité et ta bienveillance apportent une bouffée d'air frais.",
+      "projects": "Des idées avant-gardistes pourraient surgir au calme : laisse ton imagination vagabonder.",
+      "activities": "Varie les plaisirs entre échanges conviviaux et courts instants de bulle personnelle.",
+      "intimacy": "Cultive la liberté d'être pleinement toi-même dans une ambiance sereine."
+    },
+    "poissons": {
+      "imageUrl": "images/poissons-2026-12-25.png",
+      "transit": "Le Soleil en Capricorne t'offre un cadre rassurant pour laisser s'exprimer ta sensibilité.",
+      "love": "Empathique et doux, tu perçois les émotions de chacun avec une grande finesse.",
+      "projects": "Laisse ton intuition guider tes rêves de 2027 sans te presser de les figer.",
+      "activities": "Musique, rêverie, art ou promenade près de l'eau te reconnectent à l'essentiel.",
+      "intimacy": "Une soirée pleine de poésie, de chaleur et de lâcher-prise total."
+    }
+  }
+}

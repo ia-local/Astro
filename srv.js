@@ -373,7 +373,7 @@ app.post("/api/chat", async (req, res) => {
     const completion = await groq.chat.completions.create({
       model: MODEL,
       temperature: lastUserMsg.startsWith("/horoscope") ? 0.5 : 0.7,
-      max_completion_tokens: lastUserMsg.includes("--all") ? 2048 : 1024,
+      max_completion_tokens: lastUserMsg.includes("--all") ? 4096 : 2048,
       messages: [
         { role: "system", content: systemPrompt },
         ...messages.slice(-12)

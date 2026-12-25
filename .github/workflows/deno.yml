@@ -1,42 +1,38 @@
-# This workflow uses actions that are not certified by GitHub.
-# They are provided by a third-party and are governed by
-# separate terms of service, privacy policy, and support
-# documentation.
-
-# This workflow will install Deno then run `deno lint` and `deno test`.
-# For more information see: https://github.com/denoland/setup-deno
-
-name: Deno
+name: Daily AstroHub Update
 
 on:
-  push:
-    branches: ["main"]
-  pull_request:
-    branches: ["main"]
+  schedule:
+    # 07:00 UTC = 08:00 heure d'hiver (Paris/Bavent)
+    - cron: '0 7 * * *'
+  workflow_dispatch: # Permet de lancer le test manuellement sur mobile
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  test:
+  update-astro:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Setup repo
+      - name: Récupérer le dépôt
         uses: actions/checkout@v4
 
-      - name: Setup Deno
-        # uses: denoland/setup-deno@v1
-        uses: denoland/setup-deno@61fe2df320078202e33d7d5ad347e7dcfa0e8f31  # v1.1.2
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
         with:
-          deno-version: v1.x
+          node-version: '20'
 
-      # Uncomment this step to verify the use of 'deno fmt' on each commit.
-      # - name: Verify formatting
-      #   run: deno fmt --check
+      - name: Installer les dépendances
+        run: npm install groq-sdk
 
-      - name: Run linter
-        run: deno lint
+      - name: Générer les JSON & images du jour
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: node scripts/generate-daily.mjs
 
-      - name: Run tests
-        run: deno test -A
+      - name: Commit & Push vers GitHub Pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/data docs/data-mickael docs/data-sandra docs/images
+          git diff --staged --quiet || git commit -m "chore(astro): mise a jour quotidienne $(date +%Y-%m-%d)"
+          git push
