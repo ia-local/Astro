@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-25",
   "title": "Influence & Mécanique du Système Solaire",
   "planets": [
     {
@@ -23,6 +23,17 @@
       "symbolic": "Émotions, instincts, mémoire, rythmes biologiques et cycles intérieurs.",
       "cycle": "29,5 jours (synodique)",
       "keywords": ["Marées", "Cycles", "Intuition"]
+    },
+    {
+      "id": "earth",
+      "name": "Terre",
+      "glyph": "⊕",
+      "type": "Planète tellurique",
+      "element": "Terre",
+      "physical": "Point d'observation géocentrique de référence, inclinaison axiale de 23,44° à l'origine des saisons, magnétosphère protectrice et révolution sidérale en 365,25 jours.",
+      "symbolic": "Ancrage incarné, biosphère, cycle saisonnier (É1) et centre de perception humaine.",
+      "cycle": "365,25 jours (révolution) / 24 h (rotation)",
+      "keywords": ["Ancrage", "Saisons", "Référentiel"]
     },
     {
       "id": "mercury",

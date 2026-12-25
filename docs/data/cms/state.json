@@ -1,0 +1,106 @@
+{
+  "belier": {
+    "id": "belier",
+    "level": "L1",
+    "hits": 1,
+    "retention": 0.65,
+    "pinned": false,
+    "lastTs": "2026-12-25T12:51:22.368Z"
+  },
+  "taureau": {
+    "id": "taureau",
+    "level": "L2",
+    "hits": 0,
+    "retention": 0.85,
+    "pinned": false,
+    "lastTs": null
+  },
+  "gemeaux": {
+    "id": "gemeaux",
+    "level": "L1",
+    "hits": 1,
+    "retention": 0.68,
+    "pinned": false,
+    "lastTs": "2026-12-25T12:43:20.273Z"
+  },
+  "cancer": {
+    "id": "cancer",
+    "level": "L1",
+    "hits": 0,
+    "retention": 0.72,
+    "pinned": false,
+    "lastTs": null
+  },
+  "lion": {
+    "id": "lion",
+    "level": "L1",
+    "hits": 0,
+    "retention": 0.6,
+    "pinned": false,
+    "lastTs": null
+  },
+  "vierge": {
+    "id": "vierge",
+    "level": "L2",
+    "hits": 1,
+    "retention": 0.9,
+    "pinned": false,
+    "lastTs": "2026-12-25T13:32:01.109Z"
+  },
+  "balance": {
+    "id": "balance",
+    "level": "L1",
+    "hits": 0,
+    "retention": 0.6,
+    "pinned": false,
+    "lastTs": null
+  },
+  "scorpion": {
+    "id": "scorpion",
+    "level": "L1",
+    "hits": 1,
+    "retention": 0.77,
+    "pinned": false,
+    "lastTs": "2026-12-25T13:00:59.523Z"
+  },
+  "sagittaire": {
+    "id": "sagittaire",
+    "level": "L1",
+    "hits": 0,
+    "retention": 0.6,
+    "pinned": false,
+    "lastTs": null
+  },
+  "capricorne": {
+    "id": "capricorne",
+    "level": "L2",
+    "hits": 0,
+    "retention": 0.85,
+    "pinned": false,
+    "lastTs": null
+  },
+  "verseau": {
+    "id": "verseau",
+    "level": "L2",
+    "hits": 9,
+    "retention": 1,
+    "pinned": false,
+    "lastTs": "2026-12-25T13:30:07.978Z"
+  },
+  "poissons": {
+    "id": "poissons",
+    "level": "L1",
+    "hits": 1,
+    "retention": 0.77,
+    "pinned": false,
+    "lastTs": "2026-12-25T12:36:13.369Z"
+  },
+  "__hub__": {
+    "id": "__hub__",
+    "level": "L1",
+    "hits": 2,
+    "retention": 0.7,
+    "pinned": false,
+    "lastTs": "2026-12-25T13:31:51.411Z"
+  }
+}

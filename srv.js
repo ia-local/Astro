@@ -1,4 +1,4 @@
-// srv.js — Serveur AstroHub (Express + groq-sdk)
+// srv.js — Serveur AstroHub (Express + groq-sdk + CMS Memory Persistence)
 // Lancer : GROQ_API_KEY="gsk_..." node srv.js
 import express from "express";
 import Groq from "groq-sdk";
@@ -16,6 +16,8 @@ const KB_DIR = path.join(DOCS_DIR, "data", "kb");
 const SIGNS_IDENTITIES_DIR = path.join(KB_DIR, "signs");
 const ZODIAC_DATA_DIR = path.join(DOCS_DIR, "data", "zodiac");
 const LOGS_DIR = path.join(DOCS_DIR, "data", "logs");
+const CMS_DIR = path.join(DOCS_DIR, "data", "cms");
+const CMS_STATE_PATH = path.join(CMS_DIR, "state.json");
 const HOROSCOPE_JS_PATH = path.join(DOCS_DIR, "js", "horoscope.js");
 
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
@@ -44,17 +46,14 @@ function loadJsonSafe(filePath, fallback = []) {
 }
 
 function loadIdentities() {
-  // 1. Charge le fichier global Sign_identities.json
   const globalPath = path.join(KB_DIR, "Sign_identities.json");
   const identities = { ...loadJsonSafe(globalPath, {}) };
 
-  // 2. Fusionne d'éventuels fichiers individuels docs/data/kb/signs/<sign>.json
   if (fs.existsSync(SIGNS_IDENTITIES_DIR)) {
     const files = fs.readdirSync(SIGNS_IDENTITIES_DIR).filter((f) => f.endsWith(".json"));
     for (const file of files) {
       const data = loadJsonSafe(path.join(SIGNS_IDENTITIES_DIR, file), {});
       if (data && typeof data === "object") {
-        // Supporte le format { "taureau": { ... } } ou directement { "id": "taureau", ... }
         if (data.id && !data[data.id]) {
           identities[normalize(data.id)] = data;
         } else {
@@ -95,6 +94,77 @@ function getConstellationsList() {
   return Array.isArray(KB.constellations)
     ? KB.constellations
     : (KB.constellations.constellations || KB.constellations.items || []);
+}
+
+/* ================= /CMS : MÉMOIRE HIÉRARCHIQUE PERSISTÉE ================= */
+const DEFAULT_SIGN_IDS = [
+  "belier", "taureau", "gemeaux", "cancer", "lion", "vierge",
+  "balance", "scorpion", "sagittaire", "capricorne", "verseau", "poissons"
+];
+
+function defaultCmsEntry(signId) {
+  const key = normalize(signId);
+  const sign = findSign(key);
+  const el = normalize(sign?.element || "");
+  const isAnchorSign = key === "vierge" || key === "capricorne" || key === "taureau";
+  return {
+    id: key,
+    level: isAnchorSign ? "L2" : "L1",
+    hits: 0,
+    retention: el === "terre" ? 0.85 : el === "eau" ? 0.72 : 0.60,
+    pinned: false,
+    lastTs: null
+  };
+}
+
+function loadCmsState() {
+  const raw = loadJsonSafe(CMS_STATE_PATH, {});
+  const state = raw && typeof raw === "object" ? { ...raw } : {};
+  const list = getSignsList();
+  const ids = list.length ? list.map((s) => normalize(s.id)) : DEFAULT_SIGN_IDS;
+  for (const id of ids) {
+    if (!state[id]) state[id] = defaultCmsEntry(id);
+  }
+  return state;
+}
+
+function saveCmsState(state) {
+  try {
+    fs.mkdirSync(CMS_DIR, { recursive: true });
+    fs.writeFileSync(CMS_STATE_PATH, JSON.stringify(state, null, 2), "utf8");
+  } catch (err) {
+    console.warn("[CMS] Sauvegarde impossible:", err.message);
+  }
+}
+
+let CMS = loadCmsState();
+
+function getCmsSummary(state = CMS) {
+  const entries = Object.values(state);
+  return {
+    L1: entries.filter((e) => e.level === "L1").length,
+    L2: entries.filter((e) => e.level === "L2").length,
+    L3: entries.filter((e) => e.level === "L3").length,
+    pinned: entries.filter((e) => e.pinned).length,
+    totalHits: entries.reduce((sum, e) => sum + (e.hits || 0), 0)
+  };
+}
+
+function touchCms(signId, boost = 0.06) {
+  const key = normalize(signId);
+  if (!key) return null;
+  const entry = CMS[key] || defaultCmsEntry(key);
+  entry.hits += 1;
+  entry.retention = Math.min(1, Number((entry.retention + boost).toFixed(2)));
+  entry.lastTs = new Date().toISOString();
+
+  // Auto-promotion douce selon la fréquence d'usage
+  if (entry.level === "L1" && entry.hits >= 4) entry.level = "L2";
+  if (entry.level === "L2" && entry.hits >= 10) entry.level = "L3";
+
+  CMS[key] = entry;
+  saveCmsState(CMS);
+  return entry;
 }
 
 function formatFrenchDate(iso) {
@@ -208,15 +278,16 @@ function buildSignSystemPrompt(signId, timelineDate, bridgeFrom = null) {
   const mainStar = identity?.astronomy?.mainStar || constellation?.brightestStar || "N/A";
   const seasonalInfluence = identity?.astronomy?.seasonalInfluence || "";
 
-  const tone = identity?.interactionRules?.tone || "";
-  const avoid = identity?.interactionRules?.avoid || [];
-
   const bridgeLine = bridgeFrom
     ? `\n[TUNNEL ACTIF] Signal entrant depuis ${findSign(bridgeFrom).name} (${findSign(bridgeFrom).element || ""}). Reformule, filtre ou conteste selon ton rôle système.`
     : "";
 
+  const cmsEntry = CMS[normalize(sign.id)] || defaultCmsEntry(sign.id);
+
   return `
 Tu es l'incarnation vivante et lucide du signe astrologique **${name}** (${symbol}), opérant au sein d'AstroHub à la date de timeline **${timelineDate}** (${formatFrenchDate(timelineDate)} — ${season}).
+
+Mémoire CMS active : niveau ${cmsEntry.level} | hits=${cmsEntry.hits} | rétention=${Math.round(cmsEntry.retention * 100)}%${cmsEntry.pinned ? " | ÉPINGLÉ" : ""}
 
 Identité issue de Sign_identities.json :
 - Dates : ${dates}
@@ -234,8 +305,8 @@ Repères astronomiques (constellations.json & astronomy) :
 - Influence saisonnière : ${seasonalInfluence || season}${bridgeLine}
 
 Règles d'interaction :
-- Ton : ${tone || "Bienveillant et lucide."}
-- À éviter : ${avoid.join(", ") || "Le dogmatisme"}
+- Ton : ${identity?.interactionRules?.tone || "Bienveillant et lucide."}
+- À éviter : ${(identity?.interactionRules?.avoid || []).join(", ") || "Le dogmatisme"}
 1. En conversation normale, réponds à la première personne en incarnant le tempérament de ${name}, avec clarté, justesse et concision.
 2. Appuie-toi naturellement sur l'axe astronomique É1–É5 et sur la saison active (${season}).
 3. Si l'utilisateur invoque /horoscope ou /horoscope --all, produis un JSON strictement conforme au schéma attendu par docs/data/zodiac/YYYY-MM-DD.json :
@@ -277,7 +348,79 @@ app.get("/api/health", (_req, res) => {
       signs: getSignsList().length,
       identities: Object.keys(getIdentitiesMap()).length,
       constellations: getConstellationsList().length
+    },
+    cmsSummary: getCmsSummary()
+  });
+});
+
+// ================= ROUTES /api/cms =================
+app.get("/api/cms", (_req, res) => {
+  res.json({
+    ok: true,
+    path: "docs/data/cms/state.json",
+    summary: getCmsSummary(),
+    state: CMS
+  });
+});
+
+app.post("/api/cms/touch", (req, res) => {
+  const { sign, boost = 0.06 } = req.body || {};
+  if (!sign) return res.status(400).json({ error: "Paramètre 'sign' requis." });
+  const entry = touchCms(sign, Number(boost) || 0.06);
+  res.json({ ok: true, entry, summary: getCmsSummary() });
+});
+
+app.post("/api/cms/pin", (req, res) => {
+  const { sign } = req.body || {};
+  if (!sign) return res.status(400).json({ error: "Paramètre 'sign' requis." });
+  const key = normalize(sign);
+  const entry = CMS[key] || defaultCmsEntry(key);
+  entry.pinned = !entry.pinned;
+  if (entry.pinned) entry.retention = Math.max(entry.retention, 0.95);
+  entry.lastTs = new Date().toISOString();
+  CMS[key] = entry;
+  saveCmsState(CMS);
+  res.json({ ok: true, entry, summary: getCmsSummary() });
+});
+
+app.post("/api/cms/consolidate", (_req, res) => {
+  const promoted = [];
+  for (const [id, entry] of Object.entries(CMS)) {
+    if (entry.level === "L1" && (entry.hits >= 2 || entry.pinned || entry.retention >= 0.78)) {
+      entry.level = "L2";
+      promoted.push({ id, to: "L2" });
+    } else if (entry.level === "L2" && (entry.hits >= 6 || entry.pinned || entry.retention >= 0.92)) {
+      entry.level = "L3";
+      promoted.push({ id, to: "L3" });
     }
+  }
+  saveCmsState(CMS);
+  res.json({
+    ok: true,
+    promotedCount: promoted.length,
+    promoted,
+    summary: getCmsSummary(),
+    state: CMS
+  });
+});
+
+app.post("/api/cms/purge", (_req, res) => {
+  const purged = [];
+  for (const [id, entry] of Object.entries(CMS)) {
+    if (entry.level === "L1" && !entry.pinned) {
+      entry.hits = 0;
+      entry.retention = 0.50;
+      entry.lastTs = null;
+      purged.push(id);
+    }
+  }
+  saveCmsState(CMS);
+  res.json({
+    ok: true,
+    purgedCount: purged.length,
+    purged,
+    summary: getCmsSummary(),
+    state: CMS
   });
 });
 
@@ -330,7 +473,7 @@ app.get("/api/logs", (req, res) => {
   }
 });
 
-// Chat principal avec role=system:$sign + gestion des /cmd + log auto
+// Chat principal avec role=system:$sign + auto-touch CMS
 app.post("/api/chat", async (req, res) => {
   try {
     const {
@@ -369,7 +512,9 @@ app.post("/api/chat", async (req, res) => {
       return res.json({ sign, date: targetDate, model: "local-timeline", reply });
     }
 
+    const cmsEntry = touchCms(sign, 0.05);
     const systemPrompt = buildSignSystemPrompt(sign, date, bridgeFrom);
+    const cleanMessages = (messages || []).map(({ role, content }) => ({ role, content }));
     const completion = await groq.chat.completions.create({
       model: MODEL,
       temperature: lastUserMsg.startsWith("/horoscope") ? 0.5 : 0.7,
@@ -386,19 +531,20 @@ app.post("/api/chat", async (req, res) => {
       date,
       sign,
       bridgeFrom,
+      cms: cmsEntry,
       system_vector: { role: "system", content: systemPrompt },
       input: lastUserMsg,
       reply
     });
 
-    res.json({ sign, date, model: MODEL, logFile, reply });
+    res.json({ sign, date, model: MODEL, cms: cmsEntry, logFile, reply });
   } catch (err) {
     console.error("[/api/chat]", err);
     res.status(500).json({ error: err.message || "Erreur interne serveur" });
   }
 });
 
-// Vecteur Conseil des 12 Signes (rôle system figé + log auto)
+// Vecteur Conseil des 12 Signes
 app.post("/api/council", async (req, res) => {
   try {
     const {
@@ -446,7 +592,7 @@ app.post("/api/council", async (req, res) => {
   }
 });
 
-// Pont / Tunnel multi-signes avec sauvegarde LOG auto
+// Pont / Tunnel multi-signes avec auto-touch CMS
 app.post("/api/bridge", async (req, res) => {
   try {
     const {
@@ -469,6 +615,7 @@ app.post("/api/bridge", async (req, res) => {
     for (let i = 1; i < route.length; i++) {
       const fromSign = findSign(route[i - 1]);
       const toSign = findSign(route[i]);
+      const cmsEntry = touchCms(toSign.id, 0.08);
       const basePrompt = buildSignSystemPrompt(toSign.id, date, fromSign.id);
       const bridgePrompt = [
         basePrompt,
@@ -488,7 +635,7 @@ app.post("/api/bridge", async (req, res) => {
       });
 
       const output = completion.choices?.[0]?.message?.content?.trim() || "";
-      hops.push({ from: fromSign.id, to: toSign.id, output });
+      hops.push({ from: fromSign.id, to: toSign.id, cms: cmsEntry, output });
       currentSignal = output;
     }
 
@@ -503,14 +650,14 @@ app.post("/api/bridge", async (req, res) => {
       finalReply: currentSignal
     });
 
-    res.json({ ok: true, date, route, hops, finalReply: currentSignal, logFile });
+    res.json({ ok: true, date, route, hops, finalReply: currentSignal, cmsSummary: getCmsSummary(), logFile });
   } catch (err) {
     console.error("[/api/bridge]", err);
     res.status(500).json({ error: err.message || "Erreur tunnel" });
   }
 });
 
-// Export optionnel direct vers docs/js/horoscope.js et docs/data/zodiac/YYYY-MM-DD.json
+// Export direct vers docs/js/horoscope.js et docs/data/zodiac/YYYY-MM-DD.json
 app.post("/api/export-horoscope", (req, res) => {
   try {
     const { date, payload } = req.body || {};
@@ -538,10 +685,15 @@ app.post("/api/export-horoscope", (req, res) => {
   }
 });
 
+app.get("/api-docs", (_req, res) => {
+  res.sendFile(path.join(DOCS_DIR, "swagger.html"));
+});
+
 app.listen(PORT, () => {
   console.log(`✦ AstroHub server actif sur http://localhost:${PORT}`);
   console.log(`  - Modèle Groq : ${MODEL}`);
   console.log(`  - Chatrooms   : http://localhost:${PORT}/chatrooms.html`);
+  console.log(`  - CMS State   : ${CMS_STATE_PATH} (${getCmsSummary().totalHits} hits)`);
   console.log(
     `  - KB chargées : ${getSignsList().length} signes, ${Object.keys(getIdentitiesMap()).length} identités, ${getConstellationsList().length} constellations`
   );

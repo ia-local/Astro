@@ -1,0 +1,584 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "AstroHub API",
+    "version": "1.0.0",
+    "description": "API REST locale de AstroHub (srv.js) : Conseil des 12 signes (Hub central), salons zodiacaux individuels, tunnels multi-signes (/api/bridge), persistance mémoire CMS (L1_SESSION / L2_PROJECT / L3_PROFILE), bases de connaissances (KB) et export horoscope.js."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3222",
+      "description": "Serveur local Node.js / Express (srv.js)"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Système & KB",
+      "description": "Santé du serveur, identités des 12 signes, recherche KB et journaux NDJSON"
+    },
+    {
+      "name": "Mémoire CMS",
+      "description": "Persistance disque L1_SESSION / L2_PROJECT / L3_PROFILE dans docs/data/cms/state.json"
+    },
+    {
+      "name": "IA & Orchestration",
+      "description": "Chat par signe, Conseil des 12 signes (Hub central), tunnels multi-signes et export"
+    }
+  ],
+  "paths": {
+    "/api/health": {
+      "get": {
+        "tags": [
+          "Système & KB"
+        ],
+        "summary": "Vérifier l'état du serveur, la clé Groq et les compteurs KB / CMS",
+        "responses": {
+          "200": {
+            "description": "État opérationnel du serveur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "model": {
+                      "type": "string",
+                      "example": "qwen/qwen3.8-27b"
+                    },
+                    "hasGroqKey": {
+                      "type": "boolean"
+                    },
+                    "kbCounts": {
+                      "type": "object"
+                    },
+                    "cmsSummary": {
+                      "$ref": "#/components/schemas/CmsSummary"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/kb/reload": {
+      "post": {
+        "tags": [
+          "Système & KB"
+        ],
+        "summary": "Recharger les bases de connaissances (KB) à chaud",
+        "responses": {
+          "200": {
+            "description": "KB rechargée avec succès"
+          }
+        }
+      }
+    },
+    "/api/identities": {
+      "get": {
+        "tags": [
+          "Système & KB"
+        ],
+        "summary": "Lister les identités des 12 signes",
+        "responses": {
+          "200": {
+            "description": "Dictionnaire des identités"
+          }
+        }
+      }
+    },
+    "/api/identities/{sign}": {
+      "get": {
+        "tags": [
+          "Système & KB"
+        ],
+        "summary": "Récupérer l'identité détaillée d'un signe",
+        "parameters": [
+          {
+            "name": "sign",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "vierge"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Fiche d'identité du signe"
+          },
+          "404": {
+            "description": "Identité introuvable"
+          }
+        }
+      }
+    },
+    "/api/kb/search": {
+      "get": {
+        "tags": [
+          "Système & KB"
+        ],
+        "summary": "Rechercher un terme dans toutes les bases KB",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "constellation"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Liste des résultats correspondants"
+          }
+        }
+      }
+    },
+    "/api/logs": {
+      "get": {
+        "tags": [
+          "Système & KB"
+        ],
+        "summary": "Consulter les logs NDJSON du Conseil des 12 signes",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "example": "2026-12-25"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 40,
+              "minimum": 1,
+              "maximum": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Entrées de logs NDJSON"
+          }
+        }
+      }
+    },
+    "/api/cms": {
+      "get": {
+        "tags": [
+          "Mémoire CMS"
+        ],
+        "summary": "Lire l'état complet de la mémoire CMS (L1/L2/L3)",
+        "responses": {
+          "200": {
+            "description": "État complet et résumé des compteurs CMS",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "path": {
+                      "type": "string",
+                      "example": "docs/data/cms/state.json"
+                    },
+                    "summary": {
+                      "$ref": "#/components/schemas/CmsSummary"
+                    },
+                    "state": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "$ref": "#/components/schemas/CmsEntry"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cms/touch": {
+      "post": {
+        "tags": [
+          "Mémoire CMS"
+        ],
+        "summary": "Incrémenter les hits et la rétention d'un signe",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "sign"
+                ],
+                "properties": {
+                  "sign": {
+                    "type": "string",
+                    "example": "vierge"
+                  },
+                  "boost": {
+                    "type": "number",
+                    "default": 0.06
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Entrée CMS mise à jour"
+          },
+          "400": {
+            "description": "Paramètre sign manquant"
+          }
+        }
+      }
+    },
+    "/api/cms/pin": {
+      "post": {
+        "tags": [
+          "Mémoire CMS"
+        ],
+        "summary": "Épingler ou désépingler un signe dans la mémoire CMS",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "sign"
+                ],
+                "properties": {
+                  "sign": {
+                    "type": "string",
+                    "example": "taureau"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "État d'épinglage inversé"
+          },
+          "400": {
+            "description": "Paramètre sign manquant"
+          }
+        }
+      }
+    },
+    "/api/cms/consolidate": {
+      "post": {
+        "tags": [
+          "Mémoire CMS"
+        ],
+        "summary": "Déclencher la promotion hiérarchique L1 -> L2 -> L3",
+        "responses": {
+          "200": {
+            "description": "Liste des signes promus et nouveau résumé"
+          }
+        }
+      }
+    },
+    "/api/cms/purge": {
+      "post": {
+        "tags": [
+          "Mémoire CMS"
+        ],
+        "summary": "Réinitialiser les entrées L1 non épinglées",
+        "responses": {
+          "200": {
+            "description": "Liste des signes purgés"
+          }
+        }
+      }
+    },
+    "/api/chat": {
+      "post": {
+        "tags": [
+          "IA & Orchestration"
+        ],
+        "summary": "Envoyer un message à un signe individuel (role=system:$sign)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "sign": {
+                    "type": "string",
+                    "default": "belier"
+                  },
+                  "bridgeFrom": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "date": {
+                    "type": "string",
+                    "format": "date",
+                    "example": "2026-12-25"
+                  },
+                  "messages": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/ChatMessage"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Réponse du signe + mise à jour CMS + chemin de log"
+          },
+          "500": {
+            "description": "Erreur Groq ou clé API manquante"
+          }
+        }
+      }
+    },
+    "/api/council": {
+      "post": {
+        "tags": [
+          "IA & Orchestration"
+        ],
+        "summary": "Interroger le Salon Central (Hub / Conseil des 12 signes)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "message"
+                ],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "example": "Évalue notre architecture CMS + Swagger."
+                  },
+                  "date": {
+                    "type": "string",
+                    "format": "date",
+                    "example": "2026-12-25"
+                  },
+                  "bridgeFrom": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "sign": {
+                    "type": "string",
+                    "default": "belier"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Synthèse du Conseil des 12 signes"
+          },
+          "400": {
+            "description": "Message requis"
+          }
+        }
+      }
+    },
+    "/api/bridge": {
+      "post": {
+        "tags": [
+          "IA & Orchestration"
+        ],
+        "summary": "Exécuter un tunnel / relais séquentiel multi-signes",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "route",
+                  "message"
+                ],
+                "properties": {
+                  "route": {
+                    "type": "array",
+                    "minItems": 2,
+                    "items": {
+                      "type": "string"
+                    },
+                    "example": [
+                      "belier",
+                      "vierge",
+                      "scorpion"
+                    ]
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "date": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "useCouncilVector": {
+                    "type": "boolean",
+                    "default": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Étapes (hops) et réponse finale du tunnel"
+          },
+          "400": {
+            "description": "Route >= 2 signes et message requis"
+          }
+        }
+      }
+    },
+    "/api/export-horoscope": {
+      "post": {
+        "tags": [
+          "IA & Orchestration"
+        ],
+        "summary": "Exporter le payload horoscope vers JSON et docs/js/horoscope.js",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "date",
+                  "payload"
+                ],
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "format": "date",
+                    "example": "2026-12-25"
+                  },
+                  "payload": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Fichiers générés sur disque"
+          },
+          "400": {
+            "description": "Paramètres date ou payload manquants"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ChatMessage": {
+        "type": "object",
+        "required": [
+          "role",
+          "content"
+        ],
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant",
+              "system"
+            ]
+          },
+          "content": {
+            "type": "string"
+          }
+        }
+      },
+      "CmsEntry": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "vierge"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "L1",
+              "L2",
+              "L3"
+            ]
+          },
+          "hits": {
+            "type": "integer",
+            "example": 4
+          },
+          "retention": {
+            "type": "number",
+            "example": 0.9
+          },
+          "pinned": {
+            "type": "boolean"
+          },
+          "lastTs": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "CmsSummary": {
+        "type": "object",
+        "properties": {
+          "L1": {
+            "type": "integer"
+          },
+          "L2": {
+            "type": "integer"
+          },
+          "L3": {
+            "type": "integer"
+          },
+          "pinned": {
+            "type": "integer"
+          },
+          "totalHits": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}

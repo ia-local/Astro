@@ -1,0 +1,16 @@
+{
+  "name": "astro",
+  "version": "1.0.0",
+  "description": "Application web modulaire d'astronomie de précision, de cartographie zodiacale (sidérale & tropicale) et d'horoscopes quotidiens propulsée par **astronomy-engine** et orchestrée par l'agent **`@astrogem`**.",
+  "main": "srv.js",
+  "type": "module",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AstroHub — Sphère de Bloch 1D/2D/3D/4D × 5 Échelles, Orbite Lunaire &amp; Planètes</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js pour la vue 3D WebGL et le zoom fluide sur les constellations -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <!-- Lucide Icons via jsDelivr -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
+  <!-- Polices Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+
+    :root {
+      --bg-deep: #050814;
+      --card-bg: rgba(13, 20, 36, 0.78);
+      --card-border: rgba(255, 255, 255, 0.11);
+      --accent-gold: #ffd166;
+      --accent-cyan: #38bdf8;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 209, 102, 0.08), transparent 38%),
+        radial-gradient(circle at 88% 15%, rgba(78, 168, 222, 0.10), transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(199, 125, 255, 0.09), transparent 44%),
+        var(--bg-deep);
+      color: #e2e8f0;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-mono-tech {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 76vh;
+      border-radius: 14px;
+      background: radial-gradient(circle at 50% 50%, rgba(18, 28, 52, 0.85), rgba(5, 8, 20, 0.96) 72%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    #bloch-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+    #bloch-canvas:active { cursor: grabbing; }
+
+    #three-container {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+    #three-container:active { cursor: grabbing; }
+    #three-container canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    .scale-btn {
+      min-width: 48px;
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(15, 23, 42, 0.82);
+      color: #cbd5e1;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: center;
+    }
+    .scale-btn:hover {
+      border-color: var(--s-color, #ffd166);
+      color: #fff;
+      transform: translateX(-1px);
+    }
+    .scale-btn.active {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--s-color, #ffd166);
+      color: var(--s-color, #ffd166);
+      box-shadow: 0 0 0 1px var(--s-color, #ffd166), 0 0 14px rgba(255, 209, 102, 0.22);
+    }
+
+    .dim-btn {
+      transition: all 0.15s ease;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(15, 23, 42, 0.7);
+      color: #94a3b8;
+    }
+    .dim-btn:hover { color: #fff; border-color: rgba(255, 209, 102, 0.45); }
+    .dim-btn.active {
+      background: rgba(255, 209, 102, 0.16);
+      border-color: rgba(255, 209, 102, 0.6);
+      color: #ffd166;
+      box-shadow: 0 0 10px rgba(255, 209, 102, 0.18);
+    }
+
+    .zoom-btn {
+      transition: all 0.12s ease;
+    }
+    .zoom-btn:hover {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #fff;
+    }
+
+    .inspector-tab {
+      transition: all 0.15s ease;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(15, 23, 42, 0.55);
+      color: #94a3b8;
+    }
+    .inspector-tab.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+    }
+
+    .planet-chip, .moon-phase-btn {
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .planet-chip:hover, .moon-phase-btn:hover { transform: translateY(-1px); }
+    .planet-chip.active {
+      border-color: var(--p-color, #ffd166);
+      background: rgba(255, 255, 255, 0.09);
+      box-shadow: 0 0 0 1px var(--p-color, #ffd166), 0 0 12px rgba(255, 209, 102, 0.22);
+    }
+    .moon-phase-btn.active {
+      border-color: var(--m-color, #38bdf8);
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 0 1px var(--m-color, #38bdf8), 0 0 12px rgba(56, 189, 248, 0.22);
+      color: #fff;
+    }
+
+    .zodiac-chip {
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .zodiac-chip.active {
+      border-color: var(--z-color, #ffd166);
+      background: rgba(255, 255, 255, 0.09);
+      color: #fff;
+      box-shadow: 0 0 0 1px var(--z-color, #ffd166);
+    }
+
+    .gate-btn {
+      transition: transform 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+    }
+    .gate-btn:hover { transform: translateY(-1px); border-color: #38bdf8; }
+    .gate-btn:active { transform: translateY(0); }
+
+    .toggle-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #7dd3fc;
+    }
+
+    /* Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.24);
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffd166;
+      border: 2px solid #050814;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400/30 selection:text-amber-200">
+
+  <div class="w-full max-w-[1440px] mx-auto px-3 sm:px-5 py-3 sm:py-4 flex flex-col gap-3 sm:gap-4">
+
+    <!-- En-tête compact -->
+    <header class="glass-card px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/40 flex items-center justify-center text-amber-300 text-xl shrink-0">
+          ✦
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white truncate">
+            AstroHub — Sphère de Bloch 1D/2D/3D/4D × 5 Échelles
+          </h1>
+          <p class="text-[11px] sm:text-xs font-mono-tech text-slate-400 truncate">
+            /qbit · echelle.json v1.2.0 · moon-orbit.json (É1-LUNE) · constellations.json J2000 · planets.json (+Terre ⊕)
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <button type="button" id="toggle-lines" class="toggle-btn active px-2.5 py-1.5 rounded-lg border border-white/15 bg-slate-900/70 text-xs font-mono-tech flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Traits
+        </button>
+        <button type="button" id="toggle-labels" class="toggle-btn active px-2.5 py-1.5 rounded-lg border border-white/15 bg-slate-900/70 text-xs font-mono-tech flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="tag" class="w-3.5 h-3.5"></i> Labels
+        </button>
+        <button type="button" id="toggle-play" class="toggle-btn active px-2.5 py-1.5 rounded-lg border border-amber-400/40 bg-amber-400/15 text-amber-200 text-xs font-mono-tech flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="pause" class="w-3.5 h-3.5" id="play-icon"></i> <span id="play-label">É2 Play</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Grille principale mobile-first -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-start">
+
+      <!-- COLONNE GAUCHE : Barre 1D/2D/3D/4D + Canvas + Rail É5..É1 + Vitesse/Timeline + Barre planètes É2 -->
+      <div class="lg:col-span-7 flex flex-col gap-3">
+
+        <!-- Sélecteur de dimension / mode de vision (1D / 2D / 3D / 4D) & Zoom -->
+        <div class="glass-card px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5" role="group" aria-label="Mode de vision dimensionnel">
+            <span class="text-[10px] font-mono-tech uppercase text-slate-400 mr-1 hidden sm:inline">Vision</span>
+            <button type="button" class="dim-btn px-2.5 py-1 rounded-lg text-xs font-mono-tech font-bold cursor-pointer" data-dim="1D" title="Frise écliptique linéaire 0–360°">1D</button>
+            <button type="button" class="dim-btn px-2.5 py-1 rounded-lg text-xs font-mono-tech font-bold cursor-pointer" data-dim="2D" title="Disque concentrique plat É5→É1">2D</button>
+            <button type="button" class="dim-btn active px-2.5 py-1 rounded-lg text-xs font-mono-tech font-bold cursor-pointer" data-dim="3D" title="Sphère de Bloch 3D orbitable au cœur de la roue">3D</button>
+            <button type="button" class="dim-btn px-2.5 py-1 rounded-lg text-xs font-mono-tech font-bold cursor-pointer" data-dim="4D" title="Timeline Espace-Temps avec sillages orbitaux">4D</button>
+          </div>
+
+          <div class="flex items-center gap-1" role="group" aria-label="Contrôles de zoom">
+            <button type="button" id="zoom-out-btn" class="zoom-btn w-7 h-7 rounded-lg border border-white/15 bg-slate-900/80 text-slate-200 font-mono-tech font-bold text-sm flex items-center justify-center cursor-pointer" title="Dézoomer (-)">−</button>
+            <button type="button" id="zoom-reset-btn" class="zoom-btn px-2 h-7 rounded-lg border border-white/15 bg-slate-900/80 text-sky-300 font-mono-tech font-bold text-[11px] flex items-center justify-center cursor-pointer" title="Réinitialiser le zoom à 100%">100%</button>
+            <button type="button" id="zoom-in-btn" class="zoom-btn w-7 h-7 rounded-lg border border-white/15 bg-slate-900/80 text-slate-200 font-mono-tech font-bold text-sm flex items-center justify-center cursor-pointer" title="Zoomer (+)">+</button>
+          </div>
+        </div>
+
+        <div class="glass-card p-2.5 sm:p-3 flex items-stretch gap-2">
+          <!-- Scène Canvas -->
+          <div class="canvas-stage flex-1 min-w-0">
+            <canvas id="bloch-canvas" aria-label="Sphère de Bloch 2D/4D, orbite lunaire É1-LUNE et 5 échelles cosmiques AstroHub"></canvas>
+            <div id="three-container" hidden aria-label="Sphère céleste 3D WebGL Three.js et zoom sur les constellations"></div>
+            <div class="pointer-events-none absolute top-2.5 left-2.5 flex flex-wrap gap-1.5 z-10">
+              <span id="hud-dim" class="px-2 py-0.5 rounded-md bg-slate-950/80 border border-amber-400/35 text-[10px] font-mono-tech font-bold text-amber-300">
+                3D
+              </span>
+              <span id="hud-scale" class="px-2 py-0.5 rounded-md bg-slate-950/80 border border-white/15 text-[10px] font-mono-tech text-slate-200">
+                ALL (É1–É5)
+              </span>
+              <span id="hud-angles" class="px-2 py-0.5 rounded-md bg-slate-950/80 border border-white/15 text-[10px] font-mono-tech text-sky-300">
+                θ=45° · φ=0°
+              </span>
+              <span id="hud-moon" class="px-2 py-0.5 rounded-md bg-slate-950/80 border border-cyan-400/35 text-[10px] font-mono-tech text-cyan-200">
+                🌑 0°
+              </span>
+              <span id="hud-zoom" class="px-2 py-0.5 rounded-md bg-slate-950/80 border border-sky-400/35 text-[10px] font-mono-tech text-sky-200">
+                Zoom 1.00×
+              </span>
+            </div>
+            <div class="pointer-events-none absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-[10px] font-mono-tech text-slate-400/90 z-10">
+              <span id="hud-hint">Three.js 3D · Glisser : orbiter · Clic É3 : zoom</span>
+              <span id="hud-gc" class="text-cyan-300/90">GC 266° (Sgr A*)</span>
+            </div>
+          </div>
+
+          <!-- Rail sélecteur vertical É5..É1 -->
+          <nav class="scale-rail shrink-0" aria-label="Sélecteur des 5 échelles cosmiques">
+            <button type="button" class="scale-btn active" data-scale="all" style="--s-color:#ffd166;">ALL</button>
+            <button type="button" class="scale-btn" data-scale="5" style="--s-color:#4ea8de;">É5</button>
+            <button type="button" class="scale-btn" data-scale="4" style="--s-color:#90e0ef;">É4</button>
+            <button type="button" class="scale-btn" data-scale="3" style="--s-color:#c77dff;">É3</button>
+            <button type="button" class="scale-btn" data-scale="2" style="--s-color:#ee9b00;">É2</button>
+            <button type="button" class="scale-btn" data-scale="1" style="--s-color:#52b788;">É1</button>
+          </nav>
+        </div>
+
+        <!-- Contrôle Timeline 4D (scrubber 0–365 jours) -->
+        <div id="timeline-4d-bar" class="glass-card px-3.5 py-2.5 flex flex-wrap items-center gap-3 border-cyan-500/25">
+          <span class="text-[11px] font-mono-tech text-cyan-300 shrink-0 font-semibold">Timeline 4D (Jour)</span>
+          <input type="range" id="timeline-slider" min="0" max="365" step="0.5" value="0" class="flex-1 min-w-[120px]" aria-label="Curseur temporel 0 à 365 jours">
+          <span id="timeline-value" class="text-[11px] font-mono-tech text-slate-200 w-20 text-right">J+0.0 / 365</span>
+        </div>
+
+        <!-- Contrôle vitesse É2 -->
+        <div class="glass-card px-3.5 py-2.5 flex flex-wrap items-center gap-3">
+          <span class="text-[11px] font-mono-tech text-amber-300 shrink-0">Vitesse É2 (cycleDays)</span>
+          <input type="range" id="speed-slider" min="0" max="100" value="28" class="flex-1 min-w-[120px]" aria-label="Vitesse orbitale É2">
+          <span id="speed-value" class="text-[11px] font-mono-tech text-slate-300 w-16 text-right">28×</span>
+        </div>
+
+        <!-- Barre compacte des 8 pastilles planètes (É2 : Soleil, Lune en orbite Terre, Terre + 5 planètes) -->
+        <div class="glass-card p-2.5 sm:p-3 flex flex-col gap-2 border-amber-500/20">
+          <div class="flex items-center justify-between gap-2 text-[10px] font-mono-tech text-slate-400 px-0.5">
+            <span class="uppercase tracking-wider text-amber-300/90 font-semibold">É2 · Système Solaire (planets.json — 8 corps)</span>
+            <span class="hidden sm:inline">Cliquer un astre sur le Canvas ou ci-dessous</span>
+          </div>
+          <div id="planet-strip" class="flex flex-wrap items-center gap-1.5" aria-label="Sélecteur rapide des 8 astres"></div>
+        </div>
+
+        <!-- Sélecteur rapide des 12 constellations (É3) -->
+        <div class="glass-card p-2.5 sm:p-3 flex flex-col gap-2 border-purple-500/20">
+          <div class="flex items-center justify-between gap-2 text-[10px] font-mono-tech text-slate-400 px-0.5">
+            <span class="uppercase tracking-wider text-purple-300/90 font-semibold">É3 · 12 Constellations J2000</span>
+            <span>Cliquer pour inspecter</span>
+          </div>
+          <div id="zodiac-chips" class="grid grid-cols-4 sm:grid-cols-6 gap-1.5" aria-label="Sélecteur des 12 constellations"></div>
+        </div>
+      </div>
+
+      <!-- COLONNE DROITE : Onglets d'inspecteurs + Contrôleur /qbit -->
+      <div class="lg:col-span-5 flex flex-col gap-3">
+
+        <!-- Sélecteur d'onglets (5 onglets incluant Lune É1-LUNE) -->
+        <div class="glass-card p-1.5 grid grid-cols-5 gap-1" role="tablist" aria-label="Panneaux d'inspection">
+          <button type="button" class="inspector-tab active py-2 px-1 rounded-xl text-[10px] sm:text-[11px] font-semibold cursor-pointer truncate" data-tab="scales">Échelles</button>
+          <button type="button" class="inspector-tab py-2 px-1 rounded-xl text-[10px] sm:text-[11px] font-semibold cursor-pointer truncate" data-tab="moon">Lune</button>
+          <button type="button" class="inspector-tab py-2 px-1 rounded-xl text-[10px] sm:text-[11px] font-semibold cursor-pointer truncate" data-tab="planets">Planètes</button>
+          <button type="button" class="inspector-tab py-2 px-1 rounded-xl text-[10px] sm:text-[11px] font-semibold cursor-pointer truncate" data-tab="constellations">Étoiles</button>
+          <button type="button" class="inspector-tab py-2 px-1 rounded-xl text-[10px] sm:text-[11px] font-semibold cursor-pointer truncate" data-tab="qbit">/qbit</button>
+        </div>
+
+        <!-- 1. Inspecteur des 5 Échelles (echelle.json) -->
+        <section id="scale-inspector" data-tab-panel="scales" class="glass-card p-4 flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span id="scale-code-badge" class="px-2 py-0.5 rounded-md text-xs font-mono-tech font-bold bg-blue-500/15 text-blue-300 border border-blue-400/40">É5</span>
+                <h2 id="scale-name" class="text-sm sm:text-base font-bold text-white truncate">Univers &amp; Cosmos</h2>
+              </div>
+              <p id="scale-ref" class="text-[11px] font-mono-tech text-slate-400 mt-1">Référentiel : Cosmologique / Équatorial</p>
+            </div>
+            <span id="scale-radius" class="text-[11px] font-mono-tech text-amber-300 bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 rounded-md shrink-0">r = 294</span>
+          </div>
+
+          <div class="grid grid-cols-1 gap-2 text-xs">
+            <div class="p-2.5 rounded-xl bg-slate-950/60 border border-white/10">
+              <span class="block text-[10px] font-mono-tech uppercase text-slate-400 mb-0.5">Vitesse / Cycle</span>
+              <span id="scale-speed" class="text-slate-100 font-medium">~25 772 ans (Précession)</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-950/60 border border-white/10">
+              <span class="block text-[10px] font-mono-tech uppercase text-slate-400 mb-0.5">Portée</span>
+              <p id="scale-scope" class="text-slate-200 leading-relaxed m-0"></p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-950/60 border border-white/10">
+              <span class="block text-[10px] font-mono-tech uppercase text-slate-400 mb-0.5">Rôle dans AstroHub</span>
+              <p id="scale-role" class="text-slate-200 leading-relaxed m-0"></p>
+            </div>
+          </div>
+
+          <div>
+            <span class="block text-[10px] font-mono-tech uppercase text-slate-400 mb-1.5">Repères &amp; Exemples</span>
+            <div id="scale-examples" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </section>
+
+        <!-- 2. Inspecteur Orbite Lunaire (moon-orbit.json v1.0.0 — É1-LUNE) -->
+        <section id="moon-inspector" data-tab-panel="moon" hidden class="glass-card p-4 flex flex-col gap-3 border-cyan-500/25">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div id="moon-glyph-box" class="w-11 h-11 rounded-xl bg-slate-950/90 border border-cyan-400/40 flex items-center justify-center text-2xl shrink-0">🌑</div>
+              <div class="min-w-0">
+                <h2 id="moon-phase-name" class="text-sm sm:text-base font-bold text-white truncate">Nouvelle Lune</h2>
+                <p class="text-[11px] font-mono-tech text-slate-400 truncate">É1-LUNE · moon-orbit.json v1.0.0 (29,53 j)</p>
+              </div>
+            </div>
+            <span id="moon-angle-badge" class="text-[11px] font-mono-tech font-bold px-2.5 py-0.5 rounded-full border border-cyan-400/40 bg-cyan-400/10 text-cyan-200 shrink-0">0°</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-xl bg-slate-950/60 border border-white/10">
+              <span class="block text-[10px] font-mono-tech uppercase text-slate-400 mb-0.5">Illumination</span>
+              <span id="moon-illum" class="text-amber-300 font-mono-tech font-semibold">0 %</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-950/60 border border-white/10">
+              <span class="block text-[10px] font-mono-tech uppercase text-slate-400 mb-0.5">Marées</span>
+              <span id="moon-tide" class="text-cyan-300 font-medium">Vives-eaux (90–120)</span>
+            </div>
+          </div>
+
+          <div class="p-2.5 rounded-xl bg-slate-950/60 border border-white/10 text-xs">
+            <span class="block text-[10px] font-mono-tech uppercase text-slate-400 mb-0.5">Résumé du cycle synodique</span>
+            <p id="moon-summary" class="text-slate-200 leading-relaxed m-0"></p>
+          </div>
+
+          <div>
+            <span class="block text-[10px] font-mono-tech uppercase text-slate-400 mb-1.5">Les 8 phases (cliquer pour caler l'orbite)</span>
+            <div id="moon-phase-grid" class="grid grid-cols-4 gap-1.5"></div>
+          </div>
+        </section>
+
+        <!-- 3. Inspecteur Planétaire (planets.json) -->
+        <section id="planet-inspector" data-tab-panel="planets" hidden class="glass-card p-4 flex flex-col gap-3 border-amber-500/25">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div id="planet-glyph-box" class="w-11 h-11 rounded-xl bg-slate-950/90 border border-amber-400/40 flex items-center justify-center text-2xl shrink-0">⊕</div>
+              <div class="min-w-0">
+                <h2 id="planet-name" class="text-sm sm:text-base font-bold text-white truncate">Terre</h2>
+                <p id="planet-type" class="text-[11px] font-mono-tech text-slate-400 truncate">Planète tellurique · Inspecteur Planétaire (É2 — planets.json)</p>
+              </div>
+            </div>
+            <span id="planet-element-badge" class="text-[10px] font-mono-tech font-bold px-2.5 py-0.5 rounded-full border shrink-0">Terre</span>
+          </div>
+
+          <div class="grid grid-cols-1 gap-2 text-xs">
+            <div class="p-2.5 rounded-xl bg-slate-950/60 border border-white/10 flex items-center justify-between gap-2">
+              <span class="text-[10px] font-mono-tech uppercase text-slate-400">Cycle orbital</span>
+              <span id="planet-cycle" class="font-mono-tech text-amber-300 font-semibold">365,25 jours</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-950/60 border border-white/10">
+              <span class="block text-[10px] font-mono-tech uppercase text-slate-400 mb-0.5">Mécanique physique</span>
+              <p id="planet-physical" class="text-slate-200 leading-relaxed m-0"></p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-950/60 border border-white/10">
+              <span class="block text-[10px] font-mono-tech uppercase text-slate-400 mb-0.5">Dimension symbolique</span>
+              <p id="planet-symbolic" class="text-slate-200 leading-relaxed m-0"></p>
+            </div>
+          </div>
+
+          <div>
+            <span class="block text-[10px] font-mono-tech uppercase text-slate-400 mb-1.5">Mots-clés</span>
+            <div id="planet-keywords" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </section>
+
+        <!-- 4. Inspecteur des Constellations (constellations.json) + Mini-carte SVG -->
+        <section id="constellation-inspector" data-tab-panel="constellations" hidden class="glass-card p-4 flex flex-col gap-3 border-purple-500/25">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <h2 id="const-title" class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+                <span id="const-emoji">♈</span> <span id="const-name">Bélier (Aries)</span>
+              </h2>
+              <p id="const-meta" class="text-[11px] font-mono-tech text-slate-400 mt-0.5">UAI: Ari · Saison: Automne / Hiver</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" id="const-zoom-btn" class="px-2 py-1 rounded-lg border border-sky-400/45 bg-sky-500/15 hover:bg-sky-500/25 text-[10px] font-mono-tech font-bold text-sky-200 flex items-center gap-1 cursor-pointer transition-colors" title="Basculer en 3D et zoomer sur cette constellation">
+                <i data-lucide="zoom-in" class="w-3 h-3"></i> Zoom Constellation
+              </button>
+              <span id="const-star-badge" class="text-[10px] font-mono-tech px-2 py-0.5 rounded-full border border-purple-400/40 bg-purple-400/10 text-purple-200 shrink-0">Hamal</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center">
+            <div class="rounded-xl bg-slate-950/80 border border-white/10 p-2 flex items-center justify-center aspect-square max-h-[190px] w-full mx-auto">
+              <svg id="const-svg" viewBox="0 0 180 180" class="w-full h-full" aria-label="Mini-carte 2D de la constellation"></svg>
+            </div>
+            <div class="flex flex-col gap-2 text-xs">
+              <div class="p-2 rounded-lg bg-slate-950/60 border border-white/10">
+                <span class="block text-[10px] font-mono-tech uppercase text-slate-400">Étoile la plus brillante</span>
+                <span id="const-brightest" class="text-amber-300 font-semibold">Hamal (α Ari)</span>
+              </div>
+              <div class="p-2 rounded-lg bg-slate-950/60 border border-white/10">
+                <span class="block text-[10px] font-mono-tech uppercase text-slate-400">Description</span>
+                <p id="const-desc" class="text-slate-200 leading-snug m-0"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-2.5 rounded-xl bg-slate-950/60 border border-white/10 text-xs">
+            <span class="block text-[10px] font-mono-tech uppercase text-slate-400 mb-0.5">Mythologie</span>
+            <p id="const-myth" class="text-slate-200 leading-relaxed m-0"></p>
+          </div>
+
+          <div>
+            <span class="block text-[10px] font-mono-tech uppercase text-slate-400 mb-1.5">Objets du ciel profond (Messier / NGC)</span>
+            <div id="const-dso" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </section>
+
+        <!-- 5. Panneau Quantique /qbit (Sphère de Bloch + 1–3 Qubits + Braille --8bit) -->
+        <section id="qbit-panel" data-tab-panel="qbit" hidden class="glass-card p-4 flex flex-col gap-3 border-sky-500/25">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold text-white font-mono-tech">/qbit — Registre Quantique</h2>
+              <p class="text-[11px] font-mono-tech text-slate-400">Portes unitaires sur q₀ &amp; jauges Braille (--8bit)</p>
+            </div>
+            <div class="flex items-center gap-1 bg-slate-950/70 p-1 rounded-lg border border-white/10">
+              <button type="button" class="nqubit-btn px-2 py-0.5 rounded text-[11px] font-mono-tech cursor-pointer" data-nq="1">1q</button>
+              <button type="button" class="nqubit-btn px-2 py-0.5 rounded text-[11px] font-mono-tech cursor-pointer" data-nq="2">2q</button>
+              <button type="button" class="nqubit-btn active px-2 py-0.5 rounded text-[11px] font-mono-tech bg-sky-500/25 text-sky-200 cursor-pointer" data-nq="3">3q</button>
+            </div>
+          </div>
+
+          <!-- Sliders Theta / Phi -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-2.5 rounded-xl bg-slate-950/60 border border-white/10">
+            <div>
+              <div class="flex justify-between text-[11px] font-mono-tech mb-1">
+                <span class="text-slate-400">Angle θ (Polaire)</span>
+                <span id="theta-val" class="text-amber-300 font-bold">45°</span>
+              </div>
+              <input type="range" id="theta-slider" min="0" max="180" value="45">
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] font-mono-tech mb-1">
+                <span class="text-slate-400">Phase φ (Azimut)</span>
+                <span id="phi-val" class="text-sky-300 font-bold">0°</span>
+              </div>
+              <input type="range" id="phi-slider" min="0" max="360" value="0">
+            </div>
+          </div>
+
+          <!-- Portes unitaires -->
+          <div class="grid grid-cols-4 sm:grid-cols-7 gap-1.5">
+            <button type="button" class="gate-btn py-1.5 rounded-lg border border-white/15 bg-slate-900/80 text-xs font-mono-tech font-bold text-amber-300 cursor-pointer" data-gate="H">H</button>
+            <button type="button" class="gate-btn py-1.5 rounded-lg border border-white/15 bg-slate-900/80 text-xs font-mono-tech font-bold text-rose-300 cursor-pointer" data-gate="X">X</button>
+            <button type="button" class="gate-btn py-1.5 rounded-lg border border-white/15 bg-slate-900/80 text-xs font-mono-tech font-bold text-emerald-300 cursor-pointer" data-gate="Y">Y</button>
+            <button type="button" class="gate-btn py-1.5 rounded-lg border border-white/15 bg-slate-900/80 text-xs font-mono-tech font-bold text-sky-300 cursor-pointer" data-gate="Z">Z</button>
+            <button type="button" class="gate-btn py-1.5 rounded-lg border border-white/15 bg-slate-900/80 text-xs font-mono-tech font-bold text-purple-300 cursor-pointer" data-gate="S">S</button>
+            <button type="button" class="gate-btn py-1.5 rounded-lg border border-white/15 bg-slate-900/80 text-xs font-mono-tech font-bold text-cyan-300 cursor-pointer" data-gate="T">T</button>
+            <button type="button" class="gate-btn py-1.5 rounded-lg border border-white/15 bg-slate-900/80 text-[10px] font-mono-tech font-bold text-slate-200 col-span-2 sm:col-span-1 cursor-pointer" data-gate="RESET">|0⟩</button>
+          </div>
+
+          <!-- Tableau d'états + Jauges Braille (--8bit) -->
+          <div class="rounded-xl bg-slate-950/75 border border-white/10 p-2.5 overflow-x-auto">
+            <div class="flex items-center justify-between text-[10px] font-mono-tech text-slate-400 mb-1.5">
+              <span>ÉTAT · AMPLITUDE (Re+iIm)</span>
+              <span>PROB · BRAILLE (--8bit)</span>
+            </div>
+            <div id="state-list" class="flex flex-col gap-1 font-mono-tech text-[11px]"></div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <footer class="text-center text-[11px] font-mono-tech text-slate-500 pb-2">
+      AstroHub — L'Ancre &amp; La Voile · Application autonome zéro-bundler (HTML5 / Canvas / ES)
+    </footer>
+  </div>
+
+  <script>
+    /* =====================================================================
+     * 1. DONNÉES INTÉGRÉES (echelle.json v1.2.0, moon-orbit.json v1.0.0,
+     *    planets.json + Terre, constellations.json v2.0.0)
+     * ===================================================================== */
+    const MOON_ORBIT_DATA = {
+      version: "1.0.0",
+      scaleId: 1,
+      scaleCode: "É1-LUNE",
+      cycleDays: 29.53,
+      orbitRadiusUnit: 26,
+      referential: "Cycle synodique lunaire (29,53 jours — Angle Soleil–Lune)",
+      phases: [
+        { id: "nouvelle-lune", name: "Nouvelle Lune", glyph: "🌑", angleStart: 0, angleEnd: 45, illuminationPct: "0 %", tideRange: "Vives-eaux (90–120)", color: "#334155", summary: "Conjonction Soleil–Lune. Énergie d'impulsion, semences et lancement de cycle." },
+        { id: "premier-croissant", name: "Premier Croissant", glyph: "🌒", angleStart: 45, angleEnd: 90, illuminationPct: "1–49 %", tideRange: "Transition descendante", color: "#38bdf8", summary: "Montée de la sève et intention claire. Idéal pour initier et structurer." },
+        { id: "premier-quartier", name: "Premier Quartier", glyph: "🌓", angleStart: 90, angleEnd: 135, illuminationPct: "50 %", tideRange: "Mortes-eaux (20–50)", color: "#0ea5e9", summary: "Quadrature croissante : ajustements, passage à l'action et dépassement des freins." },
+        { id: "gibbeuse-croissante", name: "Gibbeuse Croissante", glyph: "🌔", angleStart: 135, angleEnd: 180, illuminationPct: "51–99 %", tideRange: "Montée vers vives-eaux", color: "#52b788", summary: "Affinement et consolidation avant l'apogée de la Pleine Lune." },
+        { id: "pleine-lune", name: "Pleine Lune", glyph: "🌕", angleStart: 180, angleEnd: 225, illuminationPct: "100 %", tideRange: "Vives-eaux (90–120)", color: "#ffd166", summary: "Opposition Soleil–Lune. Illumination maximale, récolte et mise en lumière." },
+        { id: "gibbeuse-decroissante", name: "Gibbeuse Décroissante", glyph: "🌖", angleStart: 225, angleEnd: 270, illuminationPct: "99–51 %", tideRange: "Transition descendante", color: "#f4a261", summary: "Partage, transmission, tri des acquis et ralentissement progressif." },
+        { id: "dernier-quartier", name: "Dernier Quartier", glyph: "🌗", angleStart: 270, angleEnd: 315, illuminationPct: "50 %", tideRange: "Mortes-eaux (20–50)", color: "#c77dff", summary: "Quadrature décroissante : lâcher-prise, clôture et bilan." },
+        { id: "dernier-croissant", name: "Dernier Croissant", glyph: "🌘", angleStart: 315, angleEnd: 360, illuminationPct: "49–1 %", tideRange: "Montée vers vives-eaux", color: "#64748b", summary: "Repos, régénération et préparation du prochain cycle lunaire." }
+      ]
+    };
+
+    const ECHELLE_DATA = {
+      version: "1.2.0",
+      meta: { viewBoxSize: 620, center: { x: 310, y: 310 }, coreRadius: 84, galacticCenterLon: 266 },
+      planetScale: {
+        scaleId: 2,
+        code: "É2",
+        orbitRadius: 146,
+        bodies: [
+          { id: "sun",     name: "Soleil",  glyph: "☉", order: 0, cycleDays: 365.25,   color: "#ffd166" },
+          { id: "moon",    name: "Lune",    glyph: "☽", order: 1, cycleDays: 29.53,    color: "#90e0ef" },
+          { id: "earth",   name: "Terre",   glyph: "⊕", order: 2, cycleDays: 365.25,   color: "#2a9d8f" },
+          { id: "mercury", name: "Mercure", glyph: "☿", order: 3, cycleDays: 87.97,    color: "#adb5bd" },
+          { id: "venus",   name: "Vénus",   glyph: "♀", order: 4, cycleDays: 224.7,    color: "#f4a261" },
+          { id: "mars",    name: "Mars",    glyph: "♂", order: 5, cycleDays: 686.98,   color: "#ff4d6d" },
+          { id: "jupiter", name: "Jupiter", glyph: "♃", order: 6, cycleDays: 4332.59,  color: "#ee9b00" },
+          { id: "saturn",  name: "Saturne", glyph: "♄", order: 7, cycleDays: 10759.22, color: "#c77dff" }
+        ]
+      },
+      scales: [
+        {
+          id: 5, code: "É5", slug: "univers-cosmos", name: "Univers & Cosmos", color: "#4ea8de", radius: 294,
+          speed: "~25 772 ans (Précession)", referential: "Cosmologique / Équatorial",
+          scope: "L'espace-temps global, la voûte céleste profonde et le lent pivotement de l'axe terrestre (précession des équinoxes).",
+          role: "Donne le cadre macroscopique et l'évolution lente du décalage (Ayanamsa) entre ciel observé et saisons.",
+          examples: ["Précession des équinoxes", "Ayanamsa (~24,2°)", "Ères astrologiques"]
+        },
+        {
+          id: 4, code: "É4", slug: "galactique", name: "Échelle Galactique", color: "#90e0ef", radius: 274,
+          speed: "~225–250 Ma (Année galactique)", referential: "Voie Lactée / Centre Galactique (GC)",
+          scope: "La position du Système solaire au sein de la Voie lactée et l'axe du Centre Galactique (Sagittaire).",
+          role: "Sert de repère fixe à très long terme pour ancrer le zodiaque sidéral sur la structure réelle de notre galaxie.",
+          examples: ["Centre Galactique (GC ~266°)", "Plan galactique", "Sagittarius A*"]
+        },
+        {
+          id: 3, code: "É3", slug: "constellations", name: "Échelle des Constellations (Sidéral)", color: "#c77dff", radius: 218, innerRadius: 176,
+          speed: "1° / ~72 ans de dérive", referential: "Sidéral (Étoiles fixes / UAI)",
+          scope: "Les 12 ensembles d'étoiles réels (et Ophiuchus) traversés visuellement par le Soleil, la Lune et les planètes.",
+          role: "Permet d'observer la position astronomique réelle des astres devant la toile de fond étoilée.",
+          examples: ["Bélier, Taureau, Gémeaux...", "Aldébaran, Spica, Antarès", "Constellations UAI"]
+        },
+        {
+          id: 2, code: "É2", slug: "systeme-solaire", name: "Système solaire (planets.json)", color: "#ee9b00", radius: 146,
+          speed: "88 jours (Mercure) à 29,5 ans (Saturne)", referential: "Écliptique / Héliocentrique & Géocentrique",
+          scope: "Le système solaire et les corps référencés dans planets.json (Soleil, Lune en orbite Terre, Terre et planètes).",
+          role: "Porte la couche planétaire É2 (orbites, glyphes, positions et aspects).",
+          examples: ["planets.json", "Orbite É2 (r = 146)", "É1-LUNE autour de la Terre"]
+        },
+        {
+          id: 1, code: "É1", slug: "echelle-tropicale-influence-lune", name: "Échelle tropicale & influence de la Lune", color: "#52b788", radius: 84,
+          speed: "365,25 jours (saisons) & 29,53 jours (lunaison)", referential: "Tropical (Saisons) & Lunaire (Marées / Phases)",
+          scope: "L'échelle tropicale (12 secteurs de 30° depuis 0° Bélier, saisons) et l'influence directe de la Lune (phases, marées /120).",
+          role: "Ancrage central É1 reliant le calendrier saisonnier aux effets lunaires.",
+          examples: ["Équinoxes & solstices", "Phases lunaires (É1-LUNE)", "Influence des marées (/120)"]
+        }
+      ]
+    };
+
+    const PLANETS_KB = [
+      { id: "sun", name: "Soleil", glyph: "☉", type: "Étoile", element: "Feu", cycle: "365,25 jours (cycle apparent)", physical: "Gravité centrale (99,86 % de la masse du système solaire), rayonnement électromagnétique, vent solaire et rythme des saisons via l'inclinaison de la Terre.", symbolic: "Identité, vitalité, volonté consciente et direction de vie.", keywords: ["Énergie", "Rayonnement", "Saisons"] },
+      { id: "moon", name: "Lune", glyph: "☽", type: "Satellite naturel", element: "Eau", cycle: "29,53 jours (synodique — É1-LUNE)", physical: "Orbite autour de la Terre, forces de marée (océans et légère déformation de la croûte terrestre), cycle synodique de 29,53 jours et stabilisation de l'axe d'inclinaison terrestre.", symbolic: "Émotions, instincts, mémoire, rythmes biologiques et cycles intérieurs.", keywords: ["Marées", "Cycles", "Intuition"] },
+      { id: "earth", name: "Terre", glyph: "⊕", type: "Planète tellurique", element: "Terre", cycle: "365,25 jours (révolution) / 24 h (rotation)", physical: "Point d'observation géocentrique de référence, inclinaison axiale de 23,44° à l'origine des saisons, magnétosphère protectrice et révolution sidérale en 365,25 jours.", symbolic: "Ancrage incarné, biosphère, cycle saisonnier (É1) et centre de perception humaine.", keywords: ["Ancrage", "Saisons", "Référentiel"] },
+      { id: "mercury", name: "Mercure", glyph: "☿", type: "Planète tellurique", element: "Air / Terre", cycle: "88 jours", physical: "Orbite la plus rapide du système solaire (88 jours), proximité solaire extrême et forte excentricité orbitale.", symbolic: "Intellect, communication, synthèse et passerelle entre L'Ancre et La Voile.", keywords: ["Célérité", "Dialogue", "Logique"] },
+      { id: "venus", name: "Vénus", glyph: "♀", type: "Planète tellurique", element: "Air / Terre", cycle: "225 jours", physical: "Éclat maximal depuis la Terre (étoile du berger), rotation rétrograde et effet de serre extrême.", symbolic: "Affectivité, harmonie, esthétique, valeurs et sensualité.", keywords: ["Harmonie", "Éclat", "Lien"] },
+      { id: "mars", name: "Mars", glyph: "♂", type: "Planète tellurique", element: "Feu", cycle: "687 jours (~2 ans)", physical: "Surface ocre riche en oxyde de fer, cycle orbital de près de 2 ans et légères perturbations gravitationnelles sur la ceinture d'astéroïdes.", symbolic: "Élan vital, action, combativité et prise d'initiative.", keywords: ["Élan", "Action", "Courage"] },
+      { id: "jupiter", name: "Jupiter", glyph: "♃", type: "Géante gazeuse", element: "Feu", cycle: "11,86 ans", physical: "Plus de 2 fois la masse de toutes les autres planètes réunies ; agit comme un bouclier gravitationnel déviant de nombreuses comètes.", symbolic: "Expansion, chance, synthèse et vision d'ensemble.", keywords: ["Expansion", "Bouclier", "Vision"] },
+      { id: "saturn", name: "Saturne", glyph: "♄", type: "Géante gazeuse", element: "Terre", cycle: "29,46 ans", physical: "Système d'anneaux glacés spectaculaires, résonances orbitales majeures et révolution lente d'environ 29,5 ans.", symbolic: "Structure, temps, rigueur, discipline et ancrage durable.", keywords: ["Structure", "Temps", "Ancrage"] }
+    ];
+
+    const CONSTELLATIONS_DATA = [
+      { id: "Aries", name: "Bélier", latin: "Aries", iau: "Ari", element: "feu", emoji: "♈", color: "#ff4d6d", season: "Automne / Hiver", brightestStar: "Hamal (α Ari)", description: "Constellation discrète mais majeure du zodiaque, qui abritait le point vernal il y a plus de 2 000 ans.", mythology: "Associée au Bélier à la Toison d'or qui sauva Phrixos et Hellé dans la mythologie grecque.", stars: [{ name: "Hamal", x: 0.768, y: 0.497, mag: 2.0 }, { name: "Sheratan", x: 0.905, y: 0.612, mag: 2.6 }, { name: "Mesarthim", x: 0.92, y: 0.681, mag: 3.9 }, { name: "41 Ari", x: 0.331, y: 0.319, mag: 3.6 }, { name: "Botein", x: 0.08, y: 0.649, mag: 4.3 }], links: [[3,0],[0,1],[1,2],[3,4]], deepSkyObjects: [{ id: "NGC 772", name: "Galaxie spirale NGC 772" }, { id: "NGC 1156", name: "Galaxie irrégulière NGC 1156" }] },
+      { id: "Taurus", name: "Taureau", latin: "Taurus", iau: "Tau", element: "terre", emoji: "♉", color: "#52b788", season: "Hiver", brightestStar: "Aldébaran (α Tau)", description: "Constellation hivernale remarquable, facilement repérable grâce au V des Hyades, à Aldébaran et aux Pléiades.", mythology: "Représente la métamorphose de Zeus en taureau blanc pour enlever Europe en Crète.", stars: [{ name: "Aldébaran", x: 0.462, y: 0.576, mag: 0.9 }, { name: "Elnath", x: 0.172, y: 0.237, mag: 1.6 }, { name: "Zeta Tau", x: 0.08, y: 0.429, mag: 3.0 }, { name: "Hyades", x: 0.561, y: 0.6, mag: 3.5 }, { name: "Pléiades", x: 0.752, y: 0.376, mag: 1.6 }, { name: "Ain", x: 0.508, y: 0.508, mag: 3.5 }, { name: "δ Tau", x: 0.542, y: 0.551, mag: 3.8 }, { name: "θ Tau", x: 0.507, y: 0.593, mag: 3.4 }, { name: "λ Tau", x: 0.682, y: 0.679, mag: 3.4 }, { name: "ξ Tau", x: 0.903, y: 0.745, mag: 3.7 }, { name: "ο Tau", x: 0.92, y: 0.763, mag: 3.6 }], links: [[1,5],[5,6],[6,3],[3,7],[7,0],[0,2],[3,8],[8,9],[9,10],[4,8]], deepSkyObjects: [{ id: "M1", name: "Nébuleuse du Crabe" }, { id: "M45", name: "Amas ouvert des Pléiades" }] },
+      { id: "Gemini", name: "Gémeaux", latin: "Gemini", iau: "Gem", element: "air", emoji: "♊", color: "#4ea8de", season: "Hiver", brightestStar: "Pollux (β Gem)", description: "Deux files d'étoiles parallèles couronnées par le duo brillant Castor et Pollux.", mythology: "Symbolise les frères jumeaux Dioscures, Castor le mortel et Pollux l'immortel.", stars: [{ name: "Castor", x: 0.189, y: 0.108, mag: 1.6 }, { name: "Pollux", x: 0.083, y: 0.26, mag: 1.1 }, { name: "Alhena", x: 0.713, y: 0.745, mag: 1.9 }, { name: "Wasat", x: 0.304, y: 0.52, mag: 3.5 }, { name: "τ Gem", x: 0.393, y: 0.185, mag: 4.4 }, { name: "Mebsuta", x: 0.64, y: 0.391, mag: 3.1 }, { name: "Tejat", x: 0.842, y: 0.488, mag: 2.9 }, { name: "Propus", x: 0.92, y: 0.482, mag: 3.3 }, { name: "Mekbuda", x: 0.455, y: 0.579, mag: 4.0 }, { name: "λ Gem", x: 0.318, y: 0.742, mag: 3.6 }, { name: "Alzirr", x: 0.643, y: 0.892, mag: 3.4 }, { name: "κ Gem", x: 0.08, y: 0.41, mag: 3.6 }], links: [[0,4],[4,5],[5,6],[6,7],[1,3],[3,8],[8,2],[3,9],[9,10],[0,1],[1,11],[4,1]], deepSkyObjects: [{ id: "M35", name: "Amas ouvert M35" }, { id: "NGC 2392", name: "Nébuleuse du Clown" }] },
+      { id: "Cancer", name: "Cancer", latin: "Cancer", iau: "Cnc", element: "eau", emoji: "♋", color: "#9d4edd", season: "Hiver / Printemps", brightestStar: "Al Tarf (β Cnc)", description: "La moins brillante des constellations du zodiaque, célèbre pour l'amas de la Crèche (M44).", mythology: "Crabe géant envoyé par Héra pour distraire Héraclès face à l'Hydre de Lerne.", stars: [{ name: "Al Tarf", x: 0.723, y: 0.92, mag: 3.5 }, { name: "γ Cnc", x: 0.438, y: 0.396, mag: 4.6 }, { name: "δ Cnc", x: 0.423, y: 0.537, mag: 3.9 }, { name: "ι Cnc", x: 0.406, y: 0.08, mag: 4.0 }, { name: "Acubens", x: 0.277, y: 0.805, mag: 4.3 }], links: [[3,1],[1,2],[2,4],[2,0]], deepSkyObjects: [{ id: "M44", name: "Amas de la Crèche" }, { id: "M67", name: "Amas ouvert M67" }] },
+      { id: "Leo", name: "Lion", latin: "Leo", iau: "Leo", element: "feu", emoji: "♌", color: "#ff4d6d", season: "Printemps", brightestStar: "Régulus (α Leo)", description: "Constellation emblématique du printemps dont la tête dessine une faucille reconnaissable.", mythology: "Évoque le Lion de Némée à la peau invulnérable, premier travail d'Héraclès.", stars: [{ name: "Régulus", x: 0.784, y: 0.701, mag: 1.4 }, { name: "Algieba", x: 0.7, y: 0.481, mag: 2.0 }, { name: "Zosma", x: 0.342, y: 0.454, mag: 2.6 }, { name: "Denebola", x: 0.08, y: 0.606, mag: 2.1 }, { name: "η Leo", x: 0.787, y: 0.565, mag: 3.5 }, { name: "Adhafera", x: 0.719, y: 0.38, mag: 3.4 }, { name: "Rasalas", x: 0.871, y: 0.299, mag: 3.9 }, { name: "ε Leo", x: 0.92, y: 0.359, mag: 3.0 }, { name: "Chertan", x: 0.333, y: 0.598, mag: 3.3 }], links: [[0,4],[4,1],[1,5],[5,6],[6,7],[1,2],[2,3],[3,8],[8,0],[2,8]], deepSkyObjects: [{ id: "M65", name: "Triplet du Lion (M65)" }, { id: "M66", name: "Triplet du Lion (M66)" }] },
+      { id: "Virgo", name: "Vierge", latin: "Virgo", iau: "Vir", element: "terre", emoji: "♍", color: "#52b788", season: "Printemps", brightestStar: "Spica (α Vir)", description: "Deuxième plus grande constellation du ciel, dominée par Spica et son immense amas de galaxies.", mythology: "Identifiée à Déméter, déesse des moissons, tenant un épi de blé (Spica).", stars: [{ name: "Spica", x: 0.459, y: 0.702, mag: 1.0 }, { name: "Vindemiatrix", x: 0.562, y: 0.298, mag: 2.8 }, { name: "Porrima", x: 0.655, y: 0.524, mag: 2.7 }, { name: "Zavijava", x: 0.895, y: 0.465, mag: 3.6 }, { name: "ν Vir", x: 0.92, y: 0.373, mag: 4.0 }, { name: "Zaniah", x: 0.755, y: 0.51, mag: 3.9 }, { name: "Minelauva", x: 0.592, y: 0.437, mag: 3.4 }, { name: "θ Vir", x: 0.528, y: 0.598, mag: 4.4 }, { name: "Heze", x: 0.416, y: 0.509, mag: 3.4 }, { name: "Syrma", x: 0.22, y: 0.612, mag: 4.1 }, { name: "μ Vir", x: 0.08, y: 0.61, mag: 3.9 }], links: [[4,3],[3,5],[5,2],[2,6],[6,1],[2,7],[7,0],[0,8],[8,6],[8,9],[9,10]], deepSkyObjects: [{ id: "M87", name: "Galaxie elliptique Virgo A" }, { id: "M104", name: "Galaxie du Sombrero" }] },
+      { id: "Libra", name: "Balance", latin: "Libra", iau: "Lib", element: "air", emoji: "♎", color: "#4ea8de", season: "Printemps / Été", brightestStar: "Zubeneschamali (β Lib)", description: "Seule constellation zodiacale représentant un objet inanimé, entre la Vierge et le Scorpion.", mythology: "Autrefois pinces du Scorpion, elle incarne ensuite la balance de la justice de Thémis.", stars: [{ name: "Zubenelgenubi", x: 0.726, y: 0.361, mag: 2.8 }, { name: "Zubeneschamali", x: 0.471, y: 0.08, mag: 2.6 }, { name: "Brachium", x: 0.587, y: 0.734, mag: 3.3 }, { name: "γ Lib", x: 0.287, y: 0.306, mag: 3.9 }, { name: "υ Lib", x: 0.286, y: 0.851, mag: 3.6 }, { name: "τ Lib", x: 0.274, y: 0.92, mag: 3.7 }], links: [[2,0],[0,1],[1,3],[3,0],[3,4],[4,5]], deepSkyObjects: [{ id: "NGC 5897", name: "Amas globulaire NGC 5897" }] },
+      { id: "Scorpius", name: "Scorpion", latin: "Scorpius", iau: "Sco", element: "eau", emoji: "♏", color: "#9d4edd", season: "Été", brightestStar: "Antarès (α Sco)", description: "Magnifique constellation estivale au cœur de la Voie lactée, dominée par Antarès.", mythology: "Le scorpion envoyé par Artémis ou Gaïa pour terrasser le chasseur Orion.", stars: [{ name: "Antarès", x: 0.654, y: 0.313, mag: 1.0 }, { name: "Shaula", x: 0.178, y: 0.705, mag: 1.6 }, { name: "Dschubba", x: 0.908, y: 0.19, mag: 2.3 }, { name: "Sargas", x: 0.176, y: 0.92, mag: 1.9 }, { name: "Acrab", x: 0.876, y: 0.08, mag: 2.6 }, { name: "Fang", x: 0.904, y: 0.319, mag: 2.9 }, { name: "Alniyat", x: 0.722, y: 0.286, mag: 2.9 }, { name: "Paikauhale", x: 0.599, y: 0.375, mag: 2.8 }, { name: "Larawag", x: 0.487, y: 0.589, mag: 2.3 }, { name: "μ Sco", x: 0.475, y: 0.722, mag: 3.0 }, { name: "ζ Sco", x: 0.457, y: 0.876, mag: 3.6 }, { name: "η Sco", x: 0.342, y: 0.912, mag: 3.3 }, { name: "ι Sco", x: 0.092, y: 0.826, mag: 3.0 }, { name: "κ Sco", x: 0.123, y: 0.782, mag: 2.4 }, { name: "Lesath", x: 0.199, y: 0.709, mag: 2.7 }], links: [[4,2],[2,5],[2,6],[6,0],[0,7],[7,8],[8,9],[9,10],[10,11],[11,3],[3,12],[12,13],[13,1],[1,14]], deepSkyObjects: [{ id: "M4", name: "Amas globulaire M4" }, { id: "M7", name: "Amas de Ptolémée" }] },
+      { id: "Sagittarius", name: "Sagittaire", latin: "Sagittarius", iau: "Sgr", element: "feu", emoji: "♐", color: "#ff4d6d", season: "Été", brightestStar: "Kaus Australis (ε Sgr)", description: "Contient l'astérisme de la Théière et pointe directement vers le centre galactique.", mythology: "Représente le sage centaure Chiron, archer et mentor des héros grecs.", stars: [{ name: "Kaus Australis", x: 0.641, y: 0.789, mag: 1.8 }, { name: "Nunki", x: 0.279, y: 0.362, mag: 2.1 }, { name: "Ascella", x: 0.202, y: 0.558, mag: 2.6 }, { name: "Kaus Borealis", x: 0.605, y: 0.311, mag: 2.8 }, { name: "Alnasl", x: 0.857, y: 0.587, mag: 3.0 }, { name: "τ Sgr", x: 0.143, y: 0.443, mag: 3.3 }, { name: "φ Sgr", x: 0.394, y: 0.395, mag: 3.2 }, { name: "Kaus Media", x: 0.683, y: 0.547, mag: 2.7 }, { name: "Polis", x: 0.787, y: 0.08, mag: 3.8 }, { name: "η Sgr", x: 0.709, y: 0.92, mag: 3.1 }], links: [[4,0],[0,2],[2,5],[5,1],[1,6],[6,3],[3,7],[7,4],[7,0],[6,7],[6,2],[3,8],[0,9]], deepSkyObjects: [{ id: "M8", name: "Nébuleuse de la Lagune" }, { id: "M20", name: "Nébuleuse Trifide" }] },
+      { id: "Capricornus", name: "Capricorne", latin: "Capricornus", iau: "Cap", element: "terre", emoji: "♑", color: "#52b788", season: "Automne", brightestStar: "Deneb Algedi (δ Cap)", description: "Constellation triangulaire discrète associée au solstice d'hiver dans l'Antiquité.", mythology: "Symbolise le dieu Pan ou la chèvre Amalthée, mi-chèvre, mi-poisson.", stars: [{ name: "Algedi", x: 0.92, y: 0.227, mag: 3.6 }, { name: "Dabih", x: 0.886, y: 0.313, mag: 3.1 }, { name: "Nashira", x: 0.147, y: 0.383, mag: 3.7 }, { name: "Deneb Algedi", x: 0.08, y: 0.366, mag: 2.9 }, { name: "ψ Cap", x: 0.638, y: 0.71, mag: 4.1 }, { name: "ω Cap", x: 0.587, y: 0.773, mag: 4.1 }, { name: "ζ Cap", x: 0.279, y: 0.601, mag: 3.8 }, { name: "ι Cap", x: 0.313, y: 0.385, mag: 4.3 }, { name: "θ Cap", x: 0.463, y: 0.398, mag: 4.1 }], links: [[0,1],[1,4],[4,5],[5,6],[6,3],[3,2],[2,7],[7,8],[8,0]], deepSkyObjects: [{ id: "M30", name: "Amas globulaire M30" }] },
+      { id: "Aquarius", name: "Verseau", latin: "Aquarius", iau: "Aqr", element: "air", emoji: "♒", color: "#4ea8de", season: "Automne", brightestStar: "Sadalsuud (β Aqr)", description: "Vaste constellation automnale riche en étoiles doubles et nébuleuses planétaires.", mythology: "Représente Ganymède versant l'eau céleste depuis son amphore.", stars: [{ name: "Sadalmelik", x: 0.392, y: 0.318, mag: 3.0 }, { name: "Sadalsuud", x: 0.616, y: 0.457, mag: 2.9 }, { name: "Skat", x: 0.08, y: 0.727, mag: 3.3 }, { name: "Albali", x: 0.92, y: 0.575, mag: 3.8 }, { name: "Sadachbia", x: 0.29, y: 0.346, mag: 3.9 }, { name: "ζ Aqr", x: 0.243, y: 0.31, mag: 3.6 }, { name: "η Aqr", x: 0.2, y: 0.312, mag: 4.0 }, { name: "π Aqr", x: 0.266, y: 0.273, mag: 4.8 }, { name: "Ancha", x: 0.321, y: 0.511, mag: 4.2 }, { name: "λ Aqr", x: 0.09, y: 0.508, mag: 3.7 }, { name: "τ Aqr", x: 0.112, y: 0.666, mag: 4.0 }], links: [[3,1],[1,0],[0,4],[4,5],[5,6],[5,7],[0,8],[8,9],[9,10],[10,2]], deepSkyObjects: [{ id: "NGC 7293", name: "Nébuleuse de l'Hélice" }, { id: "M2", name: "Amas globulaire M2" }] },
+      { id: "Pisces", name: "Poissons", latin: "Pisces", iau: "Psc", element: "eau", emoji: "♓", color: "#9d4edd", season: "Automne", brightestStar: "Alpherg (η Psc)", description: "Grande constellation en forme de V abritant aujourd'hui le point vernal.", mythology: "Aphrodite et Éros transformés en poissons liés par un ruban.", stars: [{ name: "Alrescha", x: 0.08, y: 0.601, mag: 3.8 }, { name: "β Psc", x: 0.92, y: 0.58, mag: 4.5 }, { name: "Alpherg", x: 0.239, y: 0.369, mag: 3.6 }, { name: "γ Psc", x: 0.853, y: 0.592, mag: 3.7 }, { name: "κ Psc", x: 0.806, y: 0.631, mag: 5.0 }, { name: "λ Psc", x: 0.733, y: 0.622, mag: 4.5 }, { name: "ι Psc", x: 0.741, y: 0.551, mag: 4.1 }, { name: "θ Psc", x: 0.798, y: 0.535, mag: 4.3 }, { name: "ω Psc", x: 0.651, y: 0.53, mag: 4.0 }, { name: "δ Psc", x: 0.431, y: 0.518, mag: 4.4 }, { name: "ε Psc", x: 0.367, y: 0.512, mag: 4.3 }, { name: "Revati", x: 0.318, y: 0.516, mag: 5.2 }, { name: "μ Psc", x: 0.24, y: 0.541, mag: 4.8 }, { name: "ν Psc", x: 0.186, y: 0.551, mag: 4.5 }, { name: "Torcular", x: 0.169, y: 0.482, mag: 4.3 }], links: [[1,3],[3,4],[4,5],[5,6],[6,7],[7,3],[6,8],[8,9],[9,10],[10,11],[11,12],[12,13],[13,0],[0,14],[14,2]], deepSkyObjects: [{ id: "M74", name: "Galaxie du Fantôme (M74)" }] }
+    ];
+
+    /* =====================================================================
+     * 2. ÉTAT GLOBAL DE L'APPLICATION
+     * ===================================================================== */
+    const state = {
+      dimension: "3D",           // "1D" | "2D" | "3D" | "4D"
+      zoom: 1.0,                 // 0.5 à 3.0
+      activeScale: "all",        // "all" | 1..5
+      selectedScaleId: 5,
+      selectedPlanetId: "earth",
+      selectedConstId: "Aries",
+      activeTab: "scales",
+      showLines: true,
+      showLabels: true,
+      playing: true,
+      speedMultiplier: 28,
+      simDays: 0,
+      lastFrameTime: 0,
+      lastMoonPhaseId: null,
+      // Caméra orbite 3D pour la sphère de Bloch
+      camYaw: -0.58,
+      camPitch: 0.42,
+      dragging: false,
+      lastX: 0,
+      lastY: 0,
+      pinchStartDist: null,
+      pinchStartZoom: 1.0,
+      // Registre quantique /qbit
+      nQubits: 3,
+      thetaDeg: 45,
+      phiDeg: 0,
+      // Positions écran des 8 planètes pour hit-test au clic
+      planetHitboxes: []
+    };
+
+    const canvas = document.getElementById("bloch-canvas");
+    const ctx = canvas.getContext("2d");
+    const threeContainer = document.getElementById("three-container");
+    let width = 600, height = 600, cx = 300, cy = 300, unitScale = 1;
+
+    /* =====================================================================
+     * 2b. SCÈNE THREE.JS 3D (Échelles, Constellations É3, Planètes É2, Bloch)
+     * ===================================================================== */
+    const threeState = {
+      initialized: false,
+      scene: null,
+      camera: null,
+      renderer: null,
+      scaleGroups: {},
+      constGroups: {},
+      planetMeshes: {},
+      moonOrbitGroup: null,
+      moonMesh: null,
+      blochGroup: null,
+      blochVecLine: null,
+      blochVecTip: null,
+      // Caméra sphérique + interpolation fluide (lerp)
+      baseDist: 660,
+      camRadius: 660,
+      camYaw: -0.58,
+      camPitch: 0.42,
+      targetLookAt: null,
+      desiredLookAt: null,
+      desiredCamPos: null,
+      isAutoFlying: false,
+      focusedConstId: null
+    };
+
+    const THREE_SCALE = 0.72; // Conversion des rayons echelle.json vers unités Three.js
+
+    function initThreeScene() {
+      if (threeState.initialized || typeof THREE === "undefined") return;
+      const rect = threeContainer.parentElement.getBoundingClientRect();
+      const w = Math.max(260, rect.width || 600);
+      const h = Math.max(260, rect.height || 600);
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x050814, 0.00055);
+
+      const camera = new THREE.PerspectiveCamera(46, w / h, 1, 4000);
+      camera.position.set(0, 260, 620);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(w, h);
+      threeContainer.innerHTML = "";
+      threeContainer.appendChild(renderer.domElement);
+
+      threeState.scene = scene;
+      threeState.camera = camera;
+      threeState.renderer = renderer;
+      threeState.targetLookAt = new THREE.Vector3(0, 0, 0);
+      threeState.desiredLookAt = new THREE.Vector3(0, 0, 0);
+      threeState.desiredCamPos = camera.position.clone();
+
+      // Lumières
+      scene.add(new THREE.AmbientLight(0xdbeafe, 0.75));
+      const sunLight = new THREE.PointLight(0xffd166, 2.2, 1600);
+      sunLight.position.set(0, 80, 0);
+      scene.add(sunLight);
+
+      // Fond étoilé 3D discret
+      const starCount = 450;
+      const starPos = new Float32Array(starCount * 3);
+      for (let i = 0; i < starCount; i++) {
+        const r = 650 + Math.random() * 650;
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        starPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+        starPos[i * 3 + 1] = r * Math.cos(phi);
+        starPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+      }
+      const bgGeo = new THREE.BufferGeometry();
+      bgGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
+      scene.add(new THREE.Points(bgGeo, new THREE.PointsMaterial({ color: 0x94a3b8, size: 1.8, transparent: true, opacity: 0.65 })));
+
+      // 1. Les 5 anneaux concentriques (echelle.json)
+      ECHELLE_DATA.scales.forEach((sc) => {
+        const group = new THREE.Group();
+        const r = sc.radius * THREE_SCALE;
+        const ringGeo = new THREE.TorusGeometry(r, sc.id === 5 || sc.id === 4 ? 0.65 : 0.9, 12, 128);
+        const ringMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(sc.color), transparent: true, opacity: sc.id >= 4 ? 0.5 : 0.7 });
+        const ring = new THREE.Mesh(ringGeo, ringMat);
+        ring.rotation.x = Math.PI / 2;
+        group.add(ring);
+
+        if (sc.innerRadius) {
+          const ir = sc.innerRadius * THREE_SCALE;
+          const innerRing = new THREE.Mesh(
+            new THREE.TorusGeometry(ir, 0.55, 8, 96),
+            new THREE.MeshBasicMaterial({ color: new THREE.Color(sc.color), transparent: true, opacity: 0.35 })
+          );
+          innerRing.rotation.x = Math.PI / 2;
+          group.add(innerRing);
+        }
+        scene.add(group);
+        threeState.scaleGroups[sc.id] = group;
+      });
+
+      // Axe Centre Galactique (GC 266°) sur É4
+      const gcRad = ((ECHELLE_DATA.meta.galacticCenterLon - 90) * Math.PI) / 180;
+      const gcR = 274 * THREE_SCALE;
+      const gcGeo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0, 0, 0),
+        new THREE.Vector3(Math.cos(gcRad) * gcR, 0, Math.sin(gcRad) * gcR)
+      ]);
+      const gcLine = new THREE.Line(gcGeo, new THREE.LineDashedMaterial({ color: 0x90e0ef, dashSize: 6, gapSize: 5, transparent: true, opacity: 0.85 }));
+      gcLine.computeLineDistances();
+      threeState.scaleGroups[4].add(gcLine);
+
+      // 2. Les 12 constellations placées sur la coque céleste 3D É3
+      const shellR = ((176 + 218) / 2) * THREE_SCALE;
+      const constContainer = threeState.scaleGroups[3];
+      CONSTELLATIONS_DATA.forEach((c, idx) => {
+        const angle = (idx * 30 - 90) * (Math.PI / 180);
+        const tiltY = Math.sin(idx * 1.15) * 18;
+        const center = new THREE.Vector3(Math.cos(angle) * shellR, tiltY, Math.sin(angle) * shellR);
+
+        const cGroup = new THREE.Group();
+        cGroup.position.copy(center);
+        cGroup.lookAt(0, 0, 0);
+
+        const baseColor = new THREE.Color(c.color);
+        const starMeshes = [];
+        const span = 28;
+        const starCoords = c.stars.map((s) => {
+          const lx = (s.x - 0.5) * span;
+          const ly = (0.5 - s.y) * span;
+          const lz = ((s.mag || 3) - 3) * -2.2;
+          return new THREE.Vector3(lx, ly, lz);
+        });
+
+        starCoords.forEach((pos, sIdx) => {
+          const mag = c.stars[sIdx].mag || 3;
+          const radius = Math.max(0.95, 2.4 - mag * 0.28);
+          const sMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+          const sMesh = new THREE.Mesh(new THREE.SphereGeometry(radius, 12, 12), sMat);
+          sMesh.position.copy(pos);
+          cGroup.add(sMesh);
+          starMeshes.push(sMesh);
+        });
+
+        const linePositions = [];
+        c.links.forEach(([a, b]) => {
+          if (!starCoords[a] || !starCoords[b]) return;
+          linePositions.push(starCoords[a].x, starCoords[a].y, starCoords[a].z);
+          linePositions.push(starCoords[b].x, starCoords[b].y, starCoords[b].z);
+        });
+        const lGeo = new THREE.BufferGeometry();
+        lGeo.setAttribute("position", new THREE.Float32BufferAttribute(linePositions, 3));
+        const lMat = new THREE.LineBasicMaterial({ color: baseColor, transparent: true, opacity: 0.65 });
+        const linkLines = new THREE.LineSegments(lGeo, lMat);
+        cGroup.add(linkLines);
+
+        // Halo léger de repérage
+        const halo = new THREE.Mesh(
+          new THREE.RingGeometry(15, 16.2, 32),
+          new THREE.MeshBasicMaterial({ color: baseColor, side: THREE.DoubleSide, transparent: true, opacity: 0.14 })
+        );
+        cGroup.add(halo);
+
+        constContainer.add(cGroup);
+        threeState.constGroups[c.id] = { group: cGroup, center, baseColor, starMeshes, linkLines, halo, angle };
+      });
+
+      // 3. Planètes É2 + Orbite lunaire É1-LUNE autour de la Terre (⊕)
+      const pGroup = threeState.scaleGroups[2];
+      ECHELLE_DATA.planetScale.bodies.forEach((b) => {
+        if (b.id === "moon") return;
+        const size = b.id === "sun" ? 5.8 : b.id === "jupiter" ? 4.8 : b.id === "saturn" ? 4.2 : b.id === "earth" ? 3.8 : 2.9;
+        const mesh = new THREE.Mesh(
+          new THREE.SphereGeometry(size, 18, 18),
+          new THREE.MeshStandardMaterial({ color: new THREE.Color(b.color), emissive: new THREE.Color(b.color), emissiveIntensity: 0.45, roughness: 0.35 })
+        );
+        pGroup.add(mesh);
+        threeState.planetMeshes[b.id] = mesh;
+
+        if (b.id === "earth") {
+          const moonOrbitGroup = new THREE.Group();
+          const mOrbitR = MOON_ORBIT_DATA.orbitRadiusUnit * THREE_SCALE;
+          const mRing = new THREE.Mesh(
+            new THREE.TorusGeometry(mOrbitR, 0.35, 8, 64),
+            new THREE.MeshBasicMaterial({ color: 0x90e0ef, transparent: true, opacity: 0.55 })
+          );
+          mRing.rotation.x = Math.PI / 2;
+          moonOrbitGroup.add(mRing);
+
+          const moonMesh = new THREE.Mesh(
+            new THREE.SphereGeometry(1.9, 14, 14),
+            new THREE.MeshStandardMaterial({ color: 0xe2e8f0, emissive: 0x38bdf8, emissiveIntensity: 0.35 })
+          );
+          moonOrbitGroup.add(moonMesh);
+          pGroup.add(moonOrbitGroup);
+          threeState.moonOrbitGroup = moonOrbitGroup;
+          threeState.moonMesh = moonMesh;
+        }
+      });
+
+      // 4. Sphère de Bloch 3D au cœur (É1)
+      const bGroup = threeState.scaleGroups[1];
+      const blochR = ECHELLE_DATA.meta.coreRadius * THREE_SCALE * 0.9;
+      const bWire = new THREE.Mesh(
+        new THREE.SphereGeometry(blochR, 20, 14),
+        new THREE.MeshBasicMaterial({ color: 0x52b788, wireframe: true, transparent: true, opacity: 0.24 })
+      );
+      bGroup.add(bWire);
+
+      const vecGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, blochR, 0)]);
+      const vecLine = new THREE.Line(vecGeo, new THREE.LineBasicMaterial({ color: 0xffd166 }));
+      bGroup.add(vecLine);
+
+      const tip = new THREE.Mesh(new THREE.SphereGeometry(3.2, 16, 16), new THREE.MeshBasicMaterial({ color: 0xffd166 }));
+      bGroup.add(tip);
+
+      threeState.blochGroup = bGroup;
+      threeState.blochVecLine = vecLine;
+      threeState.blochVecTip = tip;
+      threeState.initialized = true;
+      updateThreeHighlight();
+    }
+
+    function updateThreeHighlight() {
+      if (!threeState.initialized) return;
+      Object.entries(threeState.constGroups).forEach(([id, obj]) => {
+        const isSel = id === state.selectedConstId;
+        obj.linkLines.material.opacity = isSel ? 1.0 : 0.45;
+        obj.halo.material.opacity = isSel ? 0.55 : 0.1;
+        obj.starMeshes.forEach((sm) => {
+          sm.material.color.set(isSel ? obj.baseColor : 0xffffff);
+          sm.scale.setScalar(isSel ? 1.35 : 1.0);
+        });
+      });
+    }
+
+    function flyToConstellation3D(constId) {
+      initThreeScene();
+      if (!threeState.initialized) return;
+      const obj = threeState.constGroups[constId];
+      if (!obj) return;
+      threeState.focusedConstId = constId;
+      const target = obj.center.clone();
+      const outDir = target.clone().normalize();
+      const camPos = target.clone().add(outDir.multiplyScalar(78)).add(new THREE.Vector3(0, 14, 0));
+      threeState.desiredLookAt.copy(target);
+      threeState.desiredCamPos.copy(camPos);
+      threeState.isAutoFlying = true;
+      updateThreeHighlight();
+    }
+
+    function resetThreeCamera() {
+      if (!threeState.initialized) return;
+      threeState.focusedConstId = null;
+      threeState.camRadius = threeState.baseDist / state.zoom;
+      threeState.desiredLookAt.set(0, 0, 0);
+      threeState.isAutoFlying = false;
+    }
+
+    function resizeThree() {
+      if (!threeState.initialized) return;
+      const rect = threeContainer.parentElement.getBoundingClientRect();
+      const w = Math.max(260, rect.width);
+      const h = Math.max(260, rect.height);
+      threeState.camera.aspect = w / h;
+      threeState.camera.updateProjectionMatrix();
+      threeState.renderer.setSize(w, h);
+    }
+
+    function renderThreeFrame() {
+      if (!threeState.initialized) initThreeScene();
+      if (!threeState.initialized) return;
+
+      const focus = state.activeScale;
+      Object.entries(threeState.scaleGroups).forEach(([idStr, grp]) => {
+        const id = Number(idStr);
+        const visible = focus === "all" || focus === id;
+        grp.visible = true;
+        grp.scale.setScalar(visible ? 1.0 : 0.995);
+        grp.traverse((child) => {
+          if (child.material && "opacity" in child.material) {
+            if (child.userData.baseOpacity === undefined) {
+              child.userData.baseOpacity = child.material.opacity;
+            }
+            if (id !== 3) {
+              child.material.opacity = visible ? child.userData.baseOpacity : child.userData.baseOpacity * 0.2;
+            }
+          }
+        });
+      });
+
+      // Position des planètes É2
+      const pR = ECHELLE_DATA.planetScale.orbitRadius * THREE_SCALE;
+      let earthPos = new THREE.Vector3(0, 0, 0);
+      ECHELLE_DATA.planetScale.bodies.forEach((b) => {
+        if (b.id === "moon") return;
+        const mesh = threeState.planetMeshes[b.id];
+        if (!mesh) return;
+        const angle = ((state.simDays / b.cycleDays) * Math.PI * 2) - Math.PI / 2 + b.order * 0.55;
+        mesh.position.set(Math.cos(angle) * pR, 0, Math.sin(angle) * pR);
+        if (b.id === "earth") earthPos.copy(mesh.position);
+      });
+
+      // Orbite lunaire É1-LUNE autour de la Terre
+      if (threeState.moonOrbitGroup && threeState.moonMesh) {
+        const { angle: moonDeg, phase } = getMoonSynodicState(state.simDays);
+        const mR = MOON_ORBIT_DATA.orbitRadiusUnit * THREE_SCALE;
+        const mRad = ((moonDeg - 90) * Math.PI) / 180;
+        threeState.moonOrbitGroup.position.copy(earthPos);
+        threeState.moonMesh.position.set(Math.cos(mRad) * mR, 0, Math.sin(mRad) * mR);
+        threeState.moonMesh.material.emissive.set(phase.color);
+      }
+
+      // Vecteur de Bloch |ψ⟩ au centre
+      if (threeState.blochVecLine && threeState.blochVecTip) {
+        const blochR = ECHELLE_DATA.meta.coreRadius * THREE_SCALE * 0.9;
+        const tr = (state.thetaDeg * Math.PI) / 180;
+        const pr = (state.phiDeg * Math.PI) / 180;
+        const vx = Math.sin(tr) * Math.cos(pr) * blochR;
+        const vz = Math.sin(tr) * Math.sin(pr) * blochR;
+        const vy = Math.cos(tr) * blochR;
+        const posAttr = threeState.blochVecLine.geometry.getAttribute("position");
+        posAttr.setXYZ(1, vx, vy, vz);
+        posAttr.needsUpdate = true;
+        threeState.blochVecTip.position.set(vx, vy, vz);
+      }
+
+      // Mise à jour caméra (auto-fly fluide vers constellation ou orbite utilisateur)
+      if (threeState.isAutoFlying) {
+        threeState.camera.position.lerp(threeState.desiredCamPos, 0.08);
+        threeState.targetLookAt.lerp(threeState.desiredLookAt, 0.08);
+        threeState.camera.lookAt(threeState.targetLookAt);
+      } else {
+        const r = threeState.baseDist / state.zoom;
+        const tx = Math.sin(state.camYaw) * Math.cos(state.camPitch) * r;
+        const ty = Math.sin(state.camPitch) * r;
+        const tz = Math.cos(state.camYaw) * Math.cos(state.camPitch) * r;
+        threeState.camera.position.lerp(new THREE.Vector3(tx, ty, tz), 0.14);
+        threeState.targetLookAt.lerp(new THREE.Vector3(0, 0, 0), 0.14);
+        threeState.camera.lookAt(threeState.targetLookAt);
+      }
+
+      threeState.renderer.render(threeState.scene, threeState.camera);
+    }
+
+    function getMoonSynodicState(days) {
+      const cycle = MOON_ORBIT_DATA.cycleDays;
+      const angle = (((days % cycle) + cycle) % cycle) / cycle * 360;
+      const phase =
+        MOON_ORBIT_DATA.phases.find((p) => angle >= p.angleStart && angle < p.angleEnd) ||
+        MOON_ORBIT_DATA.phases[0];
+      return { angle, phase };
+    }
+
+    function updateMoonInspector(force = false) {
+      const { angle, phase } = getMoonSynodicState(state.simDays);
+      document.getElementById("hud-moon").textContent = `${phase.glyph} ${Math.round(angle)}°`;
+      document.getElementById("moon-angle-badge").textContent = `${Math.round(angle)}°`;
+
+      if (!force && state.lastMoonPhaseId === phase.id) return;
+      state.lastMoonPhaseId = phase.id;
+
+      const glyphBox = document.getElementById("moon-glyph-box");
+      glyphBox.textContent = phase.glyph;
+      glyphBox.style.borderColor = phase.color;
+      document.getElementById("moon-phase-name").textContent = phase.name;
+      document.getElementById("moon-illum").textContent = phase.illuminationPct;
+      document.getElementById("moon-tide").textContent = phase.tideRange;
+      document.getElementById("moon-summary").textContent = phase.summary;
+
+      document.querySelectorAll(".moon-phase-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.phaseId === phase.id);
+      });
+    }
+
+    function renderMoonPhaseGrid() {
+      const grid = document.getElementById("moon-phase-grid");
+      grid.innerHTML = MOON_ORBIT_DATA.phases
+        .map(
+          (p) => `
+          <button type="button" class="moon-phase-btn p-2 rounded-xl border border-white/10 bg-slate-900/75 text-center flex flex-col items-center gap-0.5 cursor-pointer" data-phase-id="${p.id}" data-angle="${p.angleStart}" style="--m-color:${p.color};">
+            <span class="text-lg leading-none">${p.glyph}</span>
+            <span class="text-[9px] font-mono-tech text-slate-300 leading-tight truncate w-full">${p.angleStart}°</span>
+          </button>`
+        )
+        .join("");
+
+      grid.querySelectorAll("[data-phase-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetAngle = Number(btn.dataset.angle) + 12;
+          state.simDays = (targetAngle / 360) * MOON_ORBIT_DATA.cycleDays;
+          document.getElementById("timeline-slider").value = state.simDays.toFixed(1);
+          document.getElementById("timeline-value").textContent = `J+${state.simDays.toFixed(1)} / 365`;
+          state.playing = false;
+          document.getElementById("toggle-play").classList.remove("active");
+          document.getElementById("play-label").textContent = "É2 Pause";
+          updateMoonInspector(true);
+        });
+      });
+    }
+
+    /* =====================================================================
+     * 4. UTILITAIRES QUANTIQUES (/qbit) & JAUGES BRAILLE (--8bit)
+     * ===================================================================== */
+    const BRAILLE_BLOCKS = ["⠀","⡀","⡄","⡆","⡇","⣇","⣧","⣷","⣿"];
+
+    function brailleGauge(prob, cells = 12) {
+      const scaled = Math.max(0, Math.min(1, prob)) * cells;
+      let out = "";
+      for (let i = 0; i < cells; i++) {
+        const rem = Math.max(0, Math.min(1, scaled - i));
+        out += BRAILLE_BLOCKS[Math.round(rem * 8)];
+      }
+      return out;
+    }
+
+    function computeStateVector() {
+      const t = (state.thetaDeg * Math.PI) / 180;
+      const p = (state.phiDeg * Math.PI) / 180;
+      const c = Math.cos(t / 2);
+      const s = Math.sin(t / 2);
+      const a0 = { re: c, im: 0 };
+      const a1 = { re: s * Math.cos(p), im: s * Math.sin(p) };
+      const n = state.nQubits;
+      const dim = 1 << n;
+      const amps = [];
+      for (let idx = 0; idx < dim; idx++) {
+        let re = 1, im = 0;
+        for (let q = 0; q < n; q++) {
+          const bit = (idx >> (n - 1 - q)) & 1;
+          const f = bit === 0 ? a0 : a1;
+          const nRe = re * f.re - im * f.im;
+          const nIm = re * f.im + im * f.re;
+          re = nRe; im = nIm;
+        }
+        amps.push({ label: idx.toString(2).padStart(n, "0"), re, im, prob: re * re + im * im });
+      }
+      return amps;
+    }
+
+    function applyGate(gate) {
+      let t = state.thetaDeg;
+      let p = state.phiDeg;
+      if (gate === "RESET") { t = 0; p = 0; }
+      else if (gate === "H") {
+        const tr = (t * Math.PI) / 180, pr = (p * Math.PI) / 180;
+        const bx = Math.sin(tr) * Math.cos(pr);
+        const by = Math.sin(tr) * Math.sin(pr);
+        const bz = Math.cos(tr);
+        const nx = bz, ny = -by, nz = bx;
+        t = (Math.acos(Math.max(-1, Math.min(1, nz))) * 180) / Math.PI;
+        p = ((Math.atan2(ny, nx) * 180) / Math.PI + 360) % 360;
+      } else if (gate === "X") { t = 180 - t; p = (360 - p) % 360; }
+      else if (gate === "Y") { t = 180 - t; p = (180 - p + 360) % 360; }
+      else if (gate === "Z") { p = (p + 180) % 360; }
+      else if (gate === "S") { p = (p + 90) % 360; }
+      else if (gate === "T") { p = (p + 45) % 360; }
+
+      state.thetaDeg = Math.round(t);
+      state.phiDeg = Math.round(p);
+      document.getElementById("theta-slider").value = state.thetaDeg;
+      document.getElementById("phi-slider").value = state.phiDeg;
+      syncQbitUI();
+    }
+
+    function syncQbitUI() {
+      document.getElementById("theta-val").textContent = `${state.thetaDeg}°`;
+      document.getElementById("phi-val").textContent = `${state.phiDeg}°`;
+      document.getElementById("hud-angles").textContent = `θ=${state.thetaDeg}° · φ=${state.phiDeg}°`;
+
+      const list = document.getElementById("state-list");
+      const amps = computeStateVector();
+      list.innerHTML = amps
+        .map((a) => {
+          const sign = a.im >= 0 ? "+" : "-";
+          const pct = (a.prob * 100).toFixed(1).padStart(5, " ");
+          return `
+            <div class="flex items-center justify-between gap-2 py-0.5 border-b border-white/5 last:border-0">
+              <span class="text-amber-300">|${a.label}⟩ <span class="text-slate-400">${a.re.toFixed(2)}${sign}${Math.abs(a.im).toFixed(2)}i</span></span>
+              <span class="text-sky-300 whitespace-nowrap">${pct}% <span class="text-emerald-300">${brailleGauge(a.prob, 10)}</span></span>
+            </div>`;
+        })
+        .join("");
+    }
+
+    function setZoom(nextZoom) {
+      state.zoom = Math.max(0.5, Math.min(3.0, Number(nextZoom.toFixed(2))));
+      document.getElementById("hud-zoom").textContent = `Zoom ${state.zoom.toFixed(2)}×`;
+      document.getElementById("zoom-reset-btn").textContent = `${Math.round(state.zoom * 100)}%`;
+      if (threeState.initialized && state.dimension === "3D" && state.zoom === 1.0) {
+        resetThreeCamera();
+      } else if (threeState.initialized && state.dimension === "3D") {
+        threeState.isAutoFlying = false;
+      }
+      updateScaleGeometry();
+    }
+
+    function setDimension(dim) {
+      state.dimension = dim;
+      document.querySelectorAll(".dim-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.dim === dim);
+      });
+      document.getElementById("hud-dim").textContent = dim;
+      const is3D = dim === "3D";
+      canvas.hidden = is3D;
+      threeContainer.hidden = !is3D;
+      if (is3D) {
+        initThreeScene();
+        resizeThree();
+      }
+      const hint = document.getElementById("hud-hint");
+      if (dim === "1D") hint.textContent = "Frise linéaire 0°–360° · Molette : zoom";
+      else if (dim === "2D") hint.textContent = "Carte céleste plate · Orbite Lune É1-LUNE autour de ⊕";
+      else if (dim === "3D") hint.textContent = "Three.js 3D · Glisser : orbiter · Clic É3 : zoom";
+      else hint.textContent = "4D Timeline : sillages orbitaux + phase φ(t)";
+    }
+
+    /* =====================================================================
+     * 5. INSPECTEURS & INTERFACES (Échelles, Planètes, Constellations)
+     * ===================================================================== */
+    function setActiveTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll(".inspector-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      document.querySelectorAll("[data-tab-panel]").forEach((panel) => {
+        panel.hidden = panel.dataset.tabPanel !== tab;
+      });
+    }
+
+    function updateScaleInspector() {
+      const s = ECHELLE_DATA.scales.find((x) => x.id === state.selectedScaleId) || ECHELLE_DATA.scales[0];
+      const badge = document.getElementById("scale-code-badge");
+      badge.textContent = s.code;
+      badge.style.color = s.color;
+      badge.style.borderColor = s.color;
+      document.getElementById("scale-name").textContent = s.name;
+      document.getElementById("scale-ref").textContent = `Référentiel : ${s.referential}`;
+      document.getElementById("scale-radius").textContent = s.innerRadius ? `r = ${s.innerRadius}–${s.radius}` : `r = ${s.radius}`;
+      document.getElementById("scale-speed").textContent = s.speed;
+      document.getElementById("scale-scope").textContent = s.scope;
+      document.getElementById("scale-role").textContent = s.role;
+      document.getElementById("scale-examples").innerHTML = s.examples
+        .map((ex) => `<span class="px-2 py-0.5 rounded-full text-[11px] font-mono-tech bg-white/5 border border-white/15 text-slate-200">${ex}</span>`)
+        .join("");
+    }
+
+    function renderPlanetStrip() {
+      const strip = document.getElementById("planet-strip");
+      strip.innerHTML = ECHELLE_DATA.planetScale.bodies
+        .map(
+          (b) => `
+          <button type="button" class="planet-chip ${b.id === state.selectedPlanetId ? "active" : ""} px-2.5 py-1.5 rounded-xl border border-white/15 bg-slate-900/75 text-xs flex items-center gap-1.5 cursor-pointer" data-planet-id="${b.id}" style="--p-color:${b.color};">
+            <span style="color:${b.color}; font-size:14px;">${b.glyph}</span>
+            <span class="font-medium text-slate-200">${b.name}</span>
+          </button>`
+        )
+        .join("");
+
+      strip.querySelectorAll("[data-planet-id]").forEach((btn) => {
+        btn.addEventListener("click", () => selectPlanet(btn.dataset.planetId));
+      });
+    }
+
+    function selectPlanet(planetId) {
+      state.selectedPlanetId = planetId;
+      document.querySelectorAll(".planet-chip").forEach((c) => {
+        c.classList.toggle("active", c.dataset.planetId === planetId);
+      });
+      if (planetId === "moon") {
+        updateMoonInspector(true);
+        setActiveTab("moon");
+      } else {
+        updatePlanetInspector();
+        setActiveTab("planets");
+      }
+    }
+
+    function updatePlanetInspector() {
+      const p = PLANETS_KB.find((x) => x.id === state.selectedPlanetId) || PLANETS_KB[0];
+      const bodyMeta = ECHELLE_DATA.planetScale.bodies.find((x) => x.id === p.id);
+      const color = bodyMeta ? bodyMeta.color : "#ffd166";
+
+      const glyphBox = document.getElementById("planet-glyph-box");
+      glyphBox.textContent = p.glyph;
+      glyphBox.style.color = color;
+      glyphBox.style.borderColor = color;
+
+      document.getElementById("planet-name").textContent = p.name;
+      document.getElementById("planet-type").textContent = `${p.type} · Inspecteur Planétaire (É2 — planets.json)`;
+
+      const elBadge = document.getElementById("planet-element-badge");
+      elBadge.textContent = p.element;
+      elBadge.style.color = color;
+      elBadge.style.borderColor = color;
+      elBadge.style.background = "rgba(255,255,255,0.06)";
+
+      document.getElementById("planet-cycle").textContent = p.cycle;
+      document.getElementById("planet-physical").textContent = p.physical;
+      document.getElementById("planet-symbolic").textContent = p.symbolic;
+      document.getElementById("planet-keywords").innerHTML = p.keywords
+        .map((kw) => `<span class="px-2 py-0.5 rounded-full text-[11px] font-mono-tech border border-white/15 bg-white/5 text-slate-200">${kw}</span>`)
+        .join("");
+    }
+
+    function renderZodiacChips() {
+      const container = document.getElementById("zodiac-chips");
+      container.innerHTML = CONSTELLATIONS_DATA.map(
+        (c) => `
+        <button type="button" class="zodiac-chip ${c.id === state.selectedConstId ? "active" : ""} px-1.5 py-1.5 rounded-lg border border-white/10 bg-slate-900/70 text-[11px] font-medium text-slate-300 flex items-center justify-center gap-1 cursor-pointer truncate" data-const-id="${c.id}" style="--z-color:${c.color};">
+          <span style="color:${c.color};">${c.emoji}</span>
+          <span class="truncate">${c.iau}</span>
+        </button>`
+      ).join("");
+
+      container.querySelectorAll("[data-const-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selectedConstId = btn.dataset.constId;
+          container.querySelectorAll(".zodiac-chip").forEach((b) => {
+            b.classList.toggle("active", b.dataset.constId === state.selectedConstId);
+          });
+          updateConstellationInspector();
+          setActiveTab("constellations");
+          if (state.dimension === "3D") {
+            flyToConstellation3D(state.selectedConstId);
+          }
+        });
+      });
+    }
+
+    function updateConstellationInspector() {
+      const c = CONSTELLATIONS_DATA.find((x) => x.id === state.selectedConstId) || CONSTELLATIONS_DATA[0];
+      document.getElementById("const-emoji").textContent = c.emoji;
+      document.getElementById("const-name").textContent = `${c.name} (${c.latin})`;
+      document.getElementById("const-meta").textContent = `UAI: ${c.iau} · Élément: ${c.element} · ${c.season}`;
+      document.getElementById("const-star-badge").textContent = c.brightestStar.split(" ")[0];
+      document.getElementById("const-brightest").textContent = c.brightestStar;
+      document.getElementById("const-desc").textContent = c.description;
+      document.getElementById("const-myth").textContent = c.mythology;
+      document.getElementById("const-dso").innerHTML = c.deepSkyObjects
+        .map((d) => `<span class="px-2 py-0.5 rounded-full text-[11px] font-mono-tech bg-purple-500/10 border border-purple-400/30 text-purple-200">${d.id} · ${d.name}</span>`)
+        .join("");
+
+      const svg = document.getElementById("const-svg");
+      const pad = 16;
+      const size = 180 - pad * 2;
+      const px = (x) => pad + x * size;
+      const py = (y) => pad + y * size;
+      const lines = c.links
+        .map(([a, b]) => {
+          const sa = c.stars[a], sb = c.stars[b];
+          if (!sa || !sb) return "";
+          return `<line x1="${px(sa.x).toFixed(1)}" y1="${py(sa.y).toFixed(1)}" x2="${px(sb.x).toFixed(1)}" y2="${py(sb.y).toFixed(1)}" stroke="${c.color}" stroke-opacity="0.7" stroke-width="1.6" />`;
+        })
+        .join("");
+      const stars = c.stars
+        .map((s) => {
+          const r = Math.max(2, 5.2 - (s.mag || 3) * 0.7);
+          return `<circle cx="${px(s.x).toFixed(1)}" cy="${py(s.y).toFixed(1)}" r="${r.toFixed(1)}" fill="#fff" />`;
+        })
+        .join("");
+      svg.innerHTML = lines + stars;
+    }
+
+    /* =====================================================================
+     * 6. RENDU CANVAS : MODES 1D / 2D / 3D / 4D + ORBITE LUNAIRE + ZOOM
+     * ===================================================================== */
+    function updateScaleGeometry() {
+      unitScale = (Math.min(width, height) / ECHELLE_DATA.meta.viewBoxSize) * state.zoom;
+    }
+
+    function resizeCanvas() {
+      const stage = canvas.parentElement;
+      const rect = stage.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = Math.max(260, rect.width);
+      height = Math.max(260, rect.height);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cx = width / 2;
+      cy = height / 2;
+      updateScaleGeometry();
+    }
+
+    function project3D(x, y, z, radius) {
+      const cyaw = Math.cos(state.camYaw), syaw = Math.sin(state.camYaw);
+      const cp = Math.cos(state.camPitch), sp = Math.sin(state.camPitch);
+      const x1 = x * cyaw - y * syaw;
+      const y1 = x * syaw + y * cyaw;
+      const y2 = y1 * cp - z * sp;
+      const z2 = y1 * sp + z * cp;
+      return { sx: cx + x1 * radius, sy: cy - z2 * radius, depth: y2 };
+    }
+
+    function planetLongitudeDeg(b, days) {
+      return ((((days / b.cycleDays) * 360) + b.order * 31.5) % 360 + 360) % 360;
+    }
+
+    function draw1DView() {
+      ctx.clearRect(0, 0, width, height);
+      const padX = Math.max(26, width * 0.06);
+      const usableW = Math.min(width - padX * 2, (width - padX * 2) * state.zoom);
+      const startX = cx - usableW / 2;
+      const axisY = cy;
+      const { phase: moonPhase } = getMoonSynodicState(state.simDays);
+
+      ctx.save();
+      ctx.strokeStyle = "rgba(255,209,102,0.55)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(startX, axisY);
+      ctx.lineTo(startX + usableW, axisY);
+      ctx.stroke();
+
+      CONSTELLATIONS_DATA.forEach((c, idx) => {
+        const x0 = startX + (idx / 12) * usableW;
+        const xMid = startX + ((idx + 0.5) / 12) * usableW;
+        const isSel = c.id === state.selectedConstId;
+        ctx.strokeStyle = "rgba(255,255,255,0.16)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(x0, axisY - 56);
+        ctx.lineTo(x0, axisY + 56);
+        ctx.stroke();
+
+        if (state.showLabels) {
+          ctx.fillStyle = isSel ? c.color : "#cbd5e1";
+          ctx.font = `${isSel ? 700 : 500} 13px "Inter", sans-serif`;
+          ctx.textAlign = "center";
+          ctx.fillText(c.emoji, xMid, axisY - 26);
+          ctx.fillStyle = "rgba(148,163,184,0.85)";
+          ctx.font = `500 9px "JetBrains Mono", monospace`;
+          ctx.fillText(`${idx * 30}°`, x0, axisY + 72);
+        }
+      });
+
+      const gcX = startX + (ECHELLE_DATA.meta.galacticCenterLon / 360) * usableW;
+      ctx.strokeStyle = "#90e0ef";
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(gcX, axisY - 90);
+      ctx.lineTo(gcX, axisY + 90);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      if (state.showLabels) {
+        ctx.fillStyle = "#90e0ef";
+        ctx.font = `700 10px "JetBrains Mono", monospace`;
+        ctx.textAlign = "center";
+        ctx.fillText("GC 266°", gcX, axisY - 98);
+      }
+
+      state.planetHitboxes = [];
+      ECHELLE_DATA.planetScale.bodies.forEach((b, i) => {
+        const lon = planetLongitudeDeg(b, state.simDays);
+        const px = startX + (lon / 360) * usableW;
+        const offsetY = (i % 2 === 0 ? 1 : -1) * (16 + (i % 4) * 14);
+        const py = axisY + offsetY;
+        const isSel = b.id === state.selectedPlanetId;
+        state.planetHitboxes.push({ id: b.id, x: px, y: py, r: 15 });
+
+        ctx.strokeStyle = b.color;
+        ctx.globalAlpha = 0.45;
+        ctx.beginPath();
+        ctx.moveTo(px, axisY);
+        ctx.lineTo(px, py);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+
+        ctx.beginPath();
+        ctx.arc(px, py, isSel ? 12 : 10, 0, Math.PI * 2);
+        ctx.fillStyle = "#0b1120";
+        ctx.fill();
+        ctx.strokeStyle = b.color;
+        ctx.lineWidth = isSel ? 2.4 : 1.4;
+        ctx.stroke();
+
+        ctx.fillStyle = b.color;
+        ctx.font = `700 12px "Inter", sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(b.id === "moon" ? moonPhase.glyph : b.glyph, px, py + 0.5);
+      });
+
+      ctx.restore();
+    }
+
+    function drawFrame() {
+      if (state.dimension === "1D") {
+        draw1DView();
+        return;
+      }
+
+      ctx.clearRect(0, 0, width, height);
+      const focus = state.activeScale;
+      const alphaFor = (id) => (focus === "all" || focus === id ? 1 : 0.16);
+      const is4D = state.dimension === "4D";
+      const is2D = state.dimension === "2D";
+      const { angle: moonSynodicDeg, phase: moonPhase } = getMoonSynodicState(state.simDays);
+
+      // 1. Les 5 échelles concentriques (É5 -> É1)
+      ECHELLE_DATA.scales.forEach((sc) => {
+        const r = sc.radius * unitScale;
+        const a = alphaFor(sc.id);
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.strokeStyle = sc.color;
+        ctx.lineWidth = focus === sc.id ? 2.4 : 1.2;
+        if (sc.id === 5 || sc.id === 4) ctx.setLineDash([5, 5]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        if (sc.innerRadius) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, sc.innerRadius * unitScale, 0, Math.PI * 2);
+          ctx.strokeStyle = sc.color;
+          ctx.globalAlpha = a * 0.45;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+
+        if (state.showLabels) {
+          ctx.globalAlpha = a * 0.9;
+          ctx.fillStyle = sc.color;
+          ctx.font = `700 ${Math.max(9, Math.round(10 * Math.min(unitScale, 1.4)))}px "JetBrains Mono", monospace`;
+          ctx.textAlign = "left";
+          ctx.fillText(sc.code, cx + 6, cy - r + 12);
+        }
+        ctx.restore();
+      });
+
+      // 2. Axe du Centre Galactique (GC 266°) sur É4
+      const gcRad = ((ECHELLE_DATA.meta.galacticCenterLon - 90) * Math.PI) / 180;
+      const gcR = 274 * unitScale;
+      ctx.save();
+      ctx.globalAlpha = alphaFor(4) * 0.85;
+      ctx.strokeStyle = "#90e0ef";
+      ctx.lineWidth = 1.3;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(gcRad) * gcR, cy + Math.sin(gcRad) * gcR);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      if (state.showLabels) {
+        const lx = cx + Math.cos(gcRad) * (gcR + 12);
+        const ly = cy + Math.sin(gcRad) * (gcR + 12);
+        ctx.fillStyle = "#90e0ef";
+        ctx.font = `700 ${Math.max(9, Math.round(10 * Math.min(unitScale, 1.4)))}px "JetBrains Mono", monospace`;
+        ctx.textAlign = "center";
+        ctx.fillText("GC 266°", lx, ly);
+      }
+      ctx.restore();
+
+      // 3. Les 12 constellations projetées dans la couronne É3 (176..218)
+      const midR = ((176 + 218) / 2) * unitScale;
+      CONSTELLATIONS_DATA.forEach((c, idx) => {
+        const baseAngle = (idx * 30 - 90) * (Math.PI / 180);
+        const isSel = c.id === state.selectedConstId;
+        const baseAlpha = alphaFor(3) * (isSel ? 1 : 0.72);
+        ctx.save();
+        ctx.globalAlpha = baseAlpha;
+
+        const sepA = baseAngle - Math.PI / 12;
+        ctx.strokeStyle = "rgba(255,255,255,0.08)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(sepA) * 176 * unitScale, cy + Math.sin(sepA) * 176 * unitScale);
+        ctx.lineTo(cx + Math.cos(sepA) * 218 * unitScale, cy + Math.sin(sepA) * 218 * unitScale);
+        ctx.stroke();
+
+        const sectorSpan = 34 * unitScale;
+        const anchorX = cx + Math.cos(baseAngle) * midR;
+        const anchorY = cy + Math.sin(baseAngle) * midR;
+        const pts = c.stars.map((s) => ({
+          x: anchorX + (s.x - 0.5) * sectorSpan,
+          y: anchorY + (s.y - 0.5) * sectorSpan,
+          mag: s.mag || 3
+        }));
+
+        if (state.showLines) {
+          ctx.strokeStyle = isSel ? c.color : "rgba(199,125,255,0.55)";
+          ctx.lineWidth = isSel ? 1.5 : 0.9;
+          c.links.forEach(([a, b]) => {
+            if (!pts[a] || !pts[b]) return;
+            ctx.beginPath();
+            ctx.moveTo(pts[a].x, pts[a].y);
+            ctx.lineTo(pts[b].x, pts[b].y);
+            ctx.stroke();
+          });
+        }
+
+        pts.forEach((p) => {
+          ctx.fillStyle = isSel ? "#fff" : "#e2e8f0";
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, Math.max(1, (isSel ? 2.1 : 1.4) * (1.2 - p.mag * 0.1)), 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        if (state.showLabels) {
+          const tx = cx + Math.cos(baseAngle) * (234 * unitScale);
+          const ty = cy + Math.sin(baseAngle) * (234 * unitScale);
+          ctx.fillStyle = isSel ? c.color : "#cbd5e1";
+          ctx.font = `${isSel ? 700 : 500} ${Math.max(10, Math.round(12 * Math.min(unitScale, 1.4)))}px "Inter", sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(c.emoji, tx, ty);
+        }
+        ctx.restore();
+      });
+
+      // 4. Planètes É2 (la Lune est dessinée sur sa propre orbite É1-LUNE autour de la Terre)
+      const pR = ECHELLE_DATA.planetScale.orbitRadius * unitScale;
+      state.planetHitboxes = [];
+      let earthPos = { x: cx, y: cy };
+
+      ECHELLE_DATA.planetScale.bodies.forEach((b) => {
+        if (b.id === "moon") return; // Orbite dédiée É1-LUNE autour de la Terre
+
+        const angle = ((state.simDays / b.cycleDays) * Math.PI * 2) - Math.PI / 2 + b.order * 0.55;
+        const px = cx + Math.cos(angle) * pR;
+        const py = cy + Math.sin(angle) * pR;
+        if (b.id === "earth") earthPos = { x: px, y: py };
+
+        const isSel = b.id === state.selectedPlanetId;
+        const hitR = Math.max(14, 15 * Math.min(unitScale, 1.3));
+        state.planetHitboxes.push({ id: b.id, x: px, y: py, r: hitR });
+
+        ctx.save();
+        ctx.globalAlpha = alphaFor(2);
+
+        if (is4D) {
+          const steps = 14;
+          for (let s = 1; s <= steps; s++) {
+            const pastAngle = (((state.simDays - s * 2.2) / b.cycleDays) * Math.PI * 2) - Math.PI / 2 + b.order * 0.55;
+            const tx = cx + Math.cos(pastAngle) * pR;
+            const ty = cy + Math.sin(pastAngle) * pR;
+            ctx.beginPath();
+            ctx.arc(tx, ty, Math.max(1.2, (1 - s / steps) * (isSel ? 5 : 3.2)), 0, Math.PI * 2);
+            ctx.fillStyle = b.color;
+            ctx.globalAlpha = alphaFor(2) * (1 - s / steps) * 0.55;
+            ctx.fill();
+          }
+          ctx.globalAlpha = alphaFor(2);
+        }
+
+        if (isSel) {
+          ctx.beginPath();
+          ctx.arc(px, py, 14 * Math.min(unitScale, 1.25) + 3, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255,209,102,0.16)";
+          ctx.fill();
+          ctx.strokeStyle = b.color;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.arc(px, py, Math.max(8, 10 * Math.min(unitScale, 1.25)), 0, Math.PI * 2);
+        ctx.fillStyle = "#0b1120";
+        ctx.fill();
+        ctx.strokeStyle = b.color;
+        ctx.lineWidth = isSel ? 2 : 1.2;
+        ctx.stroke();
+
+        ctx.fillStyle = b.color;
+        ctx.font = `700 ${Math.max(10, Math.round(12 * Math.min(unitScale, 1.25)))}px "Inter", sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(b.glyph, px, py + 0.5);
+        ctx.restore();
+      });
+
+      // 4b. Orbite lunaire dédiée É1-LUNE centrée sur la Terre (⊕)
+      const moonOrbitR = Math.max(20, MOON_ORBIT_DATA.orbitRadiusUnit * unitScale);
+      const moonRad = ((moonSynodicDeg - 90) * Math.PI) / 180;
+      const mx = earthPos.x + Math.cos(moonRad) * moonOrbitR;
+      const my = earthPos.y + Math.sin(moonRad) * moonOrbitR;
+      const moonSel = state.selectedPlanetId === "moon";
+      state.planetHitboxes.push({ id: "moon", x: mx, y: my, r: Math.max(13, 12 * Math.min(unitScale, 1.3)) });
+
+      ctx.save();
+      ctx.globalAlpha = focus === "all" || focus === 1 || focus === 2 ? 0.95 : 0.2;
+
+      // Anneau pointillé É1-LUNE autour de la Terre
+      ctx.beginPath();
+      ctx.arc(earthPos.x, earthPos.y, moonOrbitR, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(144,224,239,0.55)";
+      ctx.lineWidth = 1.1;
+      ctx.setLineDash([3, 3]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Sillage lunaire 4D autour de la Terre
+      if (is4D) {
+        const steps = 10;
+        for (let s = 1; s <= steps; s++) {
+          const past = getMoonSynodicState(state.simDays - s * 1.1);
+          const pr = ((past.angle - 90) * Math.PI) / 180;
+          ctx.beginPath();
+          ctx.arc(earthPos.x + Math.cos(pr) * moonOrbitR, earthPos.y + Math.sin(pr) * moonOrbitR, Math.max(1, (1 - s / steps) * 3.5), 0, Math.PI * 2);
+          ctx.fillStyle = moonPhase.color;
+          ctx.globalAlpha = (1 - s / steps) * 0.55;
+          ctx.fill();
+        }
+        ctx.globalAlpha = focus === "all" || focus === 1 || focus === 2 ? 0.95 : 0.2;
+      }
+
+      // Pastille Lune avec glyphe de phase dynamique (🌑..🌘)
+      ctx.beginPath();
+      ctx.arc(mx, my, Math.max(8, 9 * Math.min(unitScale, 1.25)), 0, Math.PI * 2);
+      ctx.fillStyle = "#0b1120";
+      ctx.fill();
+      ctx.strokeStyle = moonSel ? "#ffd166" : moonPhase.color;
+      ctx.lineWidth = moonSel ? 2.1 : 1.3;
+      ctx.stroke();
+
+      ctx.font = `${Math.max(10, Math.round(11 * Math.min(unitScale, 1.25)))}px "Inter", sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(moonPhase.glyph, mx, my + 0.5);
+      ctx.restore();
+
+      // 5. Cœur É1 : Disque plat (2D) ou Sphère de Bloch 3D / 4D
+      const blochR = ECHELLE_DATA.meta.coreRadius * unitScale * 0.92;
+      ctx.save();
+      ctx.globalAlpha = alphaFor(1);
+
+      if (is2D) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, blochR, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(82,183,136,0.65)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        const pr = (state.phiDeg * Math.PI) / 180;
+        const proj = Math.sin((state.thetaDeg * Math.PI) / 180) * blochR;
+        const vx = cx + Math.cos(pr) * proj;
+        const vy = cy + Math.sin(pr) * proj;
+        ctx.strokeStyle = "#ffd166";
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(vx, vy);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(vx, vy, 5, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffd166";
+        ctx.fill();
+      } else {
+        for (let m = 0; m < 3; m++) {
+          ctx.beginPath();
+          for (let i = 0; i <= 48; i++) {
+            const ang = (i / 48) * Math.PI * 2;
+            const pt =
+              m === 0
+                ? project3D(Math.cos(ang), Math.sin(ang), 0, blochR)
+                : m === 1
+                  ? project3D(Math.cos(ang), 0, Math.sin(ang), blochR)
+                  : project3D(0, Math.cos(ang), Math.sin(ang), blochR);
+            if (i === 0) ctx.moveTo(pt.sx, pt.sy);
+            else ctx.lineTo(pt.sx, pt.sy);
+          }
+          ctx.strokeStyle = m === 0 ? "rgba(82,183,136,0.55)" : "rgba(148,163,184,0.22)";
+          ctx.lineWidth = m === 0 ? 1.4 : 0.9;
+          ctx.stroke();
+        }
+
+        const p0 = project3D(0, 0, 1, blochR);
+        const p1 = project3D(0, 0, -1, blochR);
+        ctx.strokeStyle = "rgba(255,255,255,0.3)";
+        ctx.beginPath();
+        ctx.moveTo(p0.sx, p0.sy);
+        ctx.lineTo(p1.sx, p1.sy);
+        ctx.stroke();
+
+        if (state.showLabels) {
+          ctx.fillStyle = "#cbd5e1";
+          ctx.font = `700 ${Math.max(9, Math.round(10 * Math.min(unitScale, 1.3)))}px "JetBrains Mono", monospace`;
+          ctx.textAlign = "center";
+          ctx.fillText("|0⟩", p0.sx, p0.sy - 8);
+          ctx.fillText("|1⟩", p1.sx, p1.sy + 12);
+        }
+
+        const tr = (state.thetaDeg * Math.PI) / 180;
+        const effectivePhiDeg = is4D ? (state.phiDeg + state.simDays * 1.4) % 360 : state.phiDeg;
+        const pr = (effectivePhiDeg * Math.PI) / 180;
+        const vx = Math.sin(tr) * Math.cos(pr);
+        const vy = Math.sin(tr) * Math.sin(pr);
+        const vz = Math.cos(tr);
+        const pv = project3D(vx, vy, vz, blochR);
+
+        ctx.strokeStyle = "#ffd166";
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(pv.sx, pv.sy);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(pv.sx, pv.sy, 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffd166";
+        ctx.fill();
+        ctx.strokeStyle = "#050814";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function animate(now) {
+      const dt = Math.min(0.05, (now - state.lastFrameTime) / 1000 || 0);
+      state.lastFrameTime = now;
+      if (state.playing) {
+        state.simDays += dt * state.speedMultiplier * 0.65;
+        const modDay = ((state.simDays % 365) + 365) % 365;
+        document.getElementById("timeline-slider").value = modDay.toFixed(1);
+        document.getElementById("timeline-value").textContent = `J+${modDay.toFixed(1)} / 365`;
+      }
+      updateMoonInspector();
+      if (state.dimension === "3D") {
+        renderThreeFrame();
+      } else {
+        drawFrame();
+      }
+      requestAnimationFrame(animate);
+    }
+
+    /* =====================================================================
+     * 7. ÉVÉNEMENTS (1D/2D/3D/4D, Zoom, Orbiter 3D, Planètes, Onglets, Rail)
+     * ===================================================================== */
+    function bindEvents() {
+      window.addEventListener("resize", () => {
+        resizeCanvas();
+        resizeThree();
+      });
+
+      document.querySelectorAll(".dim-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setDimension(btn.dataset.dim));
+      });
+
+      document.getElementById("const-zoom-btn").addEventListener("click", () => {
+        setDimension("3D");
+        flyToConstellation3D(state.selectedConstId);
+      });
+
+      document.getElementById("zoom-in-btn").addEventListener("click", () => setZoom(state.zoom + 0.2));
+      document.getElementById("zoom-out-btn").addEventListener("click", () => setZoom(state.zoom - 0.2));
+      document.getElementById("zoom-reset-btn").addEventListener("click", () => setZoom(1.0));
+
+      document.getElementById("timeline-slider").addEventListener("input", (e) => {
+        state.simDays = Number(e.target.value);
+        document.getElementById("timeline-value").textContent = `J+${state.simDays.toFixed(1)} / 365`;
+        if (state.playing) {
+          state.playing = false;
+          document.getElementById("toggle-play").classList.remove("active");
+          document.getElementById("play-label").textContent = "É2 Pause";
+        }
+        updateMoonInspector(true);
+      });
+
+      document.querySelectorAll(".inspector-tab").forEach((btn) => {
+        btn.addEventListener("click", () => setActiveTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll(".scale-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".scale-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const val = btn.dataset.scale;
+          if (val === "all") {
+            state.activeScale = "all";
+            document.getElementById("hud-scale").textContent = "ALL (É1–É5)";
+          } else {
+            const id = Number(val);
+            state.activeScale = id;
+            state.selectedScaleId = id;
+            document.getElementById("hud-scale").textContent = `É${id}`;
+            updateScaleInspector();
+            setActiveTab("scales");
+          }
+        });
+      });
+
+      document.getElementById("toggle-lines").addEventListener("click", (e) => {
+        state.showLines = !state.showLines;
+        e.currentTarget.classList.toggle("active", state.showLines);
+      });
+      document.getElementById("toggle-labels").addEventListener("click", (e) => {
+        state.showLabels = !state.showLabels;
+        e.currentTarget.classList.toggle("active", state.showLabels);
+      });
+      document.getElementById("toggle-play").addEventListener("click", (e) => {
+        state.playing = !state.playing;
+        e.currentTarget.classList.toggle("active", state.playing);
+        document.getElementById("play-label").textContent = state.playing ? "É2 Play" : "É2 Pause";
+      });
+
+      document.getElementById("speed-slider").addEventListener("input", (e) => {
+        state.speedMultiplier = Number(e.target.value);
+        document.getElementById("speed-value").textContent = `${state.speedMultiplier}×`;
+      });
+
+      document.getElementById("theta-slider").addEventListener("input", (e) => {
+        state.thetaDeg = Number(e.target.value);
+        syncQbitUI();
+      });
+      document.getElementById("phi-slider").addEventListener("input", (e) => {
+        state.phiDeg = Number(e.target.value);
+        syncQbitUI();
+      });
+      document.querySelectorAll(".gate-btn").forEach((btn) => {
+        btn.addEventListener("click", () => applyGate(btn.dataset.gate));
+      });
+      document.querySelectorAll(".nqubit-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.nQubits = Number(btn.dataset.nq);
+          document.querySelectorAll(".nqubit-btn").forEach((b) => {
+            b.classList.remove("active", "bg-sky-500/25", "text-sky-200");
+          });
+          btn.classList.add("active", "bg-sky-500/25", "text-sky-200");
+          syncQbitUI();
+        });
+      });
+
+      canvas.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        setZoom(state.zoom + (e.deltaY < 0 ? 0.12 : -0.12));
+      }, { passive: false });
+
+      threeContainer.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        setZoom(state.zoom + (e.deltaY < 0 ? 0.14 : -0.14));
+      }, { passive: false });
+
+      const startDrag = (clientX, clientY) => {
+        state.dragging = true;
+        state.lastX = clientX;
+        state.lastY = clientY;
+        if (threeState.isAutoFlying) threeState.isAutoFlying = false;
+      };
+      const moveDrag = (clientX, clientY) => {
+        if (!state.dragging) return;
+        state.camYaw += (clientX - state.lastX) * 0.008;
+        state.camPitch = Math.max(-1.45, Math.min(1.45, state.camPitch + (clientY - state.lastY) * 0.008));
+        state.lastX = clientX;
+        state.lastY = clientY;
+      };
+      const endDrag = () => {
+        state.dragging = false;
+        state.pinchStartDist = null;
+      };
+
+      canvas.addEventListener("mousedown", (e) => startDrag(e.clientX, e.clientY));
+      threeContainer.addEventListener("mousedown", (e) => startDrag(e.clientX, e.clientY));
+      window.addEventListener("mousemove", (e) => moveDrag(e.clientX, e.clientY));
+      window.addEventListener("mouseup", endDrag);
+
+      [canvas, threeContainer].forEach((el) => {
+        el.addEventListener("touchstart", (e) => {
+          if (e.touches.length === 1) startDrag(e.touches[0].clientX, e.touches[0].clientY);
+          else if (e.touches.length === 2) {
+            state.dragging = false;
+            state.pinchStartDist = Math.hypot(
+              e.touches[0].clientX - e.touches[1].clientX,
+              e.touches[0].clientY - e.touches[1].clientY
+            );
+            state.pinchStartZoom = state.zoom;
+          }
+        }, { passive: true });
+
+        el.addEventListener("touchmove", (e) => {
+          if (e.touches.length === 1 && state.dragging) moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+          else if (e.touches.length === 2 && state.pinchStartDist) {
+            const dist = Math.hypot(
+              e.touches[0].clientX - e.touches[1].clientX,
+              e.touches[0].clientY - e.touches[1].clientY
+            );
+            setZoom(state.pinchStartZoom * (dist / state.pinchStartDist));
+          }
+        }, { passive: true });
+      });
+      window.addEventListener("touchend", endDrag);
+
+      canvas.addEventListener("click", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        for (const hb of state.planetHitboxes) {
+          if (Math.hypot(x - hb.x, y - hb.y) <= hb.r) {
+            selectPlanet(hb.id);
+            break;
+          }
+        }
+      });
+    }
+
+    window.addEventListener("load", () => {
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+      renderPlanetStrip();
+      renderZodiacChips();
+      renderMoonPhaseGrid();
+      updateScaleInspector();
+      updateMoonInspector(true);
+      updatePlanetInspector();
+      updateConstellationInspector();
+      syncQbitUI();
+      setDimension("3D");
+      setZoom(1.0);
+      bindEvents();
+      resizeCanvas();
+      state.lastFrameTime = performance.now();
+      requestAnimationFrame(animate);
+    });
+  </script>
+</body>
+</html>

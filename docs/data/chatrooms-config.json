@@ -1,0 +1,50 @@
+{
+  "hubId": "__hub__",
+  "cmsStorageKey": "astrohub_cms_state_v1",
+  "endpoints": {
+    "chat": "/api/chat",
+    "council": "/api/council",
+    "bridge": "/api/bridge",
+    "cms": "/api/cms",
+    "signsKb": "./data/kb/signe.json"
+  },
+  "elementColors": {
+    "feu": "#ff4d6d",
+    "terre": "#52b788",
+    "air": "#4ea8de",
+    "eau": "#9d4edd"
+  },
+  "cmsLabels": {
+    "L1": "L1_SESSION",
+    "L2": "L2_PROJECT",
+    "L3": "L3_PROFILE"
+  },
+  "signImages": {
+    "belier": "Aries.jpeg",
+    "taureau": "Taurus.jpeg",
+    "gemeaux": "Gemini.jpeg",
+    "cancer": "Cancer.jpeg",
+    "lion": "Leo.jpeg",
+    "vierge": "Virgo.jpeg",
+    "balance": "Libra.jpeg",
+    "scorpion": "Scorpius.jpeg",
+    "sagittaire": "Sagittarius.jpeg",
+    "capricorne": "Capricornus.jpeg",
+    "verseau": "Aquarius.jpeg",
+    "poissons": "Pisces.jpeg"
+  },
+  "fallbackSigns": [
+    { "id": "belier", "name": "Bélier", "emoji": "♈", "element": "feu", "dates": "21 mars – 19 avr.", "tagline": "Impulsion franche et initiative." },
+    { "id": "taureau", "name": "Taureau", "emoji": "♉", "element": "terre", "dates": "20 avr. – 20 mai", "tagline": "Constance et ancrage concret." },
+    { "id": "gemeaux", "name": "Gémeaux", "emoji": "♊", "element": "air", "dates": "21 mai – 20 juin", "tagline": "Clarté d'esprit et synthèse." },
+    { "id": "cancer", "name": "Cancer", "emoji": "♋", "element": "eau", "dates": "21 juin – 22 juil.", "tagline": "Mémoire sensible et protection." },
+    { "id": "lion", "name": "Lion", "emoji": "♌", "element": "feu", "dates": "23 juil. – 22 août", "tagline": "Présence sobre et rayonnement." },
+    { "id": "vierge", "name": "Vierge", "emoji": "♍", "element": "terre", "dates": "23 août – 22 sept.", "tagline": "Précision analytique et méthode." },
+    { "id": "balance", "name": "Balance", "emoji": "♎", "element": "air", "dates": "23 sept. – 22 oct.", "tagline": "Équilibre et arbitrage juste." },
+    { "id": "scorpion", "name": "Scorpion", "emoji": "♏", "element": "eau", "dates": "23 oct. – 21 nov.", "tagline": "Lucidité stratégique et tri." },
+    { "id": "sagittaire", "name": "Sagittaire", "emoji": "♐", "element": "feu", "dates": "22 nov. – 21 déc.", "tagline": "Horizon vaste et cap clair." },
+    { "id": "capricorne", "name": "Capricorne", "emoji": "♑", "element": "terre", "dates": "22 déc. – 19 janv.", "tagline": "Endurance et structure durable." },
+    { "id": "verseau", "name": "Verseau", "emoji": "♒", "element": "air", "dates": "20 janv. – 18 fév.", "tagline": "Vision systémique et recul." },
+    { "id": "poissons", "name": "Poissons", "emoji": "♓", "element": "eau", "dates": "19 fév. – 20 mars", "tagline": "Intuition et nuance." }
+  ]
+}

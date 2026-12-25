@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatrooms Zodiac &amp; Hub Central — AstroHub</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <style>
+        [hidden] { display: none !important; }
+
+        .chat-shell {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Bannière du Salon Central (Hub) */
+        .hub-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 209, 102, 0.35);
+            background: linear-gradient(135deg, rgba(255, 209, 102, 0.14), rgba(56, 189, 248, 0.12));
+            color: var(--text-light);
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+            transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .hub-banner:hover,
+        .hub-banner:focus-visible {
+            transform: translateY(-1px);
+            border-color: #ffd166;
+            outline: none;
+        }
+        .hub-banner.active {
+            border-color: #ffd166;
+            box-shadow: 0 0 0 1px #ffd166, 0 6px 20px rgba(0, 0, 0, 0.38);
+        }
+        .hub-banner-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+        .hub-orb {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 1.35rem;
+            background: rgba(10, 14, 23, 0.85);
+            border: 1px solid rgba(255, 209, 102, 0.45);
+            color: #ffd166;
+            flex-shrink: 0;
+        }
+        .hub-banner-title {
+            margin: 0;
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: #ffd166;
+        }
+        .hub-banner-sub {
+            margin: 2px 0 0;
+            font-size: 0.78rem;
+            opacity: 0.85;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Grille mobile-first des 12 signes */
+        .sign-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+        }
+        @media (min-width: 600px) {
+            .sign-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 10px;
+            }
+        }
+        @media (min-width: 960px) {
+            .sign-grid {
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+            }
+        }
+
+        .sign-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: var(--glass-bg, rgba(20, 27, 45, 0.78));
+            color: var(--text-light);
+            font: inherit;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+        .sign-card:hover,
+        .sign-card:focus-visible {
+            transform: translateY(-2px);
+            border-color: var(--card-accent, #ffd166);
+            outline: none;
+        }
+        .sign-card.active {
+            border-color: var(--card-accent, #ffd166);
+            box-shadow: 0 0 0 1px var(--card-accent, #ffd166), 0 4px 16px rgba(0, 0, 0, 0.35);
+        }
+        .sign-card-media {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            background: rgba(10, 14, 23, 0.85);
+            overflow: hidden;
+        }
+        .sign-card-media img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .sign-card-emoji {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            padding: 2px 6px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            line-height: 1.2;
+            background: rgba(10, 14, 23, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(4px);
+        }
+        .sign-card-cms {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            padding: 2px 5px;
+            border-radius: 6px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            background: rgba(10, 14, 23, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #e2e8f0;
+        }
+        .sign-card-cms.lvl-L1 { border-color: #38bdf8; color: #7dd3fc; }
+        .sign-card-cms.lvl-L2 { border-color: #f5b942; color: #fde68a; }
+        .sign-card-cms.lvl-L3 { border-color: #34d399; color: #6ee7b7; }
+        .sign-card-name {
+            padding: 6px 4px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .sign-card.active .sign-card-name {
+            color: var(--card-accent, #ffd166);
+        }
+
+        /* Carte d'identité du salon actif + CMS */
+        .room-header {
+            display: grid;
+            grid-template-columns: 64px minmax(0, 1fr);
+            gap: 12px;
+            align-items: center;
+            padding: 12px 14px;
+            border-radius: var(--border-radius, 12px);
+            background: var(--glass-bg, rgba(20, 27, 45, 0.78));
+            border: 1px solid var(--glass-border, rgba(244, 246, 249, 0.14));
+            border-left: 4px solid var(--active-accent, #ffd166);
+        }
+        .room-avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: rgba(10, 14, 23, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+        .room-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+        .room-title {
+            margin: 0;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .room-badge {
+            font-size: 0.72rem;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-light);
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+        .room-badge.cms-L1 { border: 1px solid #38bdf8; color: #7dd3fc; background: rgba(56, 189, 248, 0.12); }
+        .room-badge.cms-L2 { border: 1px solid #f5b942; color: #fde68a; background: rgba(245, 185, 66, 0.12); }
+        .room-badge.cms-L3 { border: 1px solid #34d399; color: #6ee7b7; background: rgba(52, 211, 153, 0.12); }
+        .room-badge.cms-HUB { border: 1px solid #ffd166; color: #ffd166; background: rgba(255, 209, 102, 0.14); }
+        .room-tagline {
+            margin: 0;
+            font-size: 0.84rem;
+            opacity: 0.82;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Barre CMS & Timeline */
+        .timeline-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: rgba(10, 14, 23, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            font-size: 0.84rem;
+        }
+        .timeline-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .timeline-date {
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(20, 27, 45, 0.9);
+            color: var(--text-light);
+            font: inherit;
+        }
+        .btn-ghost {
+            padding: 6px 11px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 209, 102, 0.45);
+            background: rgba(255, 209, 102, 0.1);
+            color: #ffd166;
+            font-size: 0.78rem;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-ghost:hover { background: rgba(255, 209, 102, 0.2); }
+        .btn-cms {
+            border-color: rgba(56, 189, 248, 0.45);
+            background: rgba(56, 189, 248, 0.1);
+            color: #7dd3fc;
+        }
+
+        /* Zone de discussion */
+        .chat-feed {
+            min-height: 320px;
+            max-height: 52vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 14px;
+            border-radius: var(--border-radius, 12px);
+            background: rgba(10, 14, 23, 0.58);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .msg {
+            max-width: 88%;
+            padding: 10px 13px;
+            border-radius: 14px;
+            line-height: 1.48;
+            font-size: 0.92rem;
+            white-space: pre-wrap;
+            word-break: break-word;
+            position: relative;
+        }
+        .msg.user {
+            align-self: flex-end;
+            background: rgba(78, 168, 222, 0.2);
+            border: 1px solid rgba(78, 168, 222, 0.4);
+            border-bottom-right-radius: 4px;
+        }
+        .msg.assistant {
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-left: 3px solid var(--active-accent, #ffd166);
+            border-bottom-left-radius: 4px;
+        }
+        .msg.system {
+            align-self: center;
+            max-width: 100%;
+            font-size: 0.78rem;
+            opacity: 0.8;
+            background: transparent;
+            border: 1px dashed rgba(255, 255, 255, 0.18);
+            padding: 5px 12px;
+        }
+        .msg-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+        .msg-meta {
+            font-size: 0.72rem;
+            opacity: 0.65;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+        .msg-actions {
+            display: inline-flex;
+            gap: 4px;
+        }
+        .btn-transfer-inline {
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(15, 23, 42, 0.75);
+            color: #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.68rem;
+            padding: 1px 6px;
+            cursor: pointer;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+        .btn-transfer-inline:hover {
+            border-color: var(--active-accent, #ffd166);
+            color: var(--active-accent, #ffd166);
+        }
+
+        /* Raccourcis /cmd */
+        .cmd-bar {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding: 2px 0 4px;
+            scrollbar-width: none;
+        }
+        .cmd-chip {
+            white-space: nowrap;
+            padding: 5px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(20, 27, 45, 0.8);
+            color: var(--text-light);
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.76rem;
+            cursor: pointer;
+        }
+        .cmd-chip:hover {
+            border-color: var(--active-accent, #ffd166);
+            color: var(--active-accent, #ffd166);
+        }
+
+        /* Formulaire de saisie */
+        .composer {
+            display: flex;
+            gap: 8px;
+            align-items: flex-end;
+        }
+        .composer textarea {
+            flex: 1;
+            min-height: 46px;
+            max-height: 140px;
+            resize: vertical;
+            padding: 11px 13px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: var(--glass-bg, rgba(20, 27, 45, 0.85));
+            color: var(--text-light);
+            font: inherit;
+            font-size: 0.94rem;
+        }
+        .composer textarea:focus {
+            outline: 2px solid var(--active-accent, #ffd166);
+            outline-offset: 1px;
+        }
+        .btn-send {
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: 1px solid var(--active-accent, #ffd166);
+            background: var(--active-accent, #ffd166);
+            color: #0a0e17;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-send:disabled {
+            opacity: 0.5;
+            cursor: wait;
+        }
+
+        /* Modales */
+        body.modal-open { overflow: hidden; }
+        .kb-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            background: rgba(4, 7, 15, 0.8);
+            backdrop-filter: blur(6px);
+        }
+        @media (min-width: 720px) {
+            .kb-modal-backdrop {
+                align-items: center;
+                padding: 20px;
+            }
+        }
+        .kb-modal {
+            width: 100%;
+            max-width: 740px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            border-radius: 18px 18px 0 0;
+            background: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            overflow: hidden;
+        }
+        @media (min-width: 720px) {
+            .kb-modal { border-radius: 16px; }
+        }
+        .kb-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .kb-modal-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: transparent;
+            color: var(--text-light);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        .kb-modal-body {
+            padding: 14px 16px;
+            overflow-y: auto;
+        }
+        .kb-modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding: 12px 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .export-code {
+            width: 100%;
+            min-height: 280px;
+            box-sizing: border-box;
+            padding: 12px;
+            border-radius: 10px;
+            background: #060a14;
+            color: #e2e8f0;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.8rem;
+            line-height: 1.45;
+        }
+
+        /* Grille de sélection multi-signes (Transfert / Tunnel) */
+        .target-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            margin: 10px 0 14px;
+        }
+        @media (min-width: 560px) {
+            .target-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+        .target-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(20, 27, 45, 0.72);
+            cursor: pointer;
+            font-size: 0.84rem;
+        }
+        .target-item:has(input:checked) {
+            border-color: #ffd166;
+            background: rgba(255, 209, 102, 0.12);
+        }
+        .transfer-mode-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+            font-size: 0.84rem;
+        }
+        .transfer-preview {
+            width: 100%;
+            min-height: 82px;
+            box-sizing: border-box;
+            padding: 10px;
+            border-radius: 10px;
+            background: #060a14;
+            color: #e2e8f0;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            font: inherit;
+            font-size: 0.86rem;
+        }
+
+        /* Tableau CMS */
+        .cms-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+        }
+        .cms-table th,
+        .cms-table td {
+            padding: 7px 8px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .cms-table th {
+            color: #94a3b8;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+        }
+        .cms-mono {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+    </style>
+</head>
+<body data-theme="duo">
+
+    <main class="app-container">
+        <nav class="top-nav" aria-label="Navigation secondaire">
+            <a href="index.html" class="back-link">← Hub AstroHub</a>
+            <a href="observatoire-spatiale.html" class="back-link">Observatoire →</a>
+        </nav>
+
+        <header class="app-header">
+            <h1>Chatrooms Zodiac &amp; Hub Central</h1>
+            <p>Salon central (<code>/api/council</code>), salons individuels (<code>role=system:$sign</code>), Transfert Multi-Signes &amp; Mémoire <code>/cms</code></p>
+        </header>
+
+        <section class="chat-shell" id="chat-shell" style="--active-accent: #ffd166;">
+            <!-- Bouton d'accès rapide au Salon Central (Hub) -->
+            <button type="button" id="hub-banner" class="hub-banner active" role="tab" aria-selected="true" data-sign-id="__hub__">
+                <div class="hub-banner-left">
+                    <div class="hub-orb" aria-hidden="true">✦</div>
+                    <div style="min-width:0;">
+                        <p class="hub-banner-title">Salon Central (Hub) — Conseil des 12 Signes</p>
+                        <p class="hub-banner-sub">Orchestration globale via POST /api/council · Consensus, risques critiques &amp; transfert vers chaque signe</p>
+                    </div>
+                </div>
+                <span class="room-badge cms-HUB">HUB · 12 Signes</span>
+            </button>
+
+            <!-- Grille mobile-first des 12 signes (image + emoji + niveau CMS) -->
+            <div id="sign-grid" class="sign-grid" role="tablist" aria-label="Choisir un salon zodiacal individuel"></div>
+
+            <!-- En-tête du salon actif (Hub ou Signe) -->
+            <div class="room-header">
+                <img id="room-avatar" class="room-avatar" src="./images/logo.png" alt="Avatar du salon">
+                <div class="room-meta">
+                    <h2 id="room-title" class="room-title">✦ Salon Central (Hub)</h2>
+                    <p id="room-tagline" class="room-tagline">Conseil des 12 signes appliqué à l'axe É1 et à la synthèse globale.</p>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:2px;">
+                        <span id="room-role-badge" class="room-badge">endpoint=/api/council</span>
+                        <span id="room-cms-badge" class="room-badge cms-HUB">CMS: HUB · agrégateur</span>
+                        <span class="room-badge">qwen/qwen3.8-27b</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline + Boutons CMS & Transfert -->
+            <div class="timeline-bar">
+                <div class="timeline-controls">
+                    <label for="timeline-date" style="opacity:0.8;">Timeline :</label>
+                    <input type="date" id="timeline-date" class="timeline-date">
+                    <span id="timeline-summary" class="room-badge">Hiver (É1)</span>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button type="button" id="open-cms-btn" class="btn-ghost btn-cms">🧠 /cms Mémoire</button>
+                    <button type="button" id="open-transfer-btn" class="btn-ghost">⇄ Transférer (Multi)</button>
+                    <button type="button" id="open-export-btn" class="btn-ghost">⬇ horoscope.js</button>
+                </div>
+            </div>
+
+            <!-- Fil de conversation -->
+            <div id="chat-feed" class="chat-feed" aria-live="polite"></div>
+
+            <!-- Raccourcis /cmd -->
+            <div class="cmd-bar" aria-label="Commandes rapides">
+                <button type="button" class="cmd-chip" data-cmd="/hub">/hub</button>
+                <button type="button" class="cmd-chip" data-cmd="/horoscope">/horoscope</button>
+                <button type="button" class="cmd-chip" data-cmd="/horoscope --all">/horoscope --all</button>
+                <button type="button" class="cmd-chip" data-cmd="/cms">/cms</button>
+                <button type="button" class="cmd-chip" data-cmd="/cms pin">/cms pin</button>
+                <button type="button" class="cmd-chip" data-cmd="/cms consolidate">/cms consolidate</button>
+                <button type="button" class="cmd-chip" data-cmd="/transfer">/transfer</button>
+                <button type="button" class="cmd-chip" data-cmd="/timeline">/timeline</button>
+                <button type="button" class="cmd-chip" data-cmd="/kb ">/kb</button>
+                <button type="button" class="cmd-chip" data-cmd="/export">/export</button>
+            </div>
+
+            <!-- Zone de saisie -->
+            <form id="composer" class="composer">
+                <textarea
+                    id="chat-input"
+                    rows="1"
+                    placeholder="Interroger le Salon Central (/api/council), ou un signe actif..."
+                    aria-label="Message"
+                    required
+                ></textarea>
+                <button type="submit" id="send-btn" class="btn-send">Envoyer</button>
+            </form>
+        </section>
+
+        <footer class="app-footer">
+            <p>AstroHub — L'Ancre &amp; La Voile (GitHub Pages)</p>
+        </footer>
+    </main>
+
+    <!-- Modale de Transfert Multi-Signes (vers Hub et/ou 1..12 signes) -->
+    <div id="transfer-modal-backdrop" class="kb-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="transfer-modal-title">
+        <div class="kb-modal">
+            <div class="kb-modal-header">
+                <h2 id="transfer-modal-title" style="margin:0; font-size:1.05rem;">⇄ Transférer vers le Hub central ou 1 à 12 signes</h2>
+                <button type="button" id="transfer-modal-close" class="kb-modal-close" aria-label="Fermer">×</button>
+            </div>
+            <div class="kb-modal-body">
+                <div class="transfer-mode-row">
+                    <label><input type="radio" name="transfer-mode" value="bridge" checked> <strong>Tunnel / Relais</strong> (<code>POST /api/bridge</code>)</label>
+                    <label><input type="radio" name="transfer-mode" value="broadcast"> <strong>Diffusion parallèle</strong> (envoi direct à chaque cible cochée)</label>
+                </div>
+                <label style="display:block; font-size:0.8rem; opacity:0.8; margin-bottom:4px;">Message à transférer :</label>
+                <textarea id="transfer-message" class="transfer-preview" placeholder="Contenu du message à transférer..."></textarea>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
+                    <span style="font-size:0.82rem; opacity:0.85;">Destinations :</span>
+                    <div style="display:flex; gap:6px;">
+                        <button type="button" id="transfer-select-all" class="btn-ghost">Tout cocher</button>
+                        <button type="button" id="transfer-select-none" class="btn-ghost">Tout décocher</button>
+                    </div>
+                </div>
+                <div id="transfer-target-grid" class="target-grid"></div>
+            </div>
+            <div class="kb-modal-footer">
+                <button type="button" id="transfer-cancel-btn" class="btn-ghost">Annuler</button>
+                <button type="button" id="transfer-submit-btn" class="btn-send">⇄ Lancer le transfert</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale /cms (Fréquence de Mémoire des 12 signes) -->
+    <div id="cms-modal-backdrop" class="kb-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="cms-modal-title">
+        <div class="kb-modal">
+            <div class="kb-modal-header">
+                <h2 id="cms-modal-title" style="margin:0; font-size:1.05rem;">🧠 /cms — Fréquences de Mémoire Zodiacale</h2>
+                <button type="button" id="cms-modal-close" class="kb-modal-close" aria-label="Fermer">×</button>
+            </div>
+            <div class="kb-modal-body">
+                <p style="margin:0 0 10px; font-size:0.82rem; opacity:0.82;">
+                    Chaque signe évolue selon la hiérarchie <strong>CMS</strong> :
+                    <code>L1_SESSION</code> (haute fréquence) →
+                    <code>L2_PROJECT</code> (consolidé) →
+                    <code>L3_PROFILE</code> (mémoire lente / invariant).
+                </p>
+                <div style="overflow-x:auto;">
+                    <table class="cms-table">
+                        <thead>
+                            <tr>
+                                <th>Signe</th>
+                                <th>Niveau CMS</th>
+                                <th>Hits</th>
+                                <th>Rétention</th>
+                                <th>Statut</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cms-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="kb-modal-footer">
+                <button type="button" id="cms-consolidate-btn" class="btn-ghost btn-cms">↑ Consolider (L1→L2→L3)</button>
+                <button type="button" id="cms-purge-btn" class="btn-ghost">🗑 Purger L1 non épinglés</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale d'export horoscope.js -->
+    <div id="export-modal-backdrop" class="kb-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
+        <div class="kb-modal">
+            <div class="kb-modal-header">
+                <h2 id="export-modal-title" style="margin:0; font-size:1.05rem;">Export <code>docs/js/horoscope.js</code></h2>
+                <button type="button" id="export-modal-close" class="kb-modal-close" aria-label="Fermer">×</button>
+            </div>
+            <div class="kb-modal-body">
+                <p style="margin:0 0 10px; font-size:0.86rem; opacity:0.8;">
+                    Module ES prêt pour le cercle zodiacal de <code>observatoire-spatiale.html</code> (date active : <strong id="export-date-label"></strong>).
+                </p>
+                <textarea id="export-code" class="export-code" spellcheck="false"></textarea>
+            </div>
+            <div class="kb-modal-footer">
+                <button type="button" id="copy-export-btn" class="btn-ghost">📋 Copier</button>
+                <button type="button" id="download-export-btn" class="btn-send">⬇ Télécharger horoscope.js</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        const HUB_ID = "__hub__";
+
+        const ELEMENT_COLORS = {
+            feu: "#ff4d6d",
+            terre: "#52b788",
+            air: "#4ea8de",
+            eau: "#7b2cbf"
+        };
+
+        const SIGN_IMAGES = {
+            belier: "Aries.jpeg",
+            taureau: "Taurus.jpeg",
+            gemeaux: "Gemini.jpeg",
+            cancer: "Cancer.jpeg",
+            lion: "Leo.jpeg",
+            vierge: "Virgo.jpeg",
+            balance: "Libra.jpeg",
+            scorpion: "Scorpius.jpeg",
+            sagittaire: "Sagittarius.jpeg",
+            capricorne: "Capricornus.jpeg",
+            verseau: "Aquarius.jpeg",
+            poissons: "Pisces.jpeg"
+        };
+
+        const FALLBACK_SIGNS = [
+            { id: "belier", name: "Bélier", emoji: "♈", element: "feu", dates: "21 mars – 19 avr.", tagline: "Impulsion franche et initiative." },
+            { id: "taureau", name: "Taureau", emoji: "♉", element: "terre", dates: "20 avr. – 20 mai", tagline: "Constance et ancrage concret." },
+            { id: "gemeaux", name: "Gémeaux", emoji: "♊", element: "air", dates: "21 mai – 20 juin", tagline: "Clarté d'esprit et synthèse." },
+            { id: "cancer", name: "Cancer", emoji: "♋", element: "eau", dates: "21 juin – 22 juil.", tagline: "Mémoire sensible et protection." },
+            { id: "lion", name: "Lion", emoji: "♌", element: "feu", dates: "23 juil. – 22 août", tagline: "Présence sobre et rayonnement." },
+            { id: "vierge", name: "Vierge", emoji: "♍", element: "terre", dates: "23 août – 22 sept.", tagline: "Précision analytique et méthode." },
+            { id: "balance", name: "Balance", emoji: "♎", element: "air", dates: "23 sept. – 22 oct.", tagline: "Équilibre et arbitrage juste." },
+            { id: "scorpion", name: "Scorpion", emoji: "♏", element: "eau", dates: "23 oct. – 21 nov.", tagline: "Lucidité stratégique et tri." },
+            { id: "sagittaire", name: "Sagittaire", emoji: "♐", element: "feu", dates: "22 nov. – 21 déc.", tagline: "Horizon vaste et cap clair." },
+            { id: "capricorne", name: "Capricorne", emoji: "♑", element: "terre", dates: "22 déc. – 19 janv.", tagline: "Endurance et structure durable." },
+            { id: "verseau", name: "Verseau", emoji: "♒", element: "air", dates: "20 janv. – 18 fév.", tagline: "Vision systémique et recul." },
+            { id: "poissons", name: "Poissons", emoji: "♓", element: "eau", dates: "19 fév. – 20 mars", tagline: "Intuition et nuance." }
+        ];
+
+        const CMS_LEVEL_LABEL = {
+            L1: "L1_SESSION",
+            L2: "L2_PROJECT",
+            L3: "L3_PROFILE"
+        };
+
+        const API_CHAT = "/api/chat";
+        const API_COUNCIL = "/api/council";
+        const API_BRIDGE = "/api/bridge";
+        const CMS_STORAGE_KEY = "astrohub_cms_state_v1";
+
+        let signs = [];
+        let activeRoomId = HUB_ID;
+        let lastHoroscopeJson = null;
+        const histories = new Map();
+        let cmsState = {};
+
+        function esc(str = "") {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function normalize(str = "") {
+            return String(str)
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+        }
+
+        function getTodayIso() {
+            return new Date().toISOString().slice(0, 10);
+        }
+
+        function getTimelineDate() {
+            return document.getElementById("timeline-date").value || getTodayIso();
+        }
+
+        function getSignImage(id) {
+            const file = SIGN_IMAGES[normalize(id)];
+            return file ? `./images/zodiac/${file}` : "./images/logo.png";
+        }
+
+        function formatFrenchDate(iso) {
+            const d = new Date(`${iso}T12:00:00`);
+            if (Number.isNaN(d.getTime())) return iso;
+            return d.toLocaleDateString("fr-FR", {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            }).replace(/^\w/, c => c.toUpperCase());
+        }
+
+        /* ================= /CMS : MÉMOIRE HIÉRARCHIQUE ================= */
+        function defaultCmsEntry(signId) {
+            const s = signs.find(x => x.id === signId);
+            const el = normalize(s?.element || "");
+            const level = signId === "vierge" || signId === "capricorne" || signId === "taureau"
+                ? "L2"
+                : "L1";
+            return {
+                level,
+                hits: 0,
+                retention: el === "terre" ? 0.85 : el === "eau" ? 0.72 : 0.60,
+                pinned: false,
+                lastTs: null
+            };
+        }
+
+        function loadCmsState() {
+            try {
+                const raw = localStorage.getItem(CMS_STORAGE_KEY);
+                cmsState = raw ? JSON.parse(raw) : {};
+            } catch {
+                cmsState = {};
+            }
+            for (const s of signs) {
+                if (!cmsState[s.id]) cmsState[s.id] = defaultCmsEntry(s.id);
+            }
+            saveCmsState();
+        }
+
+        function saveCmsState() {
+            try {
+                localStorage.setItem(CMS_STORAGE_KEY, JSON.stringify(cmsState));
+            } catch {}
+        }
+
+        function touchCms(signId, boost = 0.06) {
+            if (!signId || signId === HUB_ID) return;
+            const entry = cmsState[signId] || defaultCmsEntry(signId);
+            entry.hits += 1;
+            entry.retention = Math.min(1, Number((entry.retention + boost).toFixed(2)));
+            entry.lastTs = new Date().toISOString();
+            if (entry.level === "L1" && entry.hits >= 4) entry.level = "L2";
+            if (entry.level === "L2" && entry.hits >= 10) entry.level = "L3";
+            cmsState[signId] = entry;
+            saveCmsState();
+            updateCmsBadges();
+        }
+
+        function togglePinCms(signId) {
+            const entry = cmsState[signId] || defaultCmsEntry(signId);
+            entry.pinned = !entry.pinned;
+            if (entry.pinned) entry.retention = Math.max(entry.retention, 0.95);
+            cmsState[signId] = entry;
+            saveCmsState();
+            updateCmsBadges();
+            renderCmsTable();
+        }
+
+        function consolidateCms() {
+            let promoted = 0;
+            for (const s of signs) {
+                const e = cmsState[s.id];
+                if (!e) continue;
+                if (e.level === "L1" && (e.hits >= 2 || e.pinned || e.retention >= 0.78)) {
+                    e.level = "L2";
+                    promoted++;
+                } else if (e.level === "L2" && (e.hits >= 6 || e.pinned || e.retention >= 0.92)) {
+                    e.level = "L3";
+                    promoted++;
+                }
+            }
+            saveCmsState();
+            updateCmsBadges();
+            renderCmsTable();
+            appendMessage("system", `/cms consolidate : ${promoted} signe(s) promu(s) vers un niveau supérieur.`);
+        }
+
+        function purgeCmsL1() {
+            let purged = 0;
+            for (const s of signs) {
+                const e = cmsState[s.id];
+                if (e && e.level === "L1" && !e.pinned) {
+                    histories.delete(s.id);
+                    e.hits = 0;
+                    e.retention = 0.50;
+                    purged++;
+                }
+            }
+            saveCmsState();
+            updateCmsBadges();
+            renderCmsTable();
+            renderHistory();
+            appendMessage("system", `/cms purge : ${purged} salon(s) L1 non épinglé(s) réinitialisé(s).`);
+        }
+
+        function updateCmsBadges() {
+            document.querySelectorAll(".sign-card").forEach(card => {
+                const id = card.dataset.signId;
+                const badge = card.querySelector(".sign-card-cms");
+                const e = cmsState[id];
+                if (!badge || !e) return;
+                badge.className = `sign-card-cms lvl-${e.level}`;
+                badge.textContent = `${e.pinned ? "📌" : ""}${e.level}`;
+            });
+
+            const roomBadge = document.getElementById("room-cms-badge");
+            if (activeRoomId === HUB_ID) {
+                const totalHits = Object.values(cmsState).reduce((acc, x) => acc + (x?.hits || 0), 0);
+                roomBadge.className = "room-badge cms-HUB";
+                roomBadge.textContent = `CMS: HUB · ${totalHits} hits cumulés`;
+            } else if (cmsState[activeRoomId]) {
+                const e = cmsState[activeRoomId];
+                roomBadge.className = `room-badge cms-${e.level}`;
+                roomBadge.textContent = `CMS: ${CMS_LEVEL_LABEL[e.level]} · hits:${e.hits} · ret:${Math.round(e.retention * 100)}%${e.pinned ? " · 📌" : ""}`;
+            }
+        }
+
+        function renderCmsTable() {
+            const tbody = document.getElementById("cms-table-body");
+            tbody.innerHTML = signs.map(s => {
+                const e = cmsState[s.id] || defaultCmsEntry(s.id);
+                return `
+                    <tr>
+                        <td>${esc(s.emoji || s.glyph || "✦")} ${esc(s.name)}</td>
+                        <td><span class="room-badge cms-${e.level}">${CMS_LEVEL_LABEL[e.level]}</span></td>
+                        <td class="cms-mono">${e.hits}</td>
+                        <td class="cms-mono">${Math.round(e.retention * 100)}%</td>
+                        <td>${e.pinned ? "📌 Épinglé" : "Adaptatif"}</td>
+                        <td>
+                            <button type="button" class="btn-transfer-inline" data-pin-sign="${esc(s.id)}">
+                                ${e.pinned ? "unpin" : "pin"}
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        /* ================= UI CHAT & SÉLECTION HUB / SIGNE ================= */
+        function updateTimelineSummary() {
+            const iso = getTimelineDate();
+            const d = new Date(`${iso}T12:00:00`);
+            const m = d.getMonth() + 1;
+            const day = d.getDate();
+            const season =
+                (m === 12 && day >= 21) || m === 1 || m === 2 || (m === 3 && day < 20)
+                    ? "Hiver (É1)"
+                    : (m >= 3 && m < 6) || (m === 6 && day < 21)
+                        ? "Printemps (É1)"
+                        : (m >= 6 && m < 9) || (m === 9 && day < 22)
+                            ? "Été (É1)"
+                            : "Automne (É1)";
+            document.getElementById("timeline-summary").textContent = season;
+        }
+
+        function appendMessage(role, content, meta = "") {
+            const feed = document.getElementById("chat-feed");
+            const el = document.createElement("div");
+            el.className = `msg ${role}`;
+            if (role === "system") {
+                el.textContent = content;
+            } else {
+                const safeContent = esc(content);
+                el.innerHTML = `
+                    <div class="msg-head">
+                        <span class="msg-meta">${esc(meta)}</span>
+                        <span class="msg-actions">
+                            <button type="button" class="btn-transfer-inline" title="Transférer ce message vers le Hub ou 1 à 12 signes">⇄ Transférer</button>
+                        </span>
+                    </div>
+                    <div class="msg-body">${safeContent}</div>
+                `;
+                el.querySelector(".btn-transfer-inline").addEventListener("click", () => {
+                    openTransferModal(content);
+                });
+            }
+            feed.appendChild(el);
+            feed.scrollTop = feed.scrollHeight;
+        }
+
+        function renderHistory() {
+            const feed = document.getElementById("chat-feed");
+            feed.innerHTML = "";
+            const list = histories.get(activeRoomId) || [];
+            if (!list.length) {
+                if (activeRoomId === HUB_ID) {
+                    appendMessage(
+                        "system",
+                        `Salon Central (Hub) initialisé — endpoint=/api/council | Conseil des 12 Signes | timeline ${getTimelineDate()}`
+                    );
+                } else {
+                    const s = signs.find(x => x.id === activeRoomId);
+                    const e = cmsState[activeRoomId];
+                    appendMessage(
+                        "system",
+                        `Salon ${s?.name || activeRoomId} initialisé — role=system:${activeRoomId} | CMS ${e ? CMS_LEVEL_LABEL[e.level] : "L1_SESSION"} | timeline ${getTimelineDate()}`
+                    );
+                }
+                return;
+            }
+            list.forEach(m => {
+                appendMessage(
+                    m.role,
+                    m.content,
+                    m.meta || (m.role === "assistant" ? "✦ Salon Central" : "Vous")
+                );
+            });
+        }
+
+        function selectRoom(roomId) {
+            const hubBanner = document.getElementById("hub-banner");
+            const input = document.getElementById("chat-input");
+
+            if (roomId === HUB_ID || normalize(roomId) === "hub" || normalize(roomId) === "central") {
+                activeRoomId = HUB_ID;
+                document.getElementById("chat-shell").style.setProperty("--active-accent", "#ffd166");
+                document.getElementById("room-avatar").src = "./images/logo.png";
+                document.getElementById("room-avatar").alt = "Salon Central AstroHub";
+                document.getElementById("room-title").textContent = "✦ Salon Central (Hub)";
+                document.getElementById("room-tagline").textContent = "Conseil des 12 signes appliqué à l'axe É1 et à la synthèse globale.";
+                document.getElementById("room-role-badge").textContent = "endpoint=/api/council";
+                input.placeholder = "Interroger le Salon Central (Conseil des 12 signes) ou taper /cms, /transfer...";
+
+                hubBanner.classList.add("active");
+                hubBanner.setAttribute("aria-selected", "true");
+                document.querySelectorAll(".sign-card").forEach(btn => {
+                    btn.classList.remove("active");
+                    btn.setAttribute("aria-selected", "false");
+                });
+            } else {
+                const target = signs.find(s => normalize(s.id) === normalize(roomId)) || signs[0];
+                if (!target) return;
+                activeRoomId = target.id;
+                const accent = ELEMENT_COLORS[normalize(target.element || "")] || "#ffd166";
+
+                document.getElementById("chat-shell").style.setProperty("--active-accent", accent);
+                document.getElementById("room-avatar").src = getSignImage(target.id);
+                document.getElementById("room-avatar").alt = `Constellation ${target.name}`;
+                document.getElementById("room-title").innerHTML = `${esc(target.emoji || target.glyph || "✦")} ${esc(target.name)}`;
+                document.getElementById("room-tagline").textContent = target.tagline || target.dates || "";
+                document.getElementById("room-role-badge").textContent = `role=system:${target.id}`;
+                input.placeholder = `Écrire à ${target.name} ou taper /hub, /cms, /transfer...`;
+
+                hubBanner.classList.remove("active");
+                hubBanner.setAttribute("aria-selected", "false");
+                document.querySelectorAll(".sign-card").forEach(btn => {
+                    const isActive = btn.dataset.signId === target.id;
+                    btn.classList.toggle("active", isActive);
+                    btn.setAttribute("aria-selected", isActive ? "true" : "false");
+                });
+            }
+
+            updateCmsBadges();
+            renderHistory();
+        }
+
+        /* ================= MODALE TRANSFERT MULTI-SIGNES ================= */
+        const transferBackdrop = document.getElementById("transfer-modal-backdrop");
+        function openTransferModal(prefill = "") {
+            const lastMsg = [...(histories.get(activeRoomId) || [])].reverse()[0]?.content || "";
+            document.getElementById("transfer-message").value = prefill || lastMsg;
+            const grid = document.getElementById("transfer-target-grid");
+
+            const hubOption = `
+                <label class="target-item" style="border-color:rgba(255,209,102,0.45);">
+                    <input type="checkbox" name="target-sign" value="${HUB_ID}" ${activeRoomId === HUB_ID ? "disabled" : ""}>
+                    <span>✦ Salon Central (Hub)</span>
+                </label>
+            `;
+
+            const signOptions = signs.map(s => {
+                const disabled = s.id === activeRoomId ? "disabled" : "";
+                const e = cmsState[s.id];
+                return `
+                    <label class="target-item">
+                        <input type="checkbox" name="target-sign" value="${esc(s.id)}" ${disabled}>
+                        <span>${esc(s.emoji || s.glyph || "✦")} ${esc(s.name)} <small style="opacity:0.65;">(${e ? e.level : "L1"})</small></span>
+                    </label>
+                `;
+            }).join("");
+
+            grid.innerHTML = hubOption + signOptions;
+            transferBackdrop.hidden = false;
+            document.body.classList.add("modal-open");
+        }
+        function closeTransferModal() {
+            transferBackdrop.hidden = true;
+            document.body.classList.remove("modal-open");
+        }
+
+        async function executeTransfer() {
+            const msg = document.getElementById("transfer-message").value.trim();
+            const mode = document.querySelector('input[name="transfer-mode"]:checked')?.value || "bridge";
+            const targets = [...document.querySelectorAll('input[name="target-sign"]:checked')].map(el => el.value);
+            if (!msg || !targets.length) {
+                appendMessage("system", "Sélectionnez au moins 1 destination et un message.");
+                return;
+            }
+
+            closeTransferModal();
+            const submitBtn = document.getElementById("transfer-submit-btn");
+            submitBtn.disabled = true;
+
+            try {
+                const sendToHub = targets.includes(HUB_ID);
+                const signTargets = targets.filter(t => t !== HUB_ID);
+
+                if (sendToHub) {
+                    appendMessage("system", `⇄ Transfert vers le Salon Central (Hub)...`);
+                    const res = await fetch(API_COUNCIL, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            message: msg,
+                            date: getTimelineDate(),
+                            bridgeFrom: activeRoomId === HUB_ID ? null : activeRoomId
+                        })
+                    });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const data = await res.json();
+                    const hList = histories.get(HUB_ID) || [];
+                    hList.push({ role: "user", content: msg, meta: `Transféré depuis ${activeRoomId}` });
+                    hList.push({ role: "assistant", content: data.reply || "", meta: "✦ Salon Central (Hub)" });
+                    histories.set(HUB_ID, hList);
+                    appendMessage("assistant", data.reply || "", "⇄ Réponse du Salon Central (Hub)");
+                }
+
+                if (signTargets.length > 0) {
+                    if (mode === "bridge" && signTargets.length >= 1) {
+                        const startNode = activeRoomId === HUB_ID ? signTargets[0] : activeRoomId;
+                        const route = activeRoomId === HUB_ID
+                            ? (signTargets.length >= 2 ? signTargets : [signTargets[0], signTargets[0]])
+                            : [startNode, ...signTargets];
+
+                        appendMessage("system", `⇄ Tunnel /api/bridge lancé : ${route.join(" → ")}`);
+                        const res = await fetch(API_BRIDGE, {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({
+                                route,
+                                message: msg,
+                                date: getTimelineDate()
+                            })
+                        });
+                        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                        const data = await res.json();
+                        (data.hops || []).forEach(hop => {
+                            touchCms(hop.to, 0.08);
+                            const hList = histories.get(hop.to) || [];
+                            hList.push({ role: "user", content: msg, meta: `Tunnel depuis ${hop.from}` });
+                            hList.push({ role: "assistant", content: hop.output, meta: `Relais ${hop.from} → ${hop.to}` });
+                            histories.set(hop.to, hList);
+                        });
+                        appendMessage("assistant", data.finalReply || "(Relais vide)", `⇄ Tunnel terminé (${route.join(" → ")})`);
+                    } else {
+                        appendMessage("system", `⇄ Diffusion parallèle vers : ${signTargets.join(", ")}`);
+                        for (const tId of signTargets) {
+                            touchCms(tId, 0.06);
+                            const hList = histories.get(tId) || [];
+                            hList.push({ role: "user", content: msg, meta: `Transféré depuis ${activeRoomId}` });
+                            histories.set(tId, hList);
+                            const res = await fetch(API_CHAT, {
+                                method: "POST",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({
+                                    sign: tId,
+                                    bridgeFrom: activeRoomId === HUB_ID ? null : activeRoomId,
+                                    date: getTimelineDate(),
+                                    messages: hList.slice(-12)
+                                })
+                            });
+                            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                            const data = await res.json();
+                            hList.push({ role: "assistant", content: data.reply || "" });
+                            histories.set(tId, hList);
+                            appendMessage("assistant", data.reply || "", `⇄ Réponse de ${tId}`);
+                        }
+                    }
+                }
+                // À placer à la fin du bloc try { ... } de executeTransfer() dans docs/chatrooms.html
+                if (targets.length === 1) {
+                    // 1 seule cible : on bascule automatiquement vers le salon cliqué (Hub ou Signe)
+                    selectRoom(targets[0]);
+                } else {
+                    // Plusieurs cibles : on reste dans le chatroom actuel pour suivre la synthèse
+                    appendMessage(
+                        "system",
+                        `⇄ Transfert groupé terminé (${targets.length} cibles). Vous restez dans ${activeRoomId === HUB_ID ? "le Salon Central" : activeRoomId}.`
+                    );
+                }
+            } catch (err) {
+                appendMessage("system", `Transfert indisponible (${err.message}). Vérifie que srv.js tourne.`);
+            } finally {
+                submitBtn.disabled = false;
+            }
+        }
+
+        /* ================= MODALE CMS ================= */
+        const cmsBackdrop = document.getElementById("cms-modal-backdrop");
+        function openCmsModal() {
+            renderCmsTable();
+            cmsBackdrop.hidden = false;
+            document.body.classList.add("modal-open");
+        }
+        function closeCmsModal() {
+            cmsBackdrop.hidden = true;
+            document.body.classList.remove("modal-open");
+        }
+
+        /* ================= MODALE EXPORT ================= */
+        const exportBackdrop = document.getElementById("export-modal-backdrop");
+        function buildHoroscopeModuleCode() {
+            const date = getTimelineDate();
+            const payload = lastHoroscopeJson && lastHoroscopeJson.date === date
+                ? lastHoroscopeJson
+                : {
+                    date,
+                    formattedDate: formatFrenchDate(date),
+                    signs: Object.fromEntries(signs.map(s => [
+                        s.id,
+                        {
+                            imageUrl: `images/zodiac/${SIGN_IMAGES[normalize(s.id)] || "Aries.jpeg"}`,
+                            transit: s.tagline || `Transit du ${date} pour ${s.name}.`,
+                            love: "Constance, écoute et clarté dans les échanges.",
+                            projects: "Consolidation méthodique des priorités en cours.",
+                            activities: "Marche active, mobilité et récupération régulière.",
+                            intimacy: "Calme, simplicité et ressourcement."
+                        }
+                    ]))
+                };
+            return `// docs/js/horoscope.js — Généré depuis chatrooms.html (AstroHub)\nexport const HOROSCOPE_DATE = ${JSON.stringify(date)};\nexport const HOROSCOPE_DATA = ${JSON.stringify(payload, null, 2)};\n`;
+        }
+        function openExportModal() {
+            document.getElementById("export-date-label").textContent = getTimelineDate();
+            document.getElementById("export-code").value = buildHoroscopeModuleCode();
+            exportBackdrop.hidden = false;
+            document.body.classList.add("modal-open");
+        }
+        function closeExportModal() {
+            exportBackdrop.hidden = true;
+            document.body.classList.remove("modal-open");
+        }
+
+        /* ================= ENVOI / COMMANDES ================= */
+        async function sendMessage(text) {
+            const trimmed = text.trim();
+            if (!trimmed) return;
+
+            if (trimmed === "/hub") return selectRoom(HUB_ID);
+            if (trimmed === "/export") return openExportModal();
+            if (trimmed === "/transfer") return openTransferModal();
+            if (trimmed === "/cms") return openCmsModal();
+            if (trimmed === "/cms pin" && activeRoomId !== HUB_ID) {
+                togglePinCms(activeRoomId);
+                return appendMessage("system", `${activeRoomId} : état d'épinglage CMS mis à jour.`);
+            }
+            if (trimmed === "/cms consolidate") return consolidateCms();
+            if (trimmed.startsWith("/sign ")) return selectRoom(trimmed.slice(6).trim());
+
+            const history = histories.get(activeRoomId) || [];
+            history.push({ role: "user", content: trimmed });
+            histories.set(activeRoomId, history);
+            appendMessage("user", trimmed, "Vous");
+
+            const sendBtn = document.getElementById("send-btn");
+            sendBtn.disabled = true;
+
+            try {
+                if (activeRoomId === HUB_ID) {
+                    const res = await fetch(API_COUNCIL, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            message: trimmed,
+                            date: getTimelineDate()
+                        })
+                    });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const data = await res.json();
+                    const reply = data.reply || "(Réponse vide)";
+                    history.push({ role: "assistant", content: reply, meta: "✦ Salon Central (Hub)" });
+                    appendMessage("assistant", reply, "✦ Salon Central (Hub)");
+                } else {
+                    touchCms(activeRoomId, 0.05);
+                    const s = signs.find(x => x.id === activeRoomId);
+                    const res = await fetch(API_CHAT, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            sign: activeRoomId,
+                            date: getTimelineDate(),
+                            messages: history.slice(-12)
+                        })
+                    });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const data = await res.json();
+                    const reply = data.reply || "(Réponse vide)";
+                    const label = `${s?.emoji || s?.glyph || "✦"} ${s?.name || activeRoomId}`;
+                    history.push({ role: "assistant", content: reply, meta: label });
+                    appendMessage("assistant", reply, label);
+
+                    const jsonMatch = reply.match(/\{[\s\S]*"signs"\s*:\s*\{[\s\S]*\}\s*\}/);
+                    if (jsonMatch) {
+                        try { lastHoroscopeJson = JSON.parse(jsonMatch[0]); } catch {}
+                    }
+                }
+            } catch (err) {
+                appendMessage(
+                    "system",
+                    `Serveur indisponible (${err.message}). Vérifie que srv.js tourne avec GROQ_API_KEY.`
+                );
+            } finally {
+                sendBtn.disabled = false;
+            }
+        }
+
+        async function init() {
+            const dateInput = document.getElementById("timeline-date");
+            dateInput.value = getTodayIso();
+            updateTimelineSummary();
+            dateInput.addEventListener("change", () => {
+                updateTimelineSummary();
+                appendMessage("system", `Timeline déplacée au ${getTimelineDate()}`);
+            });
+
+            try {
+                const res = await fetch("./data/kb/signe.json");
+                if (res.ok) {
+                    const data = await res.json();
+                    signs = Array.isArray(data) ? data : (data.signs || []);
+                }
+            } catch {
+                signs = FALLBACK_SIGNS;
+            }
+            if (!signs.length) signs = FALLBACK_SIGNS;
+
+            loadCmsState();
+
+            document.getElementById("hub-banner").addEventListener("click", () => selectRoom(HUB_ID));
+
+            const grid = document.getElementById("sign-grid");
+            grid.innerHTML = signs.map(s => {
+                const accent = ELEMENT_COLORS[normalize(s.element || "")] || "#ffd166";
+                const imgUrl = getSignImage(s.id);
+                const badge = s.emoji || s.glyph || "✦";
+                const e = cmsState[s.id];
+                return `
+                    <button type="button" class="sign-card" role="tab" data-sign-id="${esc(s.id)}" style="--card-accent:${accent};">
+                        <div class="sign-card-media">
+                            <img src="${esc(imgUrl)}" alt="${esc(s.name)}" loading="lazy" onerror="this.hidden = true;">
+                            <span class="sign-card-emoji" aria-hidden="true">${esc(badge)}</span>
+                            <span class="sign-card-cms lvl-${e.level}">${e.pinned ? "📌" : ""}${e.level}</span>
+                        </div>
+                        <span class="sign-card-name">${esc(s.name)}</span>
+                    </button>
+                `;
+            }).join("");
+
+            grid.addEventListener("click", e => {
+                const btn = e.target.closest("[data-sign-id]");
+                if (btn) selectRoom(btn.dataset.signId);
+            });
+
+            // Boutons modales
+            document.getElementById("open-transfer-btn").addEventListener("click", () => openTransferModal());
+            document.getElementById("transfer-modal-close").addEventListener("click", closeTransferModal);
+            document.getElementById("transfer-cancel-btn").addEventListener("click", closeTransferModal);
+            transferBackdrop.addEventListener("click", e => { if (e.target === transferBackdrop) closeTransferModal(); });
+            document.getElementById("transfer-select-all").addEventListener("click", () => {
+                document.querySelectorAll('input[name="target-sign"]:not(:disabled)').forEach(c => { c.checked = true; });
+            });
+            document.getElementById("transfer-select-none").addEventListener("click", () => {
+                document.querySelectorAll('input[name="target-sign"]').forEach(c => { c.checked = false; });
+            });
+            document.getElementById("transfer-submit-btn").addEventListener("click", executeTransfer);
+
+            document.getElementById("open-cms-btn").addEventListener("click", openCmsModal);
+            document.getElementById("cms-modal-close").addEventListener("click", closeCmsModal);
+            cmsBackdrop.addEventListener("click", e => { if (e.target === cmsBackdrop) closeCmsModal(); });
+            document.getElementById("cms-consolidate-btn").addEventListener("click", consolidateCms);
+            document.getElementById("cms-purge-btn").addEventListener("click", purgeCmsL1);
+            document.getElementById("cms-table-body").addEventListener("click", e => {
+                const btn = e.target.closest("[data-pin-sign]");
+                if (btn) togglePinCms(btn.dataset.pinSign);
+            });
+
+            document.getElementById("open-export-btn").addEventListener("click", openExportModal);
+            document.getElementById("export-modal-close").addEventListener("click", closeExportModal);
+            exportBackdrop.addEventListener("click", e => { if (e.target === exportBackdrop) closeExportModal(); });
+            document.getElementById("copy-export-btn").addEventListener("click", async () => {
+                const code = document.getElementById("export-code").value;
+                await navigator.clipboard.writeText(code);
+                document.getElementById("copy-export-btn").textContent = "✓ Copié";
+                setTimeout(() => { document.getElementById("copy-export-btn").textContent = "📋 Copier"; }, 1600);
+            });
+            document.getElementById("download-export-btn").addEventListener("click", () => {
+                const code = document.getElementById("export-code").value;
+                const blob = new Blob([code], { type: "text/javascript;charset=utf-8" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "horoscope.js";
+                a.click();
+                URL.revokeObjectURL(url);
+            });
+
+            document.addEventListener("keydown", e => {
+                if (e.key === "Escape") {
+                    if (!transferBackdrop.hidden) closeTransferModal();
+                    if (!cmsBackdrop.hidden) closeCmsModal();
+                    if (!exportBackdrop.hidden) closeExportModal();
+                }
+            });
+
+            document.querySelectorAll(".cmd-chip").forEach(chip => {
+                chip.addEventListener("click", () => {
+                    const cmd = chip.dataset.cmd;
+                    if (cmd === "/hub") return selectRoom(HUB_ID);
+                    if (cmd === "/export") return openExportModal();
+                    if (cmd === "/transfer") return openTransferModal();
+                    if (cmd === "/cms") return openCmsModal();
+                    if (cmd === "/cms pin" || cmd === "/cms consolidate") return sendMessage(cmd);
+                    const input = document.getElementById("chat-input");
+                    input.value = cmd;
+                    input.focus();
+                });
+            });
+
+            const input = document.getElementById("chat-input");
+            document.getElementById("composer").addEventListener("submit", e => {
+                e.preventDefault();
+                const val = input.value;
+                input.value = "";
+                sendMessage(val);
+            });
+            input.addEventListener("keydown", e => {
+                if (e.key === "Enter" && !e.shiftKey) {
+                    e.preventDefault();
+                    const val = input.value;
+                    input.value = "";
+                    sendMessage(val);
+                }
+            });
+
+            const params = new URLSearchParams(window.location.search);
+            selectRoom(params.get("sign") || HUB_ID);
+        }
+
+        init();
+    </script>
+</body>
+</html>

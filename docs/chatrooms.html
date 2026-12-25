@@ -1,808 +1,184 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chatrooms Zodiac — AstroHub</title>
-    <link rel="icon" type="image/png" href="images/logo.png">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="css/themes.css">
-    <style>
-        [hidden] { display: none !important; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chatrooms Zodiac &amp; Hub Central — AstroHub</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/chatrooms.css">
+  <link rel="stylesheet" href="css/council-card.css">
 
-        .chat-shell {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        /* Grille mobile-first des 12 signes (image + emoji) */
-        .sign-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 8px;
-        }
-        @media (min-width: 600px) {
-            .sign-grid {
-                grid-template-columns: repeat(4, minmax(0, 1fr));
-                gap: 10px;
-            }
-        }
-        @media (min-width: 960px) {
-            .sign-grid {
-                grid-template-columns: repeat(6, minmax(0, 1fr));
-            }
-        }
-
-        .sign-card {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            padding: 0;
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            background: var(--glass-bg, rgba(20, 27, 45, 0.78));
-            color: var(--text-light);
-            font: inherit;
-            text-align: center;
-            cursor: pointer;
-            transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
-        }
-        .sign-card:hover,
-        .sign-card:focus-visible {
-            transform: translateY(-2px);
-            border-color: var(--card-accent, #ffd166);
-            outline: none;
-        }
-        .sign-card.active {
-            border-color: var(--card-accent, #ffd166);
-            box-shadow: 0 0 0 1px var(--card-accent, #ffd166), 0 4px 16px rgba(0, 0, 0, 0.35);
-        }
-        .sign-card-media {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 10;
-            background: rgba(10, 14, 23, 0.85);
-            overflow: hidden;
-        }
-        .sign-card-media img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        .sign-card-emoji {
-            position: absolute;
-            top: 5px;
-            left: 5px;
-            padding: 2px 6px;
-            border-radius: 999px;
-            font-size: 0.82rem;
-            line-height: 1.2;
-            background: rgba(10, 14, 23, 0.82);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            backdrop-filter: blur(4px);
-        }
-        .sign-card-name {
-            padding: 6px 4px;
-            font-size: 0.78rem;
-            font-weight: 600;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .sign-card.active .sign-card-name {
-            color: var(--card-accent, #ffd166);
-        }
-
-        /* Carte d'identité du salon actif + Timeline */
-        .room-header {
-            display: grid;
-            grid-template-columns: 64px minmax(0, 1fr);
-            gap: 12px;
-            align-items: center;
-            padding: 12px 14px;
-            border-radius: var(--border-radius, 12px);
-            background: var(--glass-bg, rgba(20, 27, 45, 0.78));
-            border: 1px solid var(--glass-border, rgba(244, 246, 249, 0.14));
-            border-left: 4px solid var(--active-accent, #ffd166);
-        }
-        .room-avatar {
-            width: 64px;
-            height: 64px;
-            border-radius: 12px;
-            object-fit: cover;
-            background: rgba(10, 14, 23, 0.85);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-        }
-        .room-meta {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            min-width: 0;
-        }
-        .room-title {
-            margin: 0;
-            font-size: 1.05rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-        .room-badge {
-            font-size: 0.72rem;
-            padding: 2px 8px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.08);
-            color: var(--text-light);
-            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        }
-        .room-tagline {
-            margin: 0;
-            font-size: 0.84rem;
-            opacity: 0.82;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .timeline-bar {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 10px 14px;
-            border-radius: 10px;
-            background: rgba(10, 14, 23, 0.65);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            font-size: 0.84rem;
-        }
-        .timeline-controls {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-        .timeline-date {
-            padding: 6px 10px;
-            border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            background: rgba(20, 27, 45, 0.9);
-            color: var(--text-light);
-            font: inherit;
-        }
-        .btn-ghost {
-            padding: 6px 11px;
-            border-radius: 999px;
-            border: 1px solid rgba(255, 209, 102, 0.45);
-            background: rgba(255, 209, 102, 0.1);
-            color: #ffd166;
-            font-size: 0.8rem;
-            cursor: pointer;
-        }
-
-        /* Zone de discussion */
-        .chat-feed {
-            min-height: 320px;
-            max-height: 52vh;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            padding: 14px;
-            border-radius: var(--border-radius, 12px);
-            background: rgba(10, 14, 23, 0.58);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-        }
-        .msg {
-            max-width: 88%;
-            padding: 10px 13px;
-            border-radius: 14px;
-            line-height: 1.48;
-            font-size: 0.92rem;
-            white-space: pre-wrap;
-            word-break: break-word;
-        }
-        .msg.user {
-            align-self: flex-end;
-            background: rgba(78, 168, 222, 0.2);
-            border: 1px solid rgba(78, 168, 222, 0.4);
-            border-bottom-right-radius: 4px;
-        }
-        .msg.assistant {
-            align-self: flex-start;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-left: 3px solid var(--active-accent, #ffd166);
-            border-bottom-left-radius: 4px;
-        }
-        .msg.system {
-            align-self: center;
-            max-width: 100%;
-            font-size: 0.78rem;
-            opacity: 0.75;
-            background: transparent;
-            border: 1px dashed rgba(255, 255, 255, 0.18);
-            padding: 5px 12px;
-        }
-        .msg-meta {
-            display: block;
-            font-size: 0.72rem;
-            opacity: 0.65;
-            margin-bottom: 4px;
-            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        }
-
-        /* Raccourcis /cmd */
-        .cmd-bar {
-            display: flex;
-            gap: 6px;
-            overflow-x: auto;
-            padding: 2px 0 4px;
-            scrollbar-width: none;
-        }
-        .cmd-chip {
-            white-space: nowrap;
-            padding: 5px 10px;
-            border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            background: rgba(20, 27, 45, 0.8);
-            color: var(--text-light);
-            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-            font-size: 0.76rem;
-            cursor: pointer;
-        }
-        .cmd-chip:hover {
-            border-color: var(--active-accent, #ffd166);
-            color: var(--active-accent, #ffd166);
-        }
-
-        /* Formulaire de saisie */
-        .composer {
-            display: flex;
-            gap: 8px;
-            align-items: flex-end;
-        }
-        .composer textarea {
-            flex: 1;
-            min-height: 46px;
-            max-height: 140px;
-            resize: vertical;
-            padding: 11px 13px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            background: var(--glass-bg, rgba(20, 27, 45, 0.85));
-            color: var(--text-light);
-            font: inherit;
-            font-size: 0.94rem;
-        }
-        .composer textarea:focus {
-            outline: 2px solid var(--active-accent, #ffd166);
-            outline-offset: 1px;
-        }
-        .btn-send {
-            padding: 12px 18px;
-            border-radius: 12px;
-            border: 1px solid var(--active-accent, #ffd166);
-            background: var(--active-accent, #ffd166);
-            color: #0a0e17;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-        .btn-send:disabled {
-            opacity: 0.5;
-            cursor: wait;
-        }
-
-        /* Modale d'export horoscope.js */
-        body.modal-open { overflow: hidden; }
-        .kb-modal-backdrop {
-            position: fixed;
-            inset: 0;
-            z-index: 1000;
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            background: rgba(4, 7, 15, 0.8);
-            backdrop-filter: blur(6px);
-        }
-        @media (min-width: 720px) {
-            .kb-modal-backdrop {
-                align-items: center;
-                padding: 20px;
-            }
-        }
-        .kb-modal {
-            width: 100%;
-            max-width: 740px;
-            max-height: 90vh;
-            display: flex;
-            flex-direction: column;
-            border-radius: 18px 18px 0 0;
-            background: #0f172a;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            overflow: hidden;
-        }
-        @media (min-width: 720px) {
-            .kb-modal { border-radius: 16px; }
-        }
-        .kb-modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 14px 16px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-        }
-        .kb-modal-close {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            background: transparent;
-            color: var(--text-light);
-            font-size: 1.2rem;
-            cursor: pointer;
-        }
-        .kb-modal-body {
-            padding: 14px 16px;
-            overflow-y: auto;
-        }
-        .export-code {
-            width: 100%;
-            min-height: 320px;
-            box-sizing: border-box;
-            padding: 12px;
-            border-radius: 10px;
-            background: #060a14;
-            color: #e2e8f0;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-            font-size: 0.8rem;
-            line-height: 1.45;
-        }
-        .kb-modal-footer {
-            display: flex;
-            justify-content: flex-end;
-            gap: 8px;
-            flex-wrap: wrap;
-            padding: 12px 16px;
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
-        }
-    </style>
 </head>
 <body data-theme="duo">
 
-    <main class="app-container">
-        <nav class="top-nav" aria-label="Navigation secondaire">
-            <a href="index.html" class="back-link">← Hub AstroHub</a>
-            <a href="observatoire-spatiale.html" class="back-link">Observatoire →</a>
-        </nav>
+  <main class="app-container">
+    <nav class="top-nav" aria-label="Navigation secondaire">
+      <a href="index.html" class="back-link">← Hub AstroHub</a>
+      <div style="display:flex; gap:12px;">
+        <a href="/api-docs" class="back-link" target="_blank" rel="noopener">Swagger API ↗</a>
+        <a href="observatoire-spatiale.html" class="back-link">Observatoire →</a>
+      </div>
+    </nav>
 
-        <header class="app-header">
-            <h1>Chatrooms Zodiac</h1>
-            <p>Dialogue incarné par signe (`role=system:$sign`) — Modèle <code>qwen/qwen3.8-27b</code> via Groq</p>
-        </header>
+    <header class="app-header">
+      <h1>Chatrooms Zodiac &amp; Hub Central</h1>
+      <p>Salon central (<code>/api/council</code>), salons individuels, Transfert Intelligent &amp; Mémoire <code>/api/cms</code></p>
+    </header>
 
-        <section class="chat-shell" id="chat-shell" style="--active-accent: #ff4d6d;">
-            <!-- Grille mobile-first des 12 signes (image + emoji) -->
-            <div id="sign-grid" class="sign-grid" role="tablist" aria-label="Choisir un salon zodiacal"></div>
-
-            <!-- En-tête du salon actif -->
-            <div class="room-header">
-                <img id="room-avatar" class="room-avatar" src="./images/zodiac/Aries.jpeg" alt="Avatar du signe">
-                <div class="room-meta">
-                    <h2 id="room-title" class="room-title">Chargement...</h2>
-                    <p id="room-tagline" class="room-tagline"></p>
-                    <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:2px;">
-                        <span id="room-role-badge" class="room-badge">role=system:belier</span>
-                        <span class="room-badge">qwen/qwen3.8-27b</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Timeline synchronisée -->
-            <div class="timeline-bar">
-                <div class="timeline-controls">
-                    <label for="timeline-date" style="opacity:0.8;">Timeline :</label>
-                    <input type="date" id="timeline-date" class="timeline-date">
-                    <span id="timeline-summary" class="room-badge">Post-solstice</span>
-                </div>
-                <button type="button" id="open-export-btn" class="btn-ghost">⬇ Exporter horoscope.js</button>
-            </div>
-
-            <!-- Fil de conversation -->
-            <div id="chat-feed" class="chat-feed" aria-live="polite"></div>
-
-            <!-- Raccourcis /cmd -->
-            <div class="cmd-bar" aria-label="Commandes rapides">
-                <button type="button" class="cmd-chip" data-cmd="/horoscope">/horoscope</button>
-                <button type="button" class="cmd-chip" data-cmd="/horoscope --all">/horoscope --all</button>
-                <button type="button" class="cmd-chip" data-cmd="/timeline">/timeline</button>
-                <button type="button" class="cmd-chip" data-cmd="/kb ">/kb</button>
-                <button type="button" class="cmd-chip" data-cmd="/export">/export</button>
-            </div>
-
-            <!-- Zone de saisie -->
-            <form id="composer" class="composer">
-                <textarea
-                    id="chat-input"
-                    rows="1"
-                    placeholder="Écrire un message au signe actif ou une commande (/horoscope, /timeline, /export...)"
-                    aria-label="Message"
-                    required
-                ></textarea>
-                <button type="submit" id="send-btn" class="btn-send">Envoyer</button>
-            </form>
-        </section>
-
-        <footer class="app-footer">
-            <p>AstroHub — L'Ancre &amp; La Voile (GitHub Pages)</p>
-        </footer>
-    </main>
-
-    <!-- Modale d'export horoscope.js -->
-    <div id="export-modal-backdrop" class="kb-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
-        <div class="kb-modal">
-            <div class="kb-modal-header">
-                <h2 id="export-modal-title" style="margin:0; font-size:1.05rem;">Export <code>docs/js/horoscope.js</code></h2>
-                <button type="button" id="export-modal-close" class="kb-modal-close" aria-label="Fermer">×</button>
-            </div>
-            <div class="kb-modal-body">
-                <p style="margin:0 0 10px; font-size:0.86rem; opacity:0.8;">
-                    Module ES prêt pour le cercle zodiacal de <code>observatoire-spatiale.html</code> (date active : <strong id="export-date-label"></strong>).
-                </p>
-                <textarea id="export-code" class="export-code" spellcheck="false"></textarea>
-            </div>
-            <div class="kb-modal-footer">
-                <button type="button" id="copy-export-btn" class="btn-ghost">📋 Copier</button>
-                <button type="button" id="download-export-btn" class="btn-send">⬇ Télécharger horoscope.js</button>
-            </div>
+    <section class="chat-shell" id="chat-shell" data-active-element="hub">
+      <button type="button" id="hub-banner" class="hub-banner active" role="tab" aria-selected="true" data-sign-id="__hub__">
+        <div class="hub-banner-left">
+          <div class="hub-orb" aria-hidden="true">✦</div>
+          <div style="min-width:0;">
+            <p class="hub-banner-title">Salon Central (Hub) — Conseil des 12 Signes</p>
+            <p class="hub-banner-sub">Orchestration globale via POST /api/council · Consensus, risques critiques &amp; transfert vers chaque signe</p>
+          </div>
         </div>
+        <span class="room-badge cms-HUB">HUB · 12 Signes</span>
+      </button>
+
+      <div id="sign-grid" class="sign-grid" role="tablist" aria-label="Choisir un salon zodiacal individuel"></div>
+
+      <div class="room-header">
+        <img id="room-avatar" class="room-avatar" src="./images/logo.png" alt="Avatar du salon">
+        <div class="room-meta">
+          <h2 id="room-title" class="room-title">✦ Salon Central (Hub)</h2>
+          <p id="room-tagline" class="room-tagline">Conseil des 12 signes appliqué à l'axe É1 et à la synthèse globale.</p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:2px;">
+            <span id="room-role-badge" class="room-badge">endpoint=/api/council</span>
+            <span id="room-cms-badge" class="room-badge cms-HUB">CMS: HUB</span>
+            <span id="cms-sync-badge" class="room-badge"><span class="cms-status-dot offline"></span>CMS local</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-bar">
+        <div class="timeline-controls">
+          <label for="timeline-date" style="opacity:0.8;">Timeline :</label>
+          <input type="date" id="timeline-date" class="timeline-date">
+          <span id="timeline-summary" class="room-badge">Hiver (É1)</span>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" id="open-cms-btn" class="btn-ghost btn-cms">🧠 /cms Mémoire</button>
+          <button type="button" id="open-transfer-btn" class="btn-ghost">⇄ Transférer (Multi)</button>
+          <button type="button" id="open-export-btn" class="btn-ghost">⬇ horoscope.js</button>
+        </div>
+      </div>
+
+      <div id="chat-feed" class="chat-feed" aria-live="polite"></div>
+
+      <div class="cmd-bar" aria-label="Commandes rapides">
+        <button type="button" class="cmd-chip" data-cmd="/hub">/hub</button>
+        <button type="button" class="cmd-chip" data-cmd="/horoscope">/horoscope</button>
+        <button type="button" class="cmd-chip" data-cmd="/horoscope --all">/horoscope --all</button>
+        <button type="button" class="cmd-chip" data-cmd="/cms">/cms</button>
+        <button type="button" class="cmd-chip" data-cmd="/cms pin">/cms pin</button>
+        <button type="button" class="cmd-chip" data-cmd="/cms consolidate">/cms consolidate</button>
+        <button type="button" class="cmd-chip" data-cmd="/transfer">/transfer</button>
+        <button type="button" class="cmd-chip" data-cmd="/timeline">/timeline</button>
+        <button type="button" class="cmd-chip" data-cmd="/kb ">/kb</button>
+        <button type="button" class="cmd-chip" data-cmd="/export">/export</button>
+      </div>
+
+      <form id="composer" class="composer">
+        <textarea id="chat-input" rows="1" placeholder="Interroger le Salon Central (/api/council), ou un signe actif..." aria-label="Message" required></textarea>
+        <button type="submit" id="send-btn" class="btn-send">Envoyer</button>
+      </form>
+    </section>
+
+    <footer class="app-footer">
+      <p>AstroHub — L'Ancre &amp; La Voile (GitHub Pages)</p>
+    </footer>
+  </main>
+
+  <!-- Modale de Transfert -->
+  <div id="transfer-modal-backdrop" class="kb-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="transfer-modal-title">
+    <div class="kb-modal">
+      <div class="kb-modal-header">
+        <h2 id="transfer-modal-title" style="margin:0; font-size:1.05rem;">⇄ Transférer (1 cible = bascule · multi = rester ici)</h2>
+        <button type="button" id="transfer-modal-close" class="kb-modal-close" aria-label="Fermer">×</button>
+      </div>
+      <div class="kb-modal-body">
+        <div class="transfer-mode-row">
+          <label><input type="radio" name="transfer-mode" value="bridge" checked> <strong>Tunnel / Relais</strong> (<code>POST /api/bridge</code>)</label>
+          <label><input type="radio" name="transfer-mode" value="broadcast"> <strong>Diffusion parallèle</strong></label>
+        </div>
+        <label style="display:block; font-size:0.8rem; opacity:0.8; margin-bottom:4px;">Message à transférer :</label>
+        <textarea id="transfer-message" class="transfer-preview" placeholder="Contenu du message à transférer..."></textarea>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
+          <span style="font-size:0.82rem; opacity:0.85;">Destinations :</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" id="transfer-select-all" class="btn-ghost">Tout cocher</button>
+            <button type="button" id="transfer-select-none" class="btn-ghost">Tout décocher</button>
+          </div>
+        </div>
+        <div id="transfer-target-grid" class="target-grid"></div>
+      </div>
+      <div class="kb-modal-footer">
+        <button type="button" id="transfer-cancel-btn" class="btn-ghost">Annuler</button>
+        <button type="button" id="transfer-submit-btn" class="btn-send">⇄ Lancer le transfert</button>
+      </div>
     </div>
+  </div>
 
-    <script type="module">
-        const ELEMENT_COLORS = {
-            feu: "#ff4d6d",
-            terre: "#52b788",
-            air: "#4ea8de",
-            eau: "#7b2cbf"
-        };
+  <!-- Modale /cms -->
+  <div id="cms-modal-backdrop" class="kb-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="cms-modal-title">
+    <div class="kb-modal">
+      <div class="kb-modal-header">
+        <h2 id="cms-modal-title" style="margin:0; font-size:1.05rem;">🧠 /cms — Mémoire Zodiacale Persistée (srv.js)</h2>
+        <button type="button" id="cms-modal-close" class="kb-modal-close" aria-label="Fermer">×</button>
+      </div>
+      <div class="kb-modal-body">
+        <p style="margin:0 0 10px; font-size:0.82rem; opacity:0.82;">
+          Synchronisé avec <code>GET /api/cms</code> (<code>docs/data/cms/state.json</code>). Hiérarchie :
+          <code>L1_SESSION</code> → <code>L2_PROJECT</code> → <code>L3_PROFILE</code>.
+        </p>
+        <div style="overflow-x:auto;">
+          <table class="cms-table">
+            <thead>
+              <tr>
+                <th>Signe</th>
+                <th>Niveau CMS</th>
+                <th>Hits</th>
+                <th>Rétention</th>
+                <th>Statut</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="cms-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="kb-modal-footer">
+        <button type="button" id="cms-refresh-btn" class="btn-ghost">↻ Rafraîchir</button>
+        <button type="button" id="cms-consolidate-btn" class="btn-ghost btn-cms">↑ Consolider (L1→L2→L3)</button>
+        <button type="button" id="cms-purge-btn" class="btn-ghost">🗑 Purger L1 non épinglés</button>
+      </div>
+    </div>
+  </div>
 
-        const SIGN_IMAGES = {
-            belier: "Aries.jpeg",
-            taureau: "Taurus.jpeg",
-            gemeaux: "Gemini.jpeg",
-            cancer: "Cancer.jpeg",
-            lion: "Leo.jpeg",
-            vierge: "Virgo.jpeg",
-            balance: "Libra.jpeg",
-            scorpion: "Scorpius.jpeg",
-            sagittaire: "Sagittarius.jpeg",
-            capricorne: "Capricornus.jpeg",
-            verseau: "Aquarius.jpeg",
-            poissons: "Pisces.jpeg"
-        };
+  <!-- Modale Export -->
+  <div id="export-modal-backdrop" class="kb-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
+    <div class="kb-modal">
+      <div class="kb-modal-header">
+        <h2 id="export-modal-title" style="margin:0; font-size:1.05rem;">Export <code>docs/js/horoscope.js</code></h2>
+        <button type="button" id="export-modal-close" class="kb-modal-close" aria-label="Fermer">×</button>
+      </div>
+      <div class="kb-modal-body">
+        <p style="margin:0 0 10px; font-size:0.86rem; opacity:0.8;">
+          Module ES prêt pour <code>observatoire-spatiale.html</code> (date active : <strong id="export-date-label"></strong>).
+        </p>
+        <textarea id="export-code" class="export-code" spellcheck="false"></textarea>
+      </div>
+      <div class="kb-modal-footer">
+        <button type="button" id="copy-export-btn" class="btn-ghost">📋 Copier</button>
+        <button type="button" id="download-export-btn" class="btn-send">⬇ Télécharger horoscope.js</button>
+      </div>
+    </div>
+  </div>
 
-        const FALLBACK_SIGNS = [
-            { id: "belier", name: "Bélier", emoji: "♈", element: "feu", dates: "21 mars – 19 avr.", tagline: "Impulsion franche et initiative." },
-            { id: "taureau", name: "Taureau", emoji: "♉", element: "terre", dates: "20 avr. – 20 mai", tagline: "Constance et ancrage concret." },
-            { id: "gemeaux", name: "Gémeaux", emoji: "♊", element: "air", dates: "21 mai – 20 juin", tagline: "Clarté d'esprit et synthèse." },
-            { id: "cancer", name: "Cancer", emoji: "♋", element: "eau", dates: "21 juin – 22 juil.", tagline: "Mémoire sensible et protection." },
-            { id: "lion", name: "Lion", emoji: "♌", element: "feu", dates: "23 juil. – 22 août", tagline: "Présence sobre et rayonnement." },
-            { id: "vierge", name: "Vierge", emoji: "♍", element: "terre", dates: "23 août – 22 sept.", tagline: "Précision analytique et méthode." },
-            { id: "balance", name: "Balance", emoji: "♎", element: "air", dates: "23 sept. – 22 oct.", tagline: "Équilibre et arbitrage juste." },
-            { id: "scorpion", name: "Scorpion", emoji: "♏", element: "eau", dates: "23 oct. – 21 nov.", tagline: "Lucidité stratégique et tri." },
-            { id: "sagittaire", name: "Sagittaire", emoji: "♐", element: "feu", dates: "22 nov. – 21 déc.", tagline: "Horizon vaste et cap clair." },
-            { id: "capricorne", name: "Capricorne", emoji: "♑", element: "terre", dates: "22 déc. – 19 janv.", tagline: "Endurance et structure durable." },
-            { id: "verseau", name: "Verseau", emoji: "♒", element: "air", dates: "20 janv. – 18 fév.", tagline: "Vision systémique et recul." },
-            { id: "poissons", name: "Poissons", emoji: "♓", element: "eau", dates: "19 fév. – 20 mars", tagline: "Intuition et nuance." }
-        ];
-
-        const API_ENDPOINT = "/api/chat";
-        let signs = [];
-        let activeSign = null;
-        let lastHoroscopeJson = null;
-        const histories = new Map();
-
-        function esc(str = "") {
-            return String(str)
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
-        }
-
-        function normalize(str = "") {
-            return String(str)
-                .toLowerCase()
-                .normalize("NFD")
-                .replace(/[\u0300-\u036f]/g, "");
-        }
-
-        function getTodayIso() {
-            return new Date().toISOString().slice(0, 10);
-        }
-
-        function getTimelineDate() {
-            return document.getElementById("timeline-date").value || getTodayIso();
-        }
-
-        function getSignImage(id) {
-            const file = SIGN_IMAGES[normalize(id)];
-            return file ? `./images/zodiac/${file}` : "./images/logo.png";
-        }
-
-        function formatFrenchDate(iso) {
-            const d = new Date(`${iso}T12:00:00`);
-            if (Number.isNaN(d.getTime())) return iso;
-            return d.toLocaleDateString("fr-FR", {
-                weekday: "long",
-                day: "numeric",
-                month: "long",
-                year: "numeric"
-            }).replace(/^\w/, c => c.toUpperCase());
-        }
-
-        function updateTimelineSummary() {
-            const iso = getTimelineDate();
-            const d = new Date(`${iso}T12:00:00`);
-            const m = d.getMonth() + 1;
-            const day = d.getDate();
-            const season =
-                (m === 12 && day >= 21) || m === 1 || m === 2 || (m === 3 && day < 20)
-                    ? "Hiver (É1)"
-                    : (m >= 3 && m < 6) || (m === 6 && day < 21)
-                        ? "Printemps (É1)"
-                        : (m >= 6 && m < 9) || (m === 9 && day < 22)
-                            ? "Été (É1)"
-                            : "Automne (É1)";
-            document.getElementById("timeline-summary").textContent = season;
-        }
-
-        function appendMessage(role, content, meta = "") {
-            const feed = document.getElementById("chat-feed");
-            const el = document.createElement("div");
-            el.className = `msg ${role}`;
-            if (meta) {
-                el.innerHTML = `<span class="msg-meta">${esc(meta)}</span>${esc(content)}`;
-            } else {
-                el.textContent = content;
-            }
-            feed.appendChild(el);
-            feed.scrollTop = feed.scrollHeight;
-        }
-
-        function renderHistory() {
-            const feed = document.getElementById("chat-feed");
-            feed.innerHTML = "";
-            const key = activeSign.id;
-            const list = histories.get(key) || [];
-            if (!list.length) {
-                appendMessage(
-                    "system",
-                    `Salon ${activeSign.name} initialisé — role=system:${key} | timeline ${getTimelineDate()}`
-                );
-                return;
-            }
-            list.forEach(m => {
-                appendMessage(
-                    m.role,
-                    m.content,
-                    m.role === "assistant" ? `${activeSign.emoji || activeSign.glyph || "✦"} ${activeSign.name}` : "Vous"
-                );
-            });
-        }
-
-        function selectSign(signId) {
-            const target = signs.find(s => normalize(s.id) === normalize(signId)) || signs[0];
-            if (!target) return;
-            activeSign = target;
-            const accent = ELEMENT_COLORS[normalize(target.element || "")] || "#ffd166";
-
-            document.getElementById("chat-shell").style.setProperty("--active-accent", accent);
-            document.getElementById("room-avatar").src = getSignImage(target.id);
-            document.getElementById("room-avatar").alt = `Constellation ${target.name}`;
-            document.getElementById("room-title").innerHTML = `${esc(target.emoji || target.glyph || "✦")} ${esc(target.name)}`;
-            document.getElementById("room-tagline").textContent = target.tagline || target.dates || "";
-            document.getElementById("room-role-badge").textContent = `role=system:${target.id}`;
-
-            document.querySelectorAll(".sign-card").forEach(btn => {
-                const isActive = btn.dataset.signId === target.id;
-                btn.classList.toggle("active", isActive);
-                btn.setAttribute("aria-selected", isActive ? "true" : "false");
-            });
-
-            renderHistory();
-        }
-
-        function buildHoroscopeModuleCode() {
-            const date = getTimelineDate();
-            const payload = lastHoroscopeJson && lastHoroscopeJson.date === date
-                ? lastHoroscopeJson
-                : {
-                    date,
-                    formattedDate: formatFrenchDate(date),
-                    signs: Object.fromEntries(signs.map(s => [
-                        s.id,
-                        {
-                            imageUrl: `images/zodiac/${SIGN_IMAGES[normalize(s.id)] || "Aries.jpeg"}`,
-                            transit: s.tagline || `Transit du ${date} pour ${s.name}.`,
-                            love: "Constance, écoute et clarté dans les échanges.",
-                            projects: "Consolidation méthodique des priorités en cours.",
-                            activities: "Marche active, mobilité et récupération régulière.",
-                            intimacy: "Calme, simplicité et ressourcement."
-                        }
-                    ]))
-                };
-
-            return `// docs/js/horoscope.js — Généré depuis chatrooms.html (AstroHub)\nexport const HOROSCOPE_DATE = ${JSON.stringify(date)};\nexport const HOROSCOPE_DATA = ${JSON.stringify(payload, null, 2)};\n`;
-        }
-
-        /* Modale Export */
-        const exportBackdrop = document.getElementById("export-modal-backdrop");
-        function openExportModal() {
-            document.getElementById("export-date-label").textContent = getTimelineDate();
-            document.getElementById("export-code").value = buildHoroscopeModuleCode();
-            exportBackdrop.hidden = false;
-            document.body.classList.add("modal-open");
-        }
-        function closeExportModal() {
-            exportBackdrop.hidden = true;
-            document.body.classList.remove("modal-open");
-        }
-        document.getElementById("open-export-btn").addEventListener("click", openExportModal);
-        document.getElementById("export-modal-close").addEventListener("click", closeExportModal);
-        exportBackdrop.addEventListener("click", e => { if (e.target === exportBackdrop) closeExportModal(); });
-        document.addEventListener("keydown", e => { if (e.key === "Escape" && !exportBackdrop.hidden) closeExportModal(); });
-
-        document.getElementById("copy-export-btn").addEventListener("click", async () => {
-            const code = document.getElementById("export-code").value;
-            await navigator.clipboard.writeText(code);
-            document.getElementById("copy-export-btn").textContent = "✓ Copié";
-            setTimeout(() => { document.getElementById("copy-export-btn").textContent = "📋 Copier"; }, 1600);
-        });
-
-        document.getElementById("download-export-btn").addEventListener("click", () => {
-            const code = document.getElementById("export-code").value;
-            const blob = new Blob([code], { type: "text/javascript;charset=utf-8" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = "horoscope.js";
-            a.click();
-            URL.revokeObjectURL(url);
-        });
-
-        async function sendMessage(text) {
-            const trimmed = text.trim();
-            if (!trimmed || !activeSign) return;
-
-            if (trimmed === "/export") {
-                openExportModal();
-                return;
-            }
-            if (trimmed.startsWith("/sign ")) {
-                selectSign(trimmed.slice(6).trim());
-                return;
-            }
-
-            const history = histories.get(activeSign.id) || [];
-            history.push({ role: "user", content: trimmed });
-            histories.set(activeSign.id, history);
-            appendMessage("user", trimmed, "Vous");
-
-            const sendBtn = document.getElementById("send-btn");
-            sendBtn.disabled = true;
-
-            try {
-                const res = await fetch(API_ENDPOINT, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        sign: activeSign.id,
-                        date: getTimelineDate(),
-                        messages: history.slice(-12)
-                    })
-                });
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                const data = await res.json();
-                const reply = data.reply || "(Réponse vide)";
-
-                history.push({ role: "assistant", content: reply });
-                appendMessage("assistant", reply, `${activeSign.emoji || activeSign.glyph || "✦"} ${activeSign.name}`);
-
-                const jsonMatch = reply.match(/\{[\s\S]*"signs"\s*:\s*\{[\s\S]*\}\s*\}/);
-                if (jsonMatch) {
-                    try { lastHoroscopeJson = JSON.parse(jsonMatch[0]); } catch {}
-                }
-            } catch (err) {
-                appendMessage(
-                    "system",
-                    `Serveur /api/chat indisponible (${err.message}). Vérifie que srv.js tourne avec GROQ_API_KEY.`
-                );
-            } finally {
-                sendBtn.disabled = false;
-            }
-        }
-
-        async function init() {
-            const dateInput = document.getElementById("timeline-date");
-            dateInput.value = getTodayIso();
-            updateTimelineSummary();
-            dateInput.addEventListener("change", () => {
-                updateTimelineSummary();
-                appendMessage("system", `Timeline déplacée au ${getTimelineDate()}`);
-            });
-
-            try {
-                const res = await fetch("./data/kb/signe.json");
-                if (res.ok) {
-                    const data = await res.json();
-                    signs = Array.isArray(data) ? data : (data.signs || []);
-                }
-            } catch {
-                signs = FALLBACK_SIGNS;
-            }
-            if (!signs.length) signs = FALLBACK_SIGNS;
-
-            const grid = document.getElementById("sign-grid");
-            grid.innerHTML = signs.map(s => {
-                const accent = ELEMENT_COLORS[normalize(s.element || "")] || "#ffd166";
-                const imgUrl = getSignImage(s.id);
-                const badge = s.emoji || s.glyph || "✦";
-                return `
-                    <button type="button" class="sign-card" role="tab" data-sign-id="${esc(s.id)}" style="--card-accent:${accent};">
-                        <div class="sign-card-media">
-                            <img src="${esc(imgUrl)}" alt="${esc(s.name)}" loading="lazy" onerror="this.hidden = true;">
-                            <span class="sign-card-emoji" aria-hidden="true">${esc(badge)}</span>
-                        </div>
-                        <span class="sign-card-name">${esc(s.name)}</span>
-                    </button>
-                `;
-            }).join("");
-
-            grid.addEventListener("click", e => {
-                const btn = e.target.closest("[data-sign-id]");
-                if (btn) selectSign(btn.dataset.signId);
-            });
-
-            document.querySelectorAll(".cmd-chip").forEach(chip => {
-                chip.addEventListener("click", () => {
-                    const cmd = chip.dataset.cmd;
-                    if (cmd === "/export") {
-                        openExportModal();
-                        return;
-                    }
-                    const input = document.getElementById("chat-input");
-                    input.value = cmd;
-                    input.focus();
-                });
-            });
-
-            const input = document.getElementById("chat-input");
-            document.getElementById("composer").addEventListener("submit", e => {
-                e.preventDefault();
-                const val = input.value;
-                input.value = "";
-                sendMessage(val);
-            });
-            input.addEventListener("keydown", e => {
-                if (e.key === "Enter" && !e.shiftKey) {
-                    e.preventDefault();
-                    const val = input.value;
-                    input.value = "";
-                    sendMessage(val);
-                }
-            });
-
-            const params = new URLSearchParams(window.location.search);
-            selectSign(params.get("sign") || signs[0].id);
-        }
-
-        init();
-    </script>
+  <script type="module" src="js/chatrooms/app.js"></script>
 </body>
 </html>

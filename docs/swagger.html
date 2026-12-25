@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AstroHub API — Swagger UI (OpenAPI 3.0)</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css">
+  <style>
+    body {
+      margin: 0;
+      background: #0a0e17;
+      color: #e2e8f0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .topbar-custom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      background: #0f172a;
+      border-bottom: 1px solid rgba(255, 209, 102, 0.35);
+    }
+    .topbar-custom a {
+      color: #ffd166;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .topbar-custom a:hover {
+      text-decoration: underline;
+    }
+    .topbar-title {
+      font-weight: 700;
+      color: #ffd166;
+      font-size: 1rem;
+    }
+    #swagger-ui {
+      background: #ffffff;
+      min-height: calc(100vh - 52px);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar-custom">
+    <div class="topbar-title">✦ AstroHub API — Documentation OpenAPI 3.0</div>
+    <nav style="display:flex; gap:16px;">
+      <a href="chatrooms.html">← Chatrooms &amp; Hub</a>
+      <a href="openapi.json" target="_blank" rel="noopener">openapi.json</a>
+    </nav>
+  </header>
+
+  <div id="swagger-ui"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      SwaggerUIBundle({
+        url: "./openapi.json",
+        dom_id: "#swagger-ui",
+        deepLinking: true,
+        displayRequestDuration: true,
+        docExpansion: "list",
+        defaultModelsExpandDepth: 1,
+        filter: true
+      });
+    });
+  </script>
+</body>
+</html>
