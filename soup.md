@@ -1,3 +1,6 @@
+test
+
+
 Recherche l'ascendants du signe astrologique de mon amie elle est née le 27 mars 1977 à 9h10
 29 October 2026
 L'ascendant astrologique de votre amie est le signe du Gémeaux ou du Taureau, en partant de l'hypothèse très probable qu'elle soit née en France métropolitaine (ou dans un fuseau horaire similaire UTC+1 en hiver, comme à Paris).
