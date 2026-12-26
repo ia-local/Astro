@@ -124,39 +124,39 @@
     <main class="app-container">
         <header class="app-header">
             <h1>AstroHub</h1>
-            <p id="current-date-display">Touchez une icône pour ouvrir sa fenêtre</p>
+            <p id="current-date-display">Touchez une icône pour ouvrir · Glissez pour réorganiser</p>
         </header>
 
-        <!-- Bureau d'icônes (déclencheurs de la modale) -->
+        <!-- Bureau d'icônes (Drag & Drop + ouverture directe) -->
         <section class="desktop-grid" aria-label="Bureau AstroHub">
-            <button type="button" class="desktop-icon" data-modal-trigger="zodiac" style="--icon-accent:#c77dff;">
-                <span class="icon-badge">✨</span>
-                <span class="icon-label">Zodiaque</span>
+            <button type="button" class="desktop-icon" data-id="zodiac" style="--icon-accent:#c77dff;">
+                <span class="desktop-icon-badge">✨</span>
+                <span class="desktop-icon-label">Zodiaque</span>
             </button>
 
-            <button type="button" class="desktop-icon" data-modal-trigger="sandra" style="--icon-accent:#ff758f;">
-                <span class="icon-badge">♈</span>
-                <span class="icon-label">Sandra</span>
+            <button type="button" class="desktop-icon" data-id="sandra" style="--icon-accent:#ff758f;">
+                <span class="desktop-icon-badge">♈</span>
+                <span class="desktop-icon-label">Sandra</span>
             </button>
 
-            <button type="button" class="desktop-icon" data-modal-trigger="mickael" style="--icon-accent:#52b788;">
-                <span class="icon-badge">♍</span>
-                <span class="icon-label">Mickael</span>
+            <button type="button" class="desktop-icon" data-id="mickael" style="--icon-accent:#52b788;">
+                <span class="desktop-icon-badge">♍</span>
+                <span class="desktop-icon-label">Mickael</span>
             </button>
 
-            <button type="button" class="desktop-icon" data-modal-trigger="couple" style="--icon-accent:#ffd166;">
-                <span class="icon-badge">🌌</span>
-                <span class="icon-label">Notre Duo</span>
+            <button type="button" class="desktop-icon" data-id="couple" style="--icon-accent:#ffd166;">
+                <span class="desktop-icon-badge">🌌</span>
+                <span class="desktop-icon-label">Notre Duo</span>
             </button>
 
-            <button type="button" class="desktop-icon" data-modal-trigger="observatoire" style="--icon-accent:#4ea8de;">
-                <span class="icon-badge">🔭</span>
-                <span class="icon-label">Observatoire</span>
+            <button type="button" class="desktop-icon" data-id="observatoire" style="--icon-accent:#4ea8de;">
+                <span class="desktop-icon-badge">🔭</span>
+                <span class="desktop-icon-label">Observatoire</span>
             </button>
 
-            <button type="button" class="desktop-icon" data-modal-trigger="divers" style="--icon-accent:#ee9b00;">
-                <span class="icon-badge">💫</span>
-                <span class="icon-label">Divers</span>
+            <button type="button" class="desktop-icon" data-id="divers" style="--icon-accent:#ee9b00;">
+                <span class="desktop-icon-badge">💫</span>
+                <span class="desktop-icon-label">Divers</span>
             </button>
         </section>
 
@@ -189,64 +189,27 @@
         </a>
     </footer>
 
-    <script src="js/modal.js"></script>
-    <script>
-        AstroHubModal.bindTriggers({
-            zodiac: {
-                icon: "✨",
-                title: "Zodiaque (12 Signes)",
-                subtitle: "Météo astrale universelle",
-                accent: "#c77dff",
-                content: "<p>Filtrez les 12 signes par élément (Feu, Terre, Air, Eau) et parcourez les archives astrales.</p>",
-                href: "horoscope-zodiac.html",
-                ctaLabel: "Explorer les 12 signes →"
-            },
-            sandra: {
-                icon: "♈",
-                title: "Sandra",
-                subtitle: "Bélier / Ascendant Gémeaux",
-                accent: "#ff758f",
-                content: "<p><strong>La Voile</strong> : Spontanéité, impulsion, communication et curiosité au quotidien.</p>",
-                href: "sandra.html",
-                ctaLabel: "Voir son horoscope →"
-            },
-            mickael: {
-                icon: "♍",
-                title: "Mickael",
-                subtitle: "Vierge / Ascendant Taureau",
-                accent: "#52b788",
-                content: "<p><strong>L'Ancre</strong> : Stabilité, structure, sensualité et pragmatisme.</p>",
-                href: "mickael.html",
-                ctaLabel: "Voir mon horoscope →"
-            },
-            couple: {
-                icon: "🌌",
-                title: "Notre Duo",
-                subtitle: "L'Ancre & La Voile",
-                accent: "#ffd166",
-                content: "<p>La synergie parfaite entre l'étincelle et l'ancrage, avec votre calendrier partagé.</p>",
-                href: "couple.html",
-                ctaLabel: "Ouvrir le calendrier du duo →"
-            },
-            observatoire: {
-                icon: "🔭",
-                title: "Observatoire Spatial",
-                subtitle: "Bio-Astronomie & Les 5 Échelles",
-                accent: "#4ea8de",
-                content: "<p>Éphémérides temps réel (Sidéral &amp; Tropical), marées et matrice des 4 règnes.</p>",
-                href: "observatoire-spatiale.html",
-                ctaLabel: "Ouvrir l'observatoire →"
-            },
-            divers: {
-                icon: "💫",
-                title: "Divers & Partages",
-                subtitle: "Messages, Musique, Vidéos & Explications",
-                accent: "#ee9b00",
-                content: "<p>Un espace libre pour partager des mots, des morceaux, des vidéos et des notes.</p>",
-                href: "divers.html",
-                ctaLabel: "Ouvrir l'espace partagé →"
+    <script type="module">
+        import { initDesktopDragAndDrop } from "./js/modal.js";
+
+        const routes = {
+            zodiac: "horoscope-zodiac.html",
+            sandra: "sandra.html",
+            mickael: "mickael.html",
+            couple: "couple.html",
+            observatoire: "observatoire-spatiale.html",
+            divers: "divers.html"
+        };
+
+        const grid = document.querySelector(".desktop-grid");
+
+        initDesktopDragAndDrop(grid, (el) => {
+            const key = el.dataset.id;
+            if (routes[key]) {
+                window.location.href = routes[key];
             }
         });
     </script>
+
 </body>
 </html>

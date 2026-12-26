@@ -2,14 +2,144 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Chatrooms Zodiac &amp; Hub Central — AstroHub</title>
   <link rel="icon" type="image/png" href="images/logo.png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="css/themes.css">
   <link rel="stylesheet" href="css/chatrooms.css">
   <link rel="stylesheet" href="css/council-card.css">
+  <link rel="stylesheet" href="css/modal.css">
+  <style>
+    * { box-sizing: border-box; }
 
+    body {
+      margin: 0;
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+      min-height: 100vh;
+    }
+
+    /* === MODALE CHAT (MOBILE-FIRST : PLEIN ÉCRAN / BOTTOM SHEET) === */
+    .chat-modal-panel {
+      height: 92vh;
+      max-height: 92vh;
+    }
+
+    .chat-modal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 10px 12px;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .chat-modal-body .chat-feed {
+      flex: 1 1 auto;
+      min-height: 180px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 4px;
+    }
+
+    .chat-modal-body .cmd-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      flex-shrink: 0;
+      scrollbar-width: none;
+    }
+    .chat-modal-body .cmd-bar::-webkit-scrollbar { display: none; }
+
+    .chat-modal-body .composer {
+      flex-shrink: 0;
+      margin: 0;
+    }
+
+    .chat-modal-tools {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* === DOCK FOOTER MOBILE-FIRST (IDENTIQUE À INDEX.HTML) === */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1000;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      height: calc(68px + env(safe-area-inset-bottom));
+      padding: 6px 8px env(safe-area-inset-bottom);
+      background: rgba(11, 17, 32, 0.92);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .bottom-nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      text-decoration: none;
+      color: var(--text-muted, #94a3b8);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 4px 2px;
+    }
+
+    .bottom-nav a .nav-icon { font-size: 1.25rem; line-height: 1; }
+    .bottom-nav a:hover,
+    .bottom-nav a.active { color: #ffd166; }
+
+    .bottom-nav a.nav-home {
+      position: relative;
+      top: -12px;
+      width: 56px;
+      height: 56px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffd166, #ee9b00);
+      color: #0b1120;
+      box-shadow: 0 6px 18px rgba(255, 209, 102, 0.35), 0 0 0 4px rgba(11, 17, 32, 0.92);
+      gap: 1px;
+    }
+    .bottom-nav a.nav-home .nav-icon { font-size: 1.3rem; }
+    .bottom-nav a.nav-home span:last-child { font-size: 0.6rem; font-weight: 700; }
+
+    @media (min-width: 768px) {
+      .chat-modal-panel {
+        height: 84vh;
+        max-height: 820px;
+      }
+      .chat-modal-body {
+        padding: 14px 18px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .bottom-nav {
+        left: 50%;
+        right: auto;
+        bottom: 16px;
+        transform: translateX(-50%);
+        width: min(560px, calc(100% - 32px));
+        height: 68px;
+        padding: 6px 16px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 22px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      }
+    }
+  </style>
 </head>
 <body data-theme="duo">
 
@@ -24,7 +154,7 @@
 
     <header class="app-header">
       <h1>Chatrooms Zodiac &amp; Hub Central</h1>
-      <p>Salon central (<code>/api/council</code>), salons individuels, Transfert Intelligent &amp; Mémoire <code>/api/cms</code></p>
+      <p>Touchez le <strong>Salon Central</strong> ou un <strong>signe</strong> pour ouvrir la fenêtre de chat</p>
     </header>
 
     <section class="chat-shell" id="chat-shell" data-active-element="hub">
@@ -33,65 +163,81 @@
           <div class="hub-orb" aria-hidden="true">✦</div>
           <div style="min-width:0;">
             <p class="hub-banner-title">Salon Central (Hub) — Conseil des 12 Signes</p>
-            <p class="hub-banner-sub">Orchestration globale via POST /api/council · Consensus, risques critiques &amp; transfert vers chaque signe</p>
+            <p class="hub-banner-sub">Orchestration globale via POST /api/council · Consensus, risques critiques &amp; transfert</p>
           </div>
         </div>
-        <span class="room-badge cms-HUB">HUB · 12 Signes</span>
+        <span class="room-badge cms-HUB">HUB · Ouvrir</span>
       </button>
 
       <div id="sign-grid" class="sign-grid" role="tablist" aria-label="Choisir un salon zodiacal individuel"></div>
 
-      <div class="room-header">
-        <img id="room-avatar" class="room-avatar" src="./images/logo.png" alt="Avatar du salon">
-        <div class="room-meta">
-          <h2 id="room-title" class="room-title">✦ Salon Central (Hub)</h2>
-          <p id="room-tagline" class="room-tagline">Conseil des 12 signes appliqué à l'axe É1 et à la synthèse globale.</p>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:2px;">
-            <span id="room-role-badge" class="room-badge">endpoint=/api/council</span>
-            <span id="room-cms-badge" class="room-badge cms-HUB">CMS: HUB</span>
-            <span id="cms-sync-badge" class="room-badge"><span class="cms-status-dot offline"></span>CMS local</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline-bar">
+      <div class="timeline-bar" style="margin-top:12px;">
         <div class="timeline-controls">
-          <label for="timeline-date" style="opacity:0.8;">Timeline :</label>
-          <input type="date" id="timeline-date" class="timeline-date">
-          <span id="timeline-summary" class="room-badge">Hiver (É1)</span>
+          <button type="button" id="open-chat-btn" class="btn-send">💬 Ouvrir le chat actif</button>
         </div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" id="open-cms-btn" class="btn-ghost btn-cms">🧠 /cms Mémoire</button>
-          <button type="button" id="open-transfer-btn" class="btn-ghost">⇄ Transférer (Multi)</button>
+        <div class="chat-modal-tools">
+          <button type="button" id="open-cms-btn" class="btn-ghost btn-cms">🧠 /cms</button>
+          <button type="button" id="open-transfer-btn" class="btn-ghost">⇄ Transférer</button>
           <button type="button" id="open-export-btn" class="btn-ghost">⬇ horoscope.js</button>
         </div>
       </div>
-
-      <div id="chat-feed" class="chat-feed" aria-live="polite"></div>
-
-      <div class="cmd-bar" aria-label="Commandes rapides">
-        <button type="button" class="cmd-chip" data-cmd="/hub">/hub</button>
-        <button type="button" class="cmd-chip" data-cmd="/horoscope">/horoscope</button>
-        <button type="button" class="cmd-chip" data-cmd="/horoscope --all">/horoscope --all</button>
-        <button type="button" class="cmd-chip" data-cmd="/cms">/cms</button>
-        <button type="button" class="cmd-chip" data-cmd="/cms pin">/cms pin</button>
-        <button type="button" class="cmd-chip" data-cmd="/cms consolidate">/cms consolidate</button>
-        <button type="button" class="cmd-chip" data-cmd="/transfer">/transfer</button>
-        <button type="button" class="cmd-chip" data-cmd="/timeline">/timeline</button>
-        <button type="button" class="cmd-chip" data-cmd="/kb ">/kb</button>
-        <button type="button" class="cmd-chip" data-cmd="/export">/export</button>
-      </div>
-
-      <form id="composer" class="composer">
-        <textarea id="chat-input" rows="1" placeholder="Interroger le Salon Central (/api/council), ou un signe actif..." aria-label="Message" required></textarea>
-        <button type="submit" id="send-btn" class="btn-send">Envoyer</button>
-      </form>
     </section>
 
     <footer class="app-footer">
       <p>AstroHub — L'Ancre &amp; La Voile (GitHub Pages)</p>
     </footer>
   </main>
+
+  <!-- Modale Fenêtre de Chat (mobile-first) -->
+  <div id="chat-modal-backdrop" class="kb-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="room-title">
+    <div class="kb-modal wide chat-modal-panel">
+      <div class="kb-modal-header">
+        <div class="room-header" style="margin:0; padding:0; border:none; background:transparent; flex:1; min-width:0;">
+          <img id="room-avatar" class="room-avatar" src="./images/logo.png" alt="Avatar du salon" style="width:42px; height:42px;">
+          <div class="room-meta" style="min-width:0;">
+            <h2 id="room-title" class="room-title" style="font-size:1rem; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">✦ Salon Central (Hub)</h2>
+            <p id="room-tagline" class="room-tagline" style="font-size:0.75rem; margin:2px 0 0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Conseil des 12 signes appliqué à l'axe É1.</p>
+          </div>
+        </div>
+        <button type="button" id="chat-modal-close" class="kb-modal-close" aria-label="Fermer le chat">×</button>
+      </div>
+
+      <div class="kb-modal-body chat-modal-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; flex-shrink:0;">
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span id="room-role-badge" class="room-badge">endpoint=/api/council</span>
+            <span id="room-cms-badge" class="room-badge cms-HUB">CMS: HUB</span>
+            <span id="cms-sync-badge" class="room-badge"><span class="cms-status-dot offline"></span>CMS local</span>
+          </div>
+          <div class="timeline-controls" style="gap:6px;">
+            <label for="timeline-date" style="font-size:0.75rem; opacity:0.8;">Date :</label>
+            <input type="date" id="timeline-date" class="timeline-date">
+            <span id="timeline-summary" class="room-badge">Hiver (É1)</span>
+          </div>
+        </div>
+
+        <div id="chat-feed" class="chat-feed" aria-live="polite"></div>
+
+        <div class="cmd-bar" aria-label="Commandes rapides">
+          <button type="button" class="cmd-chip" data-cmd="/hub">/hub</button>
+          <button type="button" class="cmd-chip" data-cmd="/horoscope">/horoscope</button>
+          <button type="button" class="cmd-chip" data-cmd="/horoscope --all">/horoscope --all</button>
+          <button type="button" class="cmd-chip" data-cmd="/cms">/cms</button>
+          <button type="button" class="cmd-chip" data-cmd="/cms pin">/cms pin</button>
+          <button type="button" class="cmd-chip" data-cmd="/cms consolidate">/cms consolidate</button>
+          <button type="button" class="cmd-chip" data-cmd="/transfer">/transfer</button>
+          <button type="button" class="cmd-chip" data-cmd="/timeline">/timeline</button>
+          <button type="button" class="cmd-chip" data-cmd="/kb ">/kb</button>
+          <button type="button" class="cmd-chip" data-cmd="/export">/export</button>
+        </div>
+
+        <form id="composer" class="composer">
+          <textarea id="chat-input" rows="1" placeholder="Interroger le Salon Central (/api/council), ou un signe actif..." aria-label="Message" required></textarea>
+          <button type="submit" id="send-btn" class="btn-send">Envoyer</button>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <!-- Modale de Transfert -->
   <div id="transfer-modal-backdrop" class="kb-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="transfer-modal-title">
@@ -105,7 +251,7 @@
           <label><input type="radio" name="transfer-mode" value="bridge" checked> <strong>Tunnel / Relais</strong> (<code>POST /api/bridge</code>)</label>
           <label><input type="radio" name="transfer-mode" value="broadcast"> <strong>Diffusion parallèle</strong></label>
         </div>
-        <label style="display:block; font-size:0.8rem; opacity:0.8; margin-bottom:4px;">Message à transférer :</label>
+        <label for="transfer-message" style="display:block; font-size:0.8rem; opacity:0.8; margin-bottom:4px;">Message à transférer :</label>
         <textarea id="transfer-message" class="transfer-preview" placeholder="Contenu du message à transférer..."></textarea>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
           <span style="font-size:0.82rem; opacity:0.85;">Destinations :</span>
@@ -123,9 +269,9 @@
     </div>
   </div>
 
-  <!-- Modale /cms -->
+  <!-- Modale /cms (variante large) -->
   <div id="cms-modal-backdrop" class="kb-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="cms-modal-title">
-    <div class="kb-modal">
+    <div class="kb-modal wide">
       <div class="kb-modal-header">
         <h2 id="cms-modal-title" style="margin:0; font-size:1.05rem;">🧠 /cms — Mémoire Zodiacale Persistée (srv.js)</h2>
         <button type="button" id="cms-modal-close" class="kb-modal-close" aria-label="Fermer">×</button>
@@ -159,9 +305,9 @@
     </div>
   </div>
 
-  <!-- Modale Export -->
+  <!-- Modale Export (variante large) -->
   <div id="export-modal-backdrop" class="kb-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
-    <div class="kb-modal">
+    <div class="kb-modal wide">
       <div class="kb-modal-header">
         <h2 id="export-modal-title" style="margin:0; font-size:1.05rem;">Export <code>docs/js/horoscope.js</code></h2>
         <button type="button" id="export-modal-close" class="kb-modal-close" aria-label="Fermer">×</button>
@@ -179,6 +325,51 @@
     </div>
   </div>
 
+  <!-- Menu Dock fixe dans le Footer (identique à index.html) -->
+  <footer class="bottom-nav" role="navigation" aria-label="Menu principal mobile">
+    <a href="horoscope-zodiac.html">
+      <span class="nav-icon" aria-hidden="true">✨</span>
+      <span>Zodiaque</span>
+    </a>
+    <a href="couple.html">
+      <span class="nav-icon" aria-hidden="true">🌌</span>
+      <span>Duo</span>
+    </a>
+    <a href="index.html" class="nav-home">
+      <span class="nav-icon" aria-hidden="true">🏠</span>
+      <span>Accueil</span>
+    </a>
+    <a href="observatoire-spatiale.html">
+      <span class="nav-icon" aria-hidden="true">🔭</span>
+      <span>Observatoire</span>
+    </a>
+    <a href="chatrooms.html" class="active" aria-current="page">
+      <span class="nav-icon" aria-hidden="true">💫</span>
+      <span>IA</span>
+    </a>
+  </footer>
+
   <script type="module" src="js/chatrooms/app.js"></script>
+  <script type="module">
+    import { enhanceChatroomModals } from "./js/modal.js";
+    enhanceChatroomModals();
+
+    const chatModal = document.getElementById("chat-modal-backdrop");
+    const openChatModal = () => {
+      chatModal.hidden = false;
+    };
+    const closeChatModal = () => {
+      chatModal.hidden = true;
+    };
+
+    document.getElementById("chat-modal-close")?.addEventListener("click", closeChatModal);
+    document.getElementById("open-chat-btn")?.addEventListener("click", openChatModal);
+    document.getElementById("hub-banner")?.addEventListener("click", openChatModal);
+    document.getElementById("sign-grid")?.addEventListener("click", (e) => {
+      if (e.target.closest("button, [data-sign-id], .sign-card, .sign-chip")) {
+        openChatModal();
+      }
+    });
+  </script>
 </body>
 </html>

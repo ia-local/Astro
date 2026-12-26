@@ -1,252 +1,282 @@
-/* === GRILLE BUREAU D'ICÔNES (MOBILE-FIRST) === */
+/* === BUREAU INTERACTIF (MOBILE-FIRST) === */
 .desktop-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px 10px;
-  padding: 12px 4px 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 10px;
+  padding: 8px 4px 16px;
   justify-items: center;
 }
 
 .desktop-icon {
-  appearance: none;
-  border: none;
-  background: transparent;
-  color: inherit;
+  position: relative;
+  width: 100%;
+  max-width: 112px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  width: 100%;
-  max-width: 104px;
-  padding: 8px 4px;
+  gap: 6px;
+  padding: 10px 6px;
   border-radius: 16px;
-  cursor: pointer;
-  transition: transform 0.16s ease, background-color 0.16s ease;
-  -webkit-tap-highlight-color: transparent;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #e2e8f0;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
 }
 
 .desktop-icon:hover {
   background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
 }
 
-.desktop-icon:active {
-  transform: scale(0.92);
+.desktop-icon.dragging {
+  opacity: 0.45;
+  transform: scale(0.95);
+  cursor: grabbing;
 }
 
-.icon-badge {
-  width: 62px;
-  height: 62px;
-  border-radius: 18px;
+.desktop-icon.drag-over {
+  border-color: #ffd166;
+  background: rgba(255, 209, 102, 0.12);
+  transform: scale(1.04);
+}
+
+.desktop-icon-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.75rem;
-  background: linear-gradient(145deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.95));
-  border: 1px solid var(--icon-accent, rgba(255, 255, 255, 0.16));
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  transition: box-shadow 0.18s ease, transform 0.18s ease;
+  font-size: 1.7rem;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
 }
 
-.desktop-icon:hover .icon-badge {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45), 0 0 14px color-mix(in srgb, var(--icon-accent, #ffd166) 35%, transparent);
-}
-
-.icon-label {
-  font-size: 0.75rem;
+.desktop-icon-label {
+  font-size: 0.74rem;
   font-weight: 600;
   text-align: center;
-  line-height: 1.2;
-  color: #e2e8f0;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+  line-height: 1.25;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
 }
 
-/* === MODALE (BOTTOM-SHEET MOBILE -> FENÊTRE DESKTOP) === */
-.astro-modal-backdrop {
+@media (min-width: 640px) {
+  .desktop-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px 14px;
+  }
+  .desktop-icon-badge {
+    width: 64px;
+    height: 64px;
+    font-size: 1.9rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .desktop-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 20px 16px;
+  }
+}
+
+/* === COMPOSANT MODALE UNIFIÉ (BOTTOM SHEET MOBILE -> DESKTOP) === */
+.astro-modal-backdrop,
+.kb-modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 2000;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding: 0;
-  background: rgba(5, 8, 20, 0.68);
+  background: rgba(3, 7, 18, 0.76);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.22s ease;
+  transition: opacity 0.2s ease;
 }
 
-.astro-modal-backdrop.is-open {
+.astro-modal-backdrop[hidden],
+.kb-modal-backdrop[hidden] {
+  display: none !important;
+}
+
+.astro-modal-backdrop.open,
+.kb-modal-backdrop.open,
+.kb-modal-backdrop:not([hidden]) {
   opacity: 1;
   pointer-events: auto;
 }
 
-.astro-modal {
+.astro-modal-panel,
+.kb-modal {
+  position: relative;
   width: 100%;
-  max-height: 86vh;
+  max-height: 88vh;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(160deg, rgba(17, 24, 39, 0.98), rgba(11, 17, 32, 0.99));
+  border-radius: 22px 22px 0 0;
+  background: rgba(13, 20, 36, 0.97);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 24px 24px 0 0;
-  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.55);
-  transform: translateY(28px);
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.6);
+  transform: translateY(20px);
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   overflow: hidden;
 }
 
-.astro-modal-backdrop.is-open .astro-modal {
-  transform: translateY(0);
-}
-
-.astro-modal-handle {
+.astro-modal-panel::before,
+.kb-modal::before {
+  content: "";
+  display: block;
   width: 40px;
   height: 4px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.22);
-  margin: 10px auto 4px;
+  margin: 8px auto 2px;
   flex-shrink: 0;
 }
 
-.astro-modal-header {
+.astro-modal-backdrop.open .astro-modal-panel,
+.kb-modal-backdrop.open .kb-modal,
+.kb-modal-backdrop:not([hidden]) .kb-modal {
+  transform: translateY(0);
+}
+
+.astro-modal-header,
+.kb-modal-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px 18px 14px;
+  padding: 10px 16px 12px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.astro-modal-title-group {
+.astro-modal-title-wrap {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   min-width: 0;
 }
 
 .astro-modal-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.35rem;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--modal-accent, rgba(255, 255, 255, 0.18));
-  flex-shrink: 0;
+  font-size: 1.4rem;
+  line-height: 1;
 }
 
 .astro-modal-title {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 700;
-  color: #f8fafc;
-}
-
-.astro-modal-subtitle {
-  margin: 2px 0 0;
-  font-size: 0.78rem;
-  color: #94a3b8;
-}
-
-.astro-modal-close {
-  appearance: none;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
-  color: #e2e8f0;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  font-size: 1.2rem;
-  line-height: 1;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.astro-modal-close:hover {
-  background: rgba(255, 77, 109, 0.22);
-  border-color: rgba(255, 77, 109, 0.5);
   color: #fff;
 }
 
-.astro-modal-body {
-  padding: 16px 18px;
+.astro-modal-close,
+.kb-modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.astro-modal-close:hover,
+.kb-modal-close:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 209, 102, 0.45);
+}
+
+.astro-modal-body,
+.kb-modal-body {
+  padding: 14px 16px;
   overflow-y: auto;
-  font-size: 0.92rem;
-  line-height: 1.55;
+  -webkit-overflow-scrolling: touch;
+  font-size: 0.9rem;
+  line-height: 1.5;
   color: #cbd5e1;
 }
 
-.astro-modal-footer {
+.astro-modal-footer,
+.kb-modal-footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 10px;
-  padding: 12px 18px calc(14px + env(safe-area-inset-bottom));
+  gap: 8px;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
   border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(5, 8, 20, 0.5);
 }
 
 .astro-modal-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 6px;
-  padding: 10px 16px;
+  padding: 9px 14px;
   border-radius: 12px;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
-  cursor: pointer;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.06);
   color: #e2e8f0;
+  cursor: pointer;
 }
 
-.astro-modal-btn-primary {
-  background: var(--modal-accent, #ffd166);
-  border-color: transparent;
+.astro-modal-btn.primary {
+  background: linear-gradient(135deg, #ffd166, #ee9b00);
   color: #0b1120;
+  border-color: transparent;
 }
 
-/* === DESKTOP (>= 768px) === */
+body.modal-open {
+  overflow: hidden;
+}
+
 @media (min-width: 768px) {
-  .desktop-grid {
-    grid-template-columns: repeat(6, 1fr);
-    gap: 22px 16px;
-    padding: 28px 16px;
-  }
-
-  .icon-badge {
-    width: 72px;
-    height: 72px;
-    font-size: 2rem;
-    border-radius: 20px;
-  }
-
-  .astro-modal-backdrop {
+  .astro-modal-backdrop,
+  .kb-modal-backdrop {
     align-items: center;
     padding: 24px;
   }
 
-  .astro-modal {
-    max-width: 480px;
-    border-radius: 22px;
-    transform: scale(0.95) translateY(8px);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-  }
-
-  .astro-modal-backdrop.is-open .astro-modal {
-    transform: scale(1) translateY(0);
-  }
-
-  .astro-modal-handle {
+  .astro-modal-panel::before,
+  .kb-modal::before {
     display: none;
   }
 
-  .astro-modal-footer {
-    padding-bottom: 14px;
+  .astro-modal-panel,
+  .kb-modal {
+    max-width: 560px;
+    border-radius: 20px;
+    transform: scale(0.97);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  }
+
+  .astro-modal-panel.wide,
+  .kb-modal.wide {
+    max-width: 740px;
+  }
+
+  .astro-modal-backdrop.open .astro-modal-panel,
+  .kb-modal-backdrop.open .kb-modal,
+  .kb-modal-backdrop:not([hidden]) .kb-modal {
+    transform: scale(1);
+  }
+
+  .astro-modal-footer,
+  .kb-modal-footer {
+    padding-bottom: 12px;
   }
 }

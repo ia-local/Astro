@@ -58,10 +58,10 @@
   "scorpion": {
     "id": "scorpion",
     "level": "L1",
-    "hits": 1,
-    "retention": 0.77,
+    "hits": 2,
+    "retention": 0.82,
     "pinned": false,
-    "lastTs": "2026-12-25T13:00:59.523Z"
+    "lastTs": "2026-12-26T11:27:42.471Z"
   },
   "sagittaire": {
     "id": "sagittaire",
