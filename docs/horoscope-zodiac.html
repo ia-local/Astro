@@ -2,12 +2,21 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Zodiaque (12 Signes) — AstroHub</title>
     <link rel="icon" type="image/png" href="images/logo.png">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/modal.css">
     <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding-bottom: calc(92px + env(safe-area-inset-bottom));
+            min-height: 100vh;
+        }
+
         .ephemeris-bar {
             display: flex;
             flex-wrap: wrap;
@@ -34,6 +43,71 @@
             display: flex;
             gap: 6px;
             flex-wrap: wrap;
+        }
+
+        /* === DOCK FOOTER MOBILE-FIRST (IDENTIQUE À INDEX.HTML) === */
+        .bottom-nav {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1000;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            align-items: center;
+            height: calc(68px + env(safe-area-inset-bottom));
+            padding: 6px 8px env(safe-area-inset-bottom);
+            background: rgba(11, 17, 32, 0.92);
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .bottom-nav a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            text-decoration: none;
+            color: var(--text-muted, #94a3b8);
+            font-size: 0.68rem;
+            font-weight: 600;
+            padding: 4px 2px;
+        }
+
+        .bottom-nav a .nav-icon { font-size: 1.25rem; line-height: 1; }
+        .bottom-nav a:hover,
+        .bottom-nav a.active { color: #ffd166; }
+
+        .bottom-nav a.nav-home {
+            position: relative;
+            top: -12px;
+            width: 56px;
+            height: 56px;
+            margin: 0 auto;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffd166, #ee9b00);
+            color: #0b1120;
+            box-shadow: 0 6px 18px rgba(255, 209, 102, 0.35), 0 0 0 4px rgba(11, 17, 32, 0.92);
+            gap: 1px;
+        }
+        .bottom-nav a.nav-home .nav-icon { font-size: 1.3rem; }
+        .bottom-nav a.nav-home span:last-child { font-size: 0.6rem; font-weight: 700; }
+
+        @media (min-width: 960px) {
+            .bottom-nav {
+                left: 50%;
+                right: auto;
+                bottom: 16px;
+                transform: translateX(-50%);
+                width: min(560px, calc(100% - 32px));
+                height: 68px;
+                padding: 6px 16px;
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                border-radius: 22px;
+                box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+            }
         }
     </style>
 </head>
@@ -72,34 +146,6 @@
         <!-- Grille des 12 Signes -->
         <section class="zodiac-grid" id="zodiac-grid" aria-label="Sélection du signe astrologique"></section>
 
-        <!-- Détail du Signe Sélectionné -->
-        <section id="horoscope-detail" hidden>
-            <article class="sky-transit">
-                <span class="sign-badge" id="detail-badge">Élément</span>
-                <h2 id="detail-title" style="margin: 0 0 8px;">Signe</h2>
-                <p id="transit-content" style="margin: 0;"></p>
-            </article>
-
-            <div class="horoscope-grid">
-                <article class="card love">
-                    <h3>💖 Côté Amour / Sérénité</h3>
-                    <p id="love-content"></p>
-                </article>
-                <article class="card projects">
-                    <h3>💼 Côté Projets &amp; Pro</h3>
-                    <p id="projects-content"></p>
-                </article>
-                <article class="card activities">
-                    <h3>🧩 Activité &amp; Sport</h3>
-                    <p id="activities-content"></p>
-                </article>
-                <article class="card intimacy">
-                    <h3>🔥 Côté Intimité / Ressourcement</h3>
-                    <p id="intimacy-content"></p>
-                </article>
-            </div>
-        </section>
-
         <div id="empty-state" class="empty-state" hidden>
             <p>Aucune archive trouvée pour cette date dans <code>data/zodiac/</code>.</p>
             <p style="font-size: 0.85rem;">Génère le fichier avec la commande <code>/horoscope --all</code>.</p>
@@ -110,7 +156,74 @@
         </footer>
     </main>
 
-    <script>
+    <!-- Modale Détail du Signe (Bottom Sheet mobile -> Fenêtre centrée desktop) -->
+    <div id="horoscope-modal-backdrop" class="kb-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="detail-title">
+        <div class="kb-modal wide">
+            <div class="kb-modal-header">
+                <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                    <span class="sign-badge" id="detail-badge">Élément</span>
+                    <h2 id="detail-title" style="margin:0; font-size:1.05rem;">Signe</h2>
+                </div>
+                <button type="button" id="horoscope-modal-close" class="kb-modal-close" aria-label="Fermer">×</button>
+            </div>
+            <div class="kb-modal-body">
+                <article class="sky-transit" style="margin-top:0;">
+                    <p id="transit-content" style="margin:0;"></p>
+                </article>
+
+                <div class="horoscope-grid">
+                    <article class="card love">
+                        <h3>💖 Côté Amour / Sérénité</h3>
+                        <p id="love-content"></p>
+                    </article>
+                    <article class="card projects">
+                        <h3>💼 Côté Projets &amp; Pro</h3>
+                        <p id="projects-content"></p>
+                    </article>
+                    <article class="card activities">
+                        <h3>🧩 Activité &amp; Sport</h3>
+                        <p id="activities-content"></p>
+                    </article>
+                    <article class="card intimacy">
+                        <h3>🔥 Côté Intimité / Ressourcement</h3>
+                        <p id="intimacy-content"></p>
+                    </article>
+                </div>
+            </div>
+            <div class="kb-modal-footer">
+                <button type="button" id="horoscope-modal-close-btn" class="astro-modal-btn">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Dock fixe dans le Footer (Accueil au centre) -->
+    <footer class="bottom-nav" role="navigation" aria-label="Menu principal mobile">
+        <a href="horoscope-zodiac.html" class="active" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">✨</span>
+            <span>Zodiaque</span>
+        </a>
+        <a href="couple.html">
+            <span class="nav-icon" aria-hidden="true">🌌</span>
+            <span>Duo</span>
+        </a>
+        <a href="index.html" class="nav-home">
+            <span class="nav-icon" aria-hidden="true">🏠</span>
+            <span>Accueil</span>
+        </a>
+        <a href="observatoire-spatiale.html">
+            <span class="nav-icon" aria-hidden="true">🔭</span>
+            <span>Observatoire</span>
+        </a>
+        <a href="chatrooms.html">
+            <span class="nav-icon" aria-hidden="true">💫</span>
+            <span>IA</span>
+        </a>
+    </footer>
+
+    <script type="module">
+        import { enhanceChatroomModals } from "./js/modal.js";
+        enhanceChatroomModals();
+
         const SIGNS = [
             { id: "belier",     name: "Bélier",     glyph: "♈", element: "Feu" },
             { id: "taureau",    name: "Taureau",    glyph: "♉", element: "Terre" },
@@ -139,11 +252,18 @@
 
         const gridEl = document.getElementById("zodiac-grid");
         const datePicker = document.getElementById("zodiac-date-picker");
-        const detailEl = document.getElementById("horoscope-detail");
+        const modalBackdrop = document.getElementById("horoscope-modal-backdrop");
         const emptyEl = document.getElementById("empty-state");
         const dateDisplay = document.getElementById("current-date-display");
         const ephemerisEl = document.getElementById("ephemeris-bar");
         const zodiacImgEl = document.getElementById("zodiac-image");
+
+        const closeModal = () => {
+            modalBackdrop.hidden = true;
+        };
+
+        document.getElementById("horoscope-modal-close")?.addEventListener("click", closeModal);
+        document.getElementById("horoscope-modal-close-btn")?.addEventListener("click", closeModal);
 
         function renderEphemeris(eph) {
             if (!eph) {
@@ -191,22 +311,21 @@
                 btn.addEventListener("click", () => {
                     selectedSignId = sign.id;
                     document.querySelectorAll(".sign-btn").forEach(b => b.classList.toggle("active", b.dataset.id === sign.id));
-                    renderSignDetail(sign.id);
+                    renderSignDetail(sign.id, true);
                 });
                 gridEl.appendChild(btn);
             });
         }
 
-        function renderSignDetail(signId) {
+        function renderSignDetail(signId, openModal = false) {
             const meta = SIGNS.find(s => s.id === signId);
             const entry = currentData?.signs?.[signId];
             if (!entry || !meta) {
-                detailEl.hidden = true;
+                closeModal();
                 emptyEl.hidden = false;
                 return;
             }
             emptyEl.hidden = true;
-            detailEl.hidden = false;
             document.getElementById("detail-badge").textContent = `${meta.glyph} ${meta.element}`;
             document.getElementById("detail-title").textContent = meta.name;
             document.getElementById("transit-content").textContent = entry.transit || "—";
@@ -214,6 +333,10 @@
             document.getElementById("projects-content").textContent = entry.projects || "—";
             document.getElementById("activities-content").textContent = entry.activities || "—";
             document.getElementById("intimacy-content").textContent = entry.intimacy || "—";
+
+            if (openModal) {
+                modalBackdrop.hidden = false;
+            }
         }
 
         async function loadZodiacDate(dateStr) {
@@ -224,13 +347,13 @@
                 dateDisplay.textContent = currentData.formattedDate || dateStr;
                 renderEphemeris(currentData.ephemeris);
                 renderImage(currentData.imageUrl, currentData.formattedDate || dateStr);
-                renderSignDetail(selectedSignId);
+                renderSignDetail(selectedSignId, false);
             } catch {
                 currentData = null;
                 dateDisplay.textContent = `Archive ${dateStr} indisponible`;
                 renderEphemeris(null);
                 renderImage(null);
-                detailEl.hidden = true;
+                closeModal();
                 emptyEl.hidden = false;
             }
         }
