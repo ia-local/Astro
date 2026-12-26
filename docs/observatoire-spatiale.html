@@ -8,11 +8,19 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="css/themes.css">
     <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+        }
+
         .lab-app {
             width: 100%;
             max-width: 1120px;
             margin: 0 auto;
-            padding: 12px 12px calc(132px + env(safe-area-inset-bottom));
+            /* Espace pour la dock-toolbar + le menu bottom-nav en mobile */
+            padding: 12px 12px calc(210px + env(safe-area-inset-bottom));
             box-sizing: border-box;
         }
         .lab-nav {
@@ -40,23 +48,7 @@
             flex-direction: column;
             gap: 12px;
         }
-        @media (min-width: 900px) {
-            .lab-app { padding: 18px; }
-            .lab-grid {
-                display: grid;
-                grid-template-columns: 1.05fr 0.95fr;
-                align-items: start;
-                gap: 16px;
-            }
-            .dock-toolbar {
-                position: static !important;
-                margin-top: 12px;
-                border-radius: var(--border-radius) !important;
-                border: 1px solid rgba(244, 246, 249, 0.14);
-                box-shadow: none !important;
-                backdrop-filter: none !important;
-            }
-        }
+
         .card-pad { padding: 14px; }
         .card-head {
             display: flex;
@@ -262,17 +254,20 @@
             margin-bottom: 5px;
         }
 
-        /* Dock Timeline */
+        /* === DOCK TIMELINE MOBILE-FIRST (AU-DESSUS DU FOOTER MENU) === */
         .dock-toolbar {
             position: fixed;
-            left: 0; right: 0; bottom: 0;
-            z-index: 50;
+            left: 0;
+            right: 0;
+            bottom: calc(68px + env(safe-area-inset-bottom));
+            z-index: 900;
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+            gap: 6px;
+            padding: 8px 10px;
             background: rgba(10, 14, 23, 0.94);
             backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border-top: 1px solid rgba(244, 246, 249, 0.14);
         }
         .toolbar-row {
@@ -280,20 +275,28 @@
             gap: 6px;
             align-items: center;
             overflow-x: auto;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
         }
-        .tl-controls-row { display: flex; align-items: center; gap: 8px; }
+        .toolbar-row::-webkit-scrollbar { display: none; }
+        .tl-controls-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
         .tl-clock {
             font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-            font-size: 0.82rem;
+            font-size: 0.78rem;
             font-weight: 700;
             font-variant-numeric: tabular-nums;
             color: var(--text-light);
             background: rgba(20, 27, 45, 0.9);
-            padding: 6px 8px;
+            padding: 5px 7px;
             border-radius: 8px;
             border: 1px solid rgba(78, 168, 222, 0.3);
-            min-width: 72px;
+            min-width: 68px;
             text-align: center;
+            flex-shrink: 0;
         }
         .tl-select {
             background: rgba(20, 27, 45, 0.9);
@@ -301,20 +304,27 @@
             border: 1px solid rgba(255, 255, 255, 0.18);
             border-radius: 999px;
             padding: 0 10px;
-            min-height: 36px;
-            font-size: 0.78rem;
+            min-height: 32px;
+            font-size: 0.74rem;
             font-weight: 600;
+            flex-shrink: 0;
         }
-        .tl-scrubber { flex: 1; min-height: 32px; accent-color: #4ea8de; cursor: pointer; }
+        .tl-scrubber {
+            flex: 1;
+            min-width: 72px;
+            min-height: 30px;
+            accent-color: #4ea8de;
+            cursor: pointer;
+        }
         .pill-btn {
             flex: 0 0 auto;
-            min-height: 34px;
-            padding: 0 12px;
+            min-height: 32px;
+            padding: 0 11px;
             border-radius: 999px;
             border: 1px solid rgba(255, 255, 255, 0.16);
             background: rgba(255, 255, 255, 0.06);
             color: var(--text-light);
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             font-weight: 600;
             cursor: pointer;
         }
@@ -323,6 +333,90 @@
             background: var(--text-muted);
             color: var(--bg-dark);
             border-color: transparent;
+        }
+
+        /* === DOCK FOOTER MOBILE-FIRST (IDENTIQUE À INDEX.HTML) === */
+        .bottom-nav {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1000;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            align-items: center;
+            height: calc(68px + env(safe-area-inset-bottom));
+            padding: 6px 8px env(safe-area-inset-bottom);
+            background: rgba(11, 17, 32, 0.96);
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .bottom-nav a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            text-decoration: none;
+            color: var(--text-muted, #94a3b8);
+            font-size: 0.68rem;
+            font-weight: 600;
+            padding: 4px 2px;
+        }
+
+        .bottom-nav a .nav-icon { font-size: 1.25rem; line-height: 1; }
+        .bottom-nav a:hover,
+        .bottom-nav a.active { color: #ffd166; }
+
+        .bottom-nav a.nav-home {
+            position: relative;
+            top: -12px;
+            width: 56px;
+            height: 56px;
+            margin: 0 auto;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffd166, #ee9b00);
+            color: #0b1120;
+            box-shadow: 0 6px 18px rgba(255, 209, 102, 0.35), 0 0 0 4px rgba(11, 17, 32, 0.92);
+            gap: 1px;
+        }
+        .bottom-nav a.nav-home .nav-icon { font-size: 1.3rem; }
+        .bottom-nav a.nav-home span:last-child { font-size: 0.6rem; font-weight: 700; }
+
+        @media (min-width: 900px) {
+            .lab-app { padding: 18px 18px 110px; }
+            .lab-grid {
+                display: grid;
+                grid-template-columns: 1.05fr 0.95fr;
+                align-items: start;
+                gap: 16px;
+            }
+            .dock-toolbar {
+                position: static;
+                margin-top: 14px;
+                border-radius: var(--border-radius, 12px);
+                border: 1px solid rgba(244, 246, 249, 0.14);
+                box-shadow: none;
+                backdrop-filter: none;
+                padding: 12px 14px;
+            }
+        }
+
+        @media (min-width: 960px) {
+            .bottom-nav {
+                left: 50%;
+                right: auto;
+                bottom: 16px;
+                transform: translateX(-50%);
+                width: min(560px, calc(100% - 32px));
+                height: 68px;
+                padding: 6px 16px;
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                border-radius: 22px;
+                box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+            }
         }
     </style>
 </head>
@@ -430,17 +524,17 @@
             <div id="all-signs-grid" class="all-signs-grid"></div>
         </section>
 
-        <!-- Dock Timeline -->
+        <!-- Dock Timeline (au-dessus du menu footer sur mobile, carte statique sur desktop) -->
         <section class="dock-toolbar" aria-label="Contrôles temporels">
             <div class="toolbar-row" style="justify-content:space-between;">
-                <div style="display:flex; gap:6px;">
+                <div style="display:flex; gap:6px; flex-shrink:0;">
                     <button type="button" class="pill-btn ref-btn active" data-ref="double">Double</button>
                     <button type="button" class="pill-btn ref-btn" data-ref="sideral">Sidéral</button>
                     <button type="button" class="pill-btn ref-btn" data-ref="tropical">Tropical</button>
                     <select id="tl-season-select" class="tl-select" aria-label="Sauter vers une saison tropicale"></select>
-<select id="tl-constellation-select" class="tl-select" aria-label="Filtrer par constellation (Space/Time)"></select>
+                    <select id="tl-constellation-select" class="tl-select" aria-label="Filtrer par constellation (Space/Time)"></select>
                 </div>
-                <div style="display:flex; gap:6px;">
+                <div style="display:flex; gap:6px; flex-shrink:0;">
                     <button type="button" class="pill-btn" data-shift="-24">-1j</button>
                     <button type="button" class="pill-btn" id="tl-now-btn">Maint.</button>
                     <button type="button" class="pill-btn" data-shift="24">+1j</button>
@@ -454,6 +548,30 @@
             </div>
         </section>
     </main>
+
+    <!-- Menu Dock fixe dans le Footer (identique à index.html) -->
+    <footer class="bottom-nav" role="navigation" aria-label="Menu principal mobile">
+        <a href="horoscope-zodiac.html">
+            <span class="nav-icon" aria-hidden="true">✨</span>
+            <span>Zodiaque</span>
+        </a>
+        <a href="couple.html">
+            <span class="nav-icon" aria-hidden="true">🌌</span>
+            <span>Duo</span>
+        </a>
+        <a href="index.html" class="nav-home">
+            <span class="nav-icon" aria-hidden="true">🏠</span>
+            <span>Accueil</span>
+        </a>
+        <a href="observatoire-spatiale.html" class="active" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">🔭</span>
+            <span>Observatoire</span>
+        </a>
+        <a href="chatrooms.html">
+            <span class="nav-icon" aria-hidden="true">💫</span>
+            <span>IA</span>
+        </a>
+    </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
     <script type="module">
@@ -707,7 +825,7 @@ function renderLabWheel(svg, snap, targetSign, currentDate) {
         }
     });
 
-    // Option A : Arcs des 4 saisons tropicales (saisons.json) + repères cardinaux 0°/90°/180°/270°
+    // Arcs des 4 saisons tropicales (saisons.json) + repères cardinaux 0°/90°/180°/270°
     seasonsKB.forEach(season => {
         const start = Number(season.sunLonStart ?? 0);
         const isCurrent = activeSeason?.id === season.id;
@@ -776,12 +894,10 @@ function renderLabWheel(svg, snap, targetSign, currentDate) {
     drawNeedle(moonLon, R.E3_CONST_INNER, "#90e0ef", "");
     svg.appendChild(gNeedles);
 
-    // 4. É1 — Noyau central fixe
     // 4. É1 — Noyau central + Anneau de l'orbite lunaire (moon-orbit.json)
     const gCore = svgEl("g", { id: "layer-scale-1" });
     gCore.appendChild(svgEl("circle", { cx: CX, cy: CY, r: R.E1_CORE, fill: "#0a0e17", stroke: "none" }));
 
-    // Angle de phase synodique (0° = Nouvelle Lune, 180° = Pleine Lune)
     const phaseAngle = (typeof sunLon === "number" && typeof moonLon === "number")
         ? ((moonLon - sunLon + 360) % 360)
         : 0;
@@ -801,7 +917,6 @@ function renderLabWheel(svg, snap, targetSign, currentDate) {
         gCore.appendChild(arc);
     });
 
-    // Repère de position courante sur l'orbite lunaire
     const markerPos = polarToXY(R.E1_CORE - 1.5, phaseAngle);
     gCore.appendChild(svgEl("circle", {
         cx: markerPos.x.toFixed(1), cy: markerPos.y.toFixed(1), r: 3.5,
@@ -816,7 +931,6 @@ function renderLabWheel(svg, snap, targetSign, currentDate) {
     tTide.textContent = `Marée ${snap.tidalIndex}/120`;
     gCore.append(tPhase, tDate, tTide);
     svg.appendChild(gCore);
-
 }
 
 function getConstellationMeta(signId) {
@@ -1002,7 +1116,6 @@ bindTimelineControls(timeline, {
     constellation: "#tl-constellation-select",
     getMode: () => (engine.referentialMode === "sideral" ? "sideral" : "tropical")
 });
-
 
 pickerEl.addEventListener("click", (e) => {
     const btn = e.target.closest(".sign-btn");

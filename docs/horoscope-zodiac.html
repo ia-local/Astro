@@ -94,6 +94,136 @@
         }
         .bottom-nav a.nav-home .nav-icon { font-size: 1.3rem; }
         .bottom-nav a.nav-home span:last-child { font-size: 0.6rem; font-weight: 700; }
+        /* === DOCK TIMELINE MOBILE-FIRST (AU-DESSUS DU FOOTER MENU) === */
+        .dock-toolbar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: calc(68px + env(safe-area-inset-bottom));
+            z-index: 900;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 10px 12px;
+            background: rgba(10, 14, 23, 0.96);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-top: 1px solid rgba(244, 246, 249, 0.14);
+        }
+
+        /* Ligne 1 : Scrubber + Horloge + Lecture */
+        .tl-controls-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tl-clock {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: var(--text-light);
+            background: rgba(20, 27, 45, 0.9);
+            padding: 6px 8px;
+            border-radius: 8px;
+            border: 1px solid rgba(78, 168, 222, 0.35);
+            min-width: 70px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .tl-scrubber {
+            flex: 1;
+            min-width: 80px;
+            height: 36px;
+            accent-color: #4ea8de;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        /* Ligne 2 : Référentiel + Saut rapide (-1j / Maint. / +1j) */
+        .toolbar-row {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            justify-content: space-between;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        .toolbar-row::-webkit-scrollbar { display: none; }
+        .toolbar-group {
+            display: flex;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        /* Ligne 3 : Filtres Space/Time (Saison & Constellation) en 2 colonnes propres */
+        .tl-filters-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+        .tl-select {
+            width: 100%;
+            background: rgba(20, 27, 45, 0.92);
+            color: var(--text-light);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 10px;
+            padding: 0 10px;
+            min-height: 36px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-overflow: ellipsis;
+        }
+        .tl-speed {
+            width: auto;
+            min-width: 84px;
+            flex-shrink: 0;
+        }
+
+        .pill-btn {
+            flex: 0 0 auto;
+            min-height: 36px;
+            min-width: 36px;
+            padding: 0 11px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-light);
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .pill-btn.active,
+        .pill-btn[aria-pressed="true"] {
+            background: var(--text-muted);
+            color: var(--bg-dark);
+            border-color: transparent;
+        }
+
+        /* Espace bas sur mobile pour la dock-toolbar 3 lignes + bottom-nav */
+        .lab-app {
+            padding: 12px 12px calc(250px + env(safe-area-inset-bottom));
+        }
+
+        @media (min-width: 900px) {
+            .lab-app { padding: 18px 18px 110px; }
+            .dock-toolbar {
+                position: static;
+                margin-top: 14px;
+                border-radius: var(--border-radius, 12px);
+                border: 1px solid rgba(244, 246, 249, 0.14);
+                box-shadow: none;
+                backdrop-filter: none;
+                padding: 14px 16px;
+            }
+            .tl-filters-grid {
+                grid-template-columns: 1fr 1fr auto;
+            }
+        }
 
         @media (min-width: 960px) {
             .bottom-nav {
@@ -219,7 +349,35 @@
             <span>IA</span>
         </a>
     </footer>
+        <!-- Dock Timeline Mobile-First -->
+        <section class="dock-toolbar" aria-label="Contrôles temporels">
+            <!-- Ligne 1 : Lecture + Horloge + Scrubber 24h -->
+            <div class="tl-controls-row">
+                <button type="button" class="pill-btn" id="tl-play-btn" aria-pressed="false" aria-label="Lecture / Pause">▶</button>
+                <span id="tl-clock-label" class="tl-clock">--:--:--</span>
+                <input type="range" id="tl-scrubber" class="tl-scrubber" min="0" max="86399" step="1" aria-label="Curseur 24h">
+            </div>
 
+            <!-- Ligne 2 : Référentiel + Navigation jour -->
+            <div class="toolbar-row">
+                <div class="toolbar-group">
+                    <button type="button" class="pill-btn ref-btn active" data-ref="double">Double</button>
+                    <button type="button" class="pill-btn ref-btn" data-ref="sideral">Sidéral</button>
+                    <button type="button" class="pill-btn ref-btn" data-ref="tropical">Tropical</button>
+                </div>
+                <div class="toolbar-group">
+                    <button type="button" class="pill-btn" data-shift="-24">-1j</button>
+                    <button type="button" class="pill-btn" id="tl-now-btn">Maint.</button>
+                    <button type="button" class="pill-btn" data-shift="24">+1j</button>
+                </div>
+            </div>
+                    <!-- Ligne 3 : Filtres Space/Time + Vitesse -->
+            <div class="tl-filters-grid">
+                <select id="tl-season-select" class="tl-select" aria-label="Sauter vers une saison tropicale"></select>
+                <select id="tl-constellation-select" class="tl-select" aria-label="Filtrer par constellation (Space/Time)"></select>
+                <select id="tl-speed-select" class="tl-select tl-speed" aria-label="Vitesse de lecture"></select>
+            </div>
+        </section>
     <script type="module">
         import { enhanceChatroomModals } from "./js/modal.js";
         enhanceChatroomModals();

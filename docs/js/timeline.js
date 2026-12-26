@@ -1,25 +1,17 @@
 /**
- * timeline.js — Moteur d'animation temporelle SVG & Synchronisation Space/Time pour AstroHub v2.1 (@astrogem)
- * Pilote le timestamp (ms) seconde par seconde ou en accéléré via requestAnimationFrame.
- * Gère également :
- *   - Le saut direct vers les 4 saisons tropicales (data/kb/saisons.json)
- *   - Le filtre déroulant asynchrone des 12 constellations (data/kb/constellations.json) avec dates début/fin
- *   - L'émission d'un événement de synchro space/time vers la roue zodiacale
+ * timeline.js — Moteur d'animation temporelle SVG & Synchronisation Space/Time pour AstroHub v2.2
+ * Mobile-first : bouton compact ▶ / ⏸, synchro des selects et rafraîchissement selon le référentiel.
  */
 
 import { loadJSON } from "./loader.js";
 
 export const SPEED_PRESETS = [
-    { label: "1x (temps réel)", value: 1 },
-    { label: "60x (1 min/s)",   value: 60 },
-    { label: "3600x (1 h/s)",   value: 3600 },
-    { label: "86400x (1 j/s)",  value: 86400 }
+    { label: "1x", value: 1 },
+    { label: "60x (1m/s)", value: 60 },
+    { label: "3600x (1h/s)", value: 3600 },
+    { label: "86400x (1j/s)", value: 86400 }
 ];
 
-/**
- * Dates de référence des 12 signes / constellations (tropical & sidéral)
- * pour la navigation Space/Time de la timeline.
- */
 export const ZODIAC_SPACE_TIME = [
     { id: "Aries",       name: "Bélier",     glyph: "♈", tropStart: "03-21", tropEnd: "04-19", sidStart: "04-14", sidEnd: "05-14", labelTrop: "21 mars – 19 avr.",   labelSid: "14 avr. – 14 mai" },
     { id: "Taurus",      name: "Taureau",    glyph: "♉", tropStart: "04-20", tropEnd: "05-20", sidStart: "05-15", sidEnd: "06-14", labelTrop: "20 avr. – 20 mai",    labelSid: "15 mai – 14 juin" },
@@ -43,14 +35,6 @@ const SEASON_DEFAULT_DATES = {
 };
 
 export class TimelineController {
-    /**
-     * @param {Object} options
-     * @param {Date}     [options.initialDate]   - Date de départ (défaut : maintenant)
-     * @param {number}   [options.speed]         - Facteur d'accélération (1 = seconde par seconde)
-     * @param {number}   [options.minIntervalMs] - Cadence minimale du callback onTick
-     * @param {Function} [options.onTick]        - Appelé à chaque mise à jour : onTick(currentDate, state)
-     * @param {Function} [options.onSpaceTimeSelect] - Appelé lors d'une sélection constellation/saison
-     */
     constructor(options = {}) {
         this.currentTimeMs = (options.initialDate ? new Date(options.initialDate) : new Date()).getTime();
         this.speed = options.speed ?? 1;
@@ -127,10 +111,6 @@ export class TimelineController {
         this.emit(true);
     }
 
-    /**
-     * Positionne la timeline sur le début d'une saison tropicale (printemps, ete, automne, hiver)
-     * en conservant l'heure courante et l'année simulée.
-     */
     jumpToSeason(seasonId) {
         const mmdd = SEASON_DEFAULT_DATES[seasonId];
         if (!mmdd) return;
@@ -142,10 +122,6 @@ export class TimelineController {
         this.onSpaceTimeSelect({ type: "season", id: seasonId, date: d });
     }
 
-    /**
-     * Positionne la timeline sur la date d'entrée d'une constellation/signe (tropical ou sidéral)
-     * et notifie le cercle zodiacal en asynchrone.
-     */
     jumpToConstellation(constellationId, mode = "tropical") {
         const entry = ZODIAC_SPACE_TIME.find(z => z.id === constellationId);
         if (!entry) return;
@@ -185,10 +161,6 @@ export class TimelineController {
     }
 }
 
-/**
- * Branche la barre de contrôles HTML standard + les filtres asynchrones Space/Time
- * (saisons tropicales & 12 constellations avec dates début/fin).
- */
 export function bindTimelineControls(controller, selectors = {}) {
     const playBtn = document.querySelector(selectors.play || "#tl-play-btn");
     const nowBtn = document.querySelector(selectors.now || "#tl-now-btn");
@@ -207,8 +179,9 @@ export function bindTimelineControls(controller, selectors = {}) {
     if (playBtn) {
         playBtn.addEventListener("click", () => {
             const playing = controller.toggle();
-            playBtn.textContent = playing ? "⏸ Pause" : "▶ Lecture";
+            playBtn.textContent = playing ? "⏸" : "▶";
             playBtn.setAttribute("aria-pressed", String(playing));
+            playBtn.setAttribute("aria-label", playing ? "Mettre en pause" : "Lancer la lecture");
         });
     }
 
@@ -232,7 +205,6 @@ export function bindTimelineControls(controller, selectors = {}) {
         });
     }
 
-    // Chargement asynchrone des données KB (saisons.json & constellations.json)
     if (seasonSelect || constellationSelect) {
         hydrateSpaceTimeFilters(controller, {
             seasonSelect,
@@ -261,10 +233,6 @@ export function bindTimelineControls(controller, selectors = {}) {
     return controller;
 }
 
-/**
- * Peuple en asynchrone les listes déroulantes des 4 saisons tropicales
- * et des 12 constellations (avec dates début/fin) à partir du KB.
- */
 export async function hydrateSpaceTimeFilters(controller, { seasonSelect, constellationSelect, getMode }) {
     const [saisonsData, constellationsData] = await Promise.all([
         loadJSON("./data/kb/saisons.json", { seasons: [] }),
@@ -275,9 +243,9 @@ export async function hydrateSpaceTimeFilters(controller, { seasonSelect, conste
     const constellationsKB = Array.isArray(constellationsData?.constellations) ? constellationsData.constellations : [];
 
     if (seasonSelect && seasons.length) {
-        seasonSelect.innerHTML = `<option value="">Saison (É1)…</option>` + seasons.map(s => `
+        seasonSelect.innerHTML = `<option value="">Saison…</option>` + seasons.map(s => `
             <option value="${s.id}" ${s.id === saisonsData.activeSeasonId ? "selected" : ""}>
-                ${s.cardinalGlyph || ""} ${s.name} (${s.dateStart} – ${s.dateEnd})
+                ${s.cardinalGlyph || ""} ${s.name}
             </option>
         `).join("");
 
@@ -289,7 +257,7 @@ export async function hydrateSpaceTimeFilters(controller, { seasonSelect, conste
 
     if (constellationSelect) {
         const mode = getMode();
-        constellationSelect.innerHTML = `<option value="">Constellation (Space/Time)…</option>` + ZODIAC_SPACE_TIME.map(z => {
+        constellationSelect.innerHTML = `<option value="">Constellation…</option>` + ZODIAC_SPACE_TIME.map(z => {
             const kb = constellationsKB.find(c => c.id === z.id);
             const dates = mode === "sideral" ? z.labelSid : z.labelTrop;
             const starsCount = kb?.stars?.length ? ` · ${kb.stars.length}★` : "";
