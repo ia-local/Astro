@@ -42,10 +42,10 @@
   "vierge": {
     "id": "vierge",
     "level": "L2",
-    "hits": 1,
-    "retention": 0.9,
+    "hits": 2,
+    "retention": 0.95,
     "pinned": false,
-    "lastTs": "2026-12-25T13:32:01.109Z"
+    "lastTs": "2026-12-26T03:15:34.383Z"
   },
   "balance": {
     "id": "balance",
@@ -98,9 +98,9 @@
   "__hub__": {
     "id": "__hub__",
     "level": "L1",
-    "hits": 2,
-    "retention": 0.7,
+    "hits": 3,
+    "retention": 0.75,
     "pinned": false,
-    "lastTs": "2026-12-25T13:31:51.411Z"
+    "lastTs": "2026-12-26T03:15:20.701Z"
   }
 }

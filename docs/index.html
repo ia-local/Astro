@@ -2,54 +2,103 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <!-- Favicon standard pour les navigateurs de bureau (Chrome, Firefox, Edge, Safari desktop) -->
+    <!-- Favicon & PWA -->
     <link rel="icon" type="image/png" href="images/logo.png">
     <link rel="manifest" href="manifest.json">
-    <!-- Icône pour les appareils mobiles Apple -->
     <link rel="apple-touch-icon" href="images/logo.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="AstroHub">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>AstroHub — Michael, Sandra &amp; Notre Duo</title>
     <link rel="stylesheet" href="style.css">
     <style>
+        /* === BASE MOBILE-FIRST === */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding-bottom: calc(88px + env(safe-area-inset-bottom));
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 16px 14px 24px;
+        }
+
+        .app-header {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .app-header h1 {
+            margin: 0;
+            font-size: 1.75rem;
+            letter-spacing: -0.02em;
+        }
+
+        .app-header p {
+            margin: 6px 0 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Grille 1 colonne sur mobile */
+        .horoscope-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
         a.card {
-            display: block;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
             text-decoration: none;
             color: inherit;
+            padding: 16px;
+            border-radius: 16px;
+            transition: transform 0.18s ease, border-color 0.18s ease;
         }
 
-        .profile-sandra h3 {
-            color: #ff758f;
+        a.card:active {
+            transform: scale(0.985);
         }
 
-        .profile-mickael h3 {
-            color: var(--project-color);
+        a.card h3 {
+            margin: 0;
+            font-size: 1.05rem;
         }
+
+        a.card p {
+            margin: 0;
+            font-size: 0.88rem;
+            line-height: 1.45;
+        }
+
+        .profile-sandra h3 { color: #ff758f; }
+        .profile-mickael h3 { color: var(--project-color); }
 
         .observatory-card {
             border: 1px solid rgba(78, 168, 222, 0.28);
             background: linear-gradient(135deg, var(--bg-card), #1a243b);
         }
-
-        .observatory-card h3 {
-            color: var(--text-muted);
-        }
+        .observatory-card h3 { color: var(--text-muted); }
 
         .divers-card {
             border: 1px solid rgba(238, 155, 0, 0.28);
             background: linear-gradient(135deg, var(--bg-card), #221d2e);
         }
-
-        .divers-card h3 {
-            color: var(--activity-color);
-        }
+        .divers-card h3 { color: var(--activity-color); }
 
         .card-action-link {
             display: inline-block;
-            margin-top: 6px;
-            font-size: 0.88rem;
+            margin-top: 4px;
+            font-size: 0.85rem;
             font-weight: 600;
             color: var(--text-muted);
             transition: var(--transition);
@@ -57,6 +106,113 @@
 
         a.card:hover .card-action-link {
             transform: translateX(4px);
+        }
+
+        .app-footer {
+            margin-top: 22px;
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            opacity: 0.85;
+        }
+
+        /* === MENU DOCK DANS LE FOOTER (MOBILE-FIRST) === */
+        .bottom-nav {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1000;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            align-items: center;
+            height: calc(68px + env(safe-area-inset-bottom));
+            padding: 6px 8px env(safe-area-inset-bottom);
+            background: rgba(11, 17, 32, 0.92);
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .bottom-nav a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            text-decoration: none;
+            color: var(--text-muted, #94a3b8);
+            font-size: 0.68rem;
+            font-weight: 600;
+            padding: 4px 2px;
+            border-radius: 12px;
+            transition: color 0.16s ease, transform 0.16s ease;
+        }
+
+        .bottom-nav a .nav-icon {
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+
+        .bottom-nav a:hover,
+        .bottom-nav a.active {
+            color: #ffd166;
+        }
+
+        /* Bouton Accueil centré et surélevé */
+        .bottom-nav a.nav-home {
+            position: relative;
+            top: -12px;
+            width: 56px;
+            height: 56px;
+            margin: 0 auto;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffd166, #ee9b00);
+            color: #0b1120;
+            box-shadow: 0 6px 18px rgba(255, 209, 102, 0.35), 0 0 0 4px rgba(11, 17, 32, 0.92);
+            gap: 1px;
+        }
+
+        .bottom-nav a.nav-home .nav-icon {
+            font-size: 1.3rem;
+        }
+
+        .bottom-nav a.nav-home span:last-child {
+            font-size: 0.6rem;
+            font-weight: 700;
+        }
+
+        /* === TABLETTE (>= 640px) === */
+        @media (min-width: 640px) {
+            .horoscope-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+        }
+
+        /* === DESKTOP (>= 960px) === */
+        @media (min-width: 960px) {
+            .app-container {
+                padding: 28px 24px 36px;
+            }
+
+            .horoscope-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 18px;
+            }
+
+            .bottom-nav {
+                left: 50%;
+                right: auto;
+                bottom: 16px;
+                transform: translateX(-50%);
+                width: min(560px, calc(100% - 32px));
+                height: 68px;
+                padding: 6px 16px;
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                border-radius: 22px;
+                box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+            }
         }
     </style>
 </head>
@@ -85,27 +241,28 @@
                 <span class="card-action-link">Voir son horoscope →</span>
             </a>
 
-            <!-- Carte 2 : Mickael -->
+            <!-- Carte 3 : Mickael -->
             <a href="mickael.html" class="card profile-mickael">
                 <h3>♍ Mickael</h3>
                 <p><strong>Vierge / Ascendant Taureau</strong><br>L'Ancre : Stabilité, structure, sensualité et pragmatisme.</p>
                 <span class="card-action-link">Voir mon horoscope →</span>
             </a>
 
-            <!-- Carte 3 : Le Duo -->
+            <!-- Carte 4 : Le Duo -->
             <a href="couple.html" class="card love">
                 <h3>🌌 Notre Duo</h3>
                 <p><strong>L'Ancre &amp; La Voile</strong><br>La synergie parfaite entre l'étincelle et l'ancrage.</p>
                 <span class="card-action-link">Ouvrir le calendrier du duo →</span>
             </a>
-            <!-- Carte 4 : Observatoire Spatial -->
+
+            <!-- Carte 5 : Observatoire Spatial -->
             <a href="observatoire-spatiale.html" class="card observatory-card">
                 <h3>🔭 Observatoire Spatial</h3>
                 <p><strong>Bio-Astronomie &amp; Les 5 Échelles</strong><br>Éphémérides temps réel (Sidéral &amp; Tropical), marées et matrice des 4 règnes.</p>
                 <span class="card-action-link">Ouvrir l'observatoire →</span>
             </a>
 
-            <!-- Carte 5 : Divers (Messages, Musique, Vidéos & Explications) -->
+            <!-- Carte 6 : Divers -->
             <a href="divers.html" class="card divers-card">
                 <h3>✨ Divers &amp; Partages</h3>
                 <p><strong>Messages, Musique, Vidéos &amp; Explications</strong><br>Un espace libre pour partager des mots, des morceaux, des vidéos et des notes.</p>
@@ -113,11 +270,35 @@
             </a>
         </section>
 
-        <!-- Footer épuré -->
+        <!-- Signature de page -->
         <footer class="app-footer">
             <p>Développé avec précision pour Michael &amp; Sandra</p>
         </footer>
     </main>
+
+    <!-- Menu Dock fixe dans le Footer (Accueil au centre) -->
+    <footer class="bottom-nav" role="navigation" aria-label="Menu principal mobile">
+        <a href="horoscope-zodiac.html">
+            <span class="nav-icon" aria-hidden="true">✨</span>
+            <span>Zodiaque</span>
+        </a>
+        <a href="couple.html">
+            <span class="nav-icon" aria-hidden="true">🌌</span>
+            <span>Duo</span>
+        </a>
+        <a href="index.html" class="nav-home active" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">🏠</span>
+            <span>Accueil</span>
+        </a>
+        <a href="observatoire-spatiale.html">
+            <span class="nav-icon" aria-hidden="true">🔭</span>
+            <span>Observatoire</span>
+        </a>
+        <a href="divers.html">
+            <span class="nav-icon" aria-hidden="true">💫</span>
+            <span>Divers</span>
+        </a>
+    </footer>
 
 </body>
 </html>
