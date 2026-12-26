@@ -10,9 +10,83 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="AstroHub">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Mickael — Horoscope Vierge / Taureau</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding-bottom: calc(92px + env(safe-area-inset-bottom));
+            min-height: 100vh;
+        }
+
+        /* === DOCK FOOTER MOBILE-FIRST (IDENTIQUE À INDEX.HTML) === */
+        .bottom-nav {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1000;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            align-items: center;
+            height: calc(68px + env(safe-area-inset-bottom));
+            padding: 6px 8px env(safe-area-inset-bottom);
+            background: rgba(11, 17, 32, 0.92);
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .bottom-nav a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            text-decoration: none;
+            color: var(--text-muted, #94a3b8);
+            font-size: 0.68rem;
+            font-weight: 600;
+            padding: 4px 2px;
+        }
+
+        .bottom-nav a .nav-icon { font-size: 1.25rem; line-height: 1; }
+        .bottom-nav a:hover,
+        .bottom-nav a.active { color: #ffd166; }
+
+        .bottom-nav a.nav-home {
+            position: relative;
+            top: -12px;
+            width: 56px;
+            height: 56px;
+            margin: 0 auto;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffd166, #ee9b00);
+            color: #0b1120;
+            box-shadow: 0 6px 18px rgba(255, 209, 102, 0.35), 0 0 0 4px rgba(11, 17, 32, 0.92);
+            gap: 1px;
+        }
+        .bottom-nav a.nav-home .nav-icon { font-size: 1.3rem; }
+        .bottom-nav a.nav-home span:last-child { font-size: 0.6rem; font-weight: 700; }
+
+        @media (min-width: 960px) {
+            .bottom-nav {
+                left: 50%;
+                right: auto;
+                bottom: 16px;
+                transform: translateX(-50%);
+                width: min(560px, calc(100% - 32px));
+                height: 68px;
+                padding: 6px 16px;
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                border-radius: 22px;
+                box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+            }
+        }
+    </style>
 </head>
 <body>
 
@@ -72,6 +146,30 @@
             <p id="footer-credits">Calculé pour Mickael (L'Ancre)</p>
         </footer>
     </main>
+
+    <!-- Menu Dock fixe dans le Footer (Accueil au centre) -->
+    <footer class="bottom-nav" role="navigation" aria-label="Menu principal mobile">
+        <a href="horoscope-zodiac.html">
+            <span class="nav-icon" aria-hidden="true">✨</span>
+            <span>Zodiaque</span>
+        </a>
+        <a href="couple.html">
+            <span class="nav-icon" aria-hidden="true">🌌</span>
+            <span>Duo</span>
+        </a>
+        <a href="index.html" class="nav-home">
+            <span class="nav-icon" aria-hidden="true">🏠</span>
+            <span>Accueil</span>
+        </a>
+        <a href="observatoire-spatiale.html">
+            <span class="nav-icon" aria-hidden="true">🔭</span>
+            <span>Observatoire</span>
+        </a>
+        <a href="chatrooms.html">
+            <span class="nav-icon" aria-hidden="true">💫</span>
+            <span>IA</span>
+        </a>
+    </footer>
 
     <script>
         // Configuration spécifique pour pointer vers les données de Mickael
