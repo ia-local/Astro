@@ -1,5 +1,3 @@
-import { parseCouncilResponse, createCouncilCard } from "./js/chatrooms/council-card.js";
-
 document.addEventListener("DOMContentLoaded", async () => {
     // 1. Charger la configuration et initialiser les index du calendrier
     const config = await loadConfig();
