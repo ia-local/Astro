@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-26",
+  "formattedDate": "Samedi 26 Décembre 2026",
+  "imageUrl": "images/zodiac-2026-12-26.png",
+  "signs": {
+    "belier": {
+      "name": "Bélier",
+      "element": "feu",
+      "imageUrl": "images/belier-2026-12-26.png",
+      "transit": "Le Soleil en Capricorne forme un carré stimulant à votre signe, réveillant votre besoin d'action et de clarté.",
+      "love": "Canalisez votre impatience : la douceur et l'écoute créent les plus belles complicités aujourd'hui.",
+      "projects": "Canalisez vos idées vives sur papier pour bâtir un plan concret dès la rentrée.",
+      "activities": "Une marche rapide ou une séance de sport dynamique vous libère de tout excès de tension.",
+      "intimacy": "Ralentissez le rythme en soirée pour savourer un moment chaleureux et authentique."
+    },
+    "taureau": {
+      "name": "Taureau",
+      "element": "terre",
+      "imageUrl": "images/taureau-2026-12-26.png",
+      "transit": "Magnifique trigone du Soleil en Capricorne : votre ancrage et votre sérénité sont à leur apogée.",
+      "love": "Votre présence rassurante et tendre fait des merveilles auprès de vos proches.",
+      "projects": "Excellente journée pour consolider vos acquis et planifier calmement vos prochaines étapes.",
+      "activities": "Privilégiez le contact avec la nature, la marche tranquille ou des étirements doux.",
+      "intimacy": "Ambiance cocooning, plaisirs des sens et repos profond au programme."
+    },
+    "gemeaux": {
+      "name": "Gémeaux",
+      "element": "air",
+      "imageUrl": "images/gemeaux-2026-12-26.png",
+      "transit": "Mercure fluidifie vos échanges et aiguise votre curiosité en ce samedi d'hiver.",
+      "love": "Les discussions légères et rieuses rapprochent les cœurs et dissipent les petits malentendus.",
+      "projects": "Des connexions d'idées inattendues ouvrent une piste créative prometteuse pour 2027.",
+      "activities": "Une sortie au grand air ou un jeu d'adresse oxygène idéalement votre esprit.",
+      "intimacy": "Troquez l'agitation mentale contre un bon livre ou une conversation intime."
+    },
+    "cancer": {
+      "name": "Cancer",
+      "element": "eau",
+      "imageUrl": "images/cancer-2026-12-26.png",
+      "transit": "Le Soleil en Capricorne en face de votre signe vous invite à équilibrer vos besoins et ceux des autres.",
+      "love": "La tendresse et la bienveillance sont vos meilleurs repères pour une journée harmonieuse.",
+      "projects": "Prenez du recul sur vos objectifs afin de mieux respecter votre rythme intérieur.",
+      "activities": "Une activité douce comme le yoga, la natation ou une balade au calme vous ressource.",
+      "intimacy": "Votre foyer est votre sanctuaire : savourez la chaleur d'une soirée paisible."
+    },
+    "lion": {
+      "name": "Lion",
+      "element": "feu",
+      "imageUrl": "images/lion-2026-12-26.png",
+      "transit": "Le ciel hivernal vous encourage à mettre votre rayonnement au service de projets durables.",
+      "love": "Votre générosité naturelle réchauffe l'atmosphère et attire des attentions sincères.",
+      "projects": "Structurez une ambition créative pour lui donner des bases solides avant janvier.",
+      "activities": "Faites monter le rythme en douceur pour entretenir votre vitalité sans vous épuiser.",
+      "intimacy": "Partagez un moment privilégié, simple et lumineux, loin du tumulte extérieur."
+    },
+    "vierge": {
+      "name": "Vierge",
+      "element": "terre",
+      "imageUrl": "images/vierge-2026-12-26.png",
+      "transit": "Un beau trigone de Terre vous offre une lucidité remarquable et un calme intérieur précieux.",
+      "love": "Les gestes simples, concrets et sincères parlent mieux que les longs discours aujourd'hui.",
+      "projects": "Journée idéale pour organiser, optimiser ou peaufiner les détails d'un projet qui vous tient à cœur.",
+      "activities": "Callisthénie, marche au grand air ou entretien de votre espace vous ancrent parfaitement.",
+      "intimacy": "Accordez-vous un vrai relâchement en soirée : votre esprit mérite le silence et la douceur."
+    },
+    "balance": {
+      "name": "Balance",
+      "element": "air",
+      "imageUrl": "images/balance-2026-12-26.png",
+      "transit": "Le carré du Soleil en Capricorne vous invite à poser des limites claires tout en gardant votre élégance.",
+      "love": "Recherchez l'équilibre entre donner et recevoir pour préserver votre sérénité.",
+      "projects": "Faites le tri dans vos priorités afin d'aborder la nouvelle année l'esprit léger.",
+      "activities": "Danse, marche rythmée ou mobilité douce vous aident à retrouver votre centre.",
+      "intimacy": "Une ambiance esthétique et feutrée nourrit pleinement votre besoin d'harmonie."
+    },
+    "scorpion": {
+      "name": "Scorpion",
+      "element": "eau",
+      "imageUrl": "images/scorpion-2026-12-26.png",
+      "transit": "Un sextile complice du Soleil en Capricorne renforce votre intuition et votre maîtrise.",
+      "love": "Vos échanges gagnent en profondeur et en authenticité ; la confiance se consolide.",
+      "projects": "Votre concentration est redoutable pour avancer discrètement sur un dossier clé.",
+      "activities": "Une activité intense mais maîtrisée vous permet d'évacuer les tensions accumulées.",
+      "intimacy": "Intensité douce et complicité silencieuse marquent une fin de journée régénérante."
+    },
+    "sagittaire": {
+      "name": "Sagittaire",
+      "element": "feu",
+      "imageUrl": "images/sagittaire-2026-12-26.png",
+      "transit": "Après l'effervescence des fêtes, le Capricorne vous invite à ancrer vos grands projets dans le réel.",
+      "love": "Votre optimisme communicatif apporte de la légèreté et du rire à votre entourage.",
+      "projects": "Transformez une belle intuition en une étape concrète et mesurable pour début 2027.",
+      "activities": "Une escapade en plein air ou une longue marche nourrit votre besoin d'espace.",
+      "intimacy": "Savourez le confort chaleureux de la maison et laissez place à la détente totale."
+    },
+    "capricorne": {
+      "name": "Capricorne",
+      "element": "terre",
+      "imageUrl": "images/capricorne-2026-12-26.png",
+      "transit": "Le Soleil brille dans votre signe et vous place au centre de l'échiquier cosmique avec force et clarté.",
+      "love": "Ouvrez votre cœur avec simplicité : votre solidité inspire confiance et tendresse.",
+      "projects": "C'est votre saison de puissance : posez vos intentions avec assurance pour l'année à venir.",
+      "activities": "Une routine structurée et régulière entretient votre endurance physique et mentale.",
+      "intimacy": "Offrez-vous le luxe de relâcher le contrôle et de savourer pleinement l'instant présent."
+    },
+    "verseau": {
+      "name": "Verseau",
+      "element": "air",
+      "imageUrl": "images/verseau-2026-12-26.png",
+      "transit": "Un climat intérieur propice à la réflexion et à la préparation discrète de vos prochaines innovations.",
+      "love": "Privilégiez la qualité de présence et les échanges sincères plutôt que la foule.",
+      "projects": "Laissez mûrir vos idées avant-gardistes ; les pièces du puzzle s'assemblent naturellement.",
+      "activities": "Une pause loin des écrans et une balade au calme rechargent votre énergie mentale.",
+      "intimacy": "Le silence, la musique douce et la sérénité sont vos meilleurs alliés ce soir."
+    },
+    "poissons": {
+      "name": "Poissons",
+      "element": "eau",
+      "imageUrl": "images/poissons-2026-12-26.png",
+      "transit": "Le sextile du Soleil en Capricorne donne une belle forme concrète à vos rêves et à votre intuition.",
+      "love": "Douceur, empathie et écoute mutuelle tissent des moments de grande proximité.",
+      "projects": "Une collaboration ou un échange amical vous ouvre une perspective inspirante.",
+      "activities": "Marche au bord de l'eau, étirements ou méditation vous maintiennent parfaitement aligné.",
+      "intimacy": "Une soirée poétique et apaisante vous permet de vous ressourcer en profondeur."
+    }
+  }
+}
